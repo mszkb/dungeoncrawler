@@ -82,15 +82,68 @@ func _has_stairs_to(from_id: String, to_id: String) -> bool:
 
 
 func test_each_level_has_boss_npc_and_safe_zone() -> void:
-	for id in ["forest_1", "cellar_1", "vault_1"]:
+	for id in ["forest_1", "cellar_1"]:
 		var m := MapLoader.load_map(id)
 		var bosses := m.get_entities_of_type("monster_spawn").filter(
 			func(e: Dictionary) -> bool: return e.get("props", {}).get("boss", false)
 		)
 		assert_eq(bosses.size(), 1, "%s: genau ein Boss" % id)
+	# Endboss Velmor ist ein NPC (Dialog startet die Begegnung, docs/story.md)
+	var boss := MapLoader.load_map("vault_1").get_entity("npc_vault_boss")
+	assert_eq(boss["props"]["hidden_flag"], "velmor_defeated")
+	for id in ["forest_1", "cellar_1", "vault_1"]:
+		var m := MapLoader.load_map(id)
 		assert_gt(m.get_entities_of_type("npc").size(), 0, id)
 		assert_gt(m.get_entities_of_type("safe_zone").size(), 0, id)
-		assert_true(LevelRules.is_safe(m, m.start_pos) or id != "forest_1", id)
+	var forest := MapLoader.load_map("forest_1")
+	assert_true(LevelRules.is_safe(forest, forest.start_pos))
+
+
+## NPC-Liste aus docs/story.md (Bereich Dialoge): Entity-ID = NPC-ID, Dialog-ID, Flags.
+func test_story_npcs_placed() -> void:
+	var expected := {
+		"forest_1":
+		{
+			"npc_forest_signpost": ["forest_signpost", {}],
+			"npc_forest_hermit": ["forest_hermit", {}],
+			"npc_forest_prisoner": ["forest_prisoner", {"hidden_flag": "prisoner_freed"}],
+		},
+		"cellar_1":
+		{
+			"npc_cellar_innkeeper": ["cellar_innkeeper", {}],
+			"npc_cellar_merchant": ["cellar_merchant", {"requires_flag": "prisoner_freed"}],
+			"npc_cellar_ghost": ["cellar_ghost", {}],
+			"npc_cellar_guard": ["cellar_guard", {}],
+		},
+		"vault_1":
+		{
+			"npc_vault_chronicler": ["vault_chronicler", {}],
+			"npc_vault_boss": ["vault_boss", {"hidden_flag": "velmor_defeated"}],
+		},
+	}
+	for id: String in expected:
+		var m := MapLoader.load_map(id)
+		var npcs: Dictionary = expected[id]
+		assert_eq(m.get_entities_of_type("npc").size(), npcs.size(), "%s: Anzahl NPCs" % id)
+		for nid: String in npcs:
+			var e := m.get_entity(nid)
+			assert_false(e.is_empty(), "%s fehlt auf %s" % [nid, id])
+			if e.is_empty():
+				continue
+			assert_eq(e["props"]["dialog"], npcs[nid][0], nid)
+			assert_true(e["props"].get("blocks", false), nid)
+			var flags: Dictionary = npcs[nid][1]
+			for k: String in flags:
+				assert_eq(e["props"].get(k, ""), flags[k], "%s.%s" % [nid, k])
+
+
+func test_area_clear_markers() -> void:
+	for id in ["forest_1", "cellar_1", "cellar_2"]:
+		var found := false
+		for e in MapLoader.load_map(id).get_entities_of_type("stairs"):
+			found = found or e["props"].get("clears_area", false)
+		assert_true(found, "%s: Abstiegstreppe setzt area_cleared" % id)
+	assert_eq(MapLoader.load_map("vault_1").meta.get("clear_on_flag"), "velmor_defeated")
 
 
 func test_group_ids_follow_schema() -> void:

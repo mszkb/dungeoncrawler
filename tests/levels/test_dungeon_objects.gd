@@ -416,3 +416,81 @@ func test_fallback_inventory_save_roundtrip() -> void:
 	objs.party.fallback_items.clear()
 	objs.load_data(JSON.parse_string(JSON.stringify(d)))
 	assert_eq(objs.party.count("rusty"), 2)
+
+
+## Party mit der echten v1-Schnittstelle (skill_check, pick_up) statt Fallback.
+class SkillParty:
+	extends RefCounted
+	var members: Array = []
+	var inventory: RefCounted
+	var gold := 0
+	var success := true
+	var checks: Array = []
+	var picked: Array = []
+
+	func skill_check(skill_id: String, difficulty: int, _rng: RandomNumberGenerator) -> Dictionary:
+		checks.append([skill_id, difficulty])
+		return {"success": success, "character": members[0], "chance": 50}
+
+	func pick_up(item_id: String, n: int) -> void:
+		picked.append([item_id, n])
+
+
+func _skill_party() -> SkillParty:
+	var sp := SkillParty.new()
+	sp.members = [hero]
+	sp.inventory = party.inventory
+	objs.party.party_override = sp
+	return sp
+
+
+func test_uses_party_skill_check_for_disarm() -> void:
+	var sp := _skill_party()
+	var trap := Game.map.get_entity("trap_a")
+	trap["props"]["hidden"] = false
+	trap["props"]["difficulty"] = 3
+	assert_true(objs.try_disarm(trap))
+	assert_eq(sp.checks[0], ["disarm_traps", 30])
+	assert_false(trap["props"]["armed"])
+
+
+func test_uses_party_pick_up_for_loot() -> void:
+	var sp := _skill_party()
+	_face(Vector2i(4, 2), Dir.E)
+	_interact()
+	assert_eq(sp.picked, [["gold", 10], ["test_key", 1]])
+
+
+func test_lockpick_via_skill_check() -> void:
+	var sp := _skill_party()
+	sp.success = false
+	var chest := Game.map.get_entity("chest_a")
+	chest["props"]["locked"] = true
+	_face(Vector2i(4, 2), Dir.E)
+	_interact()
+	assert_eq(sp.checks[0][0], "pick_locks")
+	assert_false(chest["props"].get("opened", false))
+
+
+func test_stairs_clear_area_flag() -> void:
+	Game.map.get_entity("tele_a")["props"]["clears_area"] = true
+	_step_onto(Vector2i(5, 1))
+	assert_true(Game.get_flag("area_cleared_obj_test"))
+	await wait_process_frames(2)
+
+
+func test_clear_on_flag() -> void:
+	Game.map.meta["clear_on_flag"] = "boss_down"
+	Game.set_flag("boss_down", true)
+	assert_true(Game.get_flag("area_cleared_obj_test"))
+
+
+func test_levitation_skips_floor_traps_and_plates() -> void:
+	var spells := get_node("/root/Spells")
+	SpellUtility.levitate({"steps": 50}, spells.get("_state"))
+	assert_true(objs.is_levitating())
+	_step_onto(Vector2i(4, 1))
+	assert_eq(hero.hp, 20, "über die Dornenfalle geschwebt")
+	_step_onto(Vector2i(4, 2))
+	assert_false(Game.get_flag("plate_down"), "Platte nicht ausgelöst")
+	spells.call("clear_party_effects")

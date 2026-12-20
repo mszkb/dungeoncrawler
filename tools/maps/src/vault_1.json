@@ -9,15 +9,6 @@
     "facing": "E"
   },
   "legend": {
-    "n": {
-      "type": "npc",
-      "id": "npc_priest",
-      "props": {
-        "dialog": "priest_vault",
-        "sprite": "res://assets/gfx/npc/priest.png",
-        "blocks": true
-      }
-    },
     "o": {
       "type": "deco",
       "props": {
@@ -58,15 +49,15 @@
       }
     },
     "B": {
-      "type": "monster_spawn",
+      "type": "npc",
+      "id": "npc_vault_boss",
       "props": {
-        "group": "vault_lich",
-        "sprite": "res://assets/gfx/monsters/vault/lich.png",
+        "dialog": "vault_boss",
+        "sprite": "res://assets/gfx/monsters/vault/dark_mage.png",
         "blocks": true,
-        "boss": true,
-        "sprite_size": 1.2
-      },
-      "id": "boss_lich"
+        "hidden_flag": "velmor_defeated",
+        "sprite_size": 1.0
+      }
     },
     "A": {
       "type": "deco",
@@ -80,18 +71,15 @@
       "type": "trigger",
       "id": "trigger_lich",
       "props": {
-        "dialog": "lich_confrontation",
-        "speaker": "lich",
-        "text": "Eine eisige Stimme hallt durch die Halle ..."
+        "text": "Kerzenwachs und Tintengeruch. Am Ende des Gangs wartet jemand ..."
       }
     },
     "?": {
       "type": "trigger",
       "id": "trigger_outro",
       "props": {
-        "dialog": "outro",
-        "set_flag": "vault_cleared",
-        "text": "Der Lich ist besiegt. Das Siegel der Gewölbe ist gebrochen."
+        "text": "Das Namensbuch liegt auf dem Altar. Die Gewölbe sind befreit.",
+        "set_flag": "area_cleared_vault_1"
       }
     },
     "X": {
@@ -262,11 +250,20 @@
         "sprite": "res://assets/gfx/icons/items/potion_health.png",
         "sprite_size": 0.4
       }
+    },
+    "n": {
+      "type": "npc",
+      "id": "npc_vault_chronicler",
+      "props": {
+        "dialog": "vault_chronicler",
+        "sprite": "res://assets/gfx/monsters/vault/ghost.png",
+        "blocks": true
+      }
     }
   },
   "blocks": [
     "################################",
-    "#<..n.#######..A..#####........#",
+    "#<....#######..A..#####........#",
     "#.....#######..?..#####..G.....#",
     "#........######B#######........#",
     "#.....##.######.#######.....k..#",
@@ -277,7 +274,7 @@
     "##...###.######.################",
     "########z######.################",
     "########.######X################",
-    "########.###........############",
+    "########.###.....n..############",
     "########.###.o....o.############",
     "########.###........####..T#####",
     "########..................U#####",
@@ -440,6 +437,7 @@
     ],
     "enter_text": "Das Gewölbe der Siegel. Runen glimmen in der Dunkelheit, die Luft schmeckt nach Staub und Magie.",
     "music_boss": "res://assets/music/boss.ogg",
-    "notes": "Level 3 (#53): Rastplatz mit Geisterpriester, drei Flügel mit je einem Siegel (Runen-Reihenfolge, Teleporter-Rätsel, Illusionswand+Fallen), Siegeltor, Endboss Lich, Outro-Trigger."
+    "notes": "Level 3 (#53): Rastplatz am Eingang, Archivarin Selene in der Halle vor dem Siegeltor, drei Flügel mit je einem Siegel (Runen-Reihenfolge, Teleporter-Rätsel, Illusionswand+Fallen), Siegeltor, Endboss Magister Velmor (NPC, Dialog vault_boss startet Begegnung vault_boss), Altar.",
+    "clear_on_flag": "velmor_defeated"
   }
 }

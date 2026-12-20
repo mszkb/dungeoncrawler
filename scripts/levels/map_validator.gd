@@ -317,9 +317,12 @@ static func _flood(
 
 static func _blocked_by_entity(m: DungeonMap, cell: Vector2i) -> bool:
 	for e in m.get_entities_at(cell):
-		if e.get("props", {}).get("blocks", false):
-			if not str(e.get("type", "")) in LevelRules.DEFEATABLE_TYPES:
-				return true
+		var p: Dictionary = e.get("props", {})
+		if p.get("blocks", false):
+			# besiegbare Gegner und NPCs, die per Flag verschwinden (Boss, Gefangener)
+			if str(e.get("type", "")) in LevelRules.DEFEATABLE_TYPES or p.has("hidden_flag"):
+				continue
+			return true
 	return false
 
 
