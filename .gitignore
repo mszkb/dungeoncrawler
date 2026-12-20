@@ -1,0 +1,16 @@
+# Godot
+.godot/
+*.translation
+export/
+build/
+# Export credentials
+export_credentials.cfg
+# OS / editor
+.DS_Store
+Thumbs.db
+*.tmp
+# Python
+__pycache__/
+.venv/
+# GUT output
+tests/results/

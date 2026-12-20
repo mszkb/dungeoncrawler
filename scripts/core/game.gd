@@ -1,0 +1,182 @@
+extends Node
+## Globaler Spielzustand (Autoload "Game").
+##
+## Hält die aktuelle Karte, die Party-Position (GridMover), den Spielmodus und
+## den Input-Block-Stack. Bereichsspezifischer Zustand (Party, Kampf, Idle ...)
+## lebt in den jeweiligen Bereichs-Autoloads.
+
+enum Mode { MENU, EXPLORE, COMBAT, DIALOG, IDLE, CUTSCENE }
+
+const SAVE_KEY := "game"
+
+var mode: int = Mode.MENU:
+	set = set_mode
+var map: DungeonMap = null
+var mover: GridMover = GridMover.new()
+## Laufzeit-Kopien bereits besuchter Karten (Türzustände, Exploration ...).
+var map_states: Dictionary = {}
+## Story-/Welt-Flags (z. B. "door_cellar_opened": true). Dialog/Quests nutzen das.
+var flags: Dictionary = {}
+var playtime_seconds: float = 0.0
+var rng := RandomNumberGenerator.new()
+
+var _input_blocks: Dictionary = {}
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	rng.randomize()
+	mover.moved.connect(_on_moved)
+	mover.turned.connect(func(f: int) -> void: Events.player_turned.emit(f))
+	mover.bumped.connect(
+		func(p: Vector2i, d: int, r: String) -> void: Events.player_bumped.emit(p, d, r)
+	)
+	mover.visited.connect(
+		func(p: Vector2i) -> void: Events.tile_visited.emit(map.id if map else "", p)
+	)
+	SaveSystem.register_provider(SAVE_KEY, self)
+	Events.map_change_requested.connect(
+		func(id: String, p: Vector2i, f: int) -> void: load_map.call_deferred(id, p, f)
+	)
+
+
+func _process(delta: float) -> void:
+	if not get_tree().paused and mode != Mode.MENU:
+		playtime_seconds += delta
+
+
+func set_mode(new_mode: int) -> void:
+	if new_mode == mode:
+		return
+	var old := mode
+	mode = new_mode
+	Events.game_mode_changed.emit(old, new_mode)
+
+
+## Neues Spiel / Testisolation: verwirft Karten-Laufzeitzustände, Flags, Spielzeit.
+func reset() -> void:
+	map = null
+	map_states.clear()
+	flags.clear()
+	playtime_seconds = 0.0
+	_input_blocks.clear()
+	mover.map = null
+	mode = Mode.MENU
+
+
+# --- Karten -------------------------------------------------------------------------
+
+
+## Lädt eine Karte (bzw. deren gespeicherten Laufzeitzustand) und setzt die Party.
+## pos = (-1, -1) -> Startpunkt der Karte.
+func load_map(map_id: String, pos := Vector2i(-1, -1), facing := -1) -> bool:
+	if map != null:
+		map_states[map.id] = map
+	var m: DungeonMap = map_states.get(map_id)
+	if m == null:
+		m = MapLoader.load_map(map_id)
+	if m == null:
+		Events.log_message("Karte '%s' konnte nicht geladen werden." % map_id, "warning")
+		return false
+	map = m
+	map_states[m.id] = m
+	mover.map = m
+	var p := pos if pos != Vector2i(-1, -1) else m.start_pos
+	var f := facing if facing >= 0 else m.start_facing
+	mover.place(p, f)
+	Events.map_loaded.emit(m)
+	Events.player_moved.emit(mover.pos, mover.facing)
+	return true
+
+
+func _on_moved(p: Vector2i, f: int) -> void:
+	Events.player_moved.emit(p, f)
+	Events.cell_entered.emit(p)
+
+
+## Setzt eine Kante (Tür öffnen, Geheimtür aufdecken ...) und benachrichtigt alle.
+## Wird auf beiden Seiten automatisch konsistent, da Kanten geteilt sind.
+func set_edge(cell: Vector2i, dir: int, edge: int) -> void:
+	if map == null:
+		return
+	map.set_edge(cell, dir, edge)
+	Events.edge_changed.emit(cell, dir, edge)
+
+
+# --- Input-Sperre ----------------------------------------------------------------------
+
+
+## Sperrt Bewegungseingaben (Dialog, Menü, Kampf ...). `reason` frei wählbar.
+func push_input_block(reason: String) -> void:
+	_input_blocks[reason] = true
+
+
+func pop_input_block(reason: String) -> void:
+	_input_blocks.erase(reason)
+
+
+func is_input_blocked() -> bool:
+	return not _input_blocks.is_empty()
+
+
+# --- Flags --------------------------------------------------------------------------------
+
+
+func set_flag(flag: String, value: Variant = true) -> void:
+	flags[flag] = value
+	Events.flag_changed.emit(flag, value)
+
+
+func get_flag(flag: String, default: Variant = false) -> Variant:
+	return flags.get(flag, default)
+
+
+# --- SaveSystem-Provider -----------------------------------------------------------------
+
+
+func save_data() -> Dictionary:
+	var states := {}
+	if map != null:
+		map_states[map.id] = map
+	for mid in map_states:
+		var m: DungeonMap = map_states[mid]
+		states[mid] = {
+			"h_edges": Marshalls.raw_to_base64(m.h_edges),
+			"v_edges": Marshalls.raw_to_base64(m.v_edges),
+			"cells": Marshalls.raw_to_base64(m.cells),
+			"explored": Marshalls.raw_to_base64(m.explored),
+			"entities": m.entities.duplicate(true),
+		}
+	return {
+		"map_id": map.id if map else "",
+		"pos": [mover.pos.x, mover.pos.y],
+		"facing": mover.facing,
+		"flags": flags.duplicate(true),
+		"playtime": playtime_seconds,
+		"maps": states,
+	}
+
+
+func load_data(data: Dictionary) -> void:
+	flags = data.get("flags", {})
+	playtime_seconds = float(data.get("playtime", 0.0))
+	map_states.clear()
+	map = null
+	var states: Dictionary = data.get("maps", {})
+	for mid in states:
+		var m := MapLoader.load_map(mid)
+		if m == null:
+			continue
+		var s: Dictionary = states[mid]
+		m.h_edges = Marshalls.base64_to_raw(s.get("h_edges", ""))
+		m.v_edges = Marshalls.base64_to_raw(s.get("v_edges", ""))
+		m.cells = Marshalls.base64_to_raw(s.get("cells", ""))
+		m.explored = Marshalls.base64_to_raw(s.get("explored", ""))
+		m.entities.clear()
+		for e in s.get("entities", []):
+			m.entities.append(e)
+		map_states[mid] = m
+	var map_id: String = data.get("map_id", "")
+	if not map_id.is_empty():
+		var p: Array = data.get("pos", [-1, -1])
+		load_map(map_id, Vector2i(int(p[0]), int(p[1])), int(data.get("facing", 0)))
