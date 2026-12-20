@@ -1,0 +1,123 @@
+{
+	"_doc": "Fähigkeiten. type: active (Kampf wertet 'effect' aus), passive (stats je Rang), utility (Erfolgschance für Dungeon-Mechaniken). Siehe docs/classes.md.",
+	"skills": [
+		{
+			"id": "shield_block", "name": "Schildblock", "type": "active", "max_rank": 5,
+			"description": "Hebt den Schild: Verteidigung stark erhöht bis zum nächsten Zug. Passiv +1 Verteidigung je Rang mit Schild.",
+			"requires_equipment": "shield", "cost": {"mp": 0},
+			"stats_per_rank": {"defense": 1},
+			"effect": {"kind": "buff_self", "stat": "defense", "power_per_rank": 3, "turns": 1}
+		},
+		{
+			"id": "taunt", "name": "Provozieren", "type": "active", "max_rank": 3,
+			"description": "Zwingt Gegner, den Krieger anzugreifen.",
+			"cost": {"mp": 0},
+			"effect": {"kind": "taunt", "turns_per_rank": 1, "base_turns": 1}
+		},
+		{
+			"id": "power_strike", "name": "Kraftschlag", "type": "active", "max_rank": 5,
+			"description": "Wuchtiger Nahkampfangriff mit erhöhtem Schaden, aber geringerer Trefferchance.",
+			"cost": {"mp": 0}, "cooldown": 2,
+			"effect": {"kind": "attack", "damage_mult": 1.5, "damage_mult_per_rank": 0.1, "hit_mod": -10, "range": "melee"}
+		},
+		{
+			"id": "berserk", "name": "Berserker", "type": "passive", "max_rank": 3,
+			"description": "Unter 50 % HP: +2 Angriff und +1 Tempo je Rang.",
+			"conditional": {"hp_below": 0.5, "stats_per_rank": {"attack": 2, "speed": 1}}
+		},
+		{
+			"id": "toughness", "name": "Zähigkeit", "type": "passive", "max_rank": 5,
+			"description": "+3 maximale HP je Rang.",
+			"stats_per_rank": {"hp_max": 3}
+		},
+		{
+			"id": "weapon_mastery", "name": "Waffenmeister", "type": "passive", "max_rank": 5,
+			"description": "+1 Angriff und +2 Trefferchance je Rang.",
+			"stats_per_rank": {"attack": 1, "hit": 2}
+		},
+		{
+			"id": "arcane_lore", "name": "Arkanes Wissen", "type": "passive", "max_rank": 5,
+			"description": "+1 Magie je Rang.",
+			"stats_per_rank": {"magic": 1}
+		},
+		{
+			"id": "meditation", "name": "Meditation", "type": "passive", "max_rank": 5,
+			"description": "+3 maximales Mana je Rang.",
+			"stats_per_rank": {"mp_max": 3}
+		},
+		{
+			"id": "spell_focus", "name": "Zauberfokus", "type": "passive", "max_rank": 5,
+			"description": "+2 Magie und +2 Magieresistenz je Rang.",
+			"stats_per_rank": {"magic": 2, "resist_magic": 2}
+		},
+		{
+			"id": "mana_shield", "name": "Manaschild", "type": "active", "max_rank": 3,
+			"description": "Schaden wird teilweise vom Mana statt von den HP abgezogen.",
+			"cost": {"mp": 4},
+			"effect": {"kind": "buff_self", "status": "shield", "power_per_rank": 2, "turns": 3}
+		},
+		{
+			"id": "turn_undead", "name": "Untote vertreiben", "type": "active", "max_rank": 5,
+			"description": "Vertreibt oder vernichtet Untote. Chance steigt mit Rang und Frömmigkeit.",
+			"cost": {"mp": 2},
+			"effect": {"kind": "turn_undead", "target": "enemy_group", "chance": 40, "chance_per_rank": 10, "attribute": "wis"}
+		},
+		{
+			"id": "devotion", "name": "Hingabe", "type": "passive", "max_rank": 5,
+			"description": "+1 Magie und +2 maximales Mana je Rang.",
+			"stats_per_rank": {"magic": 1, "mp_max": 2}
+		},
+		{
+			"id": "healing_hands", "name": "Heilende Hände", "type": "active", "max_rank": 5,
+			"description": "Heilt einen Verbündeten ohne Mana, einmal pro Kampf.",
+			"cost": {"mp": 0}, "uses_per_combat": 1,
+			"effect": {"kind": "heal", "target": "ally", "amount": 8, "amount_per_rank": 4}
+		},
+		{
+			"id": "divine_ward", "name": "Göttlicher Schutz", "type": "passive", "max_rank": 3,
+			"description": "+5 Resistenz gegen Heilig, Arkan und Magie je Rang.",
+			"stats_per_rank": {"resist_holy": 5, "resist_arcane": 5, "resist_magic": 5}
+		},
+		{
+			"id": "disarm_traps", "name": "Fallen entschärfen", "type": "utility", "max_rank": 10,
+			"description": "Chance, eine erkannte Falle zu entschärfen.",
+			"check": {"base": 20, "per_rank": 8, "attribute": "dex", "per_attribute": 2}
+		},
+		{
+			"id": "pick_locks", "name": "Schlösser knacken", "type": "utility", "max_rank": 10,
+			"description": "Chance, ein Schloss ohne Schlüssel zu öffnen.",
+			"check": {"base": 20, "per_rank": 8, "attribute": "dex", "per_attribute": 2}
+		},
+		{
+			"id": "find_secret", "name": "Geheimtüren finden", "type": "utility", "max_rank": 10,
+			"description": "Chance, Geheimtüren und versteckte Schalter zu bemerken.",
+			"untrained": true,
+			"check": {"base": 10, "per_rank": 8, "attribute": "cha", "per_attribute": 2}
+		},
+		{
+			"id": "ambush", "name": "Hinterhalt", "type": "active", "max_rank": 5,
+			"description": "Erster Angriff im Kampf mit stark erhöhter Krit-Chance.",
+			"cost": {"mp": 0},
+			"stats_per_rank": {"crit": 2},
+			"effect": {"kind": "attack", "first_turn_only": true, "crit_bonus": 25, "crit_bonus_per_rank": 5, "range": "any"}
+		},
+		{
+			"id": "archery", "name": "Bogenschießen", "type": "passive", "max_rank": 5,
+			"description": "+1 Angriff und +3 Trefferchance je Rang mit Fernkampfwaffe.",
+			"requires_equipment": "ranged",
+			"stats_per_rank": {"attack": 1, "hit": 3}
+		},
+		{
+			"id": "woodcraft", "name": "Waldkunde", "type": "passive", "max_rank": 3,
+			"description": "Im Wald: +2 Treffer, +2 Ausweichen und +1 Tempo je Rang. Findet Kräuter beim Rasten.",
+			"biome": "forest",
+			"stats_per_rank": {"hit": 2, "evasion": 2, "speed": 1}
+		},
+		{
+			"id": "assassinate", "name": "Meucheln", "type": "active", "max_rank": 3,
+			"description": "Gezielter Angriff auf einen schlafenden oder gelähmten Gegner: dreifacher Schaden.",
+			"cost": {"mp": 0}, "cooldown": 3,
+			"effect": {"kind": "attack", "damage_mult": 3.0, "requires_target_status": ["sleep", "paralyze"], "range": "any"}
+		}
+	]
+}

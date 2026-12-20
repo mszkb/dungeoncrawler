@@ -1,0 +1,8 @@
+{
+	"items": [
+		{"id": "lockpick", "name": "Dietrich", "type": "misc", "slot": "", "icon": "res://assets/gfx/icons/items/lockpick.png", "value": 5, "weight": 0.1, "stats": {}, "description": "Werkzeug zum Schlösserknacken."},
+		{"id": "rusty_key", "name": "Rostiger Schlüssel", "type": "key", "slot": "", "icon": "res://assets/gfx/icons/items/rusty_key.png", "value": 0, "weight": 0.1, "stats": {}, "description": "Passt sicher irgendwo im Keller."},
+		{"id": "gem", "name": "Edelstein", "type": "misc", "slot": "", "icon": "res://assets/gfx/icons/items/gem.png", "value": 50, "weight": 0.1, "stats": {}, "description": "Funkelt im Fackelschein."},
+		{"id": "bone", "name": "Knochen", "type": "misc", "slot": "", "icon": "res://assets/gfx/icons/items/bone.png", "value": 1, "weight": 0.5, "stats": {}, "description": "Hoffentlich von einem Tier."}
+	]
+}

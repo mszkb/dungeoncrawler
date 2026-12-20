@@ -1,0 +1,38 @@
+{
+	"id": "rogue",
+	"name": "Dieb/Waldläufer",
+	"description": "Fallen entschärfen, Schlösser knacken, Geheimtüren finden. Fernkampf aus der Hinterreihe, Hinterhalt und kritische Treffer. Im Wald besonders stark.",
+	"role": "back",
+	"preferred_row": 1,
+	"attribute_bonus": {"dex": 3, "cha": 1, "wis": -1},
+	"attribute_min": {"dex": 11},
+	"primary_attributes": ["dex", "cha"],
+	"hp_base": 10,
+	"hp_per_level": 5,
+	"mp_base": 6,
+	"mp_per_level": 2,
+	"magic_attribute": "wis",
+	"stat_bonus": {"crit": 5, "evasion": 3, "speed": 2},
+	"stat_per_level": {"crit": 0.5, "hit": 0.5},
+	"equipment": {
+		"weapon": ["dagger", "sword", "bow", "sling"],
+		"offhand": [],
+		"armor": ["robe", "light"]
+	},
+	"start_equipment": {"weapon": "short_bow", "body": "leather_armor", "head": "leather_cap"},
+	"start_items": {"lockpick": 3},
+	"start_skills": {"disarm_traps": 1, "pick_locks": 1, "find_secret": 1},
+	"skill_tree": [
+		{"skill": "disarm_traps", "level": 1},
+		{"skill": "pick_locks", "level": 1},
+		{"skill": "find_secret", "level": 1},
+		{"skill": "ambush", "level": 3},
+		{"skill": "archery", "level": 4},
+		{"skill": "woodcraft", "level": 5},
+		{"skill": "assassinate", "level": 9, "requires": ["ambush"]}
+	],
+	"spell_schools": ["nature"],
+	"spell_levels": {"8": 1, "12": 2, "16": 3},
+	"biome_bonus": {"forest": {"hit": 5, "crit": 5, "evasion": 5}},
+	"titles": {"1": "Taschendieb", "5": "Späher", "10": "Waldläufer", "15": "Schattenläufer", "20": "Meisterdieb"}
+}

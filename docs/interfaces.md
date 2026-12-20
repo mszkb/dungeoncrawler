@@ -90,6 +90,29 @@ und ruft `Dialog.choose(index)`.
 `Idle.compute_offline(seconds) -> Dictionary` (Bericht),
 Bericht an UI via `Events.idle_report_ready(report)`.
 
+**Erweiterung (Idle, additiv):** Design in `docs/idle-design.md`.
+
+| Methode / Feld | Bedeutung |
+|---|---|
+| `Idle.compute_offline(seconds, apply := true, emit_report := true)` | `apply=false` = Vorschau |
+| `Idle.last_report` | letzter Bericht (für später geöffnete UI) |
+| `Idle.engine` | `IdleEngine` (Definitionen: `resource_defs/order`, `source_defs/order`, `upgrade_defs/order`, `upgrade_level(id)`, `is_source_unlocked(id)`, `mastery`) |
+| `Idle.upgrade_cost(id) -> Dictionary`, `can_buy_upgrade(id)`, `buy_upgrade(id) -> bool` | Lager-Upgrades |
+| `Idle.get_bonus(key) -> float` | Dungeon-Boni aus dem Lager: `attack`, `defense`, `magic`, `hp_max`, `light` – Party/Kampf/Engine addieren sie selbst |
+| `Idle.unlock_source(id)`, `Idle.check_unlocks()` | Quellen; automatisch per Flag `area_cleared_<map_id>` oder Erkundungsgrad |
+| `Idle.format_number(v) -> String` | `1.23K`, `4.50M`, `7.89B`, `1.00T`, `1.00aa` … |
+| `Idle.start_auto_explore(source := "") -> bool`, `stop_auto_explore(reason)`, `is_auto_exploring()`, `can_auto_explore() -> String` | Auto-Erkundung (#59), setzt `Game.mode = IDLE` |
+| Signale `Idle.resources_changed(res)`, `rates_changed(rates)`, `source_unlocked(id)`, `upgrade_bought(id, level)` | für die Idle-UI |
+| Signale `Idle.auto_run.run_started(source)`, `run_step(pos, facing)`, `run_finished(summary)` | Auto-Erkundung |
+
+Bericht (`idle_report_ready`, Beispiel `data/idle/example_report.json`):
+`{"seconds_raw", "seconds_counted", "cap_seconds", "capped", "efficiency",
+"gains": {res: float}, "runs": {source: int}, "clock_warning": ""|"negative"|"too_large",
+"applied", "resources_after", "lines": [deutsche Textzeilen]}`.
+`IdleReportPanel` (`scripts/idle/idle_report_panel.gd`) ist ein einbindbares Referenz-Panel.
+Auto-Kampf ruft `Combat.simulate(encounter, party)` mit
+`encounter = {"group", "source": "idle", "entity_id"?}`; solange es fehlt: `IdleCombatMock`.
+
 ## UI-Einstiegspunkte (Besitz: UI)
 
 Hauptlayout `scenes/ui/game_layout.tscn` enthält die `DungeonView`-Instanz.
@@ -100,5 +123,92 @@ Nachrichten-Log: `Events.log_message(text, category)`.
 
 ## Licht (Besitz: Engine)
 
-`Game.set_light_bonus(tiles: float)` → `Events.light_bonus_changed(bonus)`;
+`Game.set_light_bonus(tiles: float, source := "default")` → `Events.light_bonus_changed(bonus)`.
+Pro Quelle (`"torch"`, `"spell"` …) ein Wert, wirksam ist der stärkste (`Game.light_bonus`);
+`0` entfernt die Quelle.
 `DungeonView` verlängert den hellen Bereich. Die Sichtgrenze bleibt 5 Tiles.
+
+## Klassen & Party – Erweiterungen v1 (Besitz: Klassen & Party)
+
+Additiv zu den Abschnitten *Charakter* und *Item*. Implementierung:
+`scripts/party/` (`character.gd`, `party.gd`, `inventory.gd`, `item_db.gd`,
+`class_registry.gd`, `character_generator.gd`), Daten `data/classes/`, `data/items/`,
+Balancing-Doku `docs/classes.md`.
+
+**Attribute:** Schlüssel bleiben `str dex con int wis cha` (Anzeige: Stärke,
+Agilität, Vitalität, Intelligenz, Frömmigkeit, **Glück**). `c.attributes` = Basis,
+`c.get_attribute(a)` = effektiv (inkl. Ausrüstung/Modifikatoren).
+
+**Character (zusätzlich):** `race_id`, `portrait_id`, `attribute_points`,
+`skill_points`, `modifiers` (Quelle → `{stat: wert}`), Signale `died`,
+`leveled_up(level)`, eingebautes `changed`.
+- Stats: `get_stat()` kennt `attack defense speed magic hit evasion crit carry
+  resist_<typ> hp_max mp_max level` + Attribute. `hit/evasion/crit/resist_*` in %.
+- `add_modifier(source, stats)`, `remove_modifier(source)`, `recalculate()`.
+- `restore_mp(n)`, `spend_mp(n) -> bool`, `revive(hp) -> bool`, `full_restore()`,
+  `has_status(id)`, `clear_status(id)`. `take_damage` wendet `resist_<type>` an (max. 90 %, min. 1).
+- Level: `add_xp(n) -> int` (Level-Ups automatisch), `xp_to_next()`,
+  `spend_attribute_point(a)`, `learn_skill(id)`, `can_learn_skill(id)`,
+  `skill_learn_block_reason(id)`, `learnable_skills()`, `get_skill_rank(id)`.
+- Kampf: `get_weapon() -> Dictionary`, `get_damage_range() -> Vector2i`,
+  `get_damage_type()`, `attack_range()` (`melee`/`reach`/`ranged`),
+  `can_attack_from_row()` (Nahkampf nur aus Reihe 0), `can_use_skill(id)`.
+  Aktive Fähigkeiten stehen in `data/classes/skills.json` (`type: active`,
+  `effect: {kind: …}`) – **Kampf wertet `effect` aus**, Party liefert nur Daten.
+- Zauber: `get_spell_schools() -> Array`, `max_spell_level() -> int`,
+  `can_cast_school(school)`; statisch `ClassRegistry.spell_schools(class_id)`,
+  `ClassRegistry.max_spell_level(class_id, level)`. Tabelle `spell_levels` in
+  `data/classes/<klasse>.json`. Zauber filtert damit (Schule ∈ Schulen, Stufe ≤ max).
+- Utility-Proben: `skill_chance(id) -> int` (%), für `disarm_traps`, `pick_locks`, `find_secret`.
+- Biom-Boni: `Character.current_biome` (setzt Party bei `map_loaded`).
+
+**Party (zusätzlich):** `reset()`, `start_new_party(members)` (Startitems, 100 Gold,
+Proviant), `get_member(id)`, `get_dead()`, `is_wiped()`, `size()`, `is_full()`,
+`set_row(id, row) -> bool` (vorne max. 3), `swap_members(a, b)`, `move_member(id, i)`,
+`auto_formation()`, `award_xp(total) -> {id: level_ups}`, `set_gold/add_gold/spend_gold`,
+`pick_up(item_id, n)` (Inventar + `Events.item_picked_up` + Log; `"gold"` = Gold),
+`equip(c, item_id)`, `unequip(c, slot)`, `use_item(item_id, target) -> {ok, text}`,
+`rest() -> {ok, text, hours, healed, cost}`, `rest_block_reason()`, `revive(c, pay_gold)`,
+`revive_cost(c)`, `best_at(skill_id)`, `skill_check(skill_id, difficulty, rng) ->
+{success, character, chance}` (für Levels: Fallen, Schlösser, Geheimtüren).
+Signale am Autoload: `member_added`, `member_removed`, `formation_changed`,
+`gold_changed(gold)`, `character_leveled_up(c, level)` (Level-Up-UI #19), `rested(report)`.
+- Neues globales Signal **`Events.party_wiped`** (alle tot → Game-Over).
+- **Kampfbelohnung:** Party hört auf `Events.combat_ended`; bei `"victory"` werden
+  `xp` gleichmäßig auf Lebende verteilt und `loot` (`"item_id"` oder
+  `{"id", "count"}`, `"gold"` erlaubt) sowie optional `gold` gutgeschrieben.
+  **Kampf schreibt XP/Beute also nicht selbst gut** (abschaltbar: `Party.auto_award_combat = false`).
+
+**Items (zusätzlich):** Felder `category` (`sword axe mace dagger spear staff bow sling`,
+Rüstung `robe light medium heavy shield jewelry`), `weight`, `description`; Waffen
+`damage: {min, max, type}`, `range`, `two_handed`. Slots: `weapon offhand head body
+hands feet accessory`. `stats` darf auch Attribute (`wis`, `con` …) und `hp_max`/`mp_max`
+enthalten. `use.effect`: `heal`, `restore_mp`, `cure` (`status: [...]`), `revive`
+(`fraction`), `light` (→ `Game.set_light_bonus`), `rest_supply`.
+`ItemDB.get_item(id)`, `ItemDB.has_item(id)`, `ItemDB.get_icon(id) -> Texture2D|null`
+(Icon fehlt → UI zeigt Platzhalter), `ItemDB.register(item)` (Laufzeit/Tests).
+`Inventory`: zusätzlich `has(id, n)`, `list_ids(type)`, `total_weight()`, Signal `changed(id, count)`.
+
+**Charakter-Generator (#31):** Szene `scenes/party/character_creation.tscn`
+(Control, 480×270). Signale `party_created(members: Array[Character])` und
+`cancelled`. Mit `commit_to_party = true` (Standard) ruft die Szene vorher
+`Party.start_new_party(members)` auf; `start_preset` = Start-Preset (`"classic"`).
+Der UI-Bereich instanziiert sie aus dem Hauptmenü und wechselt nach
+`party_created` ins Spiel. Ohne eigenes Theme setzt die Szene eine 8-px-Fallback-Schrift.
+
+## Zauber – Erweiterungen v1 (additiv, Bereich Zauber)
+
+- Zusätzliches Ziel `"enemy_row"` (eine Gegnerreihe, z. B. Blitzschlag); die Zielwahl
+  trifft weiterhin Kampf/UI, `Spells.cast` wirkt auf alle übergebenen Ziele.
+- Zusätzliche Felder: `description`, `category` (`attack`|`healing`|`protection`|`support`|`utility`),
+  `learn` (`level`|`scroll`|`teacher`), `vfx_sprite`. `effect` darf ein Objekt oder ein Array sein.
+- `known_spells` liefert Zauber-**IDs**; `can_cast(character, id, context := "")`
+  (leer = aus `Game.mode`). `cast_check(...) -> String` liefert den Ablehnungsgrund.
+- Neuer Status `slow` (Eis). Zauber setzen `status[id] = {"turns", "power", "source": <spell_id>}`.
+- Gegner dürfen Objekte **oder** Dictionaries sein (`hp`, `hp_max`, `defense`, `status`,
+  optional `resist: {element: faktor}`, `immune: [status]`, `tags: ["undead"]`).
+- Mana: `Spells.regenerate(character, seconds, mult := 1.0) -> int`,
+  `regenerate_party(seconds, mult)`, `rest(seconds)`, `restore_mp(character, n)`,
+  `regen_multiplier` (Idle-Upgrades). Lernen: `learn_spell(character, id) -> bool`.
+- Erkundung: `Spells.is_levitating()` (Levels: Gruben/Platten ignorieren),
+  `has_party_effect(id)`, `party_effect_steps(id)`. Details: `docs/spells.md`.
