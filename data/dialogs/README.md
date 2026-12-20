@@ -114,7 +114,7 @@ Eine Bedingung ist ein Objekt oder eine Liste (Liste = alle müssen gelten).
 | `{"set_flag": "x", "value": v}` | `Game.set_flag` (Standard `true`) |
 | `{"clear_flag": "x"}` | Flag auf `false` |
 | `{"quest_start": "id"}` | Quest beginnen |
-| `{"quest_stage": "id", "stage": 2}` | Stufe setzen (startet bei Bedarf) |
+| `{"quest_stage": "id", "stage": 2}` | Stufe setzen, **nur vorwärts** (startet bei Bedarf; eine höhere Stufe bleibt erhalten) |
 | `{"quest_advance": "id"}` | nächste Stufe (nach der letzten → erledigt) |
 | `{"quest_complete": "id"}` / `{"quest_fail": "id"}` | abschließen (mit Belohnung) / scheitern |
 | `{"give_item": "id", "count": 1}` / `{"take_item": …}` | Inventar (`Party.inventory`) |

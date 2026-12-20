@@ -1,0 +1,88 @@
+{
+  "id": "forest_hermit",
+  "start": "root",
+  "speaker": "moos",
+  "speakers": {
+    "moos": {"name": "Bruder Moos", "portrait": "res://assets/gfx/portraits/npc_hermit.png"}
+  },
+  "keywords": {
+    "name|wer|moos": "who",
+    "abtei|ambrosius|kloster": "abbey",
+    "velmor|magister": "velmor_kw",
+    "nebelkraut|kraut": "herb",
+    "pilze|pilz": "mushrooms",
+    "schemen": "shades"
+  },
+  "nodes": {
+    "root": {"branch": [
+      {"if": {"quest": "forest_herbs", "state": "done"}, "node": "after"},
+      {"if": [{"quest": "forest_herbs"}, {"item": "fog_herb", "count": 3}], "node": "herbs_ready"},
+      {"if": {"quest": "forest_herbs"}, "node": "herbs_waiting"},
+      {"if": {"seen": "hello"}, "node": "menu"},
+      {"node": "hello"}
+    ]},
+    "hello": {
+      "text": "Oh! Besuch! Die Pilze haben es angekündigt, aber ich dachte, sie übertreiben wieder. Ich bin Bruder Moos. Früher Mönch, heute vor allem Einsiedler. Und Pilzflüsterer, aber das nur nebenbei.",
+      "effects": [{"set_flag": "met_hermit"}],
+      "next": "menu"
+    },
+    "menu": {
+      "text": "Was führt euch in den Düsterforst?",
+      "choices": [
+        {"text": "Die Menschen vergessen ihre Namen.", "next": "names"},
+        {"text": "Was sind die grauen Gestalten im Wald?", "next": "shades"},
+        {"text": "Du warst Mönch? Wo?", "next": "abbey"},
+        {"text": "Können wir dir helfen?", "if": {"quest": "forest_herbs", "state": "inactive"}, "next": "quest_offer"},
+        {"text": "Lebwohl.", "next": "end"}
+      ]
+    },
+    "names": {"text": "Ja … ich spüre es auch. Gestern wusste ich kurz nicht mehr, wie meine Lieblingsflechte heißt. Etwas frisst Namen. Nebelkraut hilft ein wenig, es schärft das Gedächtnis.", "next": "menu"},
+    "shades": {"text": "Schemen. Menschen, die ihren Namen ganz verloren haben. Seid nicht zu grob zu ihnen. Aber auch nicht zu sanft, sie beißen.", "next": "menu"},
+    "abbey": {"text": "In der Abtei Sankt Ambrosius. Sie liegt verschüttet unter dem Krummen Krug. Mehr erzähle ich vielleicht, wenn ihr einem alten Mann einen Gefallen tut.", "next": "menu"},
+    "quest_offer": {
+      "text": "Wie nett! Ich brauche drei Büschel Nebelkraut. Es wächst an feuchten Stellen, meist dort, wo es nach Moder riecht. Also überall.",
+      "choices": [
+        {"text": "Wir kümmern uns darum.", "effects": [{"quest_start": "forest_herbs"}], "next": "quest_thanks"},
+        {"text": "Vielleicht später.", "next": "menu"}
+      ]
+    },
+    "quest_thanks": {"text": "Drei Büschel! Nicht zwei, nicht vier. Vier wäre gierig.", "next": "end"},
+    "herbs_waiting": {
+      "text": "Habt ihr das Nebelkraut? Es riecht nach nassem Hund. Wenn ihr also nach nassem Hund riecht, habt ihr es entweder gefunden oder einen Hund.",
+      "choices": [
+        {"text": "Erzähl uns noch etwas.", "next": "menu"},
+        {"text": "Noch nicht. Bis bald.", "next": "end"}
+      ]
+    },
+    "herbs_ready": {
+      "text": "Ah, Nebelkraut! Ich rieche es bis hierher.",
+      "choices": [
+        {
+          "text": "Hier sind drei Büschel.",
+          "effects": [{"take_item": "fog_herb", "count": 3}, {"quest_complete": "forest_herbs"}, {"quest_stage": "main_names", "stage": 1}, {"set_flag": "knows_velmor"}],
+          "next": "reward_talk"
+        },
+        {"text": "Später.", "next": "end"}
+      ]
+    },
+    "reward_talk": {"text": "Danke! Jetzt hört gut zu: Vor ein paar Tagen kam ein dürrer Mann ohne Licht durch den Wald. Er trug ein riesiges Buch und roch nach Tinte und Gruft. Er ging zum Krummen Krug, unter dem der Weg zur alten Abtei liegt. Ich fürchte, das war Magister Velmor. Nur ist der seit hundert Jahren tot.", "next": "after"},
+    "after": {
+      "text": "Meine Freunde! Wie geht es dem Gedächtnis? Meins ist dank Nebelkraut fast wieder tadellos. Wie hießt ihr noch gleich?",
+      "choices": [
+        {"text": "Erzähl uns von Velmor.", "next": "velmor"},
+        {"text": "Kannst du uns heilen?", "next": "heal"},
+        {"text": "Lebwohl, Bruder Moos.", "next": "end"}
+      ]
+    },
+    "velmor": {"text": "Velmor war der Archivar der Abtei. Eitel wie ein Pfau, pedantisch wie ein Steuereintreiber. Er wollte das Namensbuch der Mark „vollenden“. Nur die Chronistin der Abtei hatte den Mut, ihm zu widersprechen. Wenn ihr sie findet: Sie weiß mehr.", "next": "after"},
+    "velmor_kw": {"branch": [
+      {"if": {"quest": "forest_herbs", "state": "done"}, "node": "velmor"},
+      {"node": "velmor_early"}
+    ]},
+    "velmor_early": {"text": "Woher kennt ihr diesen Namen? Nein, nein. Erst das Nebelkraut, dann die Gruselgeschichten.", "next": "menu"},
+    "heal": {"text": "Kräuter, Gebete und ein bisschen Moos. Haltet still … so.", "effects": [{"heal_party": true}], "next": "after"},
+    "who": {"text": "Bruder Moos. Mein Taufname war … hm. Moos reicht völlig.", "next": "menu"},
+    "herb": {"text": "Nebelkraut: grau-grün, büschelig, riecht nach nassem Hund. Wächst im Wald, wo es feucht ist.", "next": "menu"},
+    "mushrooms": {"text": "Die Pilze sagen, ihr seid in Ordnung. Die Pilze irren sich selten. Nur bei Steinpilzen, die lügen.", "next": "menu"}
+  }
+}

@@ -106,7 +106,9 @@ func start(dialog_id: String, speaker_id: String = "") -> bool:
 	_speaker_id = speaker_id
 	_active = true
 	_end_requested = false
-	_prev_mode = Game.mode if Game.mode != Game.Mode.DIALOG else Game.Mode.EXPLORE
+	_prev_mode = Game.mode
+	if Game.mode == Game.Mode.DIALOG or Game.mode == Game.Mode.COMBAT:
+		_prev_mode = Game.Mode.EXPLORE
 	Game.push_input_block(INPUT_BLOCK)
 	Game.mode = Game.Mode.DIALOG
 	Events.dialog_started.emit(dialog_id)
@@ -481,7 +483,10 @@ func apply_effect(e: Dictionary) -> void:
 		"quest_start":
 			Quests.start(str(e[key]))
 		"quest_stage":
-			Quests.set_stage(str(e[key]), int(e.get("stage", 0)))
+			# Nur vorwärts: Hinweise in beliebiger Reihenfolge setzen nie zurück.
+			var qid := str(e[key])
+			if Quests.get_stage(qid) < int(e.get("stage", 0)) or not Quests.is_active(qid):
+				Quests.set_stage(qid, int(e.get("stage", 0)))
 		"quest_advance":
 			Quests.advance(str(e[key]))
 		"quest_complete":

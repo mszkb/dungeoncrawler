@@ -93,20 +93,25 @@ Entity über diese ID ansprechen.
 
 ```json
 {"id": "npc_forest_hermit", "type": "npc", "x": 0, "y": 0, "facing": "S",
- "props": {"dialog": "forest_hermit", "sprite": "res://assets/gfx/npc/forest_hermit.png", "blocks": true}}
+ "props": {"dialog": "forest_hermit", "sprite": "res://assets/gfx/npc/hermit.png", "blocks": true}}
 ```
 
-| NPC-ID (= Entity-ID) | Karte | Figur | Dialog-ID (`props.dialog`) | Platzierung / Hinweis |
-|---|---|---|---|---|
-| `npc_forest_signpost` | `forest_1` | Wegweiser „Pfahl“ | `forest_signpost` | nahe Start, an einer Weggabelung |
-| `npc_forest_hermit` | `forest_1` | Bruder Moos | `forest_hermit` | Lichtung/Hütte, abseits des Hauptwegs |
-| `npc_forest_prisoner` | `forest_1` | Gerold Krämer (im Käfig) | `forest_prisoner` | Lager der Wegelagerer; in der Nähe eine Begegnung (Kampf) mit Wegelagerern, die den `cage_key` fallen lassen sollte |
-| `npc_cellar_innkeeper` | `cellar_1` | Berta Krummkrug | `cellar_innkeeper` | nahe Start/Treppe von oben (Schankraum-Keller) |
-| `npc_cellar_merchant` | `cellar_1` | Gerold Krämer (befreit) | `cellar_merchant` | taucht auf, sobald Flag `prisoner_freed` gesetzt ist (siehe unten) |
-| `npc_cellar_ghost` | `cellar_1` | Der alte Ulf | `cellar_ghost` | altes Braugewölbe, hinterer Teil |
-| `npc_cellar_guard` | `cellar_1` | Hauptmann Rigo | `cellar_guard` | eingestürzter Gang vor der Treppe ins Gewölbe |
-| `npc_vault_chronicler` | `vault_1` | Archivarin Selene | `vault_chronicler` | Skriptorium, vor der Boss-Halle |
-| `npc_vault_boss` | `vault_1` | Magister Velmor | `vault_boss` | Boss-Halle; Dialog startet den Endkampf (Begegnung `vault_boss`) |
+| NPC-ID (= Entity-ID) | Karte | Figur | Dialog-ID (`props.dialog`) | Sprite (`props.sprite`) | Platzierung / Hinweis |
+|---|---|---|---|---|---|
+| `npc_forest_signpost` | `forest_1` | Wegweiser „Pfahl“ | `forest_signpost` | `npc/signpost.png` | nahe Start, an einer Weggabelung |
+| `npc_forest_hermit` | `forest_1` | Bruder Moos | `forest_hermit` | `npc/hermit.png` | Lichtung/Hütte, abseits des Hauptwegs |
+| `npc_forest_prisoner` | `forest_1` | Gerold Krämer (im Käfig) | `forest_prisoner` | `npc/merchant.png` | Lager der Wegelagerer; in der Nähe eine Begegnung (`forest_bandits`), deren Anführer den `cage_key` fallen lässt |
+| `npc_cellar_innkeeper` | `cellar_1` | Berta Krummkrug | `cellar_innkeeper` | `npc/innkeeper.png` | nahe Start/Treppe von oben (Schankraum-Keller) |
+| `npc_cellar_merchant` | `cellar_1` | Gerold Krämer (befreit) | `cellar_merchant` | `npc/merchant.png` | erscheint, sobald Flag `prisoner_freed` gesetzt ist (siehe unten) |
+| `npc_cellar_ghost` | `cellar_1` | Der alte Ulf | `cellar_ghost` | `npc/ghost.png` | altes Braugewölbe, hinterer Teil; `ulf_ring` irgendwo im Keller (Truhe/Fass) |
+| `npc_cellar_guard` | `cellar_1` | Hauptmann Rigo | `cellar_guard` | `npc/guard.png` | eingestürzter Gang vor der Treppe ins Gewölbe |
+| `npc_vault_chronicler` | `vault_1` | Archivarin Selene | `vault_chronicler` | `npc/chronicler.png` | Skriptorium, vor der Boss-Halle |
+| `npc_vault_boss` | `vault_1` | Magister Velmor | `vault_boss` | `npc/velmor.png` | Boss-Halle; Dialog startet den Endkampf (Begegnung `vault_boss`) |
+
+Sprite-Pfade relativ zu `res://assets/gfx/` (Manifest des Grafik-Bereichs,
+`docs/assets.md`). `hermit`, `merchant`, `innkeeper` und `guard` stehen dort
+schon; `signpost`, `ghost`, `chronicler` und `velmor` sind neu (siehe unten).
+Fehlt ein Sprite, sollte Levels vorerst ein vorhandenes Platzhalter-Billboard nehmen.
 
 **Bedingte NPCs:** Ein NPC mit `props.requires_flag: "<flag>"` ist nur
 ansprechbar, wenn das Flag gesetzt ist; mit `props.hidden_flag: "<flag>"` ist er
@@ -135,6 +140,29 @@ ignoriert solche NPCs selbst; Levels muss nur die Props setzen:
 | `cellar_ghost` | Nebenquest | Der alte Ulf | Ulfs Siegelring (`ulf_ring`) im Keller finden | Losungswort „Hopfenseele“ |
 | `cellar_guard` | Nebenquest | Hauptmann Rigo | Rigo befreien (Brecheisen `crowbar` **oder** Krieger in der Party) | Gewölbeschlüssel (`vault_key`) |
 
+## Umsetzung (#49)
+
+Alle Dialoge liegen als Daten in `data/dialogs/`, die Quests in `data/quests/`,
+die Händler in `data/dialogs/shops/` (`innkeeper`, `merchant` mit 20 % Rabatt nach
+der Befreiung). Format: `data/dialogs/README.md`. `tests/dialog/test_story_flow.gd`
+spielt die Story von Intro bis Outro durch.
+
+![Dialogfenster](images/dialog_box.png) ![Händler](images/dialog_shop.png)
+![Einsiedler](images/dialog_hermit.png) ![Journal](images/journal.png)
+
+### Ablauf der Hauptquest `main_names`
+
+| Stufe | Gesetzt durch |
+|---|---|
+| 0 | Intro |
+| 1 | Bruder Moos (nach dem Nebelkraut) oder Gerold („etwas Seltsames gesehen?“) |
+| 2 | Berta („Wohin führt der Keller?“) oder Ulf (Ring zurück) |
+| 3 | Hauptmann Rigo nach der Befreiung |
+| 4 | Selene verrät Velmors wahren Namen |
+| erledigt | Outro nach dem Sieg über Velmor (300 Gold, 500 XP) |
+
+Stufen gehen nur vorwärts, deshalb dürfen Hinweise in beliebiger Reihenfolge kommen.
+
 ## Abhängigkeiten zu anderen Bereichen (IDs)
 
 - **Items** (Klassen & Party, `data/items/`): `fog_herb`, `cage_key`, `ulf_ring`,
@@ -145,6 +173,15 @@ ignoriert solche NPCs selbst; Levels muss nur die Props setzen:
 - **Flags**, die Levels nutzen kann (z. B. für Türen/Siegel):
   `vault_seal_password` (Losungswort bekannt), `vault_key_obtained`,
   `velmor_defeated`, `prisoner_freed`, `guard_freed`.
-- **Portraits** (Grafik): `res://assets/gfx/portraits/<npc_id ohne "npc_">.png`, 48×48
-  (z. B. `forest_hermit.png`). Fehlt die Datei, erzeugt die Dialog-UI einen
-  Platzhalter.
+- **Portraits** (Grafik, 32×32 laut Manifest; die Dialog-UI skaliert ganzzahlig):
+  `res://assets/gfx/portraits/npc_<rolle>.png` mit den Rollen `hermit`, `merchant`,
+  `innkeeper`, `guard` (schon im Manifest) und neu `signpost`, `ghost`,
+  `chronicler`, `velmor`, `mayor`. Fehlt eine Datei, erzeugt die Dialog-UI einen
+  Platzhalter (Silhouette).
+- **NPC-Billboards** (Grafik, 64×64): neu `npc/signpost.png`, `npc/ghost.png`,
+  `npc/chronicler.png`, `npc/velmor.png` (Boss evtl. 128×128 als Monster-Sprite, Kampf).
+- **Kampf**: Hat der Spieler Velmor mit seinem wahren Namen angesprochen, ist das
+  Flag `velmor_weakened` gesetzt. Der Kampf-Bereich kann es auswerten, z. B. mit
+  weniger HP oder einer schwächeren Verteidigung für Velmor. Nach dem Sieg
+  (`Events.combat_ended`, `result: "victory"`, `entity_id: "npc_vault_boss"`)
+  setzt Dialog `velmor_defeated`, gibt `names_book` und startet das Outro.

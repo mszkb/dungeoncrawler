@@ -1,0 +1,16 @@
+{
+  "id": "intro",
+  "start": "p1",
+  "speaker": "narrator",
+  "speakers": {"narrator": {"name": ""}},
+  "nodes": {
+    "p1": {"text": "Die Hagenmark. Ein Landstrich, den selbst die Landkarten vergessen haben.", "next": "p2"},
+    "p2": {"text": "Seit dem letzten Neumond vergessen auch die Menschen hier: erst die Namen ihrer Hunde, dann die ihrer Kinder, dann ihre eigenen. Wer seinen Namen ganz verliert, wird zum Schemen und wandert grau und stumm durch den Düsterforst.", "next": "p3"},
+    "p3": {"text": "Am Dorfbrunnen hing ein Aushang: „Mutige gesucht. Belohnung: 300 Gold. Und ein Name, falls noch übrig.“", "next": "p4"},
+    "p4": {
+      "text": "Ihr seid fremd hier. Niemand kennt eure Namen. Vielleicht ist das euer Glück.",
+      "effects": [{"quest_start": "main_names"}],
+      "choices": [{"text": "Auf in den Düsterforst!", "next": "end"}]
+    }
+  }
+}

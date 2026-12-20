@@ -1,0 +1,10 @@
+{
+  "id": "cellar_guard",
+  "title": "Unter dem Balken",
+  "description": "Hauptmann Rigo, Wache der Abtei, ist unter Trümmern eingeklemmt.",
+  "stages": [
+    "Hauptmann Rigo liegt unter einem Balken. Ein Brecheisen oder ein kräftiger Krieger könnte ihn befreien."
+  ],
+  "done_text": "Rigo ist frei und hat uns den Gewölbeschlüssel gegeben.",
+  "rewards": {"xp": 75, "items": [{"id": "vault_key", "count": 1}], "flags": {"guard_freed": true, "vault_key_obtained": true}}
+}
