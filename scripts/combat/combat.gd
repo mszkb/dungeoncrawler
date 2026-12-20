@@ -119,6 +119,7 @@ func start_encounter(enc: Dictionary) -> bool:
 	encounter["enemies"] = summary
 	Game.push_input_block(INPUT_BLOCK)
 	Game.mode = Game.Mode.COMBAT
+	_hide_actor(str(enc.get("entity_id", "")))
 	e.begin()
 	var gname := str(CombatData.group(str(enc.get("group", ""))).get("name", "Gegner"))
 	Events.log_message("Kampf! %s greifen an." % gname, "combat")
@@ -172,6 +173,7 @@ func finish() -> void:
 	engine = null
 	encounter = {}
 	director.combat_finished()
+	_refresh_actors()
 	Game.pop_input_block(INPUT_BLOCK)
 	if result["result"] == "defeat":
 		Events.log_message("Eure Gruppe wurde besiegt.", "combat")
@@ -306,6 +308,60 @@ func simulate(enc: Variant, party: Variant = null, options: Dictionary = {}) -> 
 	return result
 
 
+## Mehrere Kämpfe hintereinander (Offline-Idle): `source` = Gruppen- oder
+## Tabellen-ID (Tabelle → jede Runde neu gewürfelt). Bricht bei Niederlage ab.
+## Ergebnis: {"fights", "victories", "defeats", "fled", "xp", "gold",
+## "loot": {item_id: n}, "materials": {id: n}, "results": [...]}.
+## options wie simulate(); zusätzlich `level` (Begegnungslevel).
+func simulate_batch(
+	source: String, count: int, party: Variant = null, options: Dictionary = {}
+) -> Dictionary:
+	var report := {
+		"fights": 0,
+		"victories": 0,
+		"defeats": 0,
+		"fled": 0,
+		"xp": 0,
+		"gold": 0,
+		"loot": {},
+		"materials": {},
+		"results": [],
+	}
+	var pick_rng := RandomNumberGenerator.new()
+	pick_rng.seed = int(options.get("seed", 0)) if options.has("seed") else randi()
+	for i in count:
+		var group_id := CombatData.pick_group(source, pick_rng)
+		if group_id.is_empty():
+			break
+		var enc := {"group": group_id, "source": "idle"}
+		if options.has("level"):
+			enc["level"] = int(options["level"])
+		var opts := options.duplicate()
+		opts["seed"] = pick_rng.randi()
+		opts.erase("log")
+		var r := simulate(enc, party, opts)
+		report["fights"] += 1
+		report["results"].append(r)
+		match str(r["result"]):
+			"victory":
+				report["victories"] += 1
+				report["xp"] += int(r["xp"])
+				report["gold"] += int(r["gold"])
+				for entry: Dictionary in r["loot"]:
+					var iid := str(entry["item"])
+					report["loot"][iid] = int(report["loot"].get(iid, 0)) + int(entry["count"])
+				for mid in r["materials"]:
+					report["materials"][mid] = (
+						int(report["materials"].get(mid, 0)) + int(r["materials"][mid])
+					)
+			"defeat":
+				report["defeats"] += 1
+				break
+			_:
+				report["fled"] += 1
+	return report
+
+
 # --- Begegnungen auf der Karte (#36) ---------------------------------------------------------
 
 
@@ -350,6 +406,14 @@ func _refresh_actors() -> void:
 		var cell := Vector2i(int(e.get("x", 0)), int(e.get("y", 0)))
 		view.set_actor(aid, cell, tex, float(e.get("props", {}).get("sprite_size", 0.8)))
 		_actor_ids.append(aid)
+
+
+## Der angreifende Gegner wird im Kampf als 2D-Sprite gezeigt – Billboard ausblenden.
+func _hide_actor(entity_id: String) -> void:
+	var view := _view()
+	if view != null and entity_id in _actor_ids:
+		view.remove_actor(entity_id)
+		_actor_ids.erase(entity_id)
 
 
 func _on_player_moved(pos: Vector2i, _facing: int) -> void:

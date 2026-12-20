@@ -21,10 +21,40 @@ func _ready() -> void:
 
 func _run() -> void:
 	Combat.rng.seed = 4
+	Combat.director.rng.seed = 4
+	var bg := ColorRect.new()
+	bg.color = CombatUI.C_DARK
+	bg.size = Vector2(480, 270)
+	add_child(bg)
+	var view: Control = (
+		(load("res://scenes/dungeon/dungeon_view.tscn") as PackedScene).instantiate()
+	)
+	view.position = Vector2(8, 8)
+	view.size = Vector2(320, 200)
+	add_child(view)
 	var ui: CombatUI = UI_SCENE.instantiate()
-	ui.demo_group = "forest_bandits"
 	add_child(ui)
-	ui._start_standalone()
+	Game.mode = Game.Mode.EXPLORE
+	Game.load_map("test_16", Vector2i(1, 5), Dir.N)
+	# Sichtbarer Gegner (verfolgt die Party) drei Felder voraus.
+	(
+		Game
+		. map
+		. add_entity(
+			{
+				"id": "bandits_demo",
+				"type": "monster_spawn",
+				"x": 1,
+				"y": 2,
+				"props": {"group": "forest_bandits", "move": "chase"},
+			}
+		)
+	)
+	Combat._sync_map(Game.map, false)
+	await _frames(10)
+	await _shot("combat_roamer")
+	# Ein Schritt: Gegner springt ein Feld heran (ohne Tween) → Kontakt → Kampf.
+	Game.mover.perform(GridMover.Action.FORWARD)
 	await _frames(10)
 	await _shot("combat_menu")
 	ui._choose(0)
@@ -46,6 +76,9 @@ func _run() -> void:
 		guard += 1
 	await _frames(5)
 	await _shot("combat_result")
+	ui._finish()
+	await _frames(10)
+	await _shot("combat_after")
 
 
 func _wait_playback(ui: CombatUI, events_played: int) -> void:

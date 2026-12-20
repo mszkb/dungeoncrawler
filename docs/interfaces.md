@@ -102,3 +102,38 @@ Nachrichten-Log: `Events.log_message(text, category)`.
 
 `Game.set_light_bonus(tiles: float)` → `Events.light_bonus_changed(bonus)`;
 `DungeonView` verlängert den hellen Bereich. Die Sichtgrenze bleibt 5 Tiles.
+
+## Kampf – Ergänzungen (additiv, Bereich Kampf)
+
+Details: [`docs/combat.md`](combat.md).
+
+- `encounter_triggered`: zusätzlich optional `"level": int` (Skalierung) und
+  `"monsters": [{"id", "count"}]` statt `"group"`. `count` darf `[min, max]` sein.
+- `combat_started(encounter)`: enthält zusätzlich `"enemies": [{id, name, side, group, row, hp, hp_max, sprite, tint}]`.
+- `combat_ended(result)`: zusätzlich `"gold": int`, `"materials": {id: n}`,
+  `"group"`, `"source"`, `"rounds"`, `"xp_share"`; `loot` = `[{"item", "count", "rarity"}]`.
+  Bei `"defeat"` setzt Combat `Game.mode = MENU` (UI zeigt Game Over).
+- Statuseffekte zusätzlich: `burn`, `slow`, `fear`, `stun`, `unconscious`, `dead`
+  (`turns = -1` = dauerhaft). Definitionen: `data/combat/status_effects.json`.
+- `Spells.cast(caster, id, targets, "combat")`: `targets` sind `CombatUnit`s
+  (duck-typing wie Character: `hp`, `hp_max`, `mp`, `status`, `take_damage(amount, type)`,
+  `heal(amount)`, `get_stat(name)`, `is_alive()`, `display_name`, `source` = Charakter
+  oder `null` bei Monstern). `caster` ist der Charakter (Party) bzw. die `CombatUnit`
+  (Monster). Rückgabe darf `"log"` (Text) enthalten; Schaden/Heilung liest der Kampf
+  aus der HP-Differenz. Kennt `Spells.get_spell(id)` eine ID nicht, nutzt der Kampf
+  `data/combat/fallback_spells.json`.
+- Optional am Charakter (per `has_method` erkannt): `add_xp(n)`,
+  `get_stat("range")` (> 0 = Fernkampf aus hinterer Reihe),
+  `get_stat("resist_<typ>")` (Prozent), `get_stat("immune_<status>")` (> 0).
+- Optional: `Party.gold` (Gold-Belohnung), `Party.inventory.add_item/remove_item/count`,
+  `Idle.add_resource(id: String, amount: float)` (Materialien aus Loot).
+- Items im Kampf: `use.effect` im Wirkungsformat aus `docs/combat.md`
+  (`heal`, `damage`/`element`, `status`, `cure`, `revive`), `use.target` wie Zauberziele.
+- Autoload `Combat`: `start_encounter(enc)`, `in_combat()`, `engine`,
+  `submit_command(unit_id, cmd)`, `resolve_round()`, `finish()`, `auto_mode`,
+  `presenter`, `simulate(enc, party, options)`, `simulate_batch(source, count, party, options)`,
+  `revive(character, hp)`, `list_presets()`, `get_auto_rules(c)`, `set_auto_rules(id, rules_or_preset)`;
+  Signale `round_ready(round)`, `round_resolved(events)`, `combat_finished(result)`.
+- Karten-Entities: `monster_spawn.props` zusätzlich `move` (`static`|`wander`|`chase`),
+  `aggro`, `level`, `sprite_size`; `encounter_zone.props` zusätzlich `w`, `h`, `level`.
+  `table` darf eine Tabellen- oder Gruppen-ID sein.

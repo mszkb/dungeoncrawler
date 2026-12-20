@@ -281,6 +281,10 @@ Prioritätsliste pro Charakter, erste passende Regel gewinnt:
   `cleric`, `rogue`, `defensive`). API für den Editor im UI:
   `Combat.list_presets()`, `Combat.get_auto_rules(character)`,
   `Combat.set_auto_rules(character_id, rules_or_preset_id)` (gespeichert).
+- `Combat.simulate_batch(source, count, party, options) -> Dictionary`: mehrere
+  Kämpfe hintereinander (Gruppe oder Zufallstabelle), Abbruch bei Niederlage;
+  Bericht mit Siegen, XP, Gold, Loot und Materialien summiert (Offline-Idle).
+  Richtwert: ~2 ms pro Kampf.
 - `Combat.simulate(encounter, party, options := {}) -> Dictionary`: schnelle
   Simulation ohne UI/Rendering, gleiches Ergebnisformat wie `combat_ended`.
   `party` = Array von Charakteren oder `null` (→ `Party.members`).
@@ -299,6 +303,7 @@ Prioritätsliste pro Charakter, erste passende Regel gewinnt:
 | `auto_mode: bool` | Auto-Kampf-Toggle (Party-Befehle aus Regeln) |
 | `finish()` | nach Ende: Belohnung anwenden, `combat_ended`, Modus zurück |
 | `simulate(encounter, party, options) -> Dictionary` | Idle (#39) |
+| `simulate_batch(source, count, party, options) -> Dictionary` | Offline-Idle (#39) |
 | `revive(character, hp) -> bool` | Wiederbelebung |
 | `list_presets()`, `get_auto_rules(c)`, `set_auto_rules(id, r)` | Auto-Regeln |
 | `presenter: Object` | gesetzt von der Kampf-UI; dann loggt die UI beim Abspielen |
@@ -307,6 +312,8 @@ Signale (lokal am Autoload): `round_ready(round)` (Befehlseingabe erwartet),
 `round_resolved(events)`, `combat_finished(result)`.
 
 ## Kampf-UI (#38)
+
+![Sichtbarer Gegner (verfolgt die Party, Billboard über set_actor)](images/combat_roamer.png)
 
 `scenes/combat/combat_ui.tscn` (480×270, transparent) – wird vom UI-Bereich bei
 `Events.combat_started` eingeblendet, kann aber auch eigenständig gestartet

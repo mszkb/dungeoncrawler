@@ -171,3 +171,24 @@ func test_revive() -> void:
 	CombatUnit.from_character(c).take_damage(9999)
 	assert_true(Combat.revive(c, 4))
 	assert_eq(c.hp, 4)
+
+
+func test_simulate_batch_aggregates_and_stops_on_defeat() -> void:
+	var party := CombatMockCharacter.default_party()
+	var rep := Combat.simulate_batch("cellar_random", 3, party, {"seed": 5})
+	assert_eq(rep["fights"], rep["results"].size())
+	assert_eq(rep["victories"] + rep["defeats"] + rep["fled"], rep["fights"])
+	assert_gt(rep["fights"], 0)
+	var weak := [CombatMockCharacter.create("w", "W", "warrior", 0, {"con": 1, "str": 1})]
+	var rep2 := Combat.simulate_batch("vault_boss_lich", 5, weak, {"seed": 1})
+	assert_eq(rep2["defeats"], 1)
+	assert_eq(rep2["fights"], 1, "Abbruch nach Niederlage")
+
+
+func test_simulate_is_fast_enough_for_idle() -> void:
+	var t0 := Time.get_ticks_msec()
+	for i in 50:
+		Combat.simulate("forest_bandits", CombatMockCharacter.default_party(), {"seed": i})
+	var ms := Time.get_ticks_msec() - t0
+	assert_lt(ms, 5000, "50 Simulationen in %d ms" % ms)
+	gut.p("50 Simulationen: %d ms" % ms)
