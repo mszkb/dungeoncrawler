@@ -84,10 +84,35 @@ func _spell_service() -> Object:
 	return Spells if Spells.has_method("cast") else null
 
 
+## Party übernimmt XP/Gold/Beute selbst bei combat_ended (Bereich Klassen & Party)?
+func party_awards_rewards() -> bool:
+	return (
+		"auto_award_combat" in Party
+		and bool(Party.auto_award_combat)
+		and "members" in Party
+		and not Party.members.is_empty()
+	)
+
+
+## Story-Schwächung (z. B. vault_boss bei Flag velmor_weakened) und Kopie.
+func _prepare_encounter(enc: Dictionary) -> Dictionary:
+	var out := enc.duplicate(true)
+	var flag := str(CombatData.group(str(out.get("group", ""))).get("weaken_flag", ""))
+	if not flag.is_empty() and Game.get_flag(flag):
+		out["weakened"] = true
+	return out
+
+
 func _make_engine(enc: Dictionary, members: Array, p_rng: RandomNumberGenerator) -> CombatEngine:
 	var units: Array = []
 	for c in members:
-		units.append(CombatUnit.from_character(c))
+		var u := CombatUnit.from_character(c)
+		if Idle.has_method("get_bonus"):
+			for stat in ["attack", "defense", "magic"]:
+				var b := roundi(float(Idle.get_bonus(stat)))
+				if b != 0:
+					u.bonus[stat] = b
+		units.append(u)
 	var enemies := CombatData.build_enemies(enc, p_rng)
 	if units.is_empty() or enemies.is_empty():
 		return null
@@ -107,7 +132,7 @@ func _make_engine(enc: Dictionary, members: Array, p_rng: RandomNumberGenerator)
 func start_encounter(enc: Dictionary) -> bool:
 	if in_combat():
 		return false
-	var e := _make_engine(enc.duplicate(true), party_members(), rng)
+	var e := _make_engine(_prepare_encounter(enc), party_members(), rng)
 	if e == null:
 		push_warning("Kampf: Begegnung ohne Gegner/Party: %s" % [enc])
 		return false
@@ -144,7 +169,7 @@ func resolve_round() -> Array:
 	var events := engine.resolve_round()
 	if presenter == null:
 		for ev in events:
-			if not str(ev.get("text", "")).is_empty():
+			if not str(ev.get("text", "")).is_empty() and not ev.get("logged", false):
 				Events.log_message(str(ev["text"]), "combat")
 	round_resolved.emit(events)
 	if engine.is_over():
@@ -164,7 +189,7 @@ func finish() -> void:
 	var members: Array = []
 	for u in e.party:
 		members.append(u.source)
-	if result["result"] == "victory":
+	if result["result"] == "victory" and not party_awards_rewards():
 		apply_rewards(result, members)
 		_on_entity_defeated(str(result.get("entity_id", "")))
 	elif result["result"] == "fled":
@@ -272,7 +297,7 @@ func set_auto_rules(character_id: String, rules_or_preset: Variant) -> void:
 ## log (bool → result["log"] mit allen Texten).
 func simulate(enc: Variant, party: Variant = null, options: Dictionary = {}) -> Dictionary:
 	var enc_dict: Dictionary = enc if enc is Dictionary else {"group": str(enc)}
-	enc_dict = enc_dict.duplicate(true)
+	enc_dict = _prepare_encounter(enc_dict)
 	if not enc_dict.has("source"):
 		enc_dict["source"] = "idle"
 	var members: Array = []
@@ -290,15 +315,25 @@ func simulate(enc: Variant, party: Variant = null, options: Dictionary = {}) -> 
 	var e := _make_engine(enc_dict, members, sim_rng)
 	if e == null:
 		return {"result": "fled", "xp": 0, "loot": [], "gold": 0, "materials": {}, "rounds": 0}
+	e.quiet = true
 	if options.has("inventory"):
 		e.inventory = options["inventory"]
 	e.max_rounds = int(options.get("max_rounds", 100))
 	var log_lines: PackedStringArray = []
+	# Spells würfelt mit eigenem RNG → für reproduzierbare Simulation mitsetzen.
+	var spells_rng: RandomNumberGenerator = null
+	var spells_state := 0
+	if options.has("seed") and "rng" in Spells and Spells.rng is RandomNumberGenerator:
+		spells_rng = Spells.rng
+		spells_state = spells_rng.state
+		spells_rng.seed = int(options["seed"])
 	e.begin()
 	while not e.is_over():
 		for ev in e.resolve_round():
 			if options.get("log", false):
 				log_lines.append(str(ev.get("text", "")))
+	if spells_rng != null:
+		spells_rng.state = spells_state
 	var result := e.result()
 	if options.get("apply_rewards", false) and result["result"] == "victory":
 		apply_rewards(result, members)

@@ -1,17 +1,148 @@
 {
-  "poison": {"name": "Gift", "icon": "G", "kind": "debuff", "stack": "intensity", "max_power": 10, "dot": "poison", "persist": true, "default_turns": 5, "default_power": 2},
-  "burn": {"name": "Brennen", "icon": "B", "kind": "debuff", "stack": "refresh", "dot": "fire", "default_turns": 3, "default_power": 3},
-  "sleep": {"name": "Schlaf", "icon": "Z", "kind": "debuff", "stack": "refresh", "skip_turn": true, "helpless": true, "wake_on_damage": true, "default_turns": 3},
-  "paralyze": {"name": "Lähmung", "icon": "L", "kind": "debuff", "stack": "refresh", "skip_turn": true, "helpless": true, "default_turns": 2},
-  "stun": {"name": "Betäubung", "icon": "*", "kind": "debuff", "stack": "none", "skip_turn": true, "helpless": true, "default_turns": 1},
-  "slow": {"name": "Verlangsamung", "icon": "V", "kind": "debuff", "stack": "refresh", "speed_mult": 0.5, "cancels": ["haste"], "default_turns": 3},
-  "haste": {"name": "Eile", "icon": "E", "kind": "buff", "stack": "refresh", "speed_mult": 1.5, "cancels": ["slow"], "default_turns": 3},
-  "fear": {"name": "Furcht", "icon": "F", "kind": "debuff", "stack": "refresh", "hit_bonus": -15, "skip_chance": 0.3, "default_turns": 2},
-  "blind": {"name": "Blind", "icon": "X", "kind": "debuff", "stack": "refresh", "hit_bonus": -30, "default_turns": 3},
-  "silence": {"name": "Stille", "icon": "S", "kind": "debuff", "stack": "refresh", "no_spells": true, "default_turns": 3},
-  "bless": {"name": "Segen", "icon": "+", "kind": "buff", "stack": "refresh", "hit_bonus": 10, "damage_mult": 1.1, "default_turns": 4},
-  "shield": {"name": "Schutz", "icon": "D", "kind": "buff", "stack": "refresh", "defense_from_power": true, "default_turns": 4, "default_power": 4},
-  "regen": {"name": "Regeneration", "icon": "R", "kind": "buff", "stack": "refresh", "hot": true, "default_turns": 4, "default_power": 3},
-  "unconscious": {"name": "Bewusstlos", "icon": "o", "kind": "special", "stack": "none", "skip_turn": true, "helpless": true},
-  "dead": {"name": "Tot", "icon": "†", "kind": "special", "stack": "none", "skip_turn": true, "helpless": true, "persist": true}
+  "poison": {
+    "name": "Gift",
+    "icon": "G",
+    "kind": "debuff",
+    "stack": "intensity",
+    "max_power": 10,
+    "dot": "poison",
+    "persist": true,
+    "default_turns": 5,
+    "default_power": 2
+  },
+  "burn": {
+    "name": "Brennen",
+    "icon": "B",
+    "kind": "debuff",
+    "stack": "refresh",
+    "dot": "fire",
+    "default_turns": 3,
+    "default_power": 3
+  },
+  "sleep": {
+    "name": "Schlaf",
+    "icon": "Z",
+    "kind": "debuff",
+    "stack": "refresh",
+    "skip_turn": true,
+    "helpless": true,
+    "wake_on_damage": true,
+    "default_turns": 3
+  },
+  "paralyze": {
+    "name": "Lähmung",
+    "icon": "L",
+    "kind": "debuff",
+    "stack": "refresh",
+    "skip_turn": true,
+    "helpless": true,
+    "default_turns": 2
+  },
+  "stun": {
+    "name": "Betäubung",
+    "icon": "*",
+    "kind": "debuff",
+    "stack": "none",
+    "skip_turn": true,
+    "helpless": true,
+    "default_turns": 1
+  },
+  "slow": {
+    "name": "Verlangsamung",
+    "icon": "V",
+    "kind": "debuff",
+    "stack": "refresh",
+    "speed_mult": 0.5,
+    "cancels": [
+      "haste"
+    ],
+    "default_turns": 3
+  },
+  "haste": {
+    "name": "Eile",
+    "icon": "E",
+    "kind": "buff",
+    "stack": "refresh",
+    "speed_mult": 1.5,
+    "cancels": [
+      "slow"
+    ],
+    "default_turns": 3
+  },
+  "fear": {
+    "name": "Furcht",
+    "icon": "F",
+    "kind": "debuff",
+    "stack": "refresh",
+    "hit_bonus": -15,
+    "skip_chance": 0.3,
+    "default_turns": 2
+  },
+  "blind": {
+    "name": "Blind",
+    "icon": "X",
+    "kind": "debuff",
+    "stack": "refresh",
+    "hit_bonus": -30,
+    "default_turns": 3
+  },
+  "silence": {
+    "name": "Stille",
+    "icon": "S",
+    "kind": "debuff",
+    "stack": "refresh",
+    "no_spells": true,
+    "default_turns": 3
+  },
+  "bless": {
+    "name": "Segen",
+    "icon": "+",
+    "kind": "buff",
+    "stack": "refresh",
+    "hit_bonus": 10,
+    "damage_mult": 1.1,
+    "default_turns": 4
+  },
+  "shield": {
+    "name": "Schutz",
+    "icon": "D",
+    "kind": "buff",
+    "stack": "refresh",
+    "defense_from_power": true,
+    "default_turns": 4,
+    "default_power": 4
+  },
+  "regen": {
+    "name": "Regeneration",
+    "icon": "R",
+    "kind": "buff",
+    "stack": "refresh",
+    "hot": true,
+    "default_turns": 4,
+    "default_power": 3
+  },
+  "unconscious": {
+    "name": "Bewusstlos",
+    "icon": "o",
+    "kind": "special",
+    "stack": "none",
+    "skip_turn": true,
+    "helpless": true
+  },
+  "dead": {
+    "name": "Tot",
+    "icon": "†",
+    "kind": "special",
+    "stack": "none",
+    "skip_turn": true,
+    "helpless": true,
+    "persist": true
+  },
+  "taunt": {
+    "name": "Provokation",
+    "icon": "!",
+    "kind": "buff",
+    "stack": "refresh",
+    "default_turns": 1
+  }
 }

@@ -80,14 +80,16 @@ Signale der Engine (lokal, UI-entkoppelt): `state_changed(old, new)`,
 
 ### Reihen & Gruppen
 
-- Party: `row` 0 = vorne, 1 = hinten (Vertrag Character). Nur die vordere Reihe
-  kann Nahkampf führen (Ausnahme: `get_stat("range") > 0`, z. B. Bogen). Gegner
-  im Nahkampf treffen nur die vordere Reihe, solange dort jemand steht.
+- Party: `row` 0 = vorne, 1 = hinten (Vertrag Character). Reichweite aus
+  `character.attack_range()`: `melee` nur aus Reihe 0, `reach` (Speer) auch aus
+  Reihe 1 auf die vordere Gegnerreihe, `ranged` (Bogen, Schleuder) auf alle
+  Reihen. Gegner im Nahkampf treffen nur die vordere Reihe, solange dort jemand steht.
 - Gegner: pro Monster-Typ eine **Gruppe** (Wizardry). `row` aus den Monsterdaten
   (0 vorne, 1 hinten = Fernkämpfer/Zauberer). Hintere Gegner sind erst im
   Nahkampf erreichbar, wenn die vordere Reihe gefallen ist.
 - Zielauswahl: einzelne Einheit; Gruppenzauber (`enemy_group`) treffen alle
-  lebenden Mitglieder der Gruppe des gewählten Ziels.
+  lebenden Mitglieder der Gruppe des gewählten Ziels, `enemy_row` alle Gegner in
+  dessen Reihe.
 
 ## Formeln (#33, #34)
 
@@ -97,10 +99,10 @@ Alle Zufallswerte über den RNG der Engine (`rng.randi_range`, `rng.randf`).
 |---|---|
 | Initiative | `speed + randi(1..10)`; Verteidigen +100 (handelt zuerst); Gleichstand: Party vor Gegnern |
 | Tempo | `speed × 1.5` (Eile), `× 0.5` (Verlangsamung) |
-| Trefferchance (physisch) | `75 + 2 × (speed_A − speed_V)` + Segen 10 − Blind 30 − Furcht 15, begrenzt 5–95 %; wehrlose Ziele (Schlaf/Lähmung/Betäubung) werden immer getroffen |
-| Grundschaden | `randi(ceil(attack × 0.8) .. ceil(attack × 1.2))` |
+| Trefferchance (physisch) | Charakter: `hit − Ausweichen des Ziels`; Monster: `75 + 2 × (speed_A − speed_V)` + Segen 10 − Blind 30 − Furcht 15 − (evasion des Charakters − 5); begrenzt 5–95 %; wehrlose Ziele (Schlaf/Lähmung/Betäubung) werden immer getroffen |
+| Grundschaden | Charakter: `randi(Waffe min..max) + attack` (`get_damage_range()`); Monster: `randi(ceil(attack × 0.8) .. ceil(attack × 1.2))` |
 | Schaden | `Grundschaden − defense / 2`, mindestens 1; Segen +10 % |
-| Kritisch | Chance 5 % (+20 % gegen wehrlose Ziele): `Grundschaden × 1.5`, ignoriert Verteidigung |
+| Kritisch | Chance: Charakter `crit` %, Monster 5 % (+20 % gegen wehrlose Ziele): `Grundschaden × 1.5`, ignoriert Verteidigung |
 | Verteidigen | Schaden × 0.5, zusätzlich 20 % Chance auf vollständigen Block |
 | Resistenz | `Schaden × resist[typ]` (0 = immun, 0.5 = resistent, 2 = verwundbar), gerundet |
 | Zauberschaden | `randi(min..max) + magic / 2`, × Resistenz, keine Verteidigung |
@@ -109,8 +111,28 @@ Alle Zufallswerte über den RNG der Engine (`rng.randi_range`, `rng.randf`).
 | Level-Skalierung | `scale = max(0.5, 1 + 0.15 × (Begegnungslevel − Monsterlevel))` auf HP, Angriff, Verteidigung, XP |
 
 Abgeleitete Werte holt der Kampf über `character.get_stat("attack" | "defense" |
-"speed" | "magic" | "range")`. Fehlt die Methode (Mock/alte Daten), gilt:
+"speed" | "magic" | "hit" | "evasion" | "crit")`, Waffe über `get_damage_range()`,
+`get_damage_type()`, `attack_range()`. Echte Charaktere rechnen Status-Boni
+(`status_stats`) und Resistenzen (`take_damage`) selbst – der Kampf rechnet sie
+dann nicht noch einmal. Fehlen die Methoden (Mock), gilt:
 `attack = str + level`, `defense = con / 2`, `speed = dex`, `magic = max(int, wis)`.
+Idle-Upgrades: `Idle.get_bonus("attack" | "defense" | "magic")` wird addiert.
+
+### Klassenfähigkeiten (data/classes/skills.json)
+
+Befehl `{"action": "skill", "skill": "<id>", "target": "<unit_id>"}` (Menüpunkt
+„Fähigkeit“). Ausgewertet in `CombatSkills` nach `effect.kind`:
+
+| kind | Wirkung |
+|---|---|
+| `attack` | Angriff mit `damage_mult` (+`damage_mult_per_rank`), `hit_mod`, `crit_bonus`; `range: any` = jedes Ziel; `first_turn_only`; `requires_target_status` (z. B. Meucheln) |
+| `buff_self` | Status `status` bzw. `shield` mit `power_per_rank × Rang` für `turns` |
+| `taunt` | Status `taunt`: Gegner greifen bevorzugt diesen Charakter an |
+| `heal` | flache Heilung `amount` (+`amount_per_rank`) auf Verbündeten |
+| `turn_undead` | pro Untotem in der Gruppe: `chance + chance_per_rank × (Rang−1) + (Attribut − 10)` % Vernichtung (Bosse immun) |
+
+Kosten `cost.mp`, `cooldown` (Runden) und `uses_per_combat` zählt die Engine;
+Voraussetzungen (Rang, Ausrüstung) prüft `character.can_use_skill(id)`.
 
 ### Schadensarten & Resistenzen (#34)
 
@@ -162,19 +184,21 @@ Icons im Asset-Bereich existieren).
   mit `result = "defeat"`. Combat setzt `Game.mode = MENU`; die UI zeigt den
   Game-Over-Bildschirm (Bereich UI).
 
-## Loot & Erfahrung (#37)
+Der Kampf **würfelt** die Belohnung und meldet sie in `combat_ended`. **Gut
+geschrieben werden XP, Gold und Beute vom Bereich Klassen & Party** (`Party`
+hört auf `combat_ended` mit `"victory"`, `Party.auto_award_combat`). Nur ohne
+echte Party (Mock, Tests) schreibt `Combat.apply_rewards()` selbst gut.
 
 - XP: Summe der (skalierten) Monster-XP, gleichmäßig auf alle **lebenden**
-  Party-Mitglieder verteilt (`character.add_xp(n)` falls vorhanden, sonst
-  `character.xp += n`; Level-Up liegt beim Bereich Klassen & Party).
-- Gold: pro Monster `randi(gold[0]..gold[1])` → `Party.gold`.
+  Party-Mitglieder (Level-Up beim Bereich Klassen & Party).
+- Gold: pro Monster `randi(gold[0]..gold[1])`.
 - Loot-Tabelle pro Monster, jeder Eintrag einzeln gewürfelt:
-  `{"item": "<id>", "chance": 0.3, "count": [1, 2], "rarity": "common"|"uncommon"|"rare"|"epic"}`
-  → `Party.inventory.add_item(id, n)`.
+  `{"item": "<id>", "chance": 0.3, "count": [1, 2], "rarity": "common"|"uncommon"|"rare"|"epic"}`;
+  IDs aus `ItemDB` (z. B. `cage_key` vom Anführer der Wegelagerer).
 - Materialien (Idle-Ressourcen): `{"material": "bone", "chance": 0.5, "count": [1, 3]}`
   → `Idle.add_resource(id, n)` falls vorhanden.
 - Ergebnis (`Events.combat_ended`):
-  `{"result", "xp", "loot": [{"item", "count", "rarity"}], "gold", "materials": {id: n},
+  `{"result", "xp", "loot": [{"item", "id", "count", "rarity"}], "gold", "materials": {id: n},
   "entity_id", "group", "source", "rounds"}`.
 
 ## Gegner & Begegnungen (#36)
@@ -204,12 +228,17 @@ Icons im Asset-Bereich existieren).
   `party` (= eigene Seite), `self`). `chance` = Wahrscheinlichkeit pro Zug.
 - `phases` (Boss): `[{"hp_below": 0.5, "text": "…", "ai": "caster", "abilities": [...], "attack": 14}]`
   – ab dem Schwellwert überschreiben die Felder die Grundwerte.
-- `tint`: Farbton für den Platzhalter-Sprite (bis eigene Sprites aus
-  `docs/assets.md` existieren).
+- `sprite`: Pfad aus `assets/manifest.json` (`res://assets/gfx/monsters/<biom>/<id>.png`,
+  Bereich Grafik). Monster ohne eigenes Sprite leihen das nächstpassende und
+  setzen `tint` (Anführer → Wegelagerer, Tintenschemen → Grabschatten, Velmor →
+  `lich.png`). Fehlt eine Datei, nimmt der Kampf den Platzhalter (ebenfalls mit `tint`).
 
 Wirkungen (`effect`) – genutzt von Monster-Fähigkeiten, Fallback-Zaubern und Items:
-`{"damage": [min, max], "element": "fire", "heal": [min, max], "status": {"id", "turns",
-"power", "chance"}, "cure": ["poison"], "revive": 1, "drain": 0.5}`.
+`{"damage": [min, max], "element": "fire", "heal": [min, max], "flat": true, "restore_mp": n,
+"status": {"id", "turns", "power", "chance"}, "cure": ["poison"], "revive": 1,
+"revive_fraction": 0.25, "drain": 0.5}`. Items im Format von Klassen & Party
+(`use.effect = "heal" | "restore_mp" | "cure" | "revive"` mit `amount`/`status`/`fraction`)
+werden automatisch umgesetzt (`CombatData.item_use`).
 
 ### Gruppen & Zufallstabellen (`data/encounters/<id>.json`)
 
@@ -217,12 +246,16 @@ Gruppe: `{"id": "cellar_rats", "name": "Rattenrudel", "biome": "cellar", "level"
 "monsters": [{"id": "rat", "count": 3}], "no_flee": false, "sprite": "…"}` –
 `count` darf `[min, max]` sein.
 Tabelle: `{"id": "cellar_random", "table": [{"group": "cellar_rats", "weight": 3}, …]}`.
+Alias: `{"id": "vault_lich", "alias_of": "vault_boss"}` (für Gruppen und Tabellen).
+Story-Schwächung: `"weaken_flag": "velmor_weakened", "weaken_scale": 0.7` – ist das
+Flag gesetzt, werden HP/Angriff/Verteidigung/XP skaliert (`encounter.weakened`).
 
-| Biom | Gruppen-IDs | Zufallstabelle |
+| Biom | Gruppen-IDs | Zufallstabellen |
 |---|---|---|
-| Wald | `forest_wolves`, `forest_spiders`, `forest_bandits`, `forest_treant`, `forest_druids` | `forest_random` |
-| Keller | `cellar_rats`, `cellar_bats`, `cellar_slimes`, `cellar_ghouls`, `cellar_cultists` | `cellar_random` |
-| Gewölbe | `vault_skeletons`, `vault_ghosts`, `vault_golem`, `vault_guard`, **`vault_boss_lich`** (Endboss) | `vault_random` |
+| Wald | `forest_wolves`, `forest_spiders`, `forest_boars`, `forest_highwaymen`, `forest_bandits` (Käfig, Loot `cage_key`), `forest_treant`, `forest_druids`, `forest_ogre` (Mini-Boss) | `forest_paths`, `forest_random` |
+| Keller | `cellar_rats`, `cellar_bats`, `cellar_slimes`, `cellar_skeletons`, `cellar_ghouls`, `cellar_cultists`, `cellar_rat_king` (Mini-Boss) | `cellar_halls`, `cellar_sewers`, `cellar_random` |
+| Gewölbe | `vault_skeletons`, `vault_zombies`, `vault_ghosts`, `vault_golem`, `vault_golems`, `vault_guard`, `vault_guardians`, **`vault_boss`** (Endboss Magister Velmor + 2 Tintenschemen, keine Flucht, Flag `velmor_weakened`) | `vault_crypt`, `vault_random` |
+| Aliase | `vault_lich`, `vault_boss_lich` → `vault_boss`; `skeletons_weak` → `cellar_skeletons` | |
 
 ### Sichtbare Gegner (`monster_spawn`)
 
@@ -271,10 +304,13 @@ Prioritätsliste pro Charakter, erste passende Regel gewinnt:
 ```
 
 - Bedingungen: `always`, `self_hp_below`, `ally_hp_below`, `self_mp_above`,
-  `enemy_count_at_least`, `ally_has_status` (`status`), `round_at_least`.
-- Aktionen: `attack`, `defend`, `spell`, `item`, `flee`.
+  `enemy_count_at_least`, `ally_has_status` (`status`), `round_at_least`,
+  `enemy_has_tag` (`tag`); zusätzlich `unless_status` (Regel überspringen, wenn
+  der Charakter den Status schon hat).
+- Aktionen: `attack`, `defend`, `spell`, `item`, `skill`, `flee`. `spell`/`item`
+  dürfen Listen sein – der erste wirkbare Zauber bzw. das erste vorhandene Item zählt.
 - Ziele: `weakest_enemy`, `strongest_enemy`, `random_enemy`, `largest_group`,
-  `weakest_ally`, `self`, `status_ally` (Verbündeter mit `status`).
+  `status_enemy` (`status`: Liste), `weakest_ally`, `self`, `status_ally`.
 - Nicht ausführbare Regeln (kein MP, Stille, Item fehlt, kein Ziel) werden
   übersprungen; Rückfall: Angriff bzw. Verteidigen.
 - Presets: `data/combat/auto_presets.json` (`balanced`, `warrior`, `mage`,
@@ -289,7 +325,9 @@ Prioritätsliste pro Charakter, erste passende Regel gewinnt:
   Simulation ohne UI/Rendering, gleiches Ergebnisformat wie `combat_ended`.
   `party` = Array von Charakteren oder `null` (→ `Party.members`).
   Optionen: `seed`, `max_rounds` (100), `apply_rewards` (false). HP/Status der
-  Charaktere werden verändert (Abnutzung im Idle-Modus).
+  Charaktere werden verändert (Abnutzung im Idle-Modus). Zauber wirken still
+  (ohne Log/SFX über `Spells._apply_effect`); mit `seed` wird auch `Spells.rng`
+  vorübergehend gesetzt (reproduzierbar).
 
 ## Öffentliche API (Autoload `Combat`)
 
@@ -331,6 +369,12 @@ bei `combat_ended` wieder ab. Die Rechtecke `view_rect`, `party_rect`,
 `log_rect` sind exportiert und an das Layout anpassbar. Ohne eingebundene UI
 kämpft `Combat` automatisch (Rückfall, Log über `Events.log_message`), damit
 das Spiel nie hängen bleibt.
+
+Sound: Die Kampf-UI spielt beim Abspielen `Audio.sfx(...)` aus docs/assets.md
+(`hit`, `hit_crit`, `miss`, `block`, `monster_die`, `party_die`, `monster_hurt`,
+`party_hurt`, `potion`, `spell_heal`); Zauber über `Spells.cast` bringen ihren
+eigenen Sound mit, Kampfmusik und `victory`/`defeat` spielt `Audio` selbst über
+`combat_started`/`combat_ended`.
 
 Bedienung: ↑/↓/←/→ Menü, Enter bestätigen, Esc zurück (Untermenü → Ziel →
 vorheriger Charakter), Enter während des Abspielens = schneller, `T` = Auto.

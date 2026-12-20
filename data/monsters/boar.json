@@ -1,0 +1,57 @@
+{
+  "id": "boar",
+  "name": "Keiler",
+  "biome": "forest",
+  "level": 2,
+  "sprite": "res://assets/gfx/monsters/forest/boar.png",
+  "hp": 20,
+  "attack": 7,
+  "defense": 3,
+  "speed": 8,
+  "magic": 0,
+  "xp": 12,
+  "gold": [
+    0,
+    1
+  ],
+  "row": 0,
+  "ai": "aggressive",
+  "attack_type": "physical",
+  "resist": {
+    "ice": 0.8
+  },
+  "immune": [],
+  "tags": [
+    "beast"
+  ],
+  "loot": [
+    {
+      "material": "pelt",
+      "chance": 0.5,
+      "count": 1
+    },
+    {
+      "material": "meat",
+      "chance": 0.7,
+      "count": [
+        1,
+        2
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "id": "charge",
+      "name": "Ansturm",
+      "chance": 0.25,
+      "kind": "attack",
+      "range": "melee",
+      "damage_mult": 1.6,
+      "status": {
+        "id": "stun",
+        "turns": 1,
+        "chance": 0.3
+      }
+    }
+  ]
+}

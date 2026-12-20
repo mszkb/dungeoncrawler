@@ -3,8 +3,7 @@
   "name": "Grabschatten",
   "biome": "vault",
   "level": 5,
-  "sprite": "res://assets/gfx/placeholder/monster.png",
-  "tint": "#5a4a7a",
+  "sprite": "res://assets/gfx/monsters/vault/wraith.png",
   "hp": 30,
   "attack": 9,
   "defense": 3,
@@ -38,7 +37,7 @@
       ]
     },
     {
-      "item": "potion",
+      "item": "potion_minor_heal",
       "chance": 0.2,
       "count": 1,
       "rarity": "common"

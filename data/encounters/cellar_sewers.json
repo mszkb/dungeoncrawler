@@ -1,0 +1,18 @@
+{
+  "id": "cellar_sewers",
+  "name": "Kanäle",
+  "table": [
+    {
+      "group": "cellar_rats",
+      "weight": 3
+    },
+    {
+      "group": "cellar_slimes",
+      "weight": 3
+    },
+    {
+      "group": "cellar_ghouls",
+      "weight": 1
+    }
+  ]
+}

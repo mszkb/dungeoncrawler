@@ -1,0 +1,15 @@
+{
+  "id": "cellar_skeletons",
+  "name": "Kellerskelette",
+  "biome": "cellar",
+  "level": 2,
+  "monsters": [
+    {
+      "id": "skeleton",
+      "count": [
+        2,
+        3
+      ]
+    }
+  ]
+}

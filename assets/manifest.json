@@ -130,6 +130,22 @@
    64,
    64
   ],
+  "res://assets/gfx/monsters/forest/bandit_archer.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/monsters/forest/druid.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/monsters/forest/treant.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/monsters/forest/ogre.png": [
+   64,
+   64
+  ],
   "res://assets/gfx/monsters/cellar/rat.png": [
    64,
    64
@@ -145,6 +161,22 @@
   "res://assets/gfx/monsters/cellar/bat.png": [
    64,
    64
+  ],
+  "res://assets/gfx/monsters/cellar/cultist.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/monsters/cellar/ghoul.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/monsters/cellar/giant_rat.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/monsters/cellar/rat_king.png": [
+   128,
+   128
   ],
   "res://assets/gfx/monsters/vault/zombie.png": [
    64,
@@ -166,6 +198,22 @@
    128,
    128
   ],
+  "res://assets/gfx/monsters/vault/skeleton.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/monsters/vault/skeleton_archer.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/monsters/vault/rune_golem.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/monsters/vault/wraith.png": [
+   64,
+   64
+  ],
   "res://assets/gfx/npc/merchant.png": [
    64,
    64
@@ -183,6 +231,30 @@
    64
   ],
   "res://assets/gfx/npc/priest.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/npc/signpost.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/npc/ghost.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/npc/chronicler.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/npc/velmor.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/npc/prisoner.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/npc/mayor.png": [
    64,
    64
   ],
@@ -235,6 +307,38 @@
    32
   ],
   "res://assets/gfx/portraits/npc_priest.png": [
+   32,
+   32
+  ],
+  "res://assets/gfx/portraits/npc_signpost.png": [
+   32,
+   32
+  ],
+  "res://assets/gfx/portraits/npc_ghost.png": [
+   32,
+   32
+  ],
+  "res://assets/gfx/portraits/npc_chronicler.png": [
+   32,
+   32
+  ],
+  "res://assets/gfx/portraits/npc_velmor.png": [
+   32,
+   32
+  ],
+  "res://assets/gfx/portraits/npc_prisoner.png": [
+   32,
+   32
+  ],
+  "res://assets/gfx/portraits/npc_mayor.png": [
+   32,
+   32
+  ],
+  "res://assets/gfx/portraits/forest_hermit.png": [
+   32,
+   32
+  ],
+  "res://assets/gfx/portraits/cellar_innkeeper.png": [
    32,
    32
   ],
@@ -467,6 +571,166 @@
    16
   ],
   "res://assets/gfx/icons/items/pelt.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/amulet_wisdom.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/antidote.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/battle_axe.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/cage_key.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/cellar_key.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/chain_mail.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/crowbar.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/fog_herb.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/forest_key.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/iron_helm.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/iron_shield.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/leather_armor.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/leather_boots.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/leather_cap.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/leather_gloves.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/lockpick.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/long_bow.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/long_sword.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/names_book.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/oak_staff.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/plate_armor.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/potion_heal.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/potion_minor_heal.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/ration.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/ring_vigor.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/rusty_key.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/scroll_revive.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/seal_moon.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/seal_star.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/seal_sun.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/short_bow.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/short_sword.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/sling.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/smelling_salts.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/spear.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/ulf_ring.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/vault_key.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/war_hammer.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/wine_key.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/items/wooden_shield.png": [
    16,
    16
   ],

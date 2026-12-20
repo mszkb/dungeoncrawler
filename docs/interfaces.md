@@ -269,11 +269,16 @@ Details: [`docs/combat.md`](combat.md).
   (Monster). Rückgabe darf `"log"` (Text) enthalten; Schaden/Heilung liest der Kampf
   aus der HP-Differenz. Kennt `Spells.get_spell(id)` eine ID nicht, nutzt der Kampf
   `data/combat/fallback_spells.json`.
-- Optional am Charakter (per `has_method` erkannt): `add_xp(n)`,
-  `get_stat("range")` (> 0 = Fernkampf aus hinterer Reihe),
-  `get_stat("resist_<typ>")` (Prozent), `get_stat("immune_<status>")` (> 0).
-- Optional: `Party.gold` (Gold-Belohnung), `Party.inventory.add_item/remove_item/count`,
-  `Idle.add_resource(id: String, amount: float)` (Materialien aus Loot).
+- Genutzt am Charakter (per `has_method` erkannt): `attack_range()`,
+  `get_damage_range()`, `get_damage_type()`, `get_stat("hit"|"evasion"|"crit"|…)`,
+  `can_use_skill(id)`, `get_skill_rank(id)`; ohne diese (Mock) `get_stat("range")` > 0
+  = Fernkampf. Aktive Fähigkeiten (`skills.json`, `effect.kind`) wertet `CombatSkills` aus.
+- Belohnung: XP/Gold/Beute schreibt **Party** bei `combat_ended` gut; Kampf nur ohne
+  echte Party (Mock). `loot`-Einträge enthalten `id` und `item` (gleiche ID).
+  Optional `Idle.add_resource(id: String, amount: float)` (Materialien aus Loot),
+  `Idle.get_bonus("attack"|"defense"|"magic")` fließt in die Kampfwerte ein.
+- Gruppen/Tabellen dürfen Aliase sein (`alias_of`). Story-Flag `velmor_weakened`
+  schwächt `vault_boss` (`weaken_flag`/`weaken_scale` in der Gruppe).
 - Items im Kampf: `use.effect` im Wirkungsformat aus `docs/combat.md`
   (`heal`, `damage`/`element`, `status`, `cure`, `revive`), `use.target` wie Zauberziele.
 - Autoload `Combat`: `start_encounter(enc)`, `in_combat()`, `engine`,
@@ -284,6 +289,7 @@ Details: [`docs/combat.md`](combat.md).
 - Karten-Entities: `monster_spawn.props` zusätzlich `move` (`static`|`wander`|`chase`),
   `aggro`, `level`, `sprite_size`; `encounter_zone.props` zusätzlich `w`, `h`, `level`.
   `table` darf eine Tabellen- oder Gruppen-ID sein.
+
 ## UI-Erwartungen (optional, Besitz: UI) – Nachtrag v0.1
 
 Die UI (`scripts/ui/`) greift per Duck-Typing auf die Autoloads zu (seit dem Merge
@@ -307,7 +313,8 @@ und nutzt Mocks (`scripts/ui/mocks/`) nur noch, wenn ein Vertrag nicht erfüllt 
 | Ausrüstungs-Slots | `head`, `amulet`, `body`, `hand_r`, `hand_l`, `legs`, `feet`, `ring_1`, `ring_2` (Item-`slot` auch `hand`/`ring`) | Paperdoll |
 | `Idle` | `get_upgrades() -> [{id, name, level, max_level, cost: {res: n}, description}]`, `buy_upgrade(id) -> bool`, `can_buy(id)`, `display_name(res_id)` | Basis-Screen (#22) |
 | `Idle` | Bericht für `Events.idle_report_ready`: `{"seconds", "gains": {res: n}, "events": [String]}` | „Willkommen zurück“ |
-| Kampf-UI (#38) | `scenes/combat/combat_ui.tscn`, `view_rect`/`party_rect`/`log_rect` | liegt im `GameLayout/FullOverlay`, Rechtecke auf das UI-Layout gesetzt, blendet sich selbst ein; die HUD-Kampfleiste erscheint nur ohne Kampf-UI (Rückfall `Combat.request_action(id)`) |
+| Kampf-UI (#38) | `scenes/combat/combat_ui.tscn`, `view_rect`/`party_rect`/`log_rect` | liegt im `GameLayout/FullOverlay`, Rechtecke auf das UI-Layout gesetzt, blendet sich selbst ein; die HUD-Kampfleiste erscheint nur ohne Kampf-UI (Angriff/Abwehr/Auto/Fliehen über `Combat.submit_command`, `engine.auto_fill_commands()`, `resolve_round()`, `auto_mode`); Game-Over auch bei `combat_ended` `"defeat"` |
+| Auto-Kampf (#39) | `Combat.list_presets()`, `set_auto_rules(id, preset_id)`, `get_auto_rules(c)` | Auswahl „Auto-Kampf“ im Charakterbogen |
 | Grafik & Audio | `assets/fonts/Pixelzone.ttf` (16 px, Zeilenhöhe per FontVariation auf 12 px), `PublicPixel.ttf` (Überschriften), `icons/ui/*`, Portraits über `Character.get_portrait()`, `Audio.ui(id)` (`ui_click`, `ui_open`, `ui_close`, `ui_confirm`, `ui_cancel`, `ui_error`, `level_up`) | Theme `ui/theme.tres`, Buttons, Fenster, Level-Up |
 | Charakter-Generator (#31) | Signal `finished`/`party_created`/`completed`/`confirmed`/`done` bzw. `cancelled`/`back` | Ablauf Titel → Spiel; Party muss danach in `Party` stehen |
 | Zauberbuch | `scenes/spells/spell_menu.tscn` (`SpellMenu.open()`, Signal `closed`) | Taste B / Aktionsleiste, gerahmt von `scenes/ui/spellbook_screen.tscn` |

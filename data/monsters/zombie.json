@@ -1,0 +1,54 @@
+{
+  "id": "zombie",
+  "name": "Wandelnder Leichnam",
+  "biome": "vault",
+  "level": 3,
+  "sprite": "res://assets/gfx/monsters/vault/zombie.png",
+  "hp": 30,
+  "attack": 8,
+  "defense": 2,
+  "speed": 4,
+  "magic": 0,
+  "xp": 18,
+  "gold": [
+    0,
+    4
+  ],
+  "row": 0,
+  "ai": "aggressive",
+  "attack_type": "physical",
+  "resist": {
+    "fire": 1.5,
+    "physical": 0.9
+  },
+  "immune": [],
+  "tags": [
+    "undead"
+  ],
+  "loot": [
+    {
+      "material": "bone",
+      "chance": 0.6,
+      "count": [
+        1,
+        2
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "id": "rot_grip",
+      "name": "Fauliger Griff",
+      "chance": 0.25,
+      "kind": "attack",
+      "range": "melee",
+      "damage_mult": 0.9,
+      "status": {
+        "id": "poison",
+        "turns": 3,
+        "chance": 0.5,
+        "power": 2
+      }
+    }
+  ]
+}

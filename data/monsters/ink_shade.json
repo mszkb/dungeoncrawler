@@ -1,0 +1,59 @@
+{
+  "id": "ink_shade",
+  "name": "Tintenschemen",
+  "biome": "vault",
+  "level": 5,
+  "sprite": "res://assets/gfx/monsters/vault/wraith.png",
+  "tint": "#4a4a8a",
+  "hp": 26,
+  "attack": 8,
+  "defense": 2,
+  "speed": 12,
+  "magic": 0,
+  "xp": 35,
+  "gold": [
+    0,
+    5
+  ],
+  "row": 0,
+  "ai": "aggressive",
+  "attack_type": "dark",
+  "resist": {
+    "physical": 0.6,
+    "holy": 2.0,
+    "dark": 0.0
+  },
+  "immune": [],
+  "tags": [
+    "undead",
+    "spirit"
+  ],
+  "loot": [
+    {
+      "material": "ectoplasm",
+      "chance": 0.6,
+      "count": 1
+    }
+  ],
+  "abilities": [
+    {
+      "id": "blot",
+      "name": "Tintenklecks",
+      "chance": 0.3,
+      "kind": "effect",
+      "target": "enemy",
+      "effect": {
+        "damage": [
+          3,
+          6
+        ],
+        "element": "dark",
+        "status": {
+          "id": "blind",
+          "turns": 2,
+          "chance": 0.4
+        }
+      }
+    }
+  ]
+}

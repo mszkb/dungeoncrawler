@@ -1,0 +1,22 @@
+{
+  "id": "vault_crypt",
+  "name": "Krypta",
+  "table": [
+    {
+      "group": "vault_skeletons",
+      "weight": 3
+    },
+    {
+      "group": "vault_zombies",
+      "weight": 3
+    },
+    {
+      "group": "vault_ghosts",
+      "weight": 2
+    },
+    {
+      "group": "vault_guard",
+      "weight": 1
+    }
+  ]
+}

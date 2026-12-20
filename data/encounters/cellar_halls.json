@@ -1,0 +1,18 @@
+{
+  "id": "cellar_halls",
+  "name": "Kellergewölbe",
+  "table": [
+    {
+      "group": "cellar_rats",
+      "weight": 4
+    },
+    {
+      "group": "cellar_bats",
+      "weight": 3
+    },
+    {
+      "group": "cellar_slimes",
+      "weight": 2
+    }
+  ]
+}

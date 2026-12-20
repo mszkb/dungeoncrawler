@@ -3,8 +3,7 @@
   "name": "Bogenschütze",
   "biome": "forest",
   "level": 2,
-  "sprite": "res://assets/gfx/placeholder/monster.png",
-  "tint": "#7a8a3a",
+  "sprite": "res://assets/gfx/monsters/forest/bandit_archer.png",
   "hp": 15,
   "attack": 6,
   "defense": 2,
@@ -25,13 +24,10 @@
   ],
   "loot": [
     {
-      "item": "arrows",
-      "chance": 0.3,
-      "count": [
-        3,
-        8
-      ],
-      "rarity": "common"
+      "item": "gem",
+      "chance": 0.1,
+      "count": 1,
+      "rarity": "uncommon"
     }
   ],
   "abilities": [

@@ -1,0 +1,16 @@
+{
+  "id": "vault_guardians",
+  "name": "Gruftwächter",
+  "biome": "vault",
+  "level": 5,
+  "monsters": [
+    {
+      "id": "rune_golem",
+      "count": 1
+    },
+    {
+      "id": "skeleton",
+      "count": 2
+    }
+  ]
+}

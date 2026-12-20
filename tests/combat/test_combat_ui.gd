@@ -34,7 +34,7 @@ func test_combat_started_shows_ui_and_menu() -> void:
 	assert_true(ui.visible)
 	assert_eq(Combat.presenter, ui)
 	assert_eq(ui.phase, CombatUI.Phase.INPUT)
-	assert_eq(ui._menu_items.size(), 5)
+	assert_eq(ui._menu_items.size(), 6)
 	assert_eq(ui._enemy_nodes.size(), Combat.engine.enemies.size())
 	assert_eq(ui._party_nodes.size(), Combat.engine.party.size())
 
