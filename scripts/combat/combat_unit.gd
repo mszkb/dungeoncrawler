@@ -261,6 +261,8 @@ func take_damage(amount: int, damage_type: String = "physical") -> int:
 	last_damage = 0
 	if amount <= 0:
 		return 0
+	if is_party() and Game.get_flag("debug_god", false):  # Debug-Cheat (#71)
+		return 0
 	if not is_alive():
 		if is_party() and status.has("unconscious"):
 			_set_dead()

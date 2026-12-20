@@ -452,6 +452,8 @@ func _hide_actor(entity_id: String) -> void:
 
 
 func _on_player_moved(pos: Vector2i, _facing: int) -> void:
+	if Game.get_flag("debug_no_combat", false):  # Debug-Cheat (#71)
+		return
 	if in_combat() or Game.mode != Game.Mode.EXPLORE:
 		return
 	_tick_poison()
@@ -464,6 +466,8 @@ func _on_player_moved(pos: Vector2i, _facing: int) -> void:
 
 
 func _on_cell_entered(cell: Vector2i) -> void:
+	if Game.get_flag("debug_no_combat", false):  # Debug-Cheat (#71)
+		return
 	if in_combat() or Game.mode != Game.Mode.EXPLORE:
 		return
 	var enc := director.on_cell_entered(cell)
@@ -472,11 +476,15 @@ func _on_cell_entered(cell: Vector2i) -> void:
 
 
 func _on_player_bumped(pos: Vector2i, dir: int, reason: String) -> void:
+	if Game.get_flag("debug_no_combat", false):  # Debug-Cheat (#71)
+		return
 	if reason == "blocker":
 		_engage_at(pos + Dir.vec(dir))
 
 
 func _on_interact_requested(cell: Vector2i, _dir: int) -> void:
+	if Game.get_flag("debug_no_combat", false):  # Debug-Cheat (#71)
+		return
 	_engage_at(cell)
 
 

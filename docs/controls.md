@@ -1,0 +1,37 @@
+# Steuerung & Debug-Werkzeuge
+
+## Spiel
+
+| Taste | Aktion |
+|---|---|
+| W / ↑ | vorwärts |
+| S / ↓ | rückwärts |
+| A / D | Seitenschritt links/rechts |
+| Q / ← , E / → | drehen links/rechts |
+| Leertaste / F | benutzen: Tür öffnen/schließen, Truhe öffnen, Hebel, NPC ansprechen |
+| M / Tab | Karte (Automap, mit Legende) |
+| I | Inventar |
+| C | Charakterbogen |
+| B | Zauberbuch |
+| J | Journal |
+| R | rasten |
+| Esc | Pause / Menü |
+| F5 / F9 | Schnellspeichern / Schnellladen |
+| T | Kampf: Auto-Kampf an/aus |
+
+Läuft man gegen etwas, erklärt das Log, was im Weg ist und welche Taste hilft
+(z. B. „Eine geschlossene Tür. [Leertaste] Öffnen.“, „Eine verschlossene Tür …“).
+
+## Playtest / Debug (Issue #71)
+
+| Taste | Aktion | Verfügbar |
+|---|---|---|
+| F3 | Debug-Overlay: Build/Commit, Karte, x/y, Blickrichtung, Feld + Kante + Entity vor dir (id, Typ, blocks, Sprite), Modus, fehlende Sprites, 2D-Karte mit Entity-Markern + Legende | immer |
+| F4 | **Bug-Info kopieren**: Build, Karte, Position, Entity vor dir, Party, Flags, Quests, letzte Meldungen → Zwischenablage und Dialog zum Markieren | immer |
+| F1 | Tastenübersicht | immer |
+| F6 | Dev-Cheats: Teleport (`karte x y` oder `x y`), Item geben (`id anzahl`), Unverwundbar, Kämpfe aus, Noclip, Karte aufdecken | nur Debug: Debug-Build, `--debug` oder Web-URL mit `?debug=1` |
+
+Cheat-Zustände sind Flags in `Game.flags`: `debug_god`, `debug_no_combat`,
+`debug_noclip`. Code: `scripts/debug/debug_tools.gd`, `scripts/debug/debug_overlay.gd`.
+Der Build-Commit kommt aus `build_info.json`, das die CI vor dem Export schreibt
+(lokal: „dev“).

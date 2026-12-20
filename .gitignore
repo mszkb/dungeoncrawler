@@ -14,3 +14,5 @@ __pycache__/
 .venv/
 # GUT output
 tests/results/
+# von CI erzeugt (Commit/Branch für Debug-Overlay)
+build_info.json

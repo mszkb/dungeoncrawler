@@ -265,6 +265,8 @@ func remove_modifier(source: String) -> void:
 func take_damage(amount: int, type: String = "physical") -> int:
 	if not is_alive() or amount <= 0:
 		return 0
+	if Game.get_flag("debug_god", false):  # Debug-Cheat (#71)
+		return 0
 	var cap := int(_prog().get("resist_cap", 90))
 	var resist := clampi(get_stat("resist_" + type), -100, cap)
 	var dmg := maxi(1, int(round(amount * (100 - resist) / 100.0)))

@@ -12,6 +12,20 @@ const COL_SECRET := Color("905ea9")
 const COL_GRATE := Color("4d9be6")
 const COL_PARTY := Color("ea4f36")
 const COL_ENTITY := Color("1ebc73")
+## Marker-Farben pro Entity-Typ (gleiche Farben wie die Automap, wo vorhanden).
+const ENTITY_COLORS := {
+	"chest": Color("f79617"),
+	"npc": Color("8fd3ff"),
+	"monster_spawn": Color("e83b3b"),
+	"item": Color("fbff86"),
+	"lever": Color("9babb2"),
+	"switch": Color("9babb2"),
+	"plate": Color("ab947a"),
+	"trap": Color("ae2334"),
+	"stairs": Color("1ebc73"),
+	"teleporter": Color("a884f3"),
+	"sign": Color("ab947a"),
+}
 
 @export var cell_px: int = 6
 @export var show_unexplored: bool = true
@@ -63,7 +77,10 @@ func _draw() -> void:
 				_draw_edge(p, d, s)
 	for e in map.entities:
 		var ep := Vector2(int(e.get("x", 0)), int(e.get("y", 0)))
-		draw_rect(Rect2(ep * s + Vector2(s, s) * 0.3, Vector2(s, s) * 0.4), COL_ENTITY)
+		var col: Color = ENTITY_COLORS.get(str(e.get("type", "")), COL_ENTITY)
+		if e.get("props", {}).get("hidden", false):
+			col = col.darkened(0.5)
+		draw_rect(Rect2(ep * s + Vector2(s, s) * 0.25, Vector2(s, s) * 0.5), col)
 	var c := (Vector2(party_pos) + Vector2(0.5, 0.5)) * s
 	var f := Vector2(Dir.vec(party_facing))
 	var r := Vector2(Dir.vec(Dir.turn_right(party_facing)))

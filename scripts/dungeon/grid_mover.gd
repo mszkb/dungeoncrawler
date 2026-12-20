@@ -20,6 +20,8 @@ var facing: int = Dir.N
 var blocker_check: Callable = Callable()
 ## Sichtweite für "gesehen"-Markierung der Automap.
 var sight_depth: int = 5
+## Debug-Cheat (#71): durch Wände/Blocker laufen (nur innerhalb der Karte).
+var noclip: bool = false
 
 
 func _init(
@@ -67,6 +69,8 @@ func block_reason(dir: int) -> String:
 	if map == null:
 		return "no_map"
 	var target := pos + Dir.vec(dir)
+	if noclip:
+		return "" if map.in_bounds(target) else "wall"
 	var e := map.get_edge(pos, dir)
 	match e:
 		DungeonMap.Edge.WALL, DungeonMap.Edge.SECRET:
