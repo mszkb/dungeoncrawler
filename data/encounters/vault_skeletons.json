@@ -1,0 +1,22 @@
+{
+  "id": "vault_skeletons",
+  "name": "Skelettwache",
+  "biome": "vault",
+  "level": 3,
+  "monsters": [
+    {
+      "id": "skeleton",
+      "count": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "skeleton_archer",
+      "count": [
+        1,
+        2
+      ]
+    }
+  ]
+}

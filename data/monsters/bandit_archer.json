@@ -1,0 +1,47 @@
+{
+  "id": "bandit_archer",
+  "name": "Bogenschütze",
+  "biome": "forest",
+  "level": 2,
+  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "tint": "#7a8a3a",
+  "hp": 15,
+  "attack": 6,
+  "defense": 2,
+  "speed": 10,
+  "magic": 0,
+  "xp": 14,
+  "gold": [
+    2,
+    8
+  ],
+  "row": 1,
+  "ai": "ranged",
+  "attack_type": "physical",
+  "resist": {},
+  "immune": [],
+  "tags": [
+    "humanoid"
+  ],
+  "loot": [
+    {
+      "item": "arrows",
+      "chance": 0.3,
+      "count": [
+        3,
+        8
+      ],
+      "rarity": "common"
+    }
+  ],
+  "abilities": [
+    {
+      "id": "aimed_shot",
+      "name": "Gezielter Schuss",
+      "chance": 0.25,
+      "kind": "attack",
+      "range": "ranged",
+      "damage_mult": 1.4
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "vault_random",
+  "name": "Gewölbe (Zufall)",
+  "table": [
+    {
+      "group": "vault_skeletons",
+      "weight": 4
+    },
+    {
+      "group": "vault_ghosts",
+      "weight": 3
+    },
+    {
+      "group": "vault_guard",
+      "weight": 1
+    }
+  ]
+}

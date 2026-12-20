@@ -15,8 +15,8 @@ forest_1 ──Brunnen──> cellar_1 ──Treppe──> cellar_2 ──Treppe
 |---|---|---|---|---|---|---|---|
 | `forest_1` | Der Düsterwald | forest | 24×24 | 1–3 | `forest_wolves`, `forest_bandits`, `forest_boars`, `forest_spiders` | `forest_ogre` (Oger) | Schlüssel/Tür, Hebel→Gatter, Geheimpfade (Suchen) |
 | `cellar_1` | Der alte Keller | cellar | 24×24 | 3–5 | `cellar_rats`, `cellar_slimes` | `cellar_rat_king` | Druckplatte, versteckte Fallen, Fallgrube, Wandknopf, Dietrich, Hebel-Reihenfolge |
-| `cellar_2` | Die Kanäle | cellar (dunkel) | 20×20 | 4–6 | `cellar_skeletons`, `cellar_bats`, `cellar_cultists` | – | Dunkelheit (Licht nützlich), Platte→Geheimtür, Giftgas, Schlüssel wird verbraucht |
-| `vault_1` | Das Gewölbe der Siegel | vault | 32×32 | 6–9 | `vault_zombies`, `vault_ghosts`, `vault_golems` | `vault_lich` (Endboss) | Runen-Reihenfolge, Teleporter-Rätsel, Illusionswand, Tor mit drei Siegeln |
+| `cellar_2` | Die Kanäle | cellar (dunkel) | 20×20 | 4–6 | `cellar_skeletons`, `cellar_bats`, `cellar_cultists` | – | Dunkelheit (Licht nützlich), Platte→Geheimtür, Giftgas, Gewölbetor mit `vault_key` (Dialog) |
+| `vault_1` | Das Gewölbe der Siegel | vault | 32×32 | 6–9 | `vault_zombies`, `vault_ghosts`, `vault_golems` | Magister Velmor (Endboss, Begegnung `vault_boss`) | Runen-Reihenfolge, Teleporter-Rätsel, Illusionswand, Tor mit drei Siegeln |
 
 Kurve: Jede Ebene führt höchstens zwei neue Mechaniken ein und kombiniert sie mit
 bekannten. Fallen werden ab `cellar_1` schmerzhaft (6–8 Schaden), im Gewölbe
@@ -38,8 +38,11 @@ rot: Gegner/Start, dunkelgrün: Rastplatz) erzeugt
 
 ![forest_1](images/levels/map_forest_1.png)
 
-- **Start:** Lagerplatz im Südwesten (Rastplatz) mit Einsiedler (`npc_hermit`,
-  Dialog `hermit_intro`, Tutorial). Lagerfeuer als Deko.
+- **Start:** Lagerplatz im Südwesten (Rastplatz) mit dem sprechenden Wegweiser
+  „Pfahl“ (`npc_forest_signpost`) an der Weggabelung. Lagerfeuer als Deko.
+- **Einsiedler** Bruder Moos (`npc_forest_hermit`) am Rand der Lichtung.
+- **Gefangener** Gerold (`npc_forest_prisoner`, verschwindet bei `prisoner_freed`)
+  im Banditenlager; den `cage_key` lassen die `forest_bandits` fallen (Kampf/Dialog).
 - **Verzweigungen:** Kreuzung nördlich des Lagers → Banditenlager (NW),
   Lichtung (Mitte, Wegweiser), Nordpfad zur Ruine, Ostwiese, Südlichtung.
 - **Schlüssel/Tür:** Banditenlager-Truhe enthält `forest_key` → verschlossenes
@@ -50,25 +53,28 @@ rot: Gegner/Start, dunkelgrün: Rastplatz) erzeugt
   nach Westen (Nische mit Edelstein/Schriftrolle) – beide durch Suchen (Interagieren
   an der Wand).
 - **Mini-Boss:** Oger (`boss_forest_ogre`, Gruppe `forest_ogre`) im Hof der Ruine.
-- **Ziel:** Brunnen in der Ruine (`stairs_well`) → `cellar_1`.
-- Heilkräuter (`herb`) als Bodengegenstände.
+- **Ziel:** Brunnen in der Ruine (`stairs_well`, setzt `area_cleared_forest_1`) → `cellar_1`.
+- Drei Nebelkräuter (`fog_herb`, Quest `forest_herbs` von Bruder Moos) als Bodengegenstände.
 
 ### Level 2 – Der alte Keller (`cellar_1`, #52)
 
 ![cellar_1](images/levels/map_cellar_1.png)
 
-- **Ankunft** im Nordwesten (Treppe hoch zurück in den Wald).
+- **Ankunft** im Nordwesten (Treppe hoch zurück in den Wald), dort Wirtin Berta
+  (`npc_cellar_innkeeper`).
 - **Lager** mit Kisten und Ratten; **Geheimtür** nach Osten zur Waffenkammer
   (Truhe verschlossen ohne Schlüssel → nur Dietrich/Dieb).
-- **Händler** (`npc_merchant`, Dialog `merchant_cellar`) in einem Rastplatz;
+- **Händler** Gerold (`npc_cellar_merchant`, erst nach `prisoner_freed`) in einem Rastplatz;
   ein **Wandknopf** (`button_stash`) öffnet ein Versteck.
 - **Fallenflur:** versteckte Dornen- und Pfeilfalle; eine **Druckplatte** hebt das
-  Gitter einer Seitennische.
-- **Zisterne:** Truhe mit `cellar_key` (Giftgasfalle), versteckte **Fallgrube**
+  Gitter einer Seitennische (Truhe mit Brecheisen `crowbar` für Rigo).
+- **Zisterne** (altes Braugewölbe) mit dem Geist Ulf (`npc_cellar_ghost`, will
+  seinen `ulf_ring` – liegt in der Truhe des Rattenkönigs): Truhe mit `cellar_key` (Giftgasfalle), versteckte **Fallgrube**
   stürzt die Party nach `cellar_2` (16,12).
 - **Hebelrätsel:** Tür mit `cellar_key` → drei Hebel; Hinweis-Schild „Erst die
   Mitte, dann der Norden, zuletzt der Süden“ (`seq_lair`) öffnet das Gitter zum
-  **Rattenkönig** (`boss_rat_king`). Dahinter Truhe + Treppe nach `cellar_2`.
+  **Rattenkönig** (`boss_rat_king`). Dahinter Hauptmann Rigo (`npc_cellar_guard`,
+  gibt per Dialog den `vault_key`), Truhe + Treppe nach `cellar_2` (setzt `area_cleared_cellar_1`).
 
 ### Level 2b – Die Kanäle (`cellar_2`, #52)
 
@@ -77,18 +83,19 @@ rot: Gegner/Start, dunkelgrün: Rastplatz) erzeugt
 - **Dunkel:** `meta.ambience` senkt Licht (`light_full` 0.3) – Licht-Zauber/Fackel
   lohnt sich; ein Trigger weist darauf hin.
 - Halle mit Skeletten, Truhe mit `wine_key` → **Weinkeller** mit Kultisten,
-  dort `crypt_key`.
+  dort Heiltränke und Gold.
 - **Druckplatte** im Westgang öffnet eine **Geheimtür** im Osten (nur per Schalter,
   `reveal: "switch"`) – Versteck mit Edelsteinen.
-- Versteckte **Giftgasfalle** im Gang zur Gruft; Gruft-Tür verbraucht den Schlüssel.
+- Versteckte **Giftgasfalle** im Gang zum Gewölbetor; das Tor braucht den
+  `vault_key` von Hauptmann Rigo (`meta.assume_items` für den Validator).
 - **Ziel:** Treppe hinab nach `vault_1`.
 
 ### Level 3 – Das Gewölbe der Siegel (`vault_1`, #53)
 
 ![vault_1](images/levels/map_vault_1.png)
 
-- **Eingang** mit Rastplatz und Geisterpriester (`npc_priest`, Dialog
-  `priest_vault`); verborgene Schatzkammer (Suchen).
+- **Eingang** mit Rastplatz; verborgene Schatzkammer (Suchen).
+- **Archivarin Selene** (`npc_vault_chronicler`) steht in der Halle vor dem Siegeltor.
 - **Halle** in der Mitte mit Statuen; nach Norden das **Siegeltor** (`door_seals`,
   braucht `seal_sun`, `seal_moon`, `seal_star`, verbraucht sie).
 - **Westflügel – Sonne:** drei Runen-Schalter, Reihenfolge Mitte → Unten → Oben
@@ -98,10 +105,11 @@ rot: Gegner/Start, dunkelgrün: Rastplatz) erzeugt
   Rückportal). Hinweis: „folge ihm, wenn er tief steht“.
 - **Südflügel – Stern:** Halle mit versteckten Feuer- und Dornenfallen, Golem;
   eine **Illusionswand** im Süden (man läuft hindurch) führt zur Sternkammer.
-- **Finale:** hinter dem Siegeltor ein Gang mit Dialog-Trigger
-  (`lich_confrontation`), der **Lich** (`boss_lich`) blockiert den Gang. Dahinter
-  der Altar mit Outro-Trigger (Dialog `outro`, Flag `vault_cleared`) – Ausblick auf
-  NG+/Idle-Endlos-Modus liefert der Dialog-Bereich.
+- **Finale:** hinter dem Siegeltor blockiert **Magister Velmor** (`npc_vault_boss`,
+  Dialog `vault_boss` startet die Begegnung `vault_boss`, verschwindet bei
+  `velmor_defeated`) den Gang. `velmor_defeated` setzt `area_cleared_vault_1`
+  (`meta.clear_on_flag`). Dahinter der Altar (Text, Flag). Das Outro startet der
+  Dialog-Bereich selbst.
 
 ## Annahmen über IDs anderer Bereiche
 
@@ -110,13 +118,15 @@ Karten lassen sich in `tools/maps/src/` schnell anpassen.
 
 | Bereich | IDs |
 |---|---|
-| Kampf (`monster_spawn.props.group`, Schema `<biom>_<name>`) | `forest_wolves`, `forest_bandits`, `forest_boars`, `forest_spiders`, `forest_ogre`*, `cellar_rats`, `cellar_slimes`, `cellar_rat_king`*, `cellar_skeletons`, `cellar_bats`, `cellar_cultists`, `vault_zombies`, `vault_ghosts`, `vault_golems`, `vault_lich`* (*Boss, `props.boss: true`) |
+| Kampf (`monster_spawn.props.group`, Schema `<biom>_<name>`) | `forest_wolves`, `forest_bandits`, `forest_boars`, `forest_spiders`, `forest_ogre`*, `cellar_rats`, `cellar_slimes`, `cellar_rat_king`*, `cellar_skeletons`, `cellar_bats`, `cellar_cultists`, `vault_zombies`, `vault_ghosts`, `vault_golems` (*Mini-Boss, `props.boss: true`); Endboss: Begegnung `vault_boss` (vom Dialog gestartet) |
 | Kampf (`encounter_zone.props.table`) | `forest_paths`, `cellar_halls`, `cellar_sewers`, `vault_crypt`; Zone = Rechteck `x`,`y`,`props.w`,`props.h`, `props.chance` je Schritt |
-| Dialoge (`npc.props.dialog`, Trigger) | `hermit_intro`, `merchant_cellar`, `priest_vault`, `lich_confrontation` (Speaker `lich`), `outro` |
-| Flags | gesetzt: `vault_cleared` (Outro). Erwartung: Kampf entfernt die `monster_spawn`-Entity nach dem Sieg (`Game.map.remove_entity` + `Events.entity_changed`) |
-| Items (`data/items/`) | Schlüssel: `forest_key`, `cellar_key`, `wine_key`, `crypt_key`, `seal_sun`, `seal_moon`, `seal_star` (Typ `key`); Loot: `herb`, `potion_health`, `potion_mana`, `potion_antidote`, `torch`, `gem`, `scroll`, `ring`, `amulet`, `mace`, `shield`; `gold:<n>` = Gold |
-| Grafik (Pfade aus `docs/assets.md`) | Monster `monsters/<biom>/<id>.png` (Oger/Rattenkönig/Kultisten nutzen vorerst `boar`/`rat`/`skeleton`), NPC `npc/<id>.png`, Deko `deco/...`, Truhe/Hebel/Knopf/Schild aus `deco/common/`, Bodengegenstände als Item-Icon |
-| Party (Skills) | Dieb-Skills: `disarm` (Fallen), `lockpick` (Schlösser), `perception` (Fallen entdecken); ein `rogue` ohne Skill-Eintrag zählt mit Wert 1 |
+| Dialoge (NPC-Liste `docs/story.md`; Entity-ID = NPC-ID) | `npc_forest_signpost`, `npc_forest_hermit`, `npc_forest_prisoner` (`hidden_flag: prisoner_freed`), `npc_cellar_innkeeper`, `npc_cellar_merchant` (`requires_flag: prisoner_freed`), `npc_cellar_ghost`, `npc_cellar_guard`, `npc_vault_chronicler`, `npc_vault_boss` (`hidden_flag: velmor_defeated`); `props.dialog` = NPC-ID ohne `npc_` |
+| Flags | Levels setzt `area_cleared_<map_id>` (Idle): Abstiegstreppen mit `props.clears_area`, `vault_1` über `meta.clear_on_flag` = `velmor_defeated` |
+| Kampf | Erwartung: Kampf entfernt die `monster_spawn`-Entity nach dem Sieg (`Game.map.remove_entity` + `Events.entity_changed`) |
+| Items (`data/items/`, Bereich Party) | Vorhanden: `potion_heal`, `potion_mana`, `antidote`, `torch`, `gem`, `scroll_revive`, `mace`, `iron_shield`, `ring_vigor`, `amulet_wisdom`; Story (story.md): `fog_herb` (3× im Wald, Quest Bruder Moos), `ulf_ring` (Truhe Rattenkönig), `crowbar` (Nische hinter der Druckplatte, für Rigo), `vault_key` (Dialog Rigo), `cage_key` (Beute `forest_bandits`, Kampf), `names_book` (Dialog nach Velmors Sieg); eigene Schlüssel: `forest_key`, `cellar_key`, `wine_key`, `seal_sun`, `seal_moon`, `seal_star` (Typ `key`); `gold:<n>` = Gold |
+| Grafik (Pfade aus `docs/assets.md`) | Monster `monsters/<biom>/<id>.png` (Oger/Rattenkönig/Kultisten nutzen vorerst `boar`/`rat`/`skeleton`), NPC `npc/<id>.png` (Geister/Velmor vorerst `monsters/vault/ghost`/`dark_mage`, Pfahl `deco/forest/signpost`), Deko `deco/...`, Truhe/Hebel/Knopf/Schild aus `deco/common/`, Bodengegenstände als Item-Icon |
+| Party (v1) | `Party.skill_check("disarm_traps" / "pick_locks" / "find_secret", Schwierigkeit × 10 %)`, `Party.pick_up` für Loot, `Party.inventory` für Schlüssel; ohne diese API greift `PartyAccess` auf Fallbacks zurück |
+| Zauber | `Spells.is_levitating()`: Gruben, Dornen und Druckplatten werden überschwebt. Detektion setzt Geheimtüren auf `DOOR` und Fallen auf `hidden=false` – beides verarbeitet `DungeonObjects` ohne Sonderfall |
 
 ## Objekte (#55) – Props-Referenz
 
@@ -159,10 +169,10 @@ umlegen, Trigger auslösen), `"edge:<x>,<y>,<R>"` (beliebige Kante),
 `props.closed_edge` gemerkt (Gitter wird wieder Gitter).
 
 **Party-Zugriff:** `PartyAccess` prüft den `Party`-Autoload per `has_method`/`in`
-(Vertrag `docs/interfaces.md`: `inventory.add_item/remove_item/count`, `gold`,
-`members`, `Character.take_damage/is_alive/skills/row/status`). Solange
-`Party.inventory` fehlt, nutzt Levels einen eigenen Fallback-Vorrat (Savegame-Key
-`levels`), damit Schlüssel/Türen schon spielbar sind. Gegenstände lösen immer
+(Vertrag `docs/interfaces.md`, „Klassen & Party – Erweiterungen v1“): Proben über
+`skill_check`, Loot über `pick_up`, Schlüssel über `inventory.count/remove_item`,
+Schaden über `members[].take_damage`. Fehlt diese API (Tests, ältere Stände), nutzt
+Levels eigene Fallbacks inkl. Vorrat (Savegame-Key `levels`). Gegenstände lösen immer
 `Events.item_picked_up` aus.
 
 ## Übergänge & Ambiente (#54)

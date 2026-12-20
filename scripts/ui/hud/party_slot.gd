@@ -47,7 +47,7 @@ func _notification(what: int) -> void:
 
 func _draw() -> void:
 	var font := get_theme_default_font()
-	var fs := 8
+	var fs := UiThemeBuilder.base_size()
 	var frame := UiPalette.accent() if has_focus() or highlighted else UiPalette.border()
 	draw_rect(Rect2(Vector2.ZERO, size), UiPalette.panel())
 	draw_rect(Rect2(Vector2(0.5, 0.5), size - Vector2.ONE), frame, false, 1.0)
@@ -71,7 +71,13 @@ func _draw() -> void:
 		draw_rect(pr, col if alive else UiPalette.DARK)
 		var initial := str(character.display_name).left(1).to_upper()
 		draw_string(
-			font, Vector2(8, 16), initial, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UiPalette.TEXT
+			UiThemeBuilder.heading_font(),
+			Vector2(4, 19),
+			initial,
+			HORIZONTAL_ALIGNMENT_CENTER,
+			16,
+			16,
+			UiPalette.TEXT
 		)
 	if not alive:
 		draw_line(pr.position, pr.end, UiPalette.RED, 1.0)

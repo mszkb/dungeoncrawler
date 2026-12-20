@@ -77,9 +77,9 @@
       "cell": "D",
       "props": {
         "locked": true,
-        "key": "crypt_key",
-        "consume_key": true,
-        "locked_text": "Ein Siegel aus Knochen ziert diese Tür. Die Kultisten bewahren den Schlüssel."
+        "key": "vault_key",
+        "consume_key": false,
+        "locked_text": "Das Tor zum Gewölbe. Hauptmann Rigo oben im Keller trägt den Schlüssel."
       }
     },
     "S": {
@@ -111,8 +111,8 @@
         "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
         "blocks": true,
         "loot": [
-          "crypt_key",
           "potion_mana",
+          "potion_heal",
           "gold:60"
         ]
       }
@@ -126,14 +126,14 @@
         "blocks": true,
         "loot": [
           "gem:2",
-          "potion_health:2"
+          "potion_heal:2"
         ]
       }
     },
     "k": {
       "type": "item",
       "props": {
-        "item": "potion_health",
+        "item": "potion_heal",
         "name": "Heiltrank",
         "sprite": "res://assets/gfx/icons/items/potion_health.png",
         "sprite_size": 0.4
@@ -186,7 +186,8 @@
         "target_x": 2,
         "target_y": 2,
         "target_facing": "E",
-        "text": "Uralte Stufen führen hinab in die Gewölbe ..."
+        "text": "Uralte Stufen führen hinab in die Gewölbe ...",
+        "clears_area": true
       }
     },
     {
@@ -235,6 +236,9 @@
       "light_curve": 2.2,
       "fog_color": "#05070a"
     },
-    "notes": "Level 2b (#52): dunkle Ebene (Licht nützlich), Weinkeller mit Kultisten, Druckplatte öffnet Geheimtür, Giftgasfalle, Gruftschlüssel -> vault_1. Ziel der Fallgrube aus cellar_1."
+    "notes": "Level 2b (#52): dunkle Ebene (Licht nützlich), Weinkeller mit Kultisten, Druckplatte öffnet Geheimtür, Giftgasfalle, Tor zum Gewölbe braucht vault_key (Dialog Hauptmann Rigo, cellar_1). Ziel der Fallgrube aus cellar_1.",
+    "assume_items": [
+      "vault_key"
+    ]
   }
 }

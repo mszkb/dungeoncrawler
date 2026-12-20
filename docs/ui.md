@@ -2,8 +2,15 @@
 
 480×270 Pixel, Integer-Skalierung, Theme `ui/theme.tres` (erzeugt von
 `UiThemeBuilder`, neu bauen: `godot --headless -s res://scripts/ui/theme_builder_cli.gd`).
-Farben aus Resurrect 64 (`UiPalette`), Godot-Standardfont 8 px ohne Antialiasing,
-bis Grafik & Audio eine Pixel-Font liefert.
+Farben aus Resurrect 64 (`UiPalette`). Schrift: **Pixelzone** 16 px (Versalhöhe 8 px,
+Zeilenhöhe per `FontVariation` auf 12 px gekürzt) für Fließtext, **PublicPixel** 8 px
+für Fenstertitel (`UiWidgets.heading`); beide CC0 von Grafik & Audio. Fehlen sie,
+fällt das Theme auf den Godot-Standardfont 8 px zurück (`UiThemeBuilder.base_size()`).
+UI-Sounds über `Audio.ui()` (Klick, Fenster auf/zu, Bestätigen, Fehler, Stufenaufstieg).
+
+Texturen, die nur in `_draw()` benutzt werden, cacht die UI (`UiData.item_icon`,
+`UiThemeBuilder.heading_font`) – ohne Referenz gibt Godot sie nach dem Zeichnen frei
+und es erscheint ein weißes Rechteck.
 
 ![Hauptlayout](images/ui_layout.png)
 
@@ -64,10 +71,9 @@ Esc schließt das oberste. Fenster öffnen nur in `EXPLORE`/`IDLE`, Pause immer.
 
 ## Andere Bereiche einhängen
 
-- **Kampf-UI (#38)** / **Dialog-Box (#46)**: Szenen werden beim Start des Layouts in
-  `OverlayHost` (320×200 über der Ego-Ansicht) instanziert und bei
-  `combat_started`/`combat_ended` bzw. `dialog_started`/`dialog_ended` ein-/ausgeblendet.
-  Wer mehr Platz braucht, darf sich auf den ganzen Bildschirm vergrößern.
+- **Kampf-UI (#38)**: `scenes/combat/combat_ui.tscn` liegt im `FullOverlay`; die UI setzt
+  `view_rect` (Ego-Ansicht), `party_rect` (Party-Leiste) und `log_rect` (Log) passend zum
+  Layout. Sie blendet sich selbst ein; das HUD tauscht das Pfeilkreuz aus.
 - **Dialog-Box & Journal (#46/#47)**: liegen im `FullOverlay` (480×270) und blenden sich
   selbst ein; nach der Party-Erstellung startet `Events.dialog_requested("intro", "")`.
 - **Zauberbuch**: `scenes/spells/spell_menu.tscn` (`SpellMenu`), Taste B.

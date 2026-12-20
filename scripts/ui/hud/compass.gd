@@ -39,24 +39,38 @@ func _draw() -> void:
 	var right := NAMES_DE[Dir.turn_right(facing)]
 	draw_string(
 		font,
-		Vector2(cx - 5, 10),
+		Vector2(cx - 5, 11),
 		NAMES_DE[facing],
 		HORIZONTAL_ALIGNMENT_CENTER,
 		10,
-		8,
+		UiThemeBuilder.base_size(),
 		UiPalette.accent()
 	)
-	draw_string(font, Vector2(4, 10), left, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, UiPalette.GREY)
 	draw_string(
-		font, Vector2(size.x - 4 - 10, 10), right, HORIZONTAL_ALIGNMENT_RIGHT, 10, 8, UiPalette.GREY
+		font,
+		Vector2(4, 11),
+		left,
+		HORIZONTAL_ALIGNMENT_LEFT,
+		-1,
+		UiThemeBuilder.base_size(),
+		UiPalette.GREY
+	)
+	draw_string(
+		font,
+		Vector2(size.x - 4 - 10, 11),
+		right,
+		HORIZONTAL_ALIGNMENT_RIGHT,
+		10,
+		UiThemeBuilder.base_size(),
+		UiPalette.GREY
 	)
 	if size.y >= 18:
 		draw_string(
 			font,
-			Vector2(2, 19),
+			Vector2(2, 21),
 			map_name,
 			HORIZONTAL_ALIGNMENT_CENTER,
 			size.x - 4,
-			8,
+			UiThemeBuilder.base_size(),
 			UiPalette.text()
 		)

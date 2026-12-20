@@ -15,7 +15,16 @@ const PATTERNS := {
 	"check_off": ["#######", "#.....#", "#.....#", "#.....#", "#.....#", "#.....#", "#######"],
 }
 
+const UI_ICON_DIR := "res://assets/gfx/icons/ui/"
+const STATUS_ICON_DIR := "res://assets/gfx/icons/status/"
+
 static var _cache: Dictionary = {}
+
+
+## UI-Icon von Grafik & Audio (icons/ui/<id>.png, 16×16) oder null.
+static func asset_icon(icon_id: String, dir := UI_ICON_DIR) -> Texture2D:
+	var path := dir.path_join(icon_id + ".png")
+	return load(path) as Texture2D if ResourceLoader.exists(path) else null
 
 
 static func get_icon(icon_name: String, color := Color("c7dcd0")) -> Texture2D:

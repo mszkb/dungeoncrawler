@@ -33,7 +33,7 @@ func build() -> void:
 	deco.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	deco.draw.connect(_draw_deco.bind(deco))
 	add_child(deco)
-	var title := UiWidgets.label("DUNGEON CRAWLER", UiPalette.GOLD, 24)
+	var title := UiWidgets.heading("DUNGEON CRAWLER", UiPalette.GOLD, 24)
 	title.position = Vector2(0, 30)
 	title.size = Vector2(480, 30)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

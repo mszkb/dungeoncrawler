@@ -1,0 +1,15 @@
+{
+  "id": "forest_wolves",
+  "name": "Wolfsrudel",
+  "biome": "forest",
+  "level": 1,
+  "monsters": [
+    {
+      "id": "wolf",
+      "count": [
+        2,
+        4
+      ]
+    }
+  ]
+}

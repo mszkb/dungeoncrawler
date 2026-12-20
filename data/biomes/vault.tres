@@ -1,36 +1,41 @@
 [gd_resource type="Resource" script_class="BiomeTheme" load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/render/biome_theme.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/vault_wall.png" id="2_vault_wall"]
-[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/vault_floor.png" id="3_vault_floor"]
-[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/vault_ceiling.png" id="4_vault_ceiling"]
-[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/vault_door.png" id="5_vault_door"]
-[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/vault_door_open.png" id="6_vault_door_open"]
-[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/vault_grate.png" id="7_vault_grate"]
-[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/vault_stairs_down.png" id="8_vault_stairs_down"]
-[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/vault_stairs_up.png" id="9_vault_stairs_up"]
-[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/vault_pit.png" id="10_vault_pit"]
-[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/vault_wall_rune.png" id="11_vault_wall_rune"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/vault/wall.png" id="2_wall"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/vault/floor.png" id="3_floor"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/vault/ceiling.png" id="4_ceiling"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/vault/door.png" id="5_door"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/vault/door_open.png" id="6_door_open"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/vault/grate.png" id="7_grate"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/vault/stairs_down.png" id="8_stairs_down"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/vault/stairs_up.png" id="9_stairs_up"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/vault/pit.png" id="10_pit"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/vault/wall_2.png" id="11_wall_2"]
 
 [resource]
 script = ExtResource("1_script")
 id = "vault"
 display_name = "Gewölbe"
-wall = ExtResource("2_vault_wall")
-floor_tex = ExtResource("3_vault_floor")
-ceiling = ExtResource("4_vault_ceiling")
-door = ExtResource("5_vault_door")
-door_open = ExtResource("6_vault_door_open")
-grate = ExtResource("7_vault_grate")
-stairs_down = ExtResource("8_vault_stairs_down")
-stairs_up = ExtResource("9_vault_stairs_up")
-pit = ExtResource("10_vault_pit")
-wall_variants = Array[Texture2D]([ExtResource("11_vault_wall_rune")])
+wall = ExtResource("2_wall")
+floor_tex = ExtResource("3_floor")
+ceiling = ExtResource("4_ceiling")
+door = ExtResource("5_door")
+door_open = ExtResource("6_door_open")
+grate = ExtResource("7_grate")
+stairs_down = ExtResource("8_stairs_down")
+stairs_up = ExtResource("9_stairs_up")
+pit = ExtResource("10_pit")
+wall_variants = Array[Texture2D]([ExtResource("11_wall_2")])
 has_ceiling = true
-sky_color = Color(0.0000, 0.0000, 0.0000, 1)
+sky_color = Color(0, 0, 0, 1)
 fog_color = Color(0.0392, 0.0392, 0.1020, 1)
 light_radius = 5.0
 light_full = 0.6
-ambient = 0.0
+ambient = 0.02
 light_steps = 5
+light_curve = 1.8
 flicker = 0.03
+tint = Color(0.82, 0.88, 1, 1)
+music = "res://assets/music/vault.ogg"
+ambient_sound = "res://assets/sfx/ambient/vault.ogg"
+step_sfx = "res://assets/sfx/step_vault.ogg"

@@ -51,7 +51,7 @@ func build() -> void:
 	_portrait_bg = ColorRect.new()
 	_portrait_bg.size = Vector2(48, 48)
 	pf.add_child(_portrait_bg)
-	_initial = UiWidgets.label("", UiPalette.TEXT, 32)
+	_initial = UiWidgets.heading("", UiPalette.TEXT, 32)
 	_initial.size = Vector2(48, 48)
 	_initial.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_initial.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

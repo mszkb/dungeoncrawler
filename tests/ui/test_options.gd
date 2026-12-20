@@ -48,9 +48,10 @@ func test_high_contrast_changes_palette() -> void:
 
 
 func test_text_size_option() -> void:
-	assert_eq(UiSettings.text_size(), 8)
+	var base := UiThemeBuilder.base_size()
+	assert_eq(UiSettings.text_size(), base)
 	UiSettings.set_value("large_text", true)
-	assert_eq(UiSettings.text_size(), 16)
+	assert_eq(UiSettings.text_size(), base * 2)
 
 
 func test_options_screen_rebind() -> void:

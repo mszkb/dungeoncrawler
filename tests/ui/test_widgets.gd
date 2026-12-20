@@ -54,9 +54,10 @@ func test_large_text_applies_to_groups() -> void:
 	var tw := UiTypewriter.new()
 	add_child_autofree(tw)
 	UiSettings.set_value("large_text", true)
-	assert_eq(tw.get_theme_font_size("normal_font_size"), 16)
+	var base := UiThemeBuilder.base_size()
+	assert_eq(tw.get_theme_font_size("normal_font_size"), base * 2)
 	UiSettings.set_value("large_text", false)
-	assert_eq(tw.get_theme_font_size("normal_font_size"), 8)
+	assert_eq(tw.get_theme_font_size("normal_font_size"), base)
 
 
 func test_status_info_fallback() -> void:
@@ -70,6 +71,19 @@ func test_icons_generated() -> void:
 	assert_eq(tex.get_size(), Vector2(7, 7))
 	assert_null(UiIcons.get_icon("nope"))
 	assert_eq(UiIcons.get_icon("up"), tex, "Cache")
+
+
+func test_pixel_fonts_in_theme() -> void:
+	var theme: Theme = load(UiThemeBuilder.THEME_PATH)
+	if not ResourceLoader.exists(UiThemeBuilder.FONT_PATH):
+		pass_test("Pixel-Font fehlt")
+		return
+	assert_not_null(theme.default_font)
+	assert_eq(theme.default_font_size, UiThemeBuilder.FONT_SIZE)
+	assert_not_null(UiThemeBuilder.heading_font())
+	var h := UiWidgets.heading("Titel")
+	autofree(h)
+	assert_eq(h.get_theme_font("font"), UiThemeBuilder.heading_font())
 
 
 func test_theme_builds_both_variants() -> void:

@@ -13,15 +13,32 @@ static func label(text: String, color := Color(0, 0, 0, 0), size := 0) -> Label:
 	return l
 
 
+## Überschrift im 8×8-Pixel-Font (PublicPixel); size 8, 16, 24 …
+static func heading(text: String, color := Color(0, 0, 0, 0), size := 8) -> Label:
+	var l := label(text, color, size)
+	var f := UiThemeBuilder.heading_font()
+	if f:
+		l.add_theme_font_override("font", f)
+	return l
+
+
 static func button(text: String, on_pressed: Callable = Callable(), tip := "") -> UiButton:
 	var b := UiButton.new()
 	b.text = text
 	b.focus_mode = Control.FOCUS_ALL
 	if not tip.is_empty():
 		b.tooltip_text = tip
+	b.pressed.connect(func() -> void: sound("ui_click"))
 	if on_pressed.is_valid():
 		b.pressed.connect(on_pressed)
 	return b
+
+
+## UI-Sound über Audio.ui(id) (Bereich Grafik & Audio), still wenn nicht vorhanden.
+static func sound(sfx_id: String) -> void:
+	var audio := UiData.autoload("Audio")
+	if audio and audio.has_method("ui"):
+		audio.call("ui", sfx_id)
 
 
 ## Farbiger Balken (HP/MP/Fortschritt) ohne Text.

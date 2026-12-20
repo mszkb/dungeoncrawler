@@ -1,0 +1,53 @@
+{
+  "id": "bat",
+  "name": "Kellerfledermaus",
+  "biome": "cellar",
+  "level": 1,
+  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "tint": "#4a3a4a",
+  "hp": 8,
+  "attack": 4,
+  "defense": 0,
+  "speed": 15,
+  "magic": 0,
+  "xp": 5,
+  "gold": [
+    0,
+    0
+  ],
+  "row": 1,
+  "ai": "ranged",
+  "attack_type": "physical",
+  "resist": {
+    "physical": 1.0,
+    "lightning": 1.5
+  },
+  "immune": [],
+  "tags": [
+    "beast",
+    "flying"
+  ],
+  "loot": [
+    {
+      "material": "bat_wing",
+      "chance": 0.5,
+      "count": 1
+    }
+  ],
+  "abilities": [
+    {
+      "id": "shriek",
+      "name": "Kreischen",
+      "chance": 0.15,
+      "kind": "effect",
+      "target": "enemy",
+      "effect": {
+        "status": {
+          "id": "stun",
+          "turns": 1,
+          "chance": 0.4
+        }
+      }
+    }
+  ]
+}

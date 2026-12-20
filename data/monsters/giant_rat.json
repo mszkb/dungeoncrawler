@@ -1,0 +1,54 @@
+{
+  "id": "giant_rat",
+  "name": "Riesenratte",
+  "biome": "cellar",
+  "level": 2,
+  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "tint": "#6a4a3a",
+  "hp": 16,
+  "attack": 6,
+  "defense": 1,
+  "speed": 9,
+  "magic": 0,
+  "xp": 10,
+  "gold": [
+    0,
+    2
+  ],
+  "row": 0,
+  "ai": "aggressive",
+  "attack_type": "physical",
+  "resist": {},
+  "immune": [],
+  "tags": [
+    "beast"
+  ],
+  "loot": [
+    {
+      "material": "pelt",
+      "chance": 0.3,
+      "count": 1
+    },
+    {
+      "material": "rat_tail",
+      "chance": 0.5,
+      "count": 1
+    }
+  ],
+  "abilities": [
+    {
+      "id": "filthy_bite",
+      "name": "Fauler Biss",
+      "chance": 0.25,
+      "kind": "attack",
+      "range": "melee",
+      "damage_mult": 0.9,
+      "status": {
+        "id": "poison",
+        "turns": 3,
+        "chance": 0.5,
+        "power": 2
+      }
+    }
+  ]
+}

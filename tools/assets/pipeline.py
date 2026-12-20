@@ -1,0 +1,359 @@
+#!/usr/bin/env python3
+"""Asset-Pipeline (Issue #10): Quell-Assets -> Projektformat.
+
+Schritte je Rezept (tools/assets/recipes.py):
+  laden (Paket-Datei, optional Sheet-Zelle/Ausschnitt) -> Ebenen kombinieren ->
+  skalieren (ganzzahlig Nearest hoch, Mehrheits-Filter runter) -> Farbe (Hue/Tint) ->
+  Alpha hart (0/255) -> Palette Resurrect 64 -> Outline -> PNG an Manifest-Pfad.
+
+Fehlende Manifest-Einträge werden durch selbst erzeugte Grafiken (selfmade.py, CC0)
+bzw. beschriftete Platzhalter gefüllt, damit jeder Pfad aus docs/assets.md existiert.
+
+Aufrufe:
+  python3 -I tools/assets/fetch_packs.py          # Quellen laden (build/asset_src)
+  python3 -I tools/assets/pipeline.py build       # alle Rezepte bauen
+  python3 -I tools/assets/pipeline.py build monsters   # nur Pfade mit "monsters"
+  python3 -I tools/assets/pipeline.py quantize in.png out.png [--size 64]  # Einzeldatei
+  python3 -I tools/assets/pipeline.py sheet out.png      # Kontaktbogen aller Grafiken
+"""
+import colorsys
+import json
+import os
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+SRC = os.path.join(ROOT, "build", "asset_src")
+PAL_FILE = os.path.join(ROOT, "assets", "palettes", "resurrect-64.hex")
+
+PAL = np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)]
+                for h in (line.strip() for line in open(PAL_FILE)) if h], dtype=np.int32)
+OUTLINE = 0  # Palette-Index des "Schwarz" (#2e222f)
+
+
+def pal(i, a=255):
+    return tuple(int(v) for v in PAL[i]) + (a,)
+
+
+def res_to_fs(path):
+    return os.path.join(ROOT, path.replace("res://", ""))
+
+
+# --------------------------------------------------------------------------- Grundlagen
+
+def harden_alpha(img, threshold=128):
+    a = np.array(img)
+    a[..., 3] = np.where(a[..., 3] >= threshold, 255, 0)
+    a[a[..., 3] == 0] = 0
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
+def quantize(img, palette=PAL):
+    """Jede deckende Farbe -> nächste Palettenfarbe ("redmean"-gewichtetes RGB)."""
+    a = np.array(harden_alpha(img)).astype(np.int32)
+    rgb = a[..., :3].reshape(-1, 1, 3)
+    p = palette.reshape(1, -1, 3)
+    rmean = (rgb[..., 0] + p[..., 0]) / 2.0
+    d = rgb - p
+    dist = ((512 + rmean) * d[..., 0] ** 2) / 256 + 4 * d[..., 1] ** 2 \
+        + ((767 - rmean) * d[..., 2] ** 2) / 256
+    idx = dist.argmin(axis=1)
+    out = palette[idx].reshape(a.shape[0], a.shape[1], 3)
+    a[..., :3] = np.where(a[..., 3:4] > 0, out, 0)
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
+def scale_int(img, factor):
+    return img.resize((img.width * factor, img.height * factor), Image.NEAREST)
+
+
+def downscale_majority(img, factor):
+    """Verkleinert um ganzzahligen Faktor; pro Block häufigste deckende Farbe."""
+    a = np.array(img)
+    h, w = a.shape[0] // factor, a.shape[1] // factor
+    out = np.zeros((h, w, 4), np.uint8)
+    for y in range(h):
+        for x in range(w):
+            blk = a[y * factor:(y + 1) * factor, x * factor:(x + 1) * factor].reshape(-1, 4)
+            opaque = blk[blk[:, 3] >= 128]
+            if len(opaque) * 2 < len(blk):
+                continue
+            cols, counts = np.unique(opaque[:, :3], axis=0, return_counts=True)
+            if counts.max() == 1:  # alle verschieden -> Mittelwert
+                out[y, x, :3] = opaque[:, :3].mean(axis=0)
+            else:
+                out[y, x, :3] = cols[counts.argmax()]
+            out[y, x, 3] = 255
+    return Image.fromarray(out, "RGBA")
+
+
+def fit(img, size):
+    """Bringt img auf size (w, h): ganzzahlig skalieren, dann zentriert/unten einpassen."""
+    tw, th = size
+    if img.width == tw and img.height == th:
+        return img
+    if img.width < tw and tw % img.width == 0 and th % img.height == 0 \
+            and tw // img.width == th // img.height:
+        return scale_int(img, tw // img.width)
+    if img.width > tw and img.width % tw == 0 and img.height % th == 0 \
+            and img.width // tw == img.height // th:
+        return downscale_majority(img, img.width // tw)
+    # sonst: größte ganzzahlige Skalierung, die passt, unten mittig platzieren
+    f = max(1, min(tw // img.width, th // img.height))
+    if f > 1:
+        img = scale_int(img, f)
+    if img.width > tw or img.height > th:
+        img = img.copy()
+        img.thumbnail((tw, th), Image.NEAREST)
+    canvas = Image.new("RGBA", (tw, th))
+    canvas.alpha_composite(img, ((tw - img.width) // 2, th - img.height))
+    return canvas
+
+
+def add_outline(img, index=OUTLINE):
+    a = np.array(img)
+    alpha = a[..., 3] > 0
+    grow = np.zeros_like(alpha)
+    grow[1:, :] |= alpha[:-1, :]
+    grow[:-1, :] |= alpha[1:, :]
+    grow[:, 1:] |= alpha[:, :-1]
+    grow[:, :-1] |= alpha[:, 1:]
+    ring = grow & ~alpha
+    a[ring] = pal(index)
+    return Image.fromarray(a, "RGBA")
+
+
+def hue_shift(img, degrees, sat=1.0, val=1.0):
+    a = np.array(img).astype(np.float32) / 255.0
+    out = a.copy()
+    h, w = a.shape[:2]
+    for y in range(h):
+        for x in range(w):
+            if a[y, x, 3] == 0:
+                continue
+            hh, ss, vv = colorsys.rgb_to_hsv(*a[y, x, :3])
+            r, g, b = colorsys.hsv_to_rgb((hh + degrees / 360.0) % 1.0, min(1, ss * sat),
+                                          min(1, vv * val))
+            out[y, x, :3] = (r, g, b)
+    return Image.fromarray((out * 255).astype(np.uint8), "RGBA")
+
+
+def tint(img, light, dark=OUTLINE):
+    """Graustufen/weiße Silhouetten einfärben: Helligkeit -> Verlauf dark..light."""
+    a = np.array(img).astype(np.float32)
+    lum = (a[..., 0] * 0.3 + a[..., 1] * 0.59 + a[..., 2] * 0.11) / 255.0
+    lo, hi = np.array(PAL[dark], np.float32), np.array(PAL[light], np.float32)
+    rgb = lo + (hi - lo) * lum[..., None]
+    a[..., :3] = rgb
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
+def auto_levels(img, target=0.5, max_gain=2.2):
+    """Dunkle Texturen aufhellen (Renderer dunkelt ab): Helligkeit multiplikativ so
+    anheben, dass der Mittelwert ~target erreicht (Farbton bleibt, kein Spreizen)."""
+    a = np.array(img).astype(np.float32)
+    mask = a[..., 3] > 0
+    if not mask.any():
+        return img
+    lum = (a[..., 0] * 0.3 + a[..., 1] * 0.59 + a[..., 2] * 0.11)[mask].mean() / 255.0
+    gain = min(max_gain, target / max(lum, 0.01))
+    if gain <= 1.0:
+        return img
+    a[..., :3] = np.clip(a[..., :3] * gain, 0, 255)
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
+def make_transparent_rect(img, rect):
+    a = np.array(img)
+    x, y, w, h = rect
+    a[y:y + h, x:x + w] = 0
+    return Image.fromarray(a, "RGBA")
+
+
+def portrait(img, size=32, bg=None, head=16):
+    """Kopf-/Schulterausschnitt eines Sprites (oben, horizontal am Schwerpunkt)."""
+    a = np.array(img)
+    ys, xs = np.nonzero(a[..., 3])
+    top = ys.min()
+    rows = a[top:top + head // 2, :, 3] > 0
+    cx = int(round(np.nonzero(rows)[1].mean()))
+    x0 = max(0, min(img.width - head, cx - head // 2))
+    y0 = max(0, top - 1)
+    crop = img.crop((x0, y0, x0 + head, y0 + head))
+    f = max(1, size // head)
+    crop = scale_int(crop, f)
+    canvas = Image.new("RGBA", (size, size), pal(bg) if bg is not None else (0, 0, 0, 0))
+    canvas.alpha_composite(crop, ((size - crop.width) // 2, size - crop.height))
+    return canvas
+
+
+# --------------------------------------------------------------------------- Rezepte
+
+def load_src(spec):
+    """spec: "paket:pfad/datei.png" oder dict mit src, grid=[col,row,cell], crop."""
+    if isinstance(spec, str):
+        spec = {"src": spec}
+    pack, rel = spec["src"].split(":", 1)
+    if pack == "self":
+        import selfmade  # noqa: PLC0415 (lokales Modul)
+        img = selfmade.make(rel)
+    elif pack == "out":  # bereits gebaute Projektdatei
+        img = Image.open(res_to_fs(rel)).convert("RGBA")
+    else:
+        img = Image.open(os.path.join(SRC, pack, "files", rel)).convert("RGBA")
+    if "grid" in spec:
+        c, r, cell = spec["grid"]
+        img = img.crop((c * cell, r * cell, c * cell + cell, r * cell + cell))
+    if "crop" in spec:
+        x, y, w, h = spec["crop"]
+        img = img.crop((x, y, x + w, y + h))
+    if "edgefix" in spec:  # helle Rahmenpixel durch innere Pixel ersetzen (Kachelnähte)
+        n = spec["edgefix"]
+        a = np.array(img)
+        a[:n, :] = a[n:2 * n, :][::-1]
+        a[-n:, :] = a[-2 * n:-n, :][::-1]
+        a[:, :n] = a[:, n:2 * n][:, ::-1]
+        a[:, -n:] = a[:, -2 * n:-n][:, ::-1]
+        img = Image.fromarray(a, "RGBA")
+    if "flip" in spec:
+        img = img.transpose(Image.FLIP_LEFT_RIGHT)
+    if "offset" in spec:
+        img = img.transform(img.size, Image.AFFINE,
+                            (1, 0, -spec["offset"][0], 0, 1, -spec["offset"][1]))
+    if "hue" in spec:
+        img = hue_shift(img, spec["hue"], spec.get("sat", 1.0), spec.get("val", 1.0))
+    if "tint" in spec:
+        img = tint(img, spec["tint"], spec.get("tint_dark", OUTLINE))
+    return img
+
+
+def run_recipe(path, r, size):
+    """Baut ein Rezept; size aus dem Manifest ([0, h] = Streifen, Breite frei)."""
+    if "frames" in r:  # VFX-Streifen
+        h = size[1]
+        frames = [fit(harden_alpha(load_src(f)), (h, h)) for f in r["frames"]]
+        img = Image.new("RGBA", (h * len(frames), h))
+        for i, f in enumerate(frames):
+            img.alpha_composite(f, (i * h, 0))
+    else:
+        layers = r["layers"] if "layers" in r else [r]
+        img = None
+        auto = r.get("levels", "/biomes/" in path)
+        for layer in layers:
+            li = load_src(layer)
+            if auto and "val" not in layer and not str(layer.get("src", "")).startswith("self:"):
+                li = auto_levels(li, r.get("bright", 0.5))
+            if img is None:
+                img = li
+            else:
+                li = fit(li, img.size) if li.size != img.size else li
+                img.alpha_composite(li)
+        if r.get("transparent"):
+            img = make_transparent_rect(img, r["transparent"])
+        if r.get("portrait"):
+            img = portrait(img, size[0], r.get("bg"), r.get("head", 16))
+        if size[0] == 0:  # Streifen mit freier Breite (VFX)
+            size = [img.width * size[1] // img.height, size[1]]
+        img = fit(harden_alpha(img), tuple(size))
+    if r.get("palette", True):
+        img = quantize(img)
+    else:
+        img = harden_alpha(img)
+    if r.get("outline"):
+        img = add_outline(img)
+    out = res_to_fs(path)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    img.save(out)
+    return img
+
+
+def manifest():
+    with open(os.path.join(ROOT, "assets", "manifest.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def build(filters):
+    sys.path.insert(0, HERE)
+    import recipes  # noqa: PLC0415
+    import selfmade  # noqa: PLC0415
+
+    m = manifest()
+    built, gaps, errors = 0, [], []
+    for path, size in m["gfx"].items():
+        if filters and not any(f in path for f in filters):
+            continue
+        r = recipes.RECIPES.get(path)
+        if r is None and selfmade.has(path):
+            r = {"src": "self:" + path}
+        try:
+            if r is None:
+                gaps.append(path)
+                selfmade.placeholder(path, size).save(_mk(path))
+            else:
+                run_recipe(path, r, size)
+                built += 1
+        except FileNotFoundError as e:
+            errors.append(f"{path}: {e}")
+    print(f"gebaut: {built}, Platzhalter: {len(gaps)}, Fehler: {len(errors)}")
+    for g in gaps:
+        print("  Platzhalter:", g)
+    for e in errors:
+        print("  FEHLER:", e)
+    return 1 if errors else 0
+
+
+def _mk(path):
+    out = res_to_fs(path)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    return out
+
+
+def contact_sheet(out, filters=()):
+    m = manifest()
+    items = [p for p in m["gfx"] if not filters or any(f in p for f in filters)]
+    cell, cols = 136, 10
+    rows = (len(items) + cols - 1) // cols
+    sheet = Image.new("RGBA", (cell * cols, (cell + 12) * rows), pal(OUTLINE))
+    d = ImageDraw.Draw(sheet)
+    for i, p in enumerate(items):
+        try:
+            im = Image.open(res_to_fs(p)).convert("RGBA")
+        except FileNotFoundError:
+            continue
+        if im.width > im.height * 1.5:  # Streifen: nur erste Frames
+            im = im.crop((0, 0, min(im.width, im.height * 2), im.height))
+        f = max(1, min(128 // im.width, 128 // im.height))
+        im = scale_int(im, f)
+        x, y = (i % cols) * cell, (i // cols) * (cell + 12)
+        sheet.alpha_composite(im, (x + 4, y + 4))
+        d.text((x + 2, y + cell - 2), p.split("/", 4)[-1][-22:], fill=(255, 255, 255, 255))
+    sheet.save(out)
+    print(out, sheet.size)
+
+
+def main(argv):
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    cmd = argv[1]
+    if cmd == "build":
+        return build(argv[2:])
+    if cmd == "quantize":
+        img = Image.open(argv[2]).convert("RGBA")
+        if "--size" in argv:
+            n = int(argv[argv.index("--size") + 1])
+            img = fit(harden_alpha(img), (n, n))
+        quantize(img).save(argv[3])
+        return 0
+    if cmd == "sheet":
+        contact_sheet(argv[2], argv[3:])
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

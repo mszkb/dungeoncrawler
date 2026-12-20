@@ -24,7 +24,7 @@ func build() -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 4)
 	panel.add_child(vb)
-	var title := UiWidgets.label("Die Gruppe ist gefallen", UiPalette.RED, 16)
+	var title := UiWidgets.heading("Die Gruppe ist gefallen", UiPalette.RED, 8)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(title)
 	var sub := UiWidgets.label("Eure Geschichte endet hier … vorerst.", UiPalette.GREY)

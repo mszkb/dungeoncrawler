@@ -66,6 +66,9 @@ static var _mock_idle: UiMockIdle
 static var _items: Dictionary = {}
 static var _items_loaded := false
 static var _items_mock_mode := false
+## Icon-Cache: hält die Texturen am Leben (sonst gibt Godot sie nach _draw() frei
+## und der Zeichenbefehl rendert ein weißes Rechteck).
+static var _icon_cache: Dictionary = {}
 
 
 static func autoload(node_name: String) -> Node:
@@ -277,14 +280,17 @@ static func _add_items_from(path: String) -> void:
 
 
 static func item_icon(item: Dictionary) -> Texture2D:
+	var key := "%s|%s" % [item.get("id", ""), item.get("icon", "")]
+	if _icon_cache.has(key):
+		return _icon_cache[key]
+	var tex: Texture2D = null
 	if not force_mocks and has_item_db() and item.has("id"):
-		var tex: Texture2D = ItemDB.get_icon(str(item.id))
-		if tex:
-			return tex
+		tex = ItemDB.get_icon(str(item.id))
 	var path := str(item.get("icon", ""))
-	if not path.is_empty() and ResourceLoader.exists(path):
-		return load(path) as Texture2D
-	return null
+	if tex == null and not path.is_empty() and ResourceLoader.exists(path):
+		tex = load(path) as Texture2D
+	_icon_cache[key] = tex
+	return tex
 
 
 static func rarity_color(item: Dictionary) -> Color:

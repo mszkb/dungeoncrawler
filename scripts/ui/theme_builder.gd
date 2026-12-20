@@ -5,7 +5,42 @@ extends RefCounted
 ## Zur Laufzeit für die Kontrast-Option: UiThemeBuilder.apply(theme, high_contrast).
 
 const THEME_PATH := "res://ui/theme.tres"
-const FONT_SIZE := 8
+## Pixel-Fonts (Grafik & Audio, CC0, docs/assets.md): Fließtext / Überschriften
+const FONT_PATH := "res://assets/fonts/Pixelzone.ttf"
+const HEADING_FONT_PATH := "res://assets/fonts/PublicPixel.ttf"
+## Pixelzone: font_size 16 = Versalhöhe 8 px, Zeilenhöhe 12 px
+const FONT_SIZE := 16
+## Godot-Standardfont, falls die Pixel-Fonts fehlen
+const FALLBACK_SIZE := 8
+const HEADING_SIZE := 8
+
+## Pixelzone hat bei 16 px eine Zeilenhöhe von 15 px; gewünscht sind 12 px (docs/assets.md).
+const LINE_TRIM := 3
+
+static var _font: Font
+static var _heading_font: Font
+
+
+## Fließtext-Font (Pixelzone, Zeilenhöhe 12 px) oder null (Standardfont).
+static func font() -> Font:
+	if _font == null and ResourceLoader.exists(FONT_PATH):
+		var fv := FontVariation.new()
+		fv.base_font = load(FONT_PATH) as Font
+		fv.set_spacing(TextServer.SPACING_TOP, -LINE_TRIM)
+		_font = fv
+	return _font
+
+
+## Überschriften-Font (PublicPixel, 8×8-Raster) oder Fließtext-Font.
+static func heading_font() -> Font:
+	if _heading_font == null and ResourceLoader.exists(HEADING_FONT_PATH):
+		_heading_font = load(HEADING_FONT_PATH) as Font
+	return _heading_font if _heading_font else font()
+
+
+## Basisgröße des Fließtexts (16 mit Pixelzone, 8 mit Standardfont).
+static func base_size() -> int:
+	return FONT_SIZE if font() != null else FALLBACK_SIZE
 
 
 static func build(high_contrast := false) -> Theme:
@@ -21,7 +56,9 @@ static func apply(t: Theme, high_contrast := false) -> void:
 	var acc := UiPalette.accent()
 	var bg := UiPalette.panel()
 	var border := UiPalette.border()
-	t.default_font_size = FONT_SIZE
+	var fs := base_size()
+	t.default_font = font()
+	t.default_font_size = fs
 
 	# Panels: dunkler Grund, 1 px Rahmen (Pixel-Look, keine Rundungen)
 	t.set_stylebox("panel", "Panel", box(bg, border))
@@ -29,7 +66,7 @@ static func apply(t: Theme, high_contrast := false) -> void:
 	t.set_stylebox("panel", "PopupPanel", box(bg, acc, 3))
 	t.set_stylebox("panel", "TooltipPanel", box(UiPalette.bg(), acc, 2))
 	t.set_color("font_color", "TooltipLabel", txt)
-	t.set_font_size("font_size", "TooltipLabel", FONT_SIZE)
+	t.set_font_size("font_size", "TooltipLabel", fs)
 
 	# Buttons
 	var normal := box(UiPalette.INK if not high_contrast else Color.BLACK, border, 2)
@@ -53,7 +90,7 @@ static func apply(t: Theme, high_contrast := false) -> void:
 		t.set_color("font_hover_pressed_color", type, UiPalette.WHITE)
 		t.set_color("font_focus_color", type, acc)
 		t.set_color("font_disabled_color", type, UiPalette.GREY)
-		t.set_font_size("font_size", type, FONT_SIZE)
+		t.set_font_size("font_size", type, fs)
 	for type in ["CheckBox", "CheckButton"]:
 		var flat := StyleBoxEmpty.new()
 		t.set_stylebox("normal", type, flat)
@@ -65,10 +102,10 @@ static func apply(t: Theme, high_contrast := false) -> void:
 	# Text
 	for type in ["Label", "RichTextLabel", "LineEdit", "ItemList", "PopupMenu"]:
 		t.set_color("font_color", type, txt)
-		t.set_font_size("font_size", type, FONT_SIZE)
+		t.set_font_size("font_size", type, fs)
 	t.set_color("default_color", "RichTextLabel", txt)
 	for prop in ["normal_font_size", "bold_font_size", "italics_font_size", "mono_font_size"]:
-		t.set_font_size(prop, "RichTextLabel", FONT_SIZE)
+		t.set_font_size(prop, "RichTextLabel", fs)
 	t.set_constant("line_spacing", "Label", 0)
 	t.set_constant("line_separation", "RichTextLabel", 0)
 	t.set_stylebox("normal", "LineEdit", box(UiPalette.bg(), border, 2))
@@ -80,7 +117,7 @@ static func apply(t: Theme, high_contrast := false) -> void:
 	# Balken (HP/MP/Fortschritt)
 	t.set_stylebox("background", "ProgressBar", box(UiPalette.INK, UiPalette.INK, 0))
 	t.set_stylebox("fill", "ProgressBar", box(UiPalette.GREEN, UiPalette.GREEN, 0))
-	t.set_font_size("font_size", "ProgressBar", FONT_SIZE)
+	t.set_font_size("font_size", "ProgressBar", fs)
 	t.set_color("font_color", "ProgressBar", txt)
 
 	# Slider (Lautstärke): 4 px Spur, Pixel-Griff
@@ -116,14 +153,14 @@ static func apply(t: Theme, high_contrast := false) -> void:
 	t.set_stylebox("tab_hovered", "TabBar", box(UiPalette.DARK, acc, 2))
 	t.set_color("font_selected_color", "TabBar", acc)
 	t.set_color("font_unselected_color", "TabBar", txt)
-	t.set_font_size("font_size", "TabBar", FONT_SIZE)
+	t.set_font_size("font_size", "TabBar", fs)
 	for prop in ["tab_selected", "tab_unselected", "tab_hovered"]:
 		t.set_stylebox(prop, "TabContainer", t.get_stylebox(prop, "TabBar"))
 	t.set_stylebox("panel", "TabContainer", box(bg, border, 4))
 	t.set_color("font_selected_color", "TabContainer", acc)
 	t.set_color("font_unselected_color", "TabContainer", txt)
 	t.set_color("font_hovered_color", "TabContainer", acc)
-	t.set_font_size("font_size", "TabContainer", FONT_SIZE)
+	t.set_font_size("font_size", "TabContainer", fs)
 
 	# Separatoren
 	t.set_constant("separation", "VBoxContainer", 2)

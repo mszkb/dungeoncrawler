@@ -18,8 +18,9 @@ const SFX := "res://assets/sfx/%s.ogg"
 const PIT_DAMAGE := 4
 ## Wahrscheinlichkeiten (0..1) = Basis + Skill * Faktor - Schwierigkeit * Faktor
 const DISARM_BASE := 0.35
-const PERCEPTION_BASE := 0.2
 const SKILL_FACTOR := 0.08
+## Bodenfallen, über die man mit dem Schweben-Zauber hinweggleitet.
+const FLOOR_TRAPS := ["pit", "spikes"]
 ## Geschlossener Kantenwert, wenn eine Kanten-Entity offen startet.
 const CLOSED_BY_TYPE := {
 	"door": DungeonMap.Edge.DOOR,
@@ -44,6 +45,7 @@ func _ready() -> void:
 	Events.player_bumped.connect(_on_player_bumped)
 	Events.player_moved.connect(_on_player_moved)
 	Events.map_loaded.connect(_on_map_loaded)
+	Events.flag_changed.connect(_on_flag_changed)
 	SaveSystem.register_provider(SAVE_KEY, self)
 	ambience = LevelAmbience.new()
 	ambience.name = "LevelAmbience"
@@ -180,8 +182,8 @@ func _unlock(e: Dictionary, what: String) -> bool:
 			missing.append(k)
 	if keys.is_empty() and flag.is_empty():
 		# verschlossen ohne Schlüssel: nur Dietrich (Dieb) oder Mechanismus
-		var lp := party.best_skill(PartyAccess.SKILL_LOCKPICK)
-		if lp[0] > 0 and _roll(DISARM_BASE, int(lp[0]), int(p.get("difficulty", 1))):
+		var lp := party.check(PartyAccess.SKILL_LOCKPICK, int(p.get("difficulty", 1)))
+		if lp[0]:
 			_say("%s knackt das Schloss." % PartyAccess.member_name(lp[1]))
 		else:
 			_say(str(p.get("locked_text", "Die %s ist verschlossen." % what)))
@@ -476,7 +478,9 @@ func _give(loot: Array, display := "") -> void:
 	var n: int = loot[1]
 	if item_id.is_empty():
 		return
-	party.add_item(item_id, n)
+	if party.add_item(item_id, n):
+		_sfx("pickup_gold" if item_id == "gold" else "pickup_item")
+		return
 	if item_id == "gold":
 		_sfx("pickup_gold")
 		_say("Ihr findet %d Gold." % n, "loot")
@@ -542,20 +546,26 @@ func _trap_effect(p: Dictionary, source_id: String) -> void:
 			party.damage(dmg, "physical", "front")
 
 
-## Entschärfen durch den Dieb (Skill "disarm"). true = entschärft.
+## Entschärfen durch den Dieb (Party-Skill "disarm_traps"). true = entschärft.
+## skill_override >= 0: feste Fertigkeit statt Party-Probe (Tests, Zauber).
 func try_disarm(e: Dictionary, skill_override: int = -1) -> bool:
 	var p: Dictionary = e.get("props", {})
-	var skill := skill_override
+	var difficulty := int(p.get("difficulty", 1))
+	var ok := false
 	var who_name := "Ihr"
-	if skill < 0:
-		var best := party.best_skill(PartyAccess.SKILL_DISARM)
-		skill = int(best[0])
-		if best[1] != null:
-			who_name = PartyAccess.member_name(best[1])
-	if skill <= 0:
-		_say("Niemand in der Gruppe versteht sich aufs Entschärfen.")
-		return false
-	if _roll(DISARM_BASE, skill, int(p.get("difficulty", 1))):
+	if skill_override >= 0:
+		if skill_override == 0:
+			_say("Niemand in der Gruppe versteht sich aufs Entschärfen.")
+			return false
+		ok = _roll(DISARM_BASE, skill_override, difficulty)
+	else:
+		var res := party.check(PartyAccess.SKILL_DISARM, difficulty)
+		if res[1] == null:
+			_say("Niemand in der Gruppe versteht sich aufs Entschärfen.")
+			return false
+		ok = res[0]
+		who_name = PartyAccess.member_name(res[1])
+	if ok:
 		p["armed"] = false
 		e["props"] = p
 		_changed(e)
@@ -575,18 +585,19 @@ func _roll(base: float, skill: int, difficulty: int) -> bool:
 ## Wahrnehmung: versteckte Fallen in Sichtweite (2 Felder) einmalig prüfen.
 func _detect_traps() -> void:
 	var map := _map()
-	var best := party.best_skill(PartyAccess.SKILL_PERCEPTION)
-	if int(best[0]) <= 0:
-		return
 	for c in map.visible_cells(Game.mover.pos, Game.mover.facing, 2, 0):
 		for e in map.get_entities_at(c):
 			var p: Dictionary = e.get("props", {})
 			if e.get("type") != "trap" or not p.get("hidden", false) or p.get("checked", false):
 				continue
+			var res := party.check(PartyAccess.SKILL_PERCEPTION, int(p.get("difficulty", 1)))
+			if res[1] == null:
+				return
 			p["checked"] = true
-			if _roll(PERCEPTION_BASE, int(best[0]), int(p.get("difficulty", 1))):
+			if res[0]:
 				p["hidden"] = false
-				_say("%s bemerkt eine Falle." % PartyAccess.member_name(best[1]), "warning")
+				p["detected"] = true
+				_say("%s bemerkt eine Falle." % PartyAccess.member_name(res[1]), "warning")
 				_changed(e)
 			e["props"] = p
 
@@ -617,6 +628,7 @@ func _on_cell_entered(cell: Vector2i) -> void:
 	_last_map_id = map.id
 	if LevelRules.is_safe(map, cell) and not LevelRules.is_safe(map, prev):
 		_say("Ein sicherer Ort. Hier könnt ihr rasten.")
+	var floating := is_levitating()
 	var has_trap := false
 	# Kopie, da Gegenstände beim Aufheben entfernt werden
 	for e in map.get_entities_at(cell).duplicate():
@@ -628,15 +640,18 @@ func _on_cell_entered(cell: Vector2i) -> void:
 					return
 			"trap":
 				has_trap = true
+				if floating and str(p.get("kind", "spikes")) in FLOOR_TRAPS:
+					continue
 				_trigger_trap(e)
 			"plate":
-				_activate_plate(e)
+				if not floating:
+					_activate_plate(e)
 			"item":
 				if p.get("auto_pickup", true):
 					pick_up(e)
 			"trigger":
 				_fire_trigger(e, false)
-	if not has_trap and map.get_cell(cell) == DungeonMap.Cell.PIT:
+	if not has_trap and not floating and map.get_cell(cell) == DungeonMap.Cell.PIT:
 		_say("Ihr stolpert in eine Grube.", "warning")
 		party.damage(PIT_DAMAGE, "physical", "all")
 
@@ -647,6 +662,8 @@ func _transport(e: Dictionary) -> void:
 	var target_map := str(p.get("target_map", map.id))
 	var target := Vector2i(int(p.get("target_x", -1)), int(p.get("target_y", -1)))
 	var facing := Dir.parse(p.get("target_facing", Dir.name_of(Game.mover.facing)))
+	if p.get("clears_area", false):
+		clear_area(map.id)
 	if e.get("type") == "teleporter":
 		_sfx("secret")
 		_say(str(p.get("text", "Die Welt verschwimmt – ihr steht woanders.")))
@@ -678,6 +695,35 @@ func _fire_trigger(e: Dictionary, forced: bool) -> void:
 		)
 	if p.has("targets"):
 		apply_targets(e, str(p.get("action", "open")))
+
+
+# --- Gebiete, Zauber ------------------------------------------------------------------------
+
+
+## Gebiet abgeschlossen -> Flag "area_cleared_<map_id>" (Idle schaltet Quellen frei).
+func clear_area(map_id: String) -> void:
+	var flag := "area_cleared_%s" % map_id
+	if not Game.get_flag(flag):
+		Game.set_flag(flag, true)
+
+
+## Karten-meta "clear_on_flag": sobald dieses Flag gesetzt wird, gilt die Karte als
+## abgeschlossen (z. B. vault_1 bei "velmor_defeated").
+func _on_flag_changed(flag: String, value: Variant) -> void:
+	if not value or flag.begins_with("area_cleared_"):
+		return
+	var maps: Array = Game.map_states.values()
+	if Game.map != null and not Game.map in maps:
+		maps.append(Game.map)
+	for m: DungeonMap in maps:
+		if str(m.meta.get("clear_on_flag", "")) == flag:
+			clear_area(m.id)
+
+
+## Schweben-Zauber aktiv? (Spells.is_levitating, tolerant falls Zauber fehlt)
+func is_levitating() -> bool:
+	var spells := get_node_or_null("/root/Spells")
+	return spells != null and spells.has_method("is_levitating") and spells.call("is_levitating")
 
 
 # --- Öffentliche Abfragen -------------------------------------------------------------------

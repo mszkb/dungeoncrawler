@@ -62,6 +62,7 @@ func close() -> void:
 func _answer(yes: bool) -> void:
 	if not is_open:
 		return
+	close_sound = "ui_confirm" if yes else "ui_cancel"
 	super.close()
 	answered.emit(yes)
 	queue_free()

@@ -63,6 +63,18 @@ func test_story_items_exist() -> void:
 		"mana_potion",
 		"torch",
 		"rations",
-		"names_book"
+		"names_book",
+		"forest_key",
+		"cellar_key",
+		"wine_key",
+		"seal_sun",
+		"seal_moon",
+		"seal_star",
+		"herb",
+		"potion_health",
+		"potion_antidote",
+		"scroll",
+		"shield",
+		"amulet",
 	]:
 		assert_true(ItemDB.has_item(id), id)

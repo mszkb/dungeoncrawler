@@ -63,6 +63,17 @@
   ],
   "entities": [
     {
+      "id": "npc_cellar_innkeeper",
+      "type": "npc",
+      "x": 5,
+      "y": 1,
+      "props": {
+        "dialog": "cellar_innkeeper",
+        "sprite": "res://assets/gfx/npc/innkeeper.png",
+        "blocks": true
+      }
+    },
+    {
       "id": "deco_12_1",
       "type": "deco",
       "x": 12,
@@ -93,7 +104,7 @@
         "blocks": true,
         "loot": [
           "mace",
-          "shield"
+          "iron_shield"
         ],
         "locked": true,
         "difficulty": 2,
@@ -134,14 +145,15 @@
       }
     },
     {
-      "id": "npc_merchant",
+      "id": "npc_cellar_merchant",
       "type": "npc",
       "x": 1,
       "y": 10,
       "props": {
-        "dialog": "merchant_cellar",
+        "dialog": "cellar_merchant",
         "sprite": "res://assets/gfx/npc/merchant.png",
-        "blocks": true
+        "blocks": true,
+        "requires_flag": "prisoner_freed"
       }
     },
     {
@@ -167,7 +179,8 @@
         "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
         "blocks": true,
         "loot": [
-          "potion_health:2",
+          "crowbar",
+          "potion_heal:2",
           "gold:30"
         ]
       }
@@ -189,7 +202,7 @@
         "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
         "blocks": true,
         "loot": [
-          "potion_health",
+          "potion_heal",
           "torch",
           "gold:40"
         ]
@@ -205,6 +218,17 @@
         "damage": 8,
         "hidden": true,
         "difficulty": 2
+      }
+    },
+    {
+      "id": "npc_cellar_ghost",
+      "type": "npc",
+      "x": 1,
+      "y": 15,
+      "props": {
+        "dialog": "cellar_ghost",
+        "sprite": "res://assets/gfx/monsters/vault/ghost.png",
+        "blocks": true
       }
     },
     {
@@ -288,6 +312,17 @@
       }
     },
     {
+      "id": "npc_cellar_guard",
+      "type": "npc",
+      "x": 22,
+      "y": 19,
+      "props": {
+        "dialog": "cellar_guard",
+        "sprite": "res://assets/gfx/npc/guard.png",
+        "blocks": true
+      }
+    },
+    {
       "id": "boss_rat_king",
       "type": "monster_spawn",
       "x": 18,
@@ -312,7 +347,7 @@
         "loot": [
           "potion_mana",
           "gold:80",
-          "ring"
+          "ulf_ring"
         ]
       }
     },
@@ -339,7 +374,8 @@
         "target_x": 2,
         "target_y": 2,
         "target_facing": "E",
-        "text": "Eine glitschige Treppe führt hinab in die Kanäle."
+        "text": "Eine glitschige Treppe führt hinab in die Kanäle.",
+        "clears_area": true
       }
     },
     {
@@ -468,6 +504,6 @@
       5
     ],
     "enter_text": "Der alte Keller. Moder, Fässer und das Trippeln kleiner Füße.",
-    "notes": "Level 2 (#52): Händler (Rastplatz), Druckplatte+Gitter, versteckte Fallen, Fallgrube nach cellar_2, Geheimtür per Wandknopf, Waffenkammer (Dietrich), Hebelrätsel (Reihenfolge), Mini-Boss Rattenkönig."
+    "notes": "Level 2 (#52): Wirtin Berta nahe der Ankunft, Händler Gerold (erst nach prisoner_freed), Geist Ulf in der Zisterne (Ring liegt beim Rattenkönig), Hauptmann Rigo vor der Treppe nach unten (gibt vault_key), Druckplatte+Gitter (Nische mit Brecheisen für Rigo), versteckte Fallen, Fallgrube nach cellar_2, Wandknopf, Waffenkammer (Dietrich), Hebelrätsel, Mini-Boss Rattenkönig."
   }
 }

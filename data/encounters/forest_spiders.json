@@ -1,0 +1,15 @@
+{
+  "id": "forest_spiders",
+  "name": "Spinnennest",
+  "biome": "forest",
+  "level": 2,
+  "monsters": [
+    {
+      "id": "giant_spider",
+      "count": [
+        2,
+        3
+      ]
+    }
+  ]
+}

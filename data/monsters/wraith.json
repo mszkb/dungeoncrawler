@@ -1,0 +1,64 @@
+{
+  "id": "wraith",
+  "name": "Grabschatten",
+  "biome": "vault",
+  "level": 5,
+  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "tint": "#5a4a7a",
+  "hp": 30,
+  "attack": 9,
+  "defense": 3,
+  "speed": 11,
+  "magic": 8,
+  "xp": 40,
+  "gold": [
+    3,
+    10
+  ],
+  "row": 0,
+  "ai": "aggressive",
+  "attack_type": "dark",
+  "resist": {
+    "physical": 0.6,
+    "holy": 2.0,
+    "dark": 0.0
+  },
+  "immune": [],
+  "tags": [
+    "undead",
+    "spirit"
+  ],
+  "loot": [
+    {
+      "material": "ectoplasm",
+      "chance": 0.6,
+      "count": [
+        1,
+        2
+      ]
+    },
+    {
+      "item": "potion",
+      "chance": 0.2,
+      "count": 1,
+      "rarity": "common"
+    }
+  ],
+  "abilities": [
+    {
+      "id": "life_drain",
+      "name": "Lebensraub",
+      "chance": 0.3,
+      "kind": "effect",
+      "target": "enemy",
+      "effect": {
+        "damage": [
+          5,
+          9
+        ],
+        "element": "dark",
+        "drain": 1.0
+      }
+    }
+  ]
+}

@@ -11,6 +11,9 @@ signal closed
 @export var dim_alpha: float = 0.6
 ## Esc/ui_cancel schließt das Fenster.
 @export var close_on_cancel: bool = true
+## Sounds beim Öffnen/Schließen ("" = keiner)
+@export var open_sound: String = "ui_open"
+@export var close_sound: String = "ui_close"
 
 var is_open := false
 
@@ -55,6 +58,8 @@ func open() -> void:
 	is_open = true
 	visible = true
 	Game.push_input_block(input_block_reason())
+	if not open_sound.is_empty():
+		UiWidgets.sound(open_sound)
 	refresh()
 	_focus_first.call_deferred()
 	opened.emit()
@@ -66,6 +71,8 @@ func close() -> void:
 	is_open = false
 	visible = false
 	Game.pop_input_block(input_block_reason())
+	if not close_sound.is_empty():
+		UiWidgets.sound(close_sound)
 	closed.emit()
 
 
@@ -122,7 +129,7 @@ func make_window(title: String, rect: Rect2) -> VBoxContainer:
 	panel.add_child(vb)
 	var head := HBoxContainer.new()
 	vb.add_child(head)
-	var lbl := UiWidgets.label(title, UiPalette.accent())
+	var lbl := UiWidgets.heading(title, UiPalette.accent())
 	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(lbl)
 	var x := UiWidgets.button("x", close)

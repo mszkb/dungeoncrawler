@@ -1,0 +1,15 @@
+{
+  "id": "vault_ghosts",
+  "name": "Spukgestalten",
+  "biome": "vault",
+  "level": 4,
+  "monsters": [
+    {
+      "id": "ghost",
+      "count": [
+        2,
+        3
+      ]
+    }
+  ]
+}

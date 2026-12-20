@@ -79,17 +79,6 @@
   ],
   "entities": [
     {
-      "id": "npc_priest",
-      "type": "npc",
-      "x": 4,
-      "y": 1,
-      "props": {
-        "dialog": "priest_vault",
-        "sprite": "res://assets/gfx/npc/priest.png",
-        "blocks": true
-      }
-    },
-    {
       "id": "altar",
       "type": "deco",
       "x": 15,
@@ -105,9 +94,8 @@
       "x": 15,
       "y": 2,
       "props": {
-        "dialog": "outro",
-        "set_flag": "vault_cleared",
-        "text": "Der Lich ist besiegt. Das Siegel der Gewölbe ist gebrochen."
+        "text": "Das Namensbuch liegt auf dem Altar. Die Gewölbe sind befreit.",
+        "set_flag": "area_cleared_vault_1"
       }
     },
     {
@@ -122,16 +110,16 @@
       }
     },
     {
-      "id": "boss_lich",
-      "type": "monster_spawn",
+      "id": "npc_vault_boss",
+      "type": "npc",
       "x": 15,
       "y": 3,
       "props": {
-        "group": "vault_lich",
-        "sprite": "res://assets/gfx/monsters/vault/lich.png",
+        "dialog": "vault_boss",
+        "sprite": "res://assets/gfx/monsters/vault/dark_mage.png",
         "blocks": true,
-        "boss": true,
-        "sprite_size": 1.2
+        "hidden_flag": "velmor_defeated",
+        "sprite_size": 1
       }
     },
     {
@@ -140,7 +128,7 @@
       "x": 28,
       "y": 4,
       "props": {
-        "item": "potion_health",
+        "item": "potion_heal",
         "name": "Heiltrank",
         "sprite": "res://assets/gfx/icons/items/potion_health.png",
         "sprite_size": 0.4
@@ -152,9 +140,7 @@
       "x": 15,
       "y": 5,
       "props": {
-        "dialog": "lich_confrontation",
-        "speaker": "lich",
-        "text": "Eine eisige Stimme hallt durch die Halle ..."
+        "text": "Kerzenwachs und Tintengeruch. Am Ende des Gangs wartet jemand ..."
       }
     },
     {
@@ -177,7 +163,7 @@
         "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
         "blocks": true,
         "loot": [
-          "potion_health:3",
+          "potion_heal:3",
           "gold:80"
         ]
       }
@@ -192,7 +178,7 @@
         "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
         "blocks": true,
         "loot": [
-          "amulet",
+          "amulet_wisdom",
           "gem:3",
           "gold:120"
         ]
@@ -237,6 +223,17 @@
         "consume_key": true,
         "locked_text": "Drei Vertiefungen – Sonne, Mond und Stern – zieren das Tor.",
         "unlock_text": "Ihr setzt die drei Siegel ein. Das Tor schwingt lautlos auf."
+      }
+    },
+    {
+      "id": "npc_vault_chronicler",
+      "type": "npc",
+      "x": 17,
+      "y": 12,
+      "props": {
+        "dialog": "vault_chronicler",
+        "sprite": "res://assets/gfx/monsters/vault/ghost.png",
+        "blocks": true
       }
     },
     {
@@ -586,6 +583,7 @@
     ],
     "enter_text": "Das Gewölbe der Siegel. Runen glimmen in der Dunkelheit, die Luft schmeckt nach Staub und Magie.",
     "music_boss": "res://assets/music/boss.ogg",
-    "notes": "Level 3 (#53): Rastplatz mit Geisterpriester, drei Flügel mit je einem Siegel (Runen-Reihenfolge, Teleporter-Rätsel, Illusionswand+Fallen), Siegeltor, Endboss Lich, Outro-Trigger."
+    "notes": "Level 3 (#53): Rastplatz am Eingang, Archivarin Selene in der Halle vor dem Siegeltor, drei Flügel mit je einem Siegel (Runen-Reihenfolge, Teleporter-Rätsel, Illusionswand+Fallen), Siegeltor, Endboss Magister Velmor (NPC, Dialog vault_boss startet Begegnung vault_boss), Altar.",
+    "clear_on_flag": "velmor_defeated"
   }
 }

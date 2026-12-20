@@ -3,10 +3,11 @@
 Ziel: ein einheitlicher Pixelart-Look, auch wenn Assets aus verschiedenen offenen
 Quellen stammen. Referenzen: Wizardry 6/7, Dungeon Master, Legend of Grimrock.
 
-![Biome: Wald, Keller, Gewölbe – oben roh, unten mit Paletten-Shader](images/biomes_overview.png)
+![Biome: Wald, Keller, Gewölbe mit echten Assets](images/assets_biomes.png)
 
-*Platzhalter-Texturen (selbst generiert, `tools/gen_placeholders.py`). Oben:
-Renderer normal, unten: mit Paletten-Quantisierung.*
+*Echte Assets (Dungeon Crawl Stone Soup CC0 + eigene CC0-Pixelart, auf Resurrect 64
+reduziert) – je Biom: Gang, Gitter, Gegner, Deko. Erzeugt mit
+`tools/assets/biome_shots.tscn`. Asset-Liste und Pfade: [`docs/assets.md`](assets.md).*
 
 ## Auflösung & Größen
 
@@ -67,11 +68,27 @@ Neue Biome: `BiomeTheme`-Resource in `data/biomes/<id>.tres` anlegen.
 
 ## Schrift
 
-Pixel-Font mit offener Lizenz (OFL/CC0), Auswahl im Asset-Issue #9. Kandidaten:
-Kenney Fonts (CC0, z. B. „Kenney Mini“/„Kenney Pixel“), „m5x7“/„m6x11“ von Daniel
-Linssen (frei, Credits erwünscht), „Pixel Operator“ (CC0). Anforderung: deutsche
-Umlaute + ß, 8 px Zeilenhöhe bei 480×270, Antialiasing aus.
-Bis dahin nutzt das Projekt den Godot-Standardfont in 8 px.
+Gewählt (#9): **Pixelzone** (GGBotNet, CC0) als UI-Schrift – `font_size` 16 ergibt
+8 px Versalhöhe bei 12 px Zeilenhöhe und schmale Zeichen (viel Text in 480×270);
+**Public Pixel** (GGBotNet, CC0) mit `font_size` 8 für Überschriften/Zahlen. Beide
+mit Umlauten und ß, Import ohne Antialiasing/Hinting. Verworfen: Kenney Fonts (nur
+Großbuchstaben), m5x7/m6x11 (keine CC0/OFL-Lizenz), Pixel Operator (nicht über
+erlaubte Quellen verfügbar). Details: [`docs/assets.md`](assets.md#schrift-für-den-ui-bereich).
+
+## Asset-Pipeline (Issue #10)
+
+- Fremd-Assets werden nie direkt eingecheckt, sondern per Rezept verarbeitet:
+  `tools/assets/fetch_packs.py` → `pipeline.py build` / `audio_build.py`
+  (Ablauf und Befehle: [`docs/assets.md`](assets.md#pipeline-issue-10)).
+- **32×32-Quellen** werden ganzzahlig auf 64×64 skaliert (Nearest), **größere Icons**
+  per Mehrheitsfilter auf 16×16 verkleinert; danach Alpha hart und Palette.
+- Biom-Texturen: Helligkeit wird angehoben (Mittelwert ≈ 50 %), Farbstimmung über
+  Hue/Sättigung im Rezept; die Tiefenabdunkelung bleibt Sache des Renderers
+  (`BiomeTheme.light_*`, `tint`).
+- Namensschema: `assets/gfx/<art>/<biom|gruppe>/<id>.png`, keine Atlanten – ein
+  Bild pro ID, VFX als horizontaler Streifen (Frames = Breite / Höhe).
+- Audio: Ogg Vorbis, SFX mono 44,1 kHz (Spitze −1 dBFS, UI leiser), Ambient mono,
+  Musik stereo; Musik und Ambient sind als Loop importiert.
 
 ## Lizenzen
 

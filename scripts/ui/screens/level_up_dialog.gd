@@ -45,6 +45,11 @@ func build() -> void:
 	hb.add_child(_btn_ok)
 
 
+func _init() -> void:
+	super._init()
+	open_sound = "level_up"
+
+
 func setup(arg: Variant) -> void:
 	member_index = int(arg)
 	var members := UiData.members()

@@ -217,7 +217,11 @@ Der UI-Bereich instanziiert sie aus dem Hauptmenü und wechselt nach
 enthalten: `{"id": "healing_potion", "alias_of": "potion_heal"}`. `ItemDB.get_item`,
 `has_item` und `Party.inventory` (`add_item`, `remove_item`, `count`) lösen Aliase auf;
 gespeichert wird immer die kanonische ID (`ItemDB.canonical(id)`). Aliase:
-`healing_potion`→`potion_heal`, `mana_potion`→`potion_mana`, `rations`→`ration`.
+`healing_potion`/`potion_health`→`potion_heal`, `mana_potion`→`potion_mana`,
+`rations`→`ration`, `potion_antidote`→`antidote`, `shield`→`wooden_shield`,
+`amulet`→`amulet_wisdom`. Levels-Items: `forest_key`, `cellar_key`, `wine_key`,
+`seal_sun`, `seal_moon`, `seal_star` (quest), `herb` (Heilkraut, 10 HP),
+`scroll` (Schriftrolle der Klarheit, 10 MP).
 Story-Items (docs/story.md): `fog_herb`, `cage_key`, `ulf_ring`, `crowbar`,
 `vault_key`, `names_book` (Questgegenstände tragen `"quest": true`), `torch` existiert.
 Zauberstufen: `spell_progression` (Format Bereich Zauber) und `spell_levels` stehen
@@ -245,6 +249,41 @@ beide in `data/classes/<id>.json` und stimmen überein.
 - UI-Szenen: `scenes/dialog/dialog_box.tscn` (blendet sich selbst ein und aus),
   `scenes/dialog/journal.tscn` (Taste `open_journal` = J, oder `open()`/`close()`).
 - Formate: `data/dialogs/README.md`, `data/quests/README.md`.
+
+## Kampf – Ergänzungen (additiv, Bereich Kampf)
+
+Details: [`docs/combat.md`](combat.md).
+
+- `encounter_triggered`: zusätzlich optional `"level": int` (Skalierung) und
+  `"monsters": [{"id", "count"}]` statt `"group"`. `count` darf `[min, max]` sein.
+- `combat_started(encounter)`: enthält zusätzlich `"enemies": [{id, name, side, group, row, hp, hp_max, sprite, tint}]`.
+- `combat_ended(result)`: zusätzlich `"gold": int`, `"materials": {id: n}`,
+  `"group"`, `"source"`, `"rounds"`, `"xp_share"`; `loot` = `[{"item", "count", "rarity"}]`.
+  Bei `"defeat"` setzt Combat `Game.mode = MENU` (UI zeigt Game Over).
+- Statuseffekte zusätzlich: `burn`, `slow`, `fear`, `stun`, `unconscious`, `dead`
+  (`turns = -1` = dauerhaft). Definitionen: `data/combat/status_effects.json`.
+- `Spells.cast(caster, id, targets, "combat")`: `targets` sind `CombatUnit`s
+  (duck-typing wie Character: `hp`, `hp_max`, `mp`, `status`, `take_damage(amount, type)`,
+  `heal(amount)`, `get_stat(name)`, `is_alive()`, `display_name`, `source` = Charakter
+  oder `null` bei Monstern). `caster` ist der Charakter (Party) bzw. die `CombatUnit`
+  (Monster). Rückgabe darf `"log"` (Text) enthalten; Schaden/Heilung liest der Kampf
+  aus der HP-Differenz. Kennt `Spells.get_spell(id)` eine ID nicht, nutzt der Kampf
+  `data/combat/fallback_spells.json`.
+- Optional am Charakter (per `has_method` erkannt): `add_xp(n)`,
+  `get_stat("range")` (> 0 = Fernkampf aus hinterer Reihe),
+  `get_stat("resist_<typ>")` (Prozent), `get_stat("immune_<status>")` (> 0).
+- Optional: `Party.gold` (Gold-Belohnung), `Party.inventory.add_item/remove_item/count`,
+  `Idle.add_resource(id: String, amount: float)` (Materialien aus Loot).
+- Items im Kampf: `use.effect` im Wirkungsformat aus `docs/combat.md`
+  (`heal`, `damage`/`element`, `status`, `cure`, `revive`), `use.target` wie Zauberziele.
+- Autoload `Combat`: `start_encounter(enc)`, `in_combat()`, `engine`,
+  `submit_command(unit_id, cmd)`, `resolve_round()`, `finish()`, `auto_mode`,
+  `presenter`, `simulate(enc, party, options)`, `simulate_batch(source, count, party, options)`,
+  `revive(character, hp)`, `list_presets()`, `get_auto_rules(c)`, `set_auto_rules(id, rules_or_preset)`;
+  Signale `round_ready(round)`, `round_resolved(events)`, `combat_finished(result)`.
+- Karten-Entities: `monster_spawn.props` zusätzlich `move` (`static`|`wander`|`chase`),
+  `aggro`, `level`, `sprite_size`; `encounter_zone.props` zusätzlich `w`, `h`, `level`.
+  `table` darf eine Tabellen- oder Gruppen-ID sein.
 ## UI-Erwartungen (optional, Besitz: UI) – Nachtrag v0.1
 
 Die UI (`scripts/ui/`) greift per Duck-Typing auf die Autoloads zu (seit dem Merge
@@ -268,8 +307,8 @@ und nutzt Mocks (`scripts/ui/mocks/`) nur noch, wenn ein Vertrag nicht erfüllt 
 | Ausrüstungs-Slots | `head`, `amulet`, `body`, `hand_r`, `hand_l`, `legs`, `feet`, `ring_1`, `ring_2` (Item-`slot` auch `hand`/`ring`) | Paperdoll |
 | `Idle` | `get_upgrades() -> [{id, name, level, max_level, cost: {res: n}, description}]`, `buy_upgrade(id) -> bool`, `can_buy(id)`, `display_name(res_id)` | Basis-Screen (#22) |
 | `Idle` | Bericht für `Events.idle_report_ready`: `{"seconds", "gains": {res: n}, "events": [String]}` | „Willkommen zurück“ |
-| `Combat` | `request_action(action_id)` mit `attack`/`spell`/`item`/`flee` | Kampfleiste im HUD (Kampf-UI #38 darf eigene Buttons haben) |
-| Kampf-UI / Dialog-Box | Wurzel-Node; optional `open(encounter)` | wird beim Start in `GameLayout/OverlayHost` (320×200 über der Ego-Ansicht) instanziert, sichtbar bei `combat_started`/`dialog_started` |
+| Kampf-UI (#38) | `scenes/combat/combat_ui.tscn`, `view_rect`/`party_rect`/`log_rect` | liegt im `GameLayout/FullOverlay`, Rechtecke auf das UI-Layout gesetzt, blendet sich selbst ein; die HUD-Kampfleiste erscheint nur ohne Kampf-UI (Rückfall `Combat.request_action(id)`) |
+| Grafik & Audio | `assets/fonts/Pixelzone.ttf` (16 px, Zeilenhöhe per FontVariation auf 12 px), `PublicPixel.ttf` (Überschriften), `icons/ui/*`, Portraits über `Character.get_portrait()`, `Audio.ui(id)` (`ui_click`, `ui_open`, `ui_close`, `ui_confirm`, `ui_cancel`, `ui_error`, `level_up`) | Theme `ui/theme.tres`, Buttons, Fenster, Level-Up |
 | Charakter-Generator (#31) | Signal `finished`/`party_created`/`completed`/`confirmed`/`done` bzw. `cancelled`/`back` | Ablauf Titel → Spiel; Party muss danach in `Party` stehen |
 | Zauberbuch | `scenes/spells/spell_menu.tscn` (`SpellMenu.open()`, Signal `closed`) | Taste B / Aktionsleiste, gerahmt von `scenes/ui/spellbook_screen.tscn` |
 | Rasten | `Party.rest()` (→ `{ok, text}`), danach `Spells.rest()` | Taste R / Aktionsleiste |
