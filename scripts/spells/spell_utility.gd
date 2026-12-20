@@ -18,7 +18,7 @@ static func light(e: Dictionary, state: Dictionary) -> Dictionary:
 	tiles = maxf(tiles, float(cur.get("tiles", 0.0)))
 	steps = maxi(steps, int(cur.get("steps", 0)))
 	effects["light"] = {"tiles": tiles, "steps": steps}
-	Game.set_light_bonus(tiles)
+	Game.set_light_bonus(tiles, "spell")
 	return {"ok": true, "text": "Ein magisches Licht erhellt die Umgebung.", "light": tiles}
 
 
@@ -41,7 +41,7 @@ static func step(state: Dictionary) -> Array[String]:
 			effects.erase(key)
 			expired.append(key)
 			if key == "light":
-				Game.set_light_bonus(0.0)
+				Game.set_light_bonus(0.0, "spell")
 	return expired
 
 

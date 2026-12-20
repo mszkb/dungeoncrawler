@@ -123,7 +123,9 @@ Nachrichten-Log: `Events.log_message(text, category)`.
 
 ## Licht (Besitz: Engine)
 
-`Game.set_light_bonus(tiles: float)` → `Events.light_bonus_changed(bonus)`;
+`Game.set_light_bonus(tiles: float, source := "default")` → `Events.light_bonus_changed(bonus)`.
+Pro Quelle (`"torch"`, `"spell"` …) ein Wert, wirksam ist der stärkste (`Game.light_bonus`);
+`0` entfernt die Quelle.
 `DungeonView` verlängert den hellen Bereich. Die Sichtgrenze bleibt 5 Tiles.
 
 ## Klassen & Party – Erweiterungen v1 (Besitz: Klassen & Party)
@@ -187,7 +189,7 @@ enthalten. `use.effect`: `heal`, `restore_mp`, `cure` (`status: [...]`), `revive
 (Icon fehlt → UI zeigt Platzhalter), `ItemDB.register(item)` (Laufzeit/Tests).
 `Inventory`: zusätzlich `has(id, n)`, `list_ids(type)`, `total_weight()`, Signal `changed(id, count)`.
 
-### Zauber – Erweiterungen v1 (additiv, Bereich Zauber)
+## Zauber – Erweiterungen v1 (additiv, Bereich Zauber)
 
 - Zusätzliches Ziel `"enemy_row"` (eine Gegnerreihe, z. B. Blitzschlag); die Zielwahl
   trifft weiterhin Kampf/UI, `Spells.cast` wirkt auf alle übergebenen Ziele.

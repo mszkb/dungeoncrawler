@@ -532,7 +532,7 @@ func is_levitating() -> bool:
 
 func clear_party_effects() -> void:
 	if has_party_effect("light"):
-		Game.set_light_bonus(0.0)
+		Game.set_light_bonus(0.0, "spell")
 	(_state["effects"] as Dictionary).clear()
 
 
@@ -553,7 +553,7 @@ func _on_map_loaded(_map: DungeonMap) -> void:
 	# Licht wirkt auf neuer Ebene weiter (Game.load_map setzt den Bonus nicht zurück).
 	var light: Dictionary = (_state["effects"] as Dictionary).get("light", {})
 	if not light.is_empty():
-		Game.set_light_bonus(float(light["tiles"]))
+		Game.set_light_bonus(float(light["tiles"]), "spell")
 
 
 # --- Party-Zugriff ----------------------------------------------------------------------
@@ -626,7 +626,7 @@ func load_data(data: Dictionary) -> void:
 	}
 	_mp_fraction.clear()
 	var light: Dictionary = _state["effects"].get("light", {})
-	Game.set_light_bonus(float(light.get("tiles", 0.0)))
+	Game.set_light_bonus(float(light.get("tiles", 0.0)), "spell")
 
 
 ## Testisolation / neues Spiel.
