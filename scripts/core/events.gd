@@ -26,6 +26,8 @@ signal interact_requested(cell: Vector2i, dir: int)
 signal cell_entered(cell: Vector2i)
 ## Ebenen-/Kartenwechsel angefordert (Treppe, Teleporter).
 signal map_change_requested(map_id: String, pos: Vector2i, facing: int)
+## Licht-Bonus (Fackel, Licht-Zauber) in Tiles; 0 = Biom-Standard. Sicht bleibt max. 5.
+signal light_bonus_changed(bonus: float)
 
 # --- Spielzustand / UI ------------------------------------------------------
 signal game_mode_changed(old_mode: int, new_mode: int)

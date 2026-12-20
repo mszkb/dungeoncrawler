@@ -20,6 +20,7 @@ const EYE_HEIGHT := 0.5
 const EYE_BACK := 0.3
 const FOV := 60.0
 const SPRITE_SIZE := 0.8
+const GROUP := &"dungeon_view"
 
 @export var follow_game: bool = true
 @export var palette_enabled: bool = false:
@@ -43,12 +44,14 @@ var _materials: Dictionary = {}  # Texture2D -> ShaderMaterial
 var _actors: Dictionary = {}  # id -> MeshInstance3D
 var _quad_mesh: QuadMesh
 var _time := 0.0
+var _light_bonus := 0.0
 
 var _surface_shader: Shader = preload("res://assets/shaders/dungeon_surface.gdshader")
 var _palette_shader: Shader = preload("res://assets/shaders/palette_quantize.gdshader")
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	stretch = true
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_viewport = SubViewport.new()
@@ -94,6 +97,8 @@ func _ready() -> void:
 		Events.player_turned.connect(func(f: int) -> void: set_view(view_pos, f))
 		Events.edge_changed.connect(func(_c: Vector2i, _d: int, _e: int) -> void: rebuild())
 		Events.entity_changed.connect(func(_id: String) -> void: _rebuild_entities())
+		Events.light_bonus_changed.connect(set_light_bonus)
+		_light_bonus = Game.light_bonus
 		if Game.map != null:
 			set_map(Game.map)
 			set_view(Game.mover.pos, Game.mover.facing)
@@ -186,6 +191,27 @@ func clear_actors() -> void:
 	for a: Node in _actors.values():
 		a.queue_free()
 	_actors.clear()
+
+
+## Licht-Bonus in Tiles: verlängert den hellen Bereich und hebt die Grundhelligkeit.
+## Die harte Sichtgrenze (light_radius, 5 Tiles) bleibt unverändert.
+func set_light_bonus(bonus: float) -> void:
+	_light_bonus = maxf(0.0, bonus)
+	for mat: ShaderMaterial in _materials.values():
+		_apply_light(mat)
+
+
+func _apply_light(mat: ShaderMaterial) -> void:
+	if theme_res == null:
+		return
+	var full := minf(theme_res.light_full + _light_bonus, theme_res.light_radius - 0.5)
+	mat.set_shader_parameter("light_full", full)
+	mat.set_shader_parameter("ambient", clampf(theme_res.ambient + _light_bonus * 0.05, 0.0, 0.5))
+
+
+## Erste DungeonView im Baum (oder null) – z. B. für Kampf/Zauber-Effekte.
+static func find_in(tree: SceneTree) -> DungeonView:
+	return tree.get_first_node_in_group(GROUP) as DungeonView
 
 
 func set_palette_enabled(enabled: bool) -> void:
@@ -310,10 +336,9 @@ func _material_for(tex: Texture2D) -> ShaderMaterial:
 		mat.set_shader_parameter("tint", theme_res.tint)
 		mat.set_shader_parameter("fog_color", theme_res.fog_color)
 		mat.set_shader_parameter("light_radius", theme_res.light_radius)
-		mat.set_shader_parameter("light_full", theme_res.light_full)
-		mat.set_shader_parameter("ambient", theme_res.ambient)
 		mat.set_shader_parameter("light_steps", float(theme_res.light_steps))
 		mat.set_shader_parameter("light_curve", theme_res.light_curve)
+		_apply_light(mat)
 	_materials[tex] = mat
 	return mat
 

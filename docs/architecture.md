@@ -128,13 +128,19 @@ bevor die eigentliche Implementierung fertig ist.
 |---|---|---|---|
 | Engine / Integration | `claude/m0-fundament`, `claude/integration` | `scripts/{core,dungeon,render,debug,main}`, `scenes/{main,dungeon}`, `tests/{unit,integration}` | #1–#7, #60–#61 |
 | Grafik & Audio | `claude/grafik-audio` | `assets/`, `data/biomes/`, `tools/assets/`, `CREDITS.md`, `docs/style-guide.md`, `docs/assets.md`, `tests/graphics/` | #9–#16 |
-| UI | `claude/ui` | `scripts/ui/`, `scenes/ui/`, `ui/`, `tests/ui/` | #17–#23 |
-| Klassen & Party | `claude/klassen-party` | `scripts/party/`, `data/classes/`, `data/items/`, `tests/party/` | #24–#31 |
+| UI | `claude/ui` | `scripts/ui/`, `scenes/ui/`, `ui/`, `scripts/main/`, `scenes/main/` (Spielablauf/Menüs), `tests/ui/` | #17–#23 |
+| Klassen & Party | `claude/klassen-party` | `scripts/party/`, `scenes/party/` (Charakter-Generator #31), `data/classes/`, `data/items/`, `tests/party/` | #24–#31 |
 | Kampf | `claude/kampf` | `scripts/combat/`, `scenes/combat/`, `data/monsters/`, `data/encounters/`, `tests/combat/` | #32–#39 |
 | Zauber | `claude/zauber` | `scripts/spells/`, `scenes/spells/`, `data/spells/`, `tests/spells/` | #40–#44 |
 | Dialoge & Story | `claude/dialoge` | `scripts/dialog/`, `scenes/dialog/`, `data/dialogs/`, `data/quests/`, `docs/story.md`, `tests/dialog/` | #45–#49 |
 | Levels & Objekte | `claude/levels` | `scripts/levels/`, `scenes/levels/`, `data/maps/` (außer `test_16.json`), `docs/level-design.md`, `tools/maps/`, `tests/levels/` | #4, #50–#55 |
 | Idle | `claude/idle` | `scripts/idle/`, `data/idle/`, `docs/idle-design.md`, `tests/idle/` | #56–#59 |
+
+Bereichslogik, die im Spiel „mitlaufen“ muss (Begegnungen, NPC-Interaktion,
+Idle-Tick …), hängt am **eigenen Autoload** und hört auf `Events` – keine Nodes
+in fremde Szenen (z. B. `main.tscn`) einbauen. Zuständigkeiten bei Entities:
+`npc` → Dialoge, `monster_spawn`/`encounter_zone` → Kampf, alle übrigen → Levels.
+Die `DungeonView` findet man mit `DungeonView.find_in(get_tree())`.
 
 Gemeinsame Dateien (`project.godot`, `scripts/core/events.gd`,
 `docs/interfaces.md`, `README.md`) nur **minimal** und **anhängend** ändern.

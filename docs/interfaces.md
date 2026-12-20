@@ -97,3 +97,8 @@ Andere Bereiche liefern eigene Panels als Szenen (z. B.
 `scenes/ui/…` gehört UI; Kampf-UI #38 liefert `scenes/combat/combat_ui.tscn`,
 Dialog-UI #46 liefert `scenes/dialog/dialog_box.tscn`), UI bindet sie ein.
 Nachrichten-Log: `Events.log_message(text, category)`.
+
+## Licht (Besitz: Engine)
+
+`Game.set_light_bonus(tiles: float)` → `Events.light_bonus_changed(bonus)`;
+`DungeonView` verlängert den hellen Bereich. Die Sichtgrenze bleibt 5 Tiles.

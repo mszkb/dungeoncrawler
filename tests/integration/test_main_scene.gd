@@ -46,3 +46,12 @@ func test_dungeon_view_follows_player() -> void:
 	Game.mover.perform(GridMover.Action.TURN_LEFT)
 	assert_eq(view.view_facing, Dir.E)
 	assert_eq(view.map, Game.map)
+
+
+func test_light_bonus_and_group() -> void:
+	var view := DungeonView.find_in(get_tree())
+	assert_not_null(view)
+	Game.set_light_bonus(2.0)
+	var mat: ShaderMaterial = view._materials.values()[0]
+	assert_almost_eq(float(mat.get_shader_parameter("light_full")), 2.8, 0.01)
+	Game.set_light_bonus(0.0)

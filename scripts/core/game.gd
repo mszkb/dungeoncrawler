@@ -18,6 +18,8 @@ var map_states: Dictionary = {}
 ## Story-/Welt-Flags (z. B. "door_cellar_opened": true). Dialog/Quests nutzen das.
 var flags: Dictionary = {}
 var playtime_seconds: float = 0.0
+## Licht-Bonus in Tiles (Fackeln, Licht-Zauber). Setzen über set_light_bonus().
+var light_bonus: float = 0.0
 var rng := RandomNumberGenerator.new()
 
 var _input_blocks: Dictionary = {}
@@ -59,6 +61,7 @@ func reset() -> void:
 	map_states.clear()
 	flags.clear()
 	playtime_seconds = 0.0
+	light_bonus = 0.0
 	_input_blocks.clear()
 	mover.map = null
 	mode = Mode.MENU
@@ -101,6 +104,11 @@ func set_edge(cell: Vector2i, dir: int, edge: int) -> void:
 		return
 	map.set_edge(cell, dir, edge)
 	Events.edge_changed.emit(cell, dir, edge)
+
+
+func set_light_bonus(bonus: float) -> void:
+	light_bonus = maxf(0.0, bonus)
+	Events.light_bonus_changed.emit(light_bonus)
 
 
 # --- Input-Sperre ----------------------------------------------------------------------
