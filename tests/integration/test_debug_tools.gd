@@ -41,7 +41,7 @@ func test_overlay_shows_position_and_front_entity() -> void:
 func test_bug_report_contains_context() -> void:
 	Events.log_message("Testmeldung 123", "info")
 	var t := DebugTools.bug_report_text()
-	for s in ["Build:", "Karte: test_16", "Pos: 6,13", "Blick: S", "chest", "Testmeldung 123"]:
+	for s in ["Version:", "Karte: test_16", "Pos: 6,13", "Blick: S", "chest", "Testmeldung 123"]:
 		assert_string_contains(t, s)
 
 

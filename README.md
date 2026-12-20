@@ -42,6 +42,7 @@ CI (GitHub Actions): Lint + Tests bei jedem Push, Exporte als Artefakte auf `mai
 - [Oberfläche (UI)](docs/ui.md)
 - [Steuerung & Debug-Werkzeuge](docs/controls.md)
 - [Projektstand pro Issue](docs/status.md)
+- [Versionen & Releases](docs/releases.md)
 - [Credits & Lizenzen](CREDITS.md)
 
 ## Lizenz

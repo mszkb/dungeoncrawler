@@ -9,7 +9,6 @@ extends RefCounted
 ##   andere Bereiche sie ohne Abhängigkeit abfragen können:
 ##   `debug_god` (unverwundbar), `debug_no_combat` (keine Kämpfe), `debug_noclip`.
 
-const BUILD_INFO_PATH := "res://build_info.json"
 const LOG_LINES := 10
 const EDGE_NAMES := {
 	DungeonMap.Edge.OPEN: "offen",
@@ -21,27 +20,18 @@ const EDGE_NAMES := {
 }
 const MODE_NAMES := ["MENU", "EXPLORE", "COMBAT", "DIALOG", "IDLE", "CUTSCENE"]
 
-static var _build: Dictionary = {}
 static var _cheats_cached := -1
 static var recent_log: PackedStringArray = PackedStringArray()
 static var _log_hooked := false
 
 
-## {"commit": "...", "branch": "...", "date": "..."}; ohne CI-Datei: commit "dev".
+## Build-Infos (Delegation an BuildInfo, siehe docs/releases.md).
 static func build_info() -> Dictionary:
-	if _build.is_empty():
-		_build = {"commit": "dev", "branch": "", "date": ""}
-		if FileAccess.file_exists(BUILD_INFO_PATH):
-			var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(BUILD_INFO_PATH))
-			if d is Dictionary:
-				_build.merge(d, true)
-	return _build
+	return BuildInfo.data()
 
 
 static func build_label() -> String:
-	var b := build_info()
-	var version := str(ProjectSettings.get_setting("application/config/version", "0.0.0"))
-	return "v%s %s" % [version, str(b.get("commit", "dev")).left(8)]
+	return "%s %s" % [BuildInfo.display_version(), BuildInfo.commit_short()]
 
 
 static func cheats_enabled() -> bool:
@@ -121,9 +111,8 @@ static func front_entities_text() -> PackedStringArray:
 ## Text für „Bug-Info kopieren“ (F4).
 static func bug_report_text() -> String:
 	var lines := PackedStringArray()
-	var b := build_info()
 	lines.append("=== Dungeon Crawler Bug-Info ===")
-	lines.append("Build: %s (%s %s)" % [build_label(), b.get("branch", ""), b.get("date", "")])
+	lines.append("Version: %s" % BuildInfo.full_label())
 	lines.append("Plattform: %s" % OS.get_name())
 	var m := Game.map
 	(

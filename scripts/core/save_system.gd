@@ -46,7 +46,7 @@ func save_game(slot: int = AUTOSAVE_SLOT) -> Error:
 	var data := {
 		"version": VERSION,
 		"timestamp": int(Time.get_unix_time_from_system()),
-		"game_version": ProjectSettings.get_setting("application/config/version", "0.0.0"),
+		"game_version": BuildInfo.display_version(),
 		"sections": sections,
 	}
 	var f := FileAccess.open(slot_path(slot), FileAccess.WRITE)

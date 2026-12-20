@@ -55,6 +55,12 @@ zeigen sich erst bei `--import`/Testlauf („SCRIPT ERROR“, „Parse Error“ 
 - Push auf `main` → CI: Lint, Tests, Exporte (Linux/Windows/Web) und Veröffentlichung
   des Web-Builds nach Branch `web-build` (Vercel). Nur von `main` wird deployt.
 
+## Versionen
+
+- Versionsnummer = Git-Tag `vX.Y.Z` auf `main` (MINOR pro Meilenstein, PATCH für Fixes).
+  Die CI schreibt `git describe --tags --always --dirty` nach `build_info.json`; im Spiel
+  über `BuildInfo.display_version()`. Anleitung: `docs/releases.md`.
+
 ## Arbeitsweise bei paralleler Entwicklung
 
 - Nur **eigene Verzeichnisse** ändern (Tabelle in `docs/architecture.md`).

@@ -34,6 +34,10 @@ func build() -> void:
 		b.name = str(spec[0]).replace("ü", "ue")
 		b.custom_minimum_size = Vector2(120, 16)
 		vb.add_child(b)
+	var version := UiWidgets.label(BuildInfo.display_version(), UiPalette.MID)
+	version.name = "Version"
+	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(version)
 
 
 func open() -> void:

@@ -58,14 +58,16 @@ func build() -> void:
 	_add(vb, "Optionen", options_requested)
 	_add(vb, "Credits", credits_requested)
 	_add(vb, "Beenden", quit_requested)
-	_version = UiWidgets.label("", UiPalette.MID)
-	_version.position = Vector2(4, 258)
-	add_child(_version)
 	var hint := UiWidgets.label("Pfeiltasten + Enter oder Maus", UiPalette.MID)
-	hint.position = Vector2(330, 258)
-	hint.size = Vector2(146, 10)
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	hint.position = Vector2(4, 258)
 	add_child(hint)
+	# Version unten rechts (Quelle: Git-Tag via build_info.json, siehe docs/releases.md)
+	_version = UiWidgets.label("", UiPalette.MID)
+	_version.name = "Version"
+	_version.position = Vector2(276, 258)
+	_version.size = Vector2(200, 10)
+	_version.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	add_child(_version)
 
 
 func _add(vb: VBoxContainer, text: String, sig: Signal) -> Button:
@@ -78,7 +80,7 @@ func _add(vb: VBoxContainer, text: String, sig: Signal) -> Button:
 
 func refresh() -> void:
 	_continue.visible = latest_save_slot() >= 0
-	_version.text = "v%s" % ProjectSettings.get_setting("application/config/version", "0")
+	_version.text = BuildInfo.display_version()
 
 
 ## Neuester belegter Speicherplatz (-1 wenn keiner).
