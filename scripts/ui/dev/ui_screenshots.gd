@@ -80,6 +80,9 @@ func _run() -> void:
 	if _wanted("title") and main.has_method("show_title"):
 		main.call("show_title")
 		await _shot("title")
+		if _wanted("party_setup"):
+			main.call("begin_new_game")
+			await _shot("party_setup")
 
 
 func _wanted(shot: String) -> bool:

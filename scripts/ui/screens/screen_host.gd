@@ -18,9 +18,11 @@ const SCENES := {
 	"options": "res://scenes/ui/options_screen.tscn",
 	"save_slots": "res://scenes/ui/save_slots.tscn",
 	"credits": "res://scenes/ui/credits_screen.tscn",
+	"title": "res://scenes/ui/title_menu.tscn",
+	"party_setup": "res://scenes/ui/party_setup.tscn",
 }
 ## Fenster, die über anderen liegen dürfen (schließen das darunter nicht).
-const STACKABLE := ["level_up", "offline_report", "options", "save_slots", "credits"]
+const STACKABLE := ["level_up", "offline_report", "options", "save_slots", "credits", "idle"]
 
 var _screens: Dictionary = {}
 

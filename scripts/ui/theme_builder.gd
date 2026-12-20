@@ -83,10 +83,25 @@ static func apply(t: Theme, high_contrast := false) -> void:
 	t.set_font_size("font_size", "ProgressBar", FONT_SIZE)
 	t.set_color("font_color", "ProgressBar", txt)
 
-	# Slider (Lautstärke)
-	t.set_stylebox("slider", "HSlider", box(UiPalette.INK, border, 0, 1))
-	t.set_stylebox("grabber_area", "HSlider", box(acc, acc, 0, 1))
-	t.set_stylebox("grabber_area_highlight", "HSlider", box(UiPalette.WHITE, UiPalette.WHITE, 0, 1))
+	# Slider (Lautstärke): 4 px Spur, Pixel-Griff
+	var track := box(UiPalette.INK, border, 0, 1)
+	track.content_margin_top = 2
+	track.content_margin_bottom = 2
+	t.set_stylebox("slider", "HSlider", track)
+	var filled := box(UiPalette.DARK_RED if not high_contrast else acc, border, 0, 1)
+	filled.content_margin_top = 2
+	filled.content_margin_bottom = 2
+	t.set_stylebox("grabber_area", "HSlider", filled)
+	t.set_stylebox("grabber_area_highlight", "HSlider", filled)
+	t.set_icon("grabber", "HSlider", UiIcons.get_icon("grabber", acc))
+	t.set_icon("grabber_highlight", "HSlider", UiIcons.get_icon("grabber", UiPalette.WHITE))
+	t.set_icon("grabber_disabled", "HSlider", UiIcons.get_icon("grabber", UiPalette.GREY))
+	# Checkboxen
+	for type in ["CheckBox", "CheckButton"]:
+		t.set_icon("checked", type, UiIcons.get_icon("check_on", acc))
+		t.set_icon("unchecked", type, UiIcons.get_icon("check_off", txt))
+		t.set_icon("checked_disabled", type, UiIcons.get_icon("check_on", UiPalette.GREY))
+		t.set_icon("unchecked_disabled", type, UiIcons.get_icon("check_off", UiPalette.GREY))
 
 	# Scrollbars schmal
 	for type in ["VScrollBar", "HScrollBar"]:
@@ -102,6 +117,13 @@ static func apply(t: Theme, high_contrast := false) -> void:
 	t.set_color("font_selected_color", "TabBar", acc)
 	t.set_color("font_unselected_color", "TabBar", txt)
 	t.set_font_size("font_size", "TabBar", FONT_SIZE)
+	for prop in ["tab_selected", "tab_unselected", "tab_hovered"]:
+		t.set_stylebox(prop, "TabContainer", t.get_stylebox(prop, "TabBar"))
+	t.set_stylebox("panel", "TabContainer", box(bg, border, 4))
+	t.set_color("font_selected_color", "TabContainer", acc)
+	t.set_color("font_unselected_color", "TabContainer", txt)
+	t.set_color("font_hovered_color", "TabContainer", acc)
+	t.set_font_size("font_size", "TabContainer", FONT_SIZE)
 
 	# Separatoren
 	t.set_constant("separation", "VBoxContainer", 2)

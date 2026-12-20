@@ -85,6 +85,35 @@ static func reset_mocks() -> void:
 	_mock_idle = null
 
 
+## Legt eine Standard-Party an (Neues Spiel ohne Charakter-Generator).
+## Echter Autoload: `Party.create_default_party()` oder Character.from_dict() der
+## Mock-Daten; ohne echten Autoload: frische Mock-Party.
+static func create_default_party() -> void:
+	if not has_real_party():
+		_mock_party = UiMockParty.create_default()
+		Events.party_changed.emit()
+		return
+	var p := autoload("Party")
+	if p.has_method("create_default_party"):
+		p.call("create_default_party")
+		return
+	var char_script := global_class_script("Character")
+	if char_script == null or not p.has_method("add_member"):
+		return
+	for mock: UiMockCharacter in UiMockParty.create_default().members:
+		var c: Object = char_script.call("from_dict", mock.to_dict())
+		if c:
+			p.call("add_member", c)
+
+
+## Skript einer globalen Klasse (class_name) oder null – ohne harte Abhängigkeit.
+static func global_class_script(global_name: String) -> Script:
+	for entry: Dictionary in ProjectSettings.get_global_class_list():
+		if entry.get("class", "") == global_name:
+			return load(entry.path) as Script
+	return null
+
+
 static func class_name_of(c: Object) -> String:
 	var cid := str(c.get("class_id"))
 	return CLASSES.get(cid, cid.capitalize())
@@ -149,6 +178,8 @@ static func _ensure_items() -> void:
 	_items_loaded = true
 	_add_items_from(MOCK_ITEMS)
 	# Echte Daten (Klassen & Party) überschreiben die Mocks.
+	if not DirAccess.dir_exists_absolute(ITEM_DIR):
+		return
 	var dir := DirAccess.open(ITEM_DIR)
 	if dir == null:
 		return

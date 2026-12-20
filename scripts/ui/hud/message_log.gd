@@ -25,6 +25,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	add_to_group(&"ui_text_size")
 	Events.message_logged.connect(add_message)
 	Events.player_bumped.connect(_on_bumped)
 	apply_text_size()

@@ -4,7 +4,7 @@ extends RichTextLabel
 ## (`UiSettings.get_value("text_speed")`, Zeichen/Sekunde, 0 = sofort).
 ## Klick / ui_accept zeigt den restlichen Text sofort.
 
-signal finished
+signal typing_finished
 
 ## Zeichen pro Sekunde; < 0 = aus den Optionen übernehmen.
 @export var chars_per_second: float = -1.0
@@ -32,10 +32,10 @@ func show_text(bbcode: String) -> void:
 func skip() -> void:
 	visible_characters = -1
 	set_process(false)
-	finished.emit()
+	typing_finished.emit()
 
 
-func is_finished() -> bool:
+func is_typing_done() -> bool:
 	return visible_characters < 0 or visible_characters >= get_total_character_count()
 
 
@@ -46,7 +46,7 @@ func _speed() -> float:
 
 
 func _process(delta: float) -> void:
-	if is_finished():
+	if is_typing_done():
 		skip()
 		return
 	_progress += delta * _speed()
@@ -54,6 +54,6 @@ func _process(delta: float) -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and not is_finished():
+	if event is InputEventMouseButton and event.pressed and not is_typing_done():
 		skip()
 		accept_event()
