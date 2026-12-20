@@ -1,0 +1,13 @@
+{
+  "id": "forest_ogre",
+  "name": "Waldoger",
+  "biome": "forest",
+  "level": 4,
+  "monsters": [
+    {
+      "id": "ogre",
+      "count": 1
+    }
+  ],
+  "no_flee": false
+}

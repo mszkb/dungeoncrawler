@@ -34,7 +34,10 @@ static func roll(enemies: Array, party: Array, rng: RandomNumberGenerator) -> Di
 				var iid := str(entry["item"])
 				if not loot_map.has(iid):
 					loot_map[iid] = {
-						"item": iid, "count": 0, "rarity": str(entry.get("rarity", "common"))
+						"item": iid,
+						"id": iid,
+						"count": 0,
+						"rarity": str(entry.get("rarity", "common")),
 					}
 				loot_map[iid]["count"] += n
 	var receivers := 0

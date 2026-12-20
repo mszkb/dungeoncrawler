@@ -21,39 +21,53 @@ static func initiative(unit: CombatUnit, rng: RandomNumberGenerator, defending: 
 	return ini
 
 
-static func hit_chance(attacker: CombatUnit, target: CombatUnit) -> int:
+## Trefferchance in %. Echte Charaktere: `hit` − Ausweichen des Ziels;
+## sonst 75 + 2 × Tempo-Differenz + Status − Ausweichen des Ziels über 5.
+static func hit_chance(attacker: CombatUnit, target: CombatUnit, hit_mod: int = 0) -> int:
 	if CombatStatus.is_helpless(target):
 		return 100
-	var chance := BASE_HIT + HIT_PER_SPEED * (attacker.get_stat("speed") - target.get_stat("speed"))
-	chance += CombatStatus.hit_bonus(attacker)
-	return clampi(chance, 5, 95)
+	var chance: int
+	if attacker.is_real_character():
+		chance = attacker.get_stat("hit") - target.evasion()
+	else:
+		chance = BASE_HIT + HIT_PER_SPEED * (attacker.get_stat("speed") - target.get_stat("speed"))
+		chance += CombatStatus.hit_bonus(attacker)
+		if target.is_real_character():
+			chance -= maxi(0, target.evasion() - 5)
+	return clampi(chance + hit_mod, 5, 95)
+
+
+static func crit_chance(attacker: CombatUnit, target: CombatUnit, bonus_pct: int = 0) -> float:
+	var c := CRIT_CHANCE
+	if attacker.is_real_character():
+		c = attacker.get_stat("crit") / 100.0
+	if CombatStatus.is_helpless(target):
+		c += CRIT_HELPLESS_BONUS
+	return clampf(c + bonus_pct / 100.0, 0.0, 0.95)
 
 
 ## Physischer Angriff: Treffer, Kritisch, Block, Schaden (inkl. Resistenz über take_damage).
 ## Ergebnis-Hit siehe make_hit(); wendet den Schaden direkt an.
+## opts: damage_mult (float), damage_type (String, Standard: Waffe/Monster),
+## hit_mod (int, %), crit_bonus (int, %).
 static func physical_attack(
-	attacker: CombatUnit,
-	target: CombatUnit,
-	rng: RandomNumberGenerator,
-	damage_mult: float = 1.0,
-	damage_type: String = "physical"
+	attacker: CombatUnit, target: CombatUnit, rng: RandomNumberGenerator, opts: Dictionary = {}
 ) -> Dictionary:
-	if rng.randi_range(1, 100) > hit_chance(attacker, target):
+	var damage_type := str(opts.get("damage_type", attacker.damage_type()))
+	if rng.randi_range(1, 100) > hit_chance(attacker, target, int(opts.get("hit_mod", 0))):
 		return make_hit(target, "miss", 0)
 	if target.defending and rng.randf() < DEFEND_BLOCK_CHANCE:
 		return make_hit(target, "block", 0)
-	var atk := attacker.get_stat("attack")
-	var base := rng.randi_range(ceili(atk * 0.8), ceili(atk * 1.2))
-	var crit_chance := (
-		CRIT_CHANCE + (CRIT_HELPLESS_BONUS if CombatStatus.is_helpless(target) else 0.0)
-	)
-	var crit := rng.randf() < crit_chance
+	var base := attacker.roll_base_damage(rng)
+	var crit := rng.randf() < crit_chance(attacker, target, int(opts.get("crit_bonus", 0)))
 	var dmg: float
 	if crit:
 		dmg = base * CRIT_MULT
 	else:
 		dmg = maxf(1.0, base - target.get_stat("defense") / 2.0)
-	dmg *= CombatStatus.damage_mult(attacker) * damage_mult
+	if not attacker.is_real_character():
+		dmg *= CombatStatus.damage_mult(attacker)
+	dmg *= float(opts.get("damage_mult", 1.0))
 	var dealt := target.take_damage(maxi(1, roundi(dmg)), damage_type)
 	var hit := make_hit(target, "damage", maxi(dealt, target.last_damage))
 	hit["crit"] = crit
@@ -108,7 +122,8 @@ static func apply_effect(
 	var hits: Array = []
 	for t: CombatUnit in targets:
 		if effect.has("revive"):
-			if t.revive(maxi(1, roundi(t.hp_max * float(effect["revive"]) * 0.25))):
+			var frac := float(effect.get("revive_fraction", float(effect["revive"]) * 0.25))
+			if t.revive(maxi(1, roundi(t.hp_max * frac))):
 				hits.append(make_hit(t, "revive", t.hp))
 			continue
 		if not t.is_alive():
@@ -124,7 +139,15 @@ static func apply_effect(
 				if healed > 0:
 					hits.append(make_hit(user, "heal", healed))
 		if effect.has("heal"):
-			hits.append(make_hit(t, "heal", t.heal(magic_amount(user, effect["heal"], rng))))
+			var amt := magic_amount(
+				null if effect.get("flat", false) else user, effect["heal"], rng
+			)
+			hits.append(make_hit(t, "heal", t.heal(amt)))
+		if effect.has("restore_mp") and t.mp_max > 0:
+			var before := t.mp
+			t.mp = mini(t.mp_max, t.mp + int(effect["restore_mp"]))
+			var hm := make_hit(t, "mana", t.mp - before)
+			hits.append(hm)
 		if effect.has("cure"):
 			for sid in effect["cure"]:
 				if CombatStatus.remove(t, str(sid)):

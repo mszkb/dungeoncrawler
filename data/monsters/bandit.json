@@ -3,7 +3,7 @@
   "name": "Wegelagerer",
   "biome": "forest",
   "level": 2,
-  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "sprite": "res://assets/gfx/monsters/forest/bandit.png",
   "tint": "#a0603a",
   "hp": 20,
   "attack": 7,
@@ -25,7 +25,7 @@
   ],
   "loot": [
     {
-      "item": "potion",
+      "item": "potion_minor_heal",
       "chance": 0.25,
       "count": 1,
       "rarity": "common"

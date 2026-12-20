@@ -1,0 +1,75 @@
+{
+  "id": "rat_king",
+  "name": "Rattenkönig",
+  "biome": "cellar",
+  "level": 3,
+  "sprite": "res://assets/gfx/monsters/cellar/rat_king.png",
+  "tint": "#5a3a2a",
+  "hp": 48,
+  "attack": 8,
+  "defense": 2,
+  "speed": 9,
+  "magic": 0,
+  "xp": 60,
+  "gold": [
+    10,
+    20
+  ],
+  "row": 0,
+  "ai": "aggressive",
+  "attack_type": "physical",
+  "resist": {
+    "poison": 0.5
+  },
+  "immune": [],
+  "tags": [
+    "beast",
+    "miniboss"
+  ],
+  "loot": [
+    {
+      "item": "potion_heal",
+      "chance": 0.5,
+      "count": 1,
+      "rarity": "uncommon"
+    },
+    {
+      "material": "rat_tail",
+      "chance": 1.0,
+      "count": [
+        3,
+        5
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "id": "plague_bite",
+      "name": "Pestbiss",
+      "chance": 0.35,
+      "kind": "attack",
+      "range": "melee",
+      "damage_mult": 1.0,
+      "status": {
+        "id": "poison",
+        "turns": 4,
+        "chance": 0.7,
+        "power": 3
+      }
+    },
+    {
+      "id": "call_swarm",
+      "name": "Fiepen der Horde",
+      "chance": 0.15,
+      "kind": "effect",
+      "target": "all_enemies",
+      "effect": {
+        "damage": [
+          2,
+          4
+        ],
+        "element": "physical"
+      }
+    }
+  ]
+}

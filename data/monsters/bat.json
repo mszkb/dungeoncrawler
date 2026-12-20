@@ -3,7 +3,7 @@
   "name": "Kellerfledermaus",
   "biome": "cellar",
   "level": 1,
-  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "sprite": "res://assets/gfx/monsters/cellar/bat.png",
   "tint": "#4a3a4a",
   "hp": 8,
   "attack": 4,

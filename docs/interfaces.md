@@ -269,11 +269,16 @@ Details: [`docs/combat.md`](combat.md).
   (Monster). Rückgabe darf `"log"` (Text) enthalten; Schaden/Heilung liest der Kampf
   aus der HP-Differenz. Kennt `Spells.get_spell(id)` eine ID nicht, nutzt der Kampf
   `data/combat/fallback_spells.json`.
-- Optional am Charakter (per `has_method` erkannt): `add_xp(n)`,
-  `get_stat("range")` (> 0 = Fernkampf aus hinterer Reihe),
-  `get_stat("resist_<typ>")` (Prozent), `get_stat("immune_<status>")` (> 0).
-- Optional: `Party.gold` (Gold-Belohnung), `Party.inventory.add_item/remove_item/count`,
-  `Idle.add_resource(id: String, amount: float)` (Materialien aus Loot).
+- Genutzt am Charakter (per `has_method` erkannt): `attack_range()`,
+  `get_damage_range()`, `get_damage_type()`, `get_stat("hit"|"evasion"|"crit"|…)`,
+  `can_use_skill(id)`, `get_skill_rank(id)`; ohne diese (Mock) `get_stat("range")` > 0
+  = Fernkampf. Aktive Fähigkeiten (`skills.json`, `effect.kind`) wertet `CombatSkills` aus.
+- Belohnung: XP/Gold/Beute schreibt **Party** bei `combat_ended` gut; Kampf nur ohne
+  echte Party (Mock). `loot`-Einträge enthalten `id` und `item` (gleiche ID).
+  Optional `Idle.add_resource(id: String, amount: float)` (Materialien aus Loot),
+  `Idle.get_bonus("attack"|"defense"|"magic")` fließt in die Kampfwerte ein.
+- Gruppen/Tabellen dürfen Aliase sein (`alias_of`). Story-Flag `velmor_weakened`
+  schwächt `vault_boss` (`weaken_flag`/`weaken_scale` in der Gruppe).
 - Items im Kampf: `use.effect` im Wirkungsformat aus `docs/combat.md`
   (`heal`, `damage`/`element`, `status`, `cure`, `revive`), `use.target` wie Zauberziele.
 - Autoload `Combat`: `start_encounter(enc)`, `in_combat()`, `engine`,
@@ -322,3 +327,4 @@ Wiederverwendbar für andere Bereiche: `UiConfirm.ask(parent, text)` (await `ans
 `UiTextbox` (`UiScreenHost.open("textbox").show_message(text, speaker)`),
 `UiTypewriter`, `UiTooltip.build(bbcode)`, `UiInputHints.hint(action, text)`,
 `UiScreen` (modale Fenster mit Input-Sperre). Details: [`docs/ui.md`](ui.md).
+

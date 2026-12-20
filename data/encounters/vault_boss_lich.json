@@ -1,19 +1,4 @@
 {
   "id": "vault_boss_lich",
-  "name": "Lich Morvath",
-  "biome": "vault",
-  "level": 7,
-  "monsters": [
-    {
-      "id": "skeleton",
-      "count": 2
-    },
-    {
-      "id": "lich",
-      "count": 1
-    }
-  ],
-  "no_flee": true,
-  "boss": true,
-  "music": "boss"
+  "alias_of": "vault_boss"
 }

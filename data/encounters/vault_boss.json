@@ -1,0 +1,20 @@
+{
+  "id": "vault_boss",
+  "name": "Magister Velmor",
+  "biome": "vault",
+  "level": 7,
+  "monsters": [
+    {
+      "id": "ink_shade",
+      "count": 2
+    },
+    {
+      "id": "velmor",
+      "count": 1
+    }
+  ],
+  "no_flee": true,
+  "boss": true,
+  "weaken_flag": "velmor_weakened",
+  "weaken_scale": 0.7
+}

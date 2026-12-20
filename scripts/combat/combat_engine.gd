@@ -12,8 +12,8 @@ signal finished(result: Dictionary)
 
 enum State { IDLE, START, COMMAND, RESOLVE, VICTORY, DEFEAT, FLED, ENDED }
 
-const ACTIONS := ["attack", "defend", "spell", "item", "flee", "wait"]
-const SINGLE_TARGET := ["enemy", "enemy_group", "ally"]
+const ACTIONS := ["attack", "defend", "spell", "item", "skill", "flee", "wait"]
+const SINGLE_TARGET := ["enemy", "enemy_group", "enemy_row", "ally"]
 
 var state: int = State.IDLE
 var round_number: int = 0
@@ -30,6 +30,13 @@ var auto_rules: Dictionary = {}
 var max_rounds: int = 100
 ## Ergebnis nach Kampfende (siehe result()).
 var rewards: Dictionary = {}
+## Simulation (Idle): Zauber über Spells ohne Log/Feedback wirken.
+var quiet: bool = false
+
+## "<unit>:<skill>" -> Runde, ab der die Fähigkeit wieder bereit ist.
+var skill_ready: Dictionary = {}
+## "<unit>:<skill>" -> Einsätze in diesem Kampf.
+var skill_uses: Dictionary = {}
 
 var _commands: Dictionary = {}
 var _fled := false
@@ -153,17 +160,18 @@ func clear_command(unit_id: String) -> void:
 
 
 func has_range(unit: CombatUnit) -> bool:
-	return unit.get_stat("range") > 0
+	return unit.reach() == "ranged"
 
 
 ## Nahkampf-Ziele: vordere gegnerische Reihe (hintere erst, wenn vorne leer).
-## Einheiten der hinteren Reihe ohne Reichweite können nicht angreifen,
-## solange die eigene vordere Reihe steht.
+## Einheiten der hinteren Reihe mit reiner Nahkampfwaffe können nicht
+## angreifen, solange die eigene vordere Reihe steht ("reach" = Stangenwaffe
+## darf aus Reihe 2, "ranged" trifft alle Reihen).
 func melee_targets(attacker: CombatUnit, ranged := false) -> Array[CombatUnit]:
 	var opp := alive(opponents_of(attacker))
 	if ranged or has_range(attacker):
 		return opp
-	if attacker.row > 0:
+	if attacker.row > 0 and attacker.reach() != "reach":
 		for a in alive(allies_of(attacker)):
 			if a.row == 0:
 				return _none()
@@ -182,6 +190,10 @@ func available_actions(unit: CombatUnit) -> Array[String]:
 	for s in spell_list(unit):
 		if s.get("castable", false):
 			out.append("spell")
+			break
+	for sk in CombatSkills.skill_list(self, unit):
+		if sk.get("usable", false):
+			out.append("skill")
 			break
 	if not usable_items().is_empty():
 		out.append("item")
@@ -234,7 +246,7 @@ func can_cast_spell(unit: CombatUnit, spell_id: String) -> bool:
 	if info.is_empty() or str(info.get("context", "combat")) == "explore":
 		return false
 	if _uses_spell_service(spell_id) and _spells_has("can_cast"):
-		return bool(spells.can_cast(unit.source if unit.source else unit, spell_id))
+		return bool(spells.can_cast(unit.source if unit.source else unit, spell_id, "combat"))
 	return unit.mp >= int(info.get("mp_cost", 0))
 
 
@@ -270,8 +282,8 @@ func usable_items() -> Array[Dictionary]:
 		if n <= 0:
 			continue
 		var info := CombatData.item(iid)
-		var use: Dictionary = info.get("use", {})
-		if use.get("effect", {}).is_empty():
+		var use := CombatData.item_use(info)
+		if use["effect"].is_empty() or use["context"] == "explore":
 			continue
 		(
 			out
@@ -280,18 +292,28 @@ func usable_items() -> Array[Dictionary]:
 					"id": iid,
 					"name": str(info.get("name", iid)),
 					"count": n,
-					"target": str(use.get("target", "ally")),
+					"target": str(use["target"]),
 				}
 			)
 		)
 	return out
 
 
+func skill_info(skill_id: String) -> Dictionary:
+	return CombatData.skill(skill_id)
+
+
+func skill_target_type(info: Dictionary) -> String:
+	return CombatSkills.target_type(info)
+
+
 ## Wählbare Ziele für einen Zieltyp aus Sicht von `unit` (leer = keine Auswahl nötig).
 func selectable_targets(unit: CombatUnit, target_type: String) -> Array[CombatUnit]:
 	match target_type:
-		"enemy", "enemy_group":
+		"enemy", "enemy_group", "enemy_row":
 			return alive(opponents_of(unit))
+		"melee":
+			return melee_targets(unit)
 		"ally":
 			return allies_of(unit).duplicate()
 	return _none()
@@ -301,29 +323,31 @@ func selectable_targets(unit: CombatUnit, target_type: String) -> Array[CombatUn
 func resolve_targets(unit: CombatUnit, target_type: String, target_id: String) -> Array[CombatUnit]:
 	var target := get_unit(target_id)
 	var opp := alive(opponents_of(unit))
+	var out := _none()
 	match target_type:
 		"enemy":
-			return _single_or_retarget(target, opp)
-		"enemy_group":
+			out = _single_or_retarget(target, opp)
+		"enemy_group", "enemy_row":
 			var first := _single_or_retarget(target, opp)
-			if first.is_empty():
-				return first
-			var out: Array[CombatUnit] = []
 			for o in opp:
-				if o.group == first[0].group:
+				if first.is_empty():
+					break
+				var same := o.group == first[0].group
+				if target_type == "enemy_row":
+					same = o.row == first[0].row
+				if same:
 					out.append(o)
-			return out
+		"melee":
+			out = _single_or_retarget(target, melee_targets(unit))
 		"all_enemies":
-			return opp
+			out = opp
 		"ally":
-			if target != null and target.side == unit.side:
-				return _one(target)
-			return _one(unit)
+			out = _one(target if target != null and target.side == unit.side else unit)
 		"party":
-			return alive(allies_of(unit))
+			out = alive(allies_of(unit))
 		"self":
-			return _one(unit)
-	return _none()
+			out = _one(unit)
+	return out
 
 
 func _none() -> Array[CombatUnit]:
@@ -372,15 +396,17 @@ func validate_command(unit: CombatUnit, cmd: Dictionary) -> bool:
 			var iid := str(cmd.get("item", ""))
 			if inventory == null or int(inventory.count(iid)) <= 0:
 				return false
-			var use: Dictionary = CombatData.item(iid).get("use", {})
-			if use.get("effect", {}).is_empty():
+			var use := CombatData.item_use(CombatData.item(iid))
+			if use["effect"].is_empty() or use["context"] == "explore":
 				return false
-			return _target_ok(unit, str(use.get("target", "ally")), cmd)
+			return _target_ok(unit, str(use["target"]), cmd)
+		"skill":
+			return CombatSkills.validate(self, unit, cmd)
 	return true
 
 
 func _target_ok(unit: CombatUnit, target_type: String, cmd: Dictionary) -> bool:
-	if target_type not in SINGLE_TARGET:
+	if target_type not in SINGLE_TARGET and target_type != "melee":
 		return true
 	var tid := str(cmd.get("target", ""))
 	if tid.is_empty():
@@ -484,6 +510,8 @@ func _execute(unit: CombatUnit, cmd: Dictionary) -> Dictionary:
 			_do_spell(unit, cmd, ev)
 		"item":
 			_do_item(unit, cmd, ev)
+		"skill":
+			_do_skill(unit, cmd, ev)
 		"flee":
 			_do_flee(unit, ev)
 		_:
@@ -514,8 +542,7 @@ func _do_attack(unit: CombatUnit, cmd: Dictionary, ev: Dictionary) -> void:
 		ev["text"] = "%s findet kein Ziel." % unit.display_name
 		return
 	var t := targets[0]
-	var dtype := str(unit.data.get("attack_type", "physical"))
-	var hit := CombatRules.physical_attack(unit, t, rng, 1.0, dtype)
+	var hit := CombatRules.physical_attack(unit, t, rng)
 	ev["hits"] = [hit]
 	ev["text"] = "%s greift %s an: %s" % [unit.display_name, t.display_name, describe_hit(hit, t)]
 
@@ -542,7 +569,7 @@ func _do_ability(unit: CombatUnit, cmd: Dictionary, ev: Dictionary) -> void:
 		var t := targets[0]
 		var dtype := str(ab.get("damage_type", unit.data.get("attack_type", "physical")))
 		var hit := CombatRules.physical_attack(
-			unit, t, rng, float(ab.get("damage_mult", 1.0)), dtype
+			unit, t, rng, {"damage_mult": float(ab.get("damage_mult", 1.0)), "damage_type": dtype}
 		)
 		var hits: Array = [hit]
 		if hit["kind"] == "damage" and ab.has("status") and t.is_alive():
@@ -579,11 +606,19 @@ func _do_spell(unit: CombatUnit, cmd: Dictionary, ev: Dictionary) -> void:
 	var hits: Array = []
 	var extra := ""
 	if _uses_spell_service(sid):
-		var before := _snapshot(targets)
-		var res: Variant = spells.cast(unit.source if unit.source else unit, sid, targets, "combat")
-		hits = _diff_hits(targets, before)
-		if res is Dictionary:
-			extra = str(res.get("log", res.get("text", "")))
+		var caster: Object = unit.source if unit.source else unit
+		var watch := targets.duplicate()
+		if not unit in watch:
+			watch.append(unit)
+		var before := _snapshot(watch)
+		if quiet and _spells_has("_apply_effect") and _spells_has("resolve_targets"):
+			_quiet_cast(caster, sid, targets)
+		else:
+			var res: Variant = spells.cast(caster, sid, targets, "combat")
+			ev["logged"] = true  # Spells hat bereits über Events.log_message geloggt
+			if res is Dictionary:
+				extra = str(res.get("log", res.get("text", "")))
+		hits = _diff_hits(watch, before)
 	else:
 		unit.spend_mp(int(info.get("mp_cost", 0)))
 		hits = CombatRules.apply_effect(info.get("effect", {}), unit, targets, rng)
@@ -594,6 +629,23 @@ func _do_spell(unit: CombatUnit, cmd: Dictionary, ev: Dictionary) -> void:
 	elif not hits.is_empty():
 		text += ": " + describe_hits(hits)
 	ev["text"] = text if text.ends_with(".") else text + "."
+
+
+## Zauberwirkung über Spells ohne Log, Signale und Effekte (Simulation/Idle).
+## Nutzt Spells.resolve_targets/_apply_effect (gleiche Regeln wie Spells.cast).
+func _quiet_cast(caster: Object, sid: String, targets: Array[CombatUnit]) -> void:
+	var s := spell_info(sid)
+	caster.set("mp", int(caster.get("mp")) - int(s.get("mp_cost", 0)))
+	var final_targets: Array = spells.resolve_targets(s, caster, targets)
+	var effects: Variant = s.get("effect", [])
+	if effects is Dictionary:
+		effects = [effects]
+	for e: Dictionary in effects:
+		var etype := str(e.get("type", ""))
+		if etype in ["light", "detect", "teleport", "levitate"]:
+			continue
+		for i in final_targets.size():
+			spells._apply_effect(etype, e, s, caster, final_targets[i], i)
 
 
 func _snapshot(targets: Array[CombatUnit]) -> Dictionary:
@@ -631,11 +683,15 @@ func _do_item(unit: CombatUnit, cmd: Dictionary, ev: Dictionary) -> void:
 	if inventory == null or not bool(inventory.remove_item(iid, 1)):
 		ev["text"] = "%s hat kein(e) %s mehr." % [unit.display_name, iname]
 		return
-	var use: Dictionary = info.get("use", {})
-	var targets := resolve_targets(unit, str(use.get("target", "ally")), str(cmd.get("target", "")))
-	var hits := CombatRules.apply_effect(use.get("effect", {}), unit, targets, rng)
+	var use := CombatData.item_use(info)
+	var targets := resolve_targets(unit, str(use["target"]), str(cmd.get("target", "")))
+	var hits := CombatRules.apply_effect(use["effect"], unit, targets, rng)
 	ev["hits"] = hits
 	ev["text"] = "%s benutzt %s: %s" % [unit.display_name, iname, describe_hits(hits)]
+
+
+func _do_skill(unit: CombatUnit, cmd: Dictionary, ev: Dictionary) -> void:
+	CombatSkills.execute(self, unit, cmd, ev)
 
 
 func _do_flee(unit: CombatUnit, ev: Dictionary) -> void:
@@ -786,6 +842,8 @@ func describe_hit(hit: Dictionary, target: CombatUnit, end_dot := true) -> Strin
 				s = "kritisch! " + s
 		"heal":
 			s = "+%d HP" % int(hit["amount"])
+		"mana":
+			s = "+%d MP" % int(hit["amount"])
 		"status":
 			s = "%s" % CombatStatus.display_name(str(hit.get("status", "")))
 		"resist":

@@ -1,0 +1,70 @@
+{
+  "id": "bandit_leader",
+  "name": "Anführer der Wegelagerer",
+  "biome": "forest",
+  "level": 3,
+  "sprite": "res://assets/gfx/monsters/forest/bandit_leader.png",
+  "tint": "#c04a3a",
+  "hp": 34,
+  "attack": 9,
+  "defense": 4,
+  "speed": 10,
+  "magic": 0,
+  "xp": 35,
+  "gold": [
+    15,
+    30
+  ],
+  "row": 0,
+  "ai": "aggressive",
+  "attack_type": "physical",
+  "resist": {},
+  "immune": [],
+  "tags": [
+    "humanoid"
+  ],
+  "loot": [
+    {
+      "item": "cage_key",
+      "chance": 1.0,
+      "count": 1,
+      "rarity": "rare"
+    },
+    {
+      "item": "potion_minor_heal",
+      "chance": 0.5,
+      "count": 1,
+      "rarity": "common"
+    }
+  ],
+  "abilities": [
+    {
+      "id": "dirty_trick",
+      "name": "Sand in die Augen",
+      "chance": 0.25,
+      "kind": "effect",
+      "target": "enemy",
+      "effect": {
+        "status": {
+          "id": "blind",
+          "turns": 2,
+          "chance": 0.6
+        }
+      }
+    },
+    {
+      "id": "rally",
+      "name": "Anfeuern",
+      "chance": 0.15,
+      "kind": "effect",
+      "target": "party",
+      "effect": {
+        "status": {
+          "id": "bless",
+          "turns": 3,
+          "chance": 1.0
+        }
+      }
+    }
+  ]
+}
