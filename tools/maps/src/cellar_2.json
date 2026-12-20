@@ -112,7 +112,7 @@
         "blocks": true,
         "loot": [
           "potion_mana",
-          "potion_health",
+          "potion_heal",
           "gold:60"
         ]
       }
@@ -126,14 +126,14 @@
         "blocks": true,
         "loot": [
           "gem:2",
-          "potion_health:2"
+          "potion_heal:2"
         ]
       }
     },
     "k": {
       "type": "item",
       "props": {
-        "item": "potion_health",
+        "item": "potion_heal",
         "name": "Heiltrank",
         "sprite": "res://assets/gfx/icons/items/potion_health.png",
         "sprite_size": 0.4

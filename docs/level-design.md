@@ -54,7 +54,7 @@ rot: Gegner/Start, dunkelgrün: Rastplatz) erzeugt
   an der Wand).
 - **Mini-Boss:** Oger (`boss_forest_ogre`, Gruppe `forest_ogre`) im Hof der Ruine.
 - **Ziel:** Brunnen in der Ruine (`stairs_well`, setzt `area_cleared_forest_1`) → `cellar_1`.
-- Heilkräuter (`herb`) als Bodengegenstände.
+- Drei Nebelkräuter (`fog_herb`, Quest `forest_herbs` von Bruder Moos) als Bodengegenstände.
 
 ### Level 2 – Der alte Keller (`cellar_1`, #52)
 
@@ -67,7 +67,7 @@ rot: Gegner/Start, dunkelgrün: Rastplatz) erzeugt
 - **Händler** Gerold (`npc_cellar_merchant`, erst nach `prisoner_freed`) in einem Rastplatz;
   ein **Wandknopf** (`button_stash`) öffnet ein Versteck.
 - **Fallenflur:** versteckte Dornen- und Pfeilfalle; eine **Druckplatte** hebt das
-  Gitter einer Seitennische.
+  Gitter einer Seitennische (Truhe mit Brecheisen `crowbar` für Rigo).
 - **Zisterne** (altes Braugewölbe) mit dem Geist Ulf (`npc_cellar_ghost`, will
   seinen `ulf_ring` – liegt in der Truhe des Rattenkönigs): Truhe mit `cellar_key` (Giftgasfalle), versteckte **Fallgrube**
   stürzt die Party nach `cellar_2` (16,12).
@@ -123,7 +123,7 @@ Karten lassen sich in `tools/maps/src/` schnell anpassen.
 | Dialoge (NPC-Liste `docs/story.md`; Entity-ID = NPC-ID) | `npc_forest_signpost`, `npc_forest_hermit`, `npc_forest_prisoner` (`hidden_flag: prisoner_freed`), `npc_cellar_innkeeper`, `npc_cellar_merchant` (`requires_flag: prisoner_freed`), `npc_cellar_ghost`, `npc_cellar_guard`, `npc_vault_chronicler`, `npc_vault_boss` (`hidden_flag: velmor_defeated`); `props.dialog` = NPC-ID ohne `npc_` |
 | Flags | Levels setzt `area_cleared_<map_id>` (Idle): Abstiegstreppen mit `props.clears_area`, `vault_1` über `meta.clear_on_flag` = `velmor_defeated` |
 | Kampf | Erwartung: Kampf entfernt die `monster_spawn`-Entity nach dem Sieg (`Game.map.remove_entity` + `Events.entity_changed`) |
-| Items (`data/items/`, Bereich Party) | Schlüssel: `forest_key`, `cellar_key`, `wine_key`, `vault_key` (Dialog Rigo), `seal_sun`, `seal_moon`, `seal_star` (Typ `key`); Story: `ulf_ring` (Truhe Rattenkönig), `cage_key` (Kampfbeute); Loot: `herb`, `potion_health`, `potion_mana`, `potion_antidote`, `torch`, `gem`, `scroll`, `amulet`, `mace`, `shield`; `gold:<n>` = Gold. Fehlen noch in `data/items/` (Anzeige fällt auf die ID zurück) |
+| Items (`data/items/`, Bereich Party) | Vorhanden: `potion_heal`, `potion_mana`, `antidote`, `torch`, `gem`, `scroll_revive`, `mace`, `iron_shield`, `ring_vigor`, `amulet_wisdom`; Story (story.md): `fog_herb` (3× im Wald, Quest Bruder Moos), `ulf_ring` (Truhe Rattenkönig), `crowbar` (Nische hinter der Druckplatte, für Rigo), `vault_key` (Dialog Rigo), `cage_key` (Beute `forest_bandits`, Kampf), `names_book` (Dialog nach Velmors Sieg); eigene Schlüssel: `forest_key`, `cellar_key`, `wine_key`, `seal_sun`, `seal_moon`, `seal_star` (Typ `key`); `gold:<n>` = Gold |
 | Grafik (Pfade aus `docs/assets.md`) | Monster `monsters/<biom>/<id>.png` (Oger/Rattenkönig/Kultisten nutzen vorerst `boar`/`rat`/`skeleton`), NPC `npc/<id>.png` (Geister/Velmor vorerst `monsters/vault/ghost`/`dark_mage`, Pfahl `deco/forest/signpost`), Deko `deco/...`, Truhe/Hebel/Knopf/Schild aus `deco/common/`, Bodengegenstände als Item-Icon |
 | Party (v1) | `Party.skill_check("disarm_traps" / "pick_locks" / "find_secret", Schwierigkeit × 10 %)`, `Party.pick_up` für Loot, `Party.inventory` für Schlüssel; ohne diese API greift `PartyAccess` auf Fallbacks zurück |
 | Zauber | `Spells.is_levitating()`: Gruben, Dornen und Druckplatten werden überschwebt. Detektion setzt Geheimtüren auf `DOOR` und Fallen auf `hidden=false` – beides verarbeitet `DungeonObjects` ohne Sonderfall |

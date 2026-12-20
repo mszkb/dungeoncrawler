@@ -128,7 +128,7 @@
       "x": 28,
       "y": 4,
       "props": {
-        "item": "potion_health",
+        "item": "potion_heal",
         "name": "Heiltrank",
         "sprite": "res://assets/gfx/icons/items/potion_health.png",
         "sprite_size": 0.4
@@ -163,7 +163,7 @@
         "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
         "blocks": true,
         "loot": [
-          "potion_health:3",
+          "potion_heal:3",
           "gold:80"
         ]
       }
@@ -178,7 +178,7 @@
         "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
         "blocks": true,
         "loot": [
-          "amulet",
+          "amulet_wisdom",
           "gem:3",
           "gold:120"
         ]
