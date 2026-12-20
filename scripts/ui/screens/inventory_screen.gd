@@ -321,6 +321,7 @@ func equip_selected() -> void:
 		var problem := UiInventoryLogic.equip_problem(c, item)
 		if not problem.is_empty():
 			Events.log_message(problem, "warning")
+			UiWidgets.sound("ui_error")
 			return
 		UiInventoryLogic.equip(c, selected_slot.item_id)
 	_select(null)

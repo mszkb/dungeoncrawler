@@ -98,7 +98,7 @@ func _draw() -> void:
 				placeholder.left(4),
 				HORIZONTAL_ALIGNMENT_CENTER,
 				size.x - 2,
-				8,
+				UiThemeBuilder.base_size(),
 				UiPalette.MID
 			)
 		return
@@ -116,7 +116,7 @@ func _draw() -> void:
 			str(item.get("name", item_id)).left(2),
 			HORIZONTAL_ALIGNMENT_CENTER,
 			size.x - 4,
-			8,
+			UiThemeBuilder.base_size(),
 			col
 		)
 	if count > 1:
@@ -126,7 +126,7 @@ func _draw() -> void:
 			str(count),
 			HORIZONTAL_ALIGNMENT_RIGHT,
 			size.x - 3,
-			8,
+			UiThemeBuilder.base_size(),
 			UiPalette.WHITE
 		)
 

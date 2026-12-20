@@ -78,7 +78,7 @@ func test_compass_follows_facing() -> void:
 func test_combat_mode_swaps_bars() -> void:
 	Game.mode = Game.Mode.COMBAT
 	assert_false(layout.move_pad.visible)
-	assert_true(layout.combat_bar.visible)
+	assert_eq(layout.combat_bar.visible, layout.combat_ui == null, "nur ohne Kampf-UI")
 	assert_true((layout.action_bar.get_child(0) as Button).disabled)
 	Game.mode = Game.Mode.EXPLORE
 	assert_true(layout.move_pad.visible)

@@ -104,6 +104,7 @@ func _build_buttons() -> void:
 	action_bar.add_theme_constant_override("v_separation", 2)
 	for spec: Array in COMBAT_BUTTONS:
 		var b := UiWidgets.button(spec[0], combat_action.bind(spec[1]))
+		b.icon = UiIcons.asset_icon(spec[1])
 		b.custom_minimum_size = Vector2(37, 19)
 		b.focus_mode = Control.FOCUS_NONE
 		b.name = str(spec[1]).to_pascal_case()
@@ -308,7 +309,8 @@ func show_offline_report(report: Dictionary) -> void:
 func _on_mode_changed(_old: int, new_mode: int) -> void:
 	var in_combat := new_mode == Game.Mode.COMBAT
 	move_pad.visible = not in_combat
-	combat_bar.visible = in_combat
+	# Eigene Kampfleiste nur ohne Kampf-UI (die hat ein eigenes Befehlsmenü)
+	combat_bar.visible = in_combat and combat_ui == null
 	for b in action_bar.get_children():
 		(b as BaseButton).disabled = not (
 			new_mode == Game.Mode.EXPLORE or new_mode == Game.Mode.IDLE
@@ -318,11 +320,15 @@ func _on_mode_changed(_old: int, new_mode: int) -> void:
 
 
 func _mount_overlays() -> void:
+	# Kampf-UI (#38, 480×270) blendet sich selbst ein; Rechtecke an dieses Layout anpassen
 	combat_ui = UiData.instantiate_if_exists(COMBAT_UI)
 	if combat_ui:
 		combat_ui.name = "CombatUI"
-		overlay_host.add_child(combat_ui)
-		_set_overlay(combat_ui, Game.mode == Game.Mode.COMBAT)
+		if "view_rect" in combat_ui:
+			combat_ui.set("view_rect", Rect2(dungeon_view.position, dungeon_view.size))
+			combat_ui.set("party_rect", Rect2(party_bar.position, Vector2(144, 150)))
+			combat_ui.set("log_rect", Rect2(4, 210, 324, 56))
+		full_overlay.add_child(combat_ui)
 	# Dialog-Box (480×270-Overlay) blendet sich selbst ein/aus (auto_bind)
 	dialog_box = UiData.instantiate_if_exists(DIALOG_BOX)
 	if dialog_box:
@@ -334,22 +340,13 @@ func _mount_overlays() -> void:
 		full_overlay.add_child(journal)
 
 
-func _set_overlay(node: Node, show_it: bool) -> void:
-	if node is CanvasItem:
-		(node as CanvasItem).visible = show_it
-
-
-func _on_combat_started(encounter: Dictionary) -> void:
+func _on_combat_started(_encounter: Dictionary) -> void:
 	screens.close_all()
-	_set_overlay(combat_ui, true)
 	if combat_ui == null:
 		Events.log_message("Ein Kampf beginnt!", "combat")
-	elif combat_ui.has_method("open"):
-		combat_ui.call("open", encounter)
 
 
 func _on_combat_ended(result: Dictionary) -> void:
-	_set_overlay(combat_ui, false)
 	party_bar.refresh()
 	match str(result.get("result", "")):
 		"victory":

@@ -16,7 +16,7 @@ func build() -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 3)
 	panel.add_child(vb)
-	var title := UiWidgets.label("Pause", UiPalette.accent())
+	var title := UiWidgets.heading("Pause", UiPalette.accent())
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(title)
 	for spec: Array in [
