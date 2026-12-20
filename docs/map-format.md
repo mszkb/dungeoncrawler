@@ -119,5 +119,5 @@ Jede Ebene ist eine eigene Karte. Treppen/Teleporter verweisen per
 
 Aktuell: Text-Editor mit Monospace-Schrift; `MapLoader.to_dict()` /
 `MapLoader.save_map()` schreiben das Format zurück (Grundlage für Konverter oder
-einen In-Game-Editor). Die Wahl eines komfortableren Workflows (Tiled, eigener
-Editor) ist Issue #4.
+einen In-Game-Editor). Entschiedener Workflow (#4): Block-Skizzen + Konverter
+und `tools/maps/map_tool.gd` – siehe [`docs/level-design.md`](level-design.md).

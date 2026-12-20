@@ -37,10 +37,12 @@ func slot_path(slot: int) -> String:
 func save_game(slot: int = AUTOSAVE_SLOT) -> Error:
 	DirAccess.make_dir_recursive_absolute(save_dir)
 	var sections := {}
-	for key in _providers:
-		var obj: Object = _providers[key]
+	for key in _providers.keys():
+		var obj: Variant = _providers[key]
 		if is_instance_valid(obj):
-			sections[key] = obj.call("save_data")
+			sections[key] = (obj as Object).call("save_data")
+		else:
+			_providers.erase(key)  # freigegebener Provider
 	var data := {
 		"version": VERSION,
 		"timestamp": int(Time.get_unix_time_from_system()),
@@ -74,7 +76,10 @@ func load_game(slot: int = AUTOSAVE_SLOT) -> Error:
 	var keys := _providers.keys()
 	keys.sort_custom(func(a: String, b: String) -> bool: return a == "game" and b != "game")
 	for key in keys:
-		if sections.has(key) and is_instance_valid(_providers[key]):
+		if not is_instance_valid(_providers[key]):
+			_providers.erase(key)
+			continue
+		if sections.has(key):
 			_providers[key].call("load_data", sections[key])
 	Events.game_loaded.emit(slot)
 	return OK
