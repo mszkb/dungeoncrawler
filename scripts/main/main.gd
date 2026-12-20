@@ -34,6 +34,14 @@ func _ready() -> void:
 		start_game()
 
 
+func _input(event: InputEvent) -> void:
+	# Eingabe-Hinweise folgen dem zuletzt benutzten Gerät (#23)
+	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
+		UiInputHints.prefer_joypad = true
+	elif event is InputEventKey or event is InputEventMouseButton:
+		UiInputHints.prefer_joypad = false
+
+
 func should_show_title() -> bool:
 	if force_title:
 		return true

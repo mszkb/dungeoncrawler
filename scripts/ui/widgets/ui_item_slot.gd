@@ -22,6 +22,7 @@ var handler: Object = null
 
 
 func _init() -> void:
+	add_to_group(&"ui_redraw")
 	custom_minimum_size = Vector2(SIZE, SIZE)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_ALL

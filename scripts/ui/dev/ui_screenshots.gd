@@ -74,6 +74,16 @@ func _run() -> void:
 		layout.screens.get_screen("offline_report").get("_text").skip()
 		await _shot("offline_report")
 		layout.screens.close_all()
+	if _wanted("textbox"):
+		var box := layout.screens.open("textbox") as UiTextbox
+		box.show_message("Hier ruht Alrik, der Müller.\nEr grub zu tief.", "Grabstein")
+		box.get("_text").skip()
+		await _shot("textbox")
+		box.close()
+	if _wanted("contrast"):
+		UiSettings.set_value("high_contrast", true, true)
+		await _shot("contrast")
+		UiSettings.set_value("high_contrast", false, true)
 	if _wanted("combat"):
 		Game.mode = Game.Mode.COMBAT
 		await _shot("combat")

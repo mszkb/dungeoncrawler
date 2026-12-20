@@ -10,6 +10,7 @@ var map_name := ""
 
 
 func _ready() -> void:
+	add_to_group(&"ui_redraw")
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	Events.player_turned.connect(_on_turned)
 	Events.player_moved.connect(func(_p: Vector2i, f: int) -> void: _on_turned(f))

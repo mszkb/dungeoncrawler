@@ -19,6 +19,15 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
 
+func _ready() -> void:
+	add_to_group(&"ui_text_size")
+	apply_text_size()
+
+
+func apply_text_size() -> void:
+	add_theme_font_size_override("normal_font_size", UiSettings.text_size())
+
+
 func show_text(bbcode: String) -> void:
 	text = bbcode
 	_progress = 0.0

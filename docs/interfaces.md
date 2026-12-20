@@ -102,3 +102,35 @@ Nachrichten-Log: `Events.log_message(text, category)`.
 
 `Game.set_light_bonus(tiles: float)` → `Events.light_bonus_changed(bonus)`;
 `DungeonView` verlängert den hellen Bereich. Die Sichtgrenze bleibt 5 Tiles.
+
+## UI-Erwartungen (optional, Besitz: UI) – Nachtrag v0.1
+
+Die UI (`scripts/ui/`) greift per Duck-Typing auf die Autoloads zu und nutzt
+Mocks (`scripts/ui/mocks/`), solange ein Vertrag noch nicht erfüllt ist
+(`UiData.has_real_party()`: `Party.get_alive()` + `members`; `UiData.has_real_idle()`:
+`Idle.tick()` + `resources`). Alles hier ist **optional**; fehlt es, greift ein Fallback.
+
+| Wer | Methode / Feld | Zweck in der UI |
+|---|---|---|
+| `Party.inventory` | `get_items() -> Array[{"id", "count"}]` **oder** `items` (Dictionary ID → Anzahl) | Inventar-Raster (#18) |
+| `Party` | `create_default_party()` | Neues Spiel ohne Charakter-Generator; sonst `Character.from_dict()` mit Standardwerten |
+| `Party` | `rest()` | Aktionsleiste „Rasten“ / Taste R |
+| `Party` | `use_item(item_id, character) -> bool`, `sell_item(item_id) -> bool` | sonst wendet die UI `use.effect` (`heal`, `mana`, `light`) selbst an bzw. verkauft zum halben `value` |
+| `Character` | `equip(item_id, slot)`, `unequip(slot)` | sonst setzt die UI `equipment[slot]` und bucht das Inventar um |
+| `Character` | `attribute_points`, `skill_points: int` | Level-Up-Dialog (#19), „+“ in der Party-Leiste |
+| `Character` | `apply_level_up({"attributes": {…}, "skills": {…}})` | sonst addiert die UI direkt |
+| `Character` | `xp_to_next_level() -> int` oder `xp_next` | EP-Balken (Fallback: `level * 100`) |
+| `Character` | `resistances: Dictionary` oder `get_stat("res_<schule>")` | Resistenzen im Charakterbogen |
+| Item-JSON | `rarity` (`common`…`legendary`), `requires` (`{"str": 12, "class": [...]}`), `description` | Tooltip-Farbe, Anforderungen |
+| Ausrüstungs-Slots | `head`, `amulet`, `body`, `hand_r`, `hand_l`, `legs`, `feet`, `ring_1`, `ring_2` (Item-`slot` auch `hand`/`ring`) | Paperdoll |
+| `Idle` | `get_upgrades() -> [{id, name, level, max_level, cost: {res: n}, description}]`, `buy_upgrade(id) -> bool`, `can_buy(id)`, `display_name(res_id)` | Basis-Screen (#22) |
+| `Idle` | Bericht für `Events.idle_report_ready`: `{"seconds", "gains": {res: n}, "events": [String]}` | „Willkommen zurück“ |
+| `Combat` | `request_action(action_id)` mit `attack`/`spell`/`item`/`flee` | Kampfleiste im HUD (Kampf-UI #38 darf eigene Buttons haben) |
+| Kampf-UI / Dialog-Box | Wurzel-Node; optional `open(encounter)` | wird beim Start in `GameLayout/OverlayHost` (320×200 über der Ego-Ansicht) instanziert, sichtbar bei `combat_started`/`dialog_started` |
+| Charakter-Generator (#31) | Signal `finished`/`party_created`/`completed`/`confirmed`/`done` bzw. `cancelled`/`back` | Ablauf Titel → Spiel; Party muss danach in `Party` stehen |
+| Zauberbuch | `scenes/spells/spellbook.tscn` mit `open()` | Taste B / Aktionsleiste |
+
+Wiederverwendbar für andere Bereiche: `UiConfirm.ask(parent, text)` (await `answered`),
+`UiTextbox` (`UiScreenHost.open("textbox").show_message(text, speaker)`),
+`UiTypewriter`, `UiTooltip.build(bbcode)`, `UiInputHints.hint(action, text)`,
+`UiScreen` (modale Fenster mit Input-Sperre). Details: [`docs/ui.md`](ui.md).

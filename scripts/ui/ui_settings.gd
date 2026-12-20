@@ -127,8 +127,15 @@ static func apply_one(key: String) -> void:
 				UiThemeBuilder.apply(theme, bool(v))
 			else:
 				UiPalette.high_contrast = bool(v)
+			var t := Engine.get_main_loop() as SceneTree
+			if t:
+				t.call_group(&"ui_redraw", "queue_redraw")
 		"locale":
 			TranslationServer.set_locale(str(v))
+		"large_text":
+			var t2 := Engine.get_main_loop() as SceneTree
+			if t2:
+				t2.call_group(&"ui_text_size", "apply_text_size")
 
 
 static func _apply_window() -> void:

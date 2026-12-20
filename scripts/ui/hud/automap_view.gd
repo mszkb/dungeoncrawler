@@ -37,6 +37,7 @@ var party_facing := Dir.N
 
 
 func _ready() -> void:
+	add_to_group(&"ui_redraw")
 	clip_contents = true
 	Events.map_loaded.connect(
 		func(m: DungeonMap) -> void:

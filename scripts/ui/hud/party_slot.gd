@@ -14,6 +14,7 @@ var highlighted := false
 
 
 func _init() -> void:
+	add_to_group(&"ui_redraw")
 	custom_minimum_size = Vector2(144, 24)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_ALL

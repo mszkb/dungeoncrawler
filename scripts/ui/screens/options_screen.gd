@@ -120,12 +120,7 @@ func _check(parent: Control, key: String, text: String, tip: String) -> void:
 	var cb := CheckBox.new()
 	cb.text = text
 	cb.tooltip_text = tip
-	cb.toggled.connect(
-		func(on: bool) -> void:
-			UiSettings.set_value(key, on)
-			if key == "large_text":
-				_apply_text_size()
-	)
+	cb.toggled.connect(func(on: bool) -> void: UiSettings.set_value(key, on))
 	parent.add_child(cb)
 	_controls[key] = cb
 
@@ -197,14 +192,7 @@ func finish_rebind(physical_keycode: int) -> void:
 func _reset_defaults() -> void:
 	UiSettings.reset_to_defaults()
 	UiSettings.apply_all()
-	_apply_text_size()
 	refresh()
-
-
-func _apply_text_size() -> void:
-	for log_node in get_tree().get_nodes_in_group(&"ui_text_size"):
-		if log_node.has_method("apply_text_size"):
-			log_node.call("apply_text_size")
 
 
 func close() -> void:
