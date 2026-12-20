@@ -80,8 +80,8 @@
       "x": 5,
       "y": 1,
       "props": {
-        "item": "herb",
-        "name": "Heilkraut",
+        "item": "fog_herb",
+        "name": "Nebelkraut",
         "sprite": "res://assets/gfx/deco/forest/mushrooms.png",
         "sprite_size": 0.5
       }
@@ -107,8 +107,8 @@
       "x": 8,
       "y": 1,
       "props": {
-        "item": "herb",
-        "name": "Heilkraut",
+        "item": "fog_herb",
+        "name": "Nebelkraut",
         "sprite": "res://assets/gfx/deco/forest/mushrooms.png",
         "sprite_size": 0.5
       }
@@ -171,7 +171,7 @@
         "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
         "blocks": true,
         "loot": [
-          "potion_health:2",
+          "potion_heal:2",
           "gold:50"
         ]
       }
@@ -240,7 +240,7 @@
         "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
         "blocks": true,
         "loot": [
-          "potion_health",
+          "potion_heal",
           "gold:25"
         ]
       }
@@ -289,7 +289,7 @@
         "blocks": true,
         "loot": [
           "gem",
-          "scroll"
+          "scroll_revive"
         ]
       }
     },
@@ -299,8 +299,8 @@
       "x": 12,
       "y": 21,
       "props": {
-        "item": "herb",
-        "name": "Heilkraut",
+        "item": "fog_herb",
+        "name": "Nebelkraut",
         "sprite": "res://assets/gfx/deco/forest/mushrooms.png",
         "sprite_size": 0.5
       }
@@ -325,7 +325,7 @@
         "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
         "blocks": true,
         "loot": [
-          "potion_antidote",
+          "antidote",
           "gold:40"
         ]
       }

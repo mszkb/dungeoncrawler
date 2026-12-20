@@ -120,7 +120,7 @@
         "blocks": true,
         "loot": [
           "mace",
-          "shield"
+          "iron_shield"
         ],
         "locked": true,
         "difficulty": 2,
@@ -135,7 +135,8 @@
         "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
         "blocks": true,
         "loot": [
-          "potion_health:2",
+          "crowbar",
+          "potion_heal:2",
           "gold:30"
         ]
       }
@@ -179,7 +180,7 @@
         "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
         "blocks": true,
         "loot": [
-          "potion_health",
+          "potion_heal",
           "torch",
           "gold:40"
         ]
@@ -412,6 +413,6 @@
       5
     ],
     "enter_text": "Der alte Keller. Moder, Fässer und das Trippeln kleiner Füße.",
-    "notes": "Level 2 (#52): Wirtin Berta nahe der Ankunft, Händler Gerold (erst nach prisoner_freed), Geist Ulf in der Zisterne (Ring liegt beim Rattenkönig), Hauptmann Rigo vor der Treppe nach unten (gibt vault_key), Druckplatte+Gitter, versteckte Fallen, Fallgrube nach cellar_2, Wandknopf, Waffenkammer (Dietrich), Hebelrätsel, Mini-Boss Rattenkönig."
+    "notes": "Level 2 (#52): Wirtin Berta nahe der Ankunft, Händler Gerold (erst nach prisoner_freed), Geist Ulf in der Zisterne (Ring liegt beim Rattenkönig), Hauptmann Rigo vor der Treppe nach unten (gibt vault_key), Druckplatte+Gitter (Nische mit Brecheisen für Rigo), versteckte Fallen, Fallgrube nach cellar_2, Wandknopf, Waffenkammer (Dietrich), Hebelrätsel, Mini-Boss Rattenkönig."
   }
 }
