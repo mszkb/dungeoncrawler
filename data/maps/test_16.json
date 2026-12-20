@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "id": "test_16",
+  "name": "Testkarte (16x16)",
+  "biome": "cellar",
+  "width": 16,
+  "height": 16,
+  "start": {
+    "x": 1,
+    "y": 1,
+    "facing": "E"
+  },
+  "legend": {
+    "c": {
+      "type": "chest",
+      "props": {
+        "blocks": true,
+        "loot": [
+          "gold:25"
+        ]
+      }
+    }
+  },
+  "layout": [
+    "+ + + + + + + + + + + + + + + + +",
+    " # # # # # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + + +",
+    " # . . .D. . . # . . . . . . . # ",
+    "+ + + + + + + + + + + + + + +G+ +",
+    " # . # # # # . # . # # # # # . # ",
+    "+ + + + + + + + + + + + + + + + +",
+    " # . # . . # . . . # . . . # . # ",
+    "+ + + + + + + + + + + + + + + + +",
+    " # . # . . # # # # # . # . # . # ",
+    "+ + + + + + + + + + + + + + + + +",
+    " # . # . . . . . . . .O. # . . # ",
+    "+ + + + + + + + + + + + + + + + +",
+    " # . # # # # . # # # # # . # . # ",
+    "+ + + + + + + + + + + + + + + + +",
+    " # . . . . . . # . . . # . . . # ",
+    "+ + + + + + + + +S+ + + + + + + +",
+    " # # # . # # # # . # . # # # . # ",
+    "+ + + + + + + + + + + + + + + + +",
+    " # . . . # . .|. . # . . . . . # ",
+    "+ + + + + + + + + + + + + + + + +",
+    " # . # . # . # # # # . # # # . # ",
+    "+ + + + + + + + + + + + + + + + +",
+    " # . # . . . # . . # . # > # . # ",
+    "+ + + + + + + + + + + + + + + + +",
+    " # . # # # # # . . # . # . # . # ",
+    "+ + + + + + + + + + + + + + + + +",
+    " # . . . . . # . . # . . . # . # ",
+    "+ + + + + + + + + + + + + + + + +",
+    " # . # # # . c . . # # # . . . # ",
+    "+ + + + + + + + + + + + + + + + +",
+    " # # # # # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + + +"
+  ],
+  "entities": [
+    {
+      "id": "barrel_1",
+      "type": "deco",
+      "x": 3,
+      "y": 3,
+      "props": {
+        "sprite": "res://assets/gfx/placeholder/barrel.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "sign_1",
+      "type": "sign",
+      "x": 1,
+      "y": 13,
+      "facing": "N",
+      "props": {
+        "text": "Willkommen im Testkeller."
+      }
+    },
+    {
+      "id": "stairs_down",
+      "type": "stairs",
+      "x": 12,
+      "y": 11,
+      "props": {
+        "target_map": "test_16",
+        "target_x": 1,
+        "target_y": 1,
+        "target_facing": "E"
+      }
+    },
+    {
+      "id": "skeleton_1",
+      "type": "monster_spawn",
+      "x": 12,
+      "y": 9,
+      "props": {
+        "sprite": "res://assets/gfx/placeholder/monster.png",
+        "group": "skeletons_weak",
+        "blocks": true
+      }
+    }
+  ],
+  "meta": {
+    "author": "m0",
+    "notes": "Testkarte fuer Bewegung, Tueren, Gitter, Geheimtuer, Treppe, Billboards."
+  }
+}

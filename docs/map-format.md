@@ -1,0 +1,123 @@
+# Map-Format (Issue #3)
+
+Karten liegen als JSON in `data/maps/<id>.json`. JSON ist diff-freundlich, per Hand
+editierbar und lässt sich von externen Tools (Tiled-Export, Tabellen, Skripte)
+erzeugen. Laden: `MapLoader.load_map("<id>")` → `DungeonMap`.
+Prüfen: `MapLoader.last_errors` bzw. Test `test_all_shipped_maps_valid`.
+
+## Koordinaten
+
+- `x` nach Osten, `y` nach Süden (wie Zeilen einer Textdatei), Ursprung oben links.
+- Richtungen: `N`, `E` (auch `O`), `S`, `W` bzw. `0..3`.
+- Welt (3D): Zelle `(x, y)` liegt bei `X ∈ [x, x+1]`, `Z ∈ [y, y+1]`, Norden = `-Z`.
+
+## Aufbau
+
+```json
+{
+  "format": 1,
+  "id": "cellar_1",
+  "name": "Alter Keller",
+  "biome": "cellar",
+  "width": 16,
+  "height": 16,
+  "start": {"x": 1, "y": 1, "facing": "E"},
+  "legend": {"c": {"type": "chest", "props": {"blocks": true}}},
+  "layout": ["+-+-+ ...", "..."],
+  "entities": [ {"id": "door_a", "type": "door", "x": 3, "y": 1, "facing": "E", "props": {"locked": true, "key": "rusty_key"}} ],
+  "meta": {"author": "...", "music": "..."}
+}
+```
+
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `format` | nein (1) | Formatversion |
+| `id` | ja | eindeutige Karten-ID = Dateiname |
+| `biome` | ja | ID eines `BiomeTheme` in `data/biomes/` (`forest`, `cellar`, `vault`) |
+| `width`/`height` | empfohlen | sonst aus `layout` abgeleitet |
+| `start` | ja | Startposition + Blickrichtung |
+| `layout` | ja | Zeichenraster, s. u. |
+| `legend` | nein | Zellzeichen → Entity-Vorlage (Zelle wird Boden, bzw. `"cell": "<"` etc.) |
+| `entities` | nein | Objekte mit `id`, `type`, `x`, `y`, optional `facing`, `props` |
+| `meta` | nein | frei (Autor, Musik-Override, Notizen …) |
+
+## Layout-Raster
+
+Das Raster hat `2*height+1` Zeilen mit je `2*width+1` Zeichen. Zellen liegen auf
+ungeraden Zeilen/Spalten, **Wände auf den Kanten dazwischen** (Wizardry-Stil,
+„dünne Wände“). Zusätzlich gibt es Felszellen `#` für Blockwände (Grimrock-Stil);
+eine offene Kante zu einer Felszelle wird automatisch als Wand gezeigt. Beides
+lässt sich mischen.
+
+```
++-+-+-+        Ecke ("+", beliebiges Zeichen)
+|. .D.|        Zellen ".", Kanten " " / "|" / "D"
++ +G+-+
+|.S.|#|
++-+-+-+
+```
+
+| Position | Zeichen | Bedeutung |
+|---|---|---|
+| Kante | `" "` | offen |
+| Kante | `-` oder `\|` | Wand |
+| Kante | `D` | Tür (geschlossen) |
+| Kante | `O` | Tür (offen) |
+| Kante | `S` | Geheimtür (sieht aus wie Wand, blockiert bis aufgedeckt) |
+| Kante | `G` | Gitter (blockiert Bewegung, nicht Sicht) |
+| Zelle | `.` oder `" "` | Boden |
+| Zelle | `#` | Fels (nicht begehbar, wirkt als Wand) |
+| Zelle | `<` / `>` | Treppe hoch / runter (Ziel über Entity `stairs`) |
+| Zelle | `^` | Grube |
+| Zelle | sonst | Boden + Entity aus `legend` (ID automatisch `<type>_<x>_<y>`) |
+
+Zu kurze Zeilen werden mit Leerzeichen aufgefüllt (Editoren kürzen gern).
+
+## Entities
+
+Pflicht: `id` (eindeutig pro Karte), `type`, `x`, `y`. Optional `facing`, `props`.
+Konventionen für `props`, die die Engine bereits versteht:
+
+| prop | Wirkung |
+|---|---|
+| `blocks: true` | Feld nicht betretbar (Truhe, Fass, Statue, sichtbarer Gegner) |
+| `sprite: "res://…png"` | Billboard auf dem Boden, `sprite_size` (Standard 0.8 Tiles) |
+| `wall_sprite: "res://…png"` | flaches Bild vor der Wand an Seite `facing` der Zelle (Hebel, Schild, Fackel) |
+
+Reservierte Typen (Semantik liefert der jeweilige Bereich):
+
+| type | Bereich | Bedeutung / props |
+|---|---|---|
+| `door` | Levels | Metadaten zur Tür auf Kante (`x`,`y`,`facing`): `locked`, `key` |
+| `stairs` | Levels | `target_map`, `target_x`, `target_y`, `target_facing` |
+| `sign` | Levels | `text` |
+| `chest` | Levels/Items | `loot`, `locked`, `trap` |
+| `switch`, `lever`, `plate` | Levels | `targets` (Entity-/Kanten-IDs), `once` |
+| `trap` | Levels | `kind`, `damage`, `hidden` |
+| `teleporter` | Levels | wie `stairs` |
+| `secret` | Levels | Auslöser für Geheimtür (`edge`: `[x, y, "E"]`) |
+| `npc` | Dialoge | `dialog`, `sprite` |
+| `monster_spawn` | Kampf | `group`, `sprite`, `respawn` |
+| `encounter_zone` | Kampf | `table`, `chance` |
+| `deco` | Grafik | reine Deko |
+| `light` | Levels | Lichtquelle (später) |
+| `trigger` | Levels/Dialoge | `on_enter`: Aktion/Event |
+
+## Laufzeit & Savegames
+
+Die geladene `DungeonMap` ist der Laufzeitzustand (Türen, entfernte Entities,
+Automap). `Game` hält alle besuchten Karten in `map_states` und speichert Kanten,
+Zellen, Exploration und Entities pro Karte im Savegame.
+
+## Mehrere Ebenen
+
+Jede Ebene ist eine eigene Karte. Treppen/Teleporter verweisen per
+`target_map` auf die Zielkarte; `Events.map_change_requested` lädt sie
+(`Game.load_map`).
+
+## Editor-Workflow (#4)
+
+Aktuell: Text-Editor mit Monospace-Schrift; `MapLoader.to_dict()` /
+`MapLoader.save_map()` schreiben das Format zurück (Grundlage für Konverter oder
+einen In-Game-Editor). Die Wahl eines komfortableren Workflows (Tiled, eigener
+Editor) ist Issue #4.
