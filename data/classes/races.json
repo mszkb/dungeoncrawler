@@ -1,0 +1,36 @@
+{
+	"races": [
+		{
+			"id": "human",
+			"name": "Mensch",
+			"description": "Vielseitig, keine Schwächen.",
+			"attributes": {"str": 0, "dex": 0, "con": 0, "int": 0, "wis": 0, "cha": 1},
+			"hp_bonus": 0,
+			"stats": {}
+		},
+		{
+			"id": "dwarf",
+			"name": "Zwerg",
+			"description": "Zäh und stark, misstraut Magie.",
+			"attributes": {"str": 2, "dex": -1, "con": 3, "int": -1, "wis": 1, "cha": -1},
+			"hp_bonus": 2,
+			"stats": {"resist_poison": 10, "resist_magic": 5}
+		},
+		{
+			"id": "elf",
+			"name": "Elf",
+			"description": "Flink und klug, aber zerbrechlich. Im Wald zuhause.",
+			"attributes": {"str": -1, "dex": 2, "con": -2, "int": 2, "wis": 0, "cha": 0},
+			"hp_bonus": -1,
+			"stats": {"resist_arcane": 10}
+		},
+		{
+			"id": "halfling",
+			"name": "Halbling",
+			"description": "Klein, gewandt und vom Glück verfolgt.",
+			"attributes": {"str": -2, "dex": 3, "con": 0, "int": 0, "wis": -1, "cha": 2},
+			"hp_bonus": -1,
+			"stats": {"evasion": 3}
+		}
+	]
+}

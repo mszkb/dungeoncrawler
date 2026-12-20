@@ -125,3 +125,64 @@ Nachrichten-Log: `Events.log_message(text, category)`.
 
 `Game.set_light_bonus(tiles: float)` → `Events.light_bonus_changed(bonus)`;
 `DungeonView` verlängert den hellen Bereich. Die Sichtgrenze bleibt 5 Tiles.
+
+## Klassen & Party – Erweiterungen v1 (Besitz: Klassen & Party)
+
+Additiv zu den Abschnitten *Charakter* und *Item*. Implementierung:
+`scripts/party/` (`character.gd`, `party.gd`, `inventory.gd`, `item_db.gd`,
+`class_registry.gd`, `character_generator.gd`), Daten `data/classes/`, `data/items/`,
+Balancing-Doku `docs/classes.md`.
+
+**Attribute:** Schlüssel bleiben `str dex con int wis cha` (Anzeige: Stärke,
+Agilität, Vitalität, Intelligenz, Frömmigkeit, **Glück**). `c.attributes` = Basis,
+`c.get_attribute(a)` = effektiv (inkl. Ausrüstung/Modifikatoren).
+
+**Character (zusätzlich):** `race_id`, `portrait_id`, `attribute_points`,
+`skill_points`, `modifiers` (Quelle → `{stat: wert}`), Signale `died`,
+`leveled_up(level)`, eingebautes `changed`.
+- Stats: `get_stat()` kennt `attack defense speed magic hit evasion crit carry
+  resist_<typ> hp_max mp_max level` + Attribute. `hit/evasion/crit/resist_*` in %.
+- `add_modifier(source, stats)`, `remove_modifier(source)`, `recalculate()`.
+- `restore_mp(n)`, `spend_mp(n) -> bool`, `revive(hp) -> bool`, `full_restore()`,
+  `has_status(id)`, `clear_status(id)`. `take_damage` wendet `resist_<type>` an (max. 90 %, min. 1).
+- Level: `add_xp(n) -> int` (Level-Ups automatisch), `xp_to_next()`,
+  `spend_attribute_point(a)`, `learn_skill(id)`, `can_learn_skill(id)`,
+  `skill_learn_block_reason(id)`, `learnable_skills()`, `get_skill_rank(id)`.
+- Kampf: `get_weapon() -> Dictionary`, `get_damage_range() -> Vector2i`,
+  `get_damage_type()`, `attack_range()` (`melee`/`reach`/`ranged`),
+  `can_attack_from_row()` (Nahkampf nur aus Reihe 0), `can_use_skill(id)`.
+  Aktive Fähigkeiten stehen in `data/classes/skills.json` (`type: active`,
+  `effect: {kind: …}`) – **Kampf wertet `effect` aus**, Party liefert nur Daten.
+- Zauber: `get_spell_schools() -> Array`, `max_spell_level() -> int`,
+  `can_cast_school(school)`; statisch `ClassRegistry.spell_schools(class_id)`,
+  `ClassRegistry.max_spell_level(class_id, level)`. Tabelle `spell_levels` in
+  `data/classes/<klasse>.json`. Zauber filtert damit (Schule ∈ Schulen, Stufe ≤ max).
+- Utility-Proben: `skill_chance(id) -> int` (%), für `disarm_traps`, `pick_locks`, `find_secret`.
+- Biom-Boni: `Character.current_biome` (setzt Party bei `map_loaded`).
+
+**Party (zusätzlich):** `reset()`, `start_new_party(members)` (Startitems, 100 Gold,
+Proviant), `get_member(id)`, `get_dead()`, `is_wiped()`, `size()`, `is_full()`,
+`set_row(id, row) -> bool` (vorne max. 3), `swap_members(a, b)`, `move_member(id, i)`,
+`auto_formation()`, `award_xp(total) -> {id: level_ups}`, `set_gold/add_gold/spend_gold`,
+`pick_up(item_id, n)` (Inventar + `Events.item_picked_up` + Log; `"gold"` = Gold),
+`equip(c, item_id)`, `unequip(c, slot)`, `use_item(item_id, target) -> {ok, text}`,
+`rest() -> {ok, text, hours, healed, cost}`, `rest_block_reason()`, `revive(c, pay_gold)`,
+`revive_cost(c)`, `best_at(skill_id)`, `skill_check(skill_id, difficulty, rng) ->
+{success, character, chance}` (für Levels: Fallen, Schlösser, Geheimtüren).
+Signale am Autoload: `member_added`, `member_removed`, `formation_changed`,
+`gold_changed(gold)`, `character_leveled_up(c, level)` (Level-Up-UI #19), `rested(report)`.
+- Neues globales Signal **`Events.party_wiped`** (alle tot → Game-Over).
+- **Kampfbelohnung:** Party hört auf `Events.combat_ended`; bei `"victory"` werden
+  `xp` gleichmäßig auf Lebende verteilt und `loot` (`"item_id"` oder
+  `{"id", "count"}`, `"gold"` erlaubt) sowie optional `gold` gutgeschrieben.
+  **Kampf schreibt XP/Beute also nicht selbst gut** (abschaltbar: `Party.auto_award_combat = false`).
+
+**Items (zusätzlich):** Felder `category` (`sword axe mace dagger spear staff bow sling`,
+Rüstung `robe light medium heavy shield jewelry`), `weight`, `description`; Waffen
+`damage: {min, max, type}`, `range`, `two_handed`. Slots: `weapon offhand head body
+hands feet accessory`. `stats` darf auch Attribute (`wis`, `con` …) und `hp_max`/`mp_max`
+enthalten. `use.effect`: `heal`, `restore_mp`, `cure` (`status: [...]`), `revive`
+(`fraction`), `light` (→ `Game.set_light_bonus`), `rest_supply`.
+`ItemDB.get_item(id)`, `ItemDB.has_item(id)`, `ItemDB.get_icon(id) -> Texture2D|null`
+(Icon fehlt → UI zeigt Platzhalter), `ItemDB.register(item)` (Laufzeit/Tests).
+`Inventory`: zusätzlich `has(id, n)`, `list_ids(type)`, `total_weight()`, Signal `changed(id, count)`.
