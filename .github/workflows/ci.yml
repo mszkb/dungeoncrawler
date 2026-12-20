@@ -103,7 +103,8 @@ jobs:
   deploy-web:
     needs: export
     runs-on: ubuntu-latest
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/claude/integration' || github.ref == 'refs/heads/claude/m0-fundament' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    # Nur vom Integrationsstand (bzw. main/master) veröffentlichen, sonst überschreibt ein älterer Branch den Build.
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/claude/integration' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     permissions:
       contents: write
     concurrency:

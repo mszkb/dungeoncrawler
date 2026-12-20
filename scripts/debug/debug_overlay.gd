@@ -8,7 +8,8 @@ var _map_view: MapDebugView
 
 func _ready() -> void:
 	layer = 100
-	visible = OS.is_debug_build()
+	# Standard aus; F3 (debug_toggle) schaltet ein. Im Release-Build nie sichtbar.
+	visible = false
 	_label = Label.new()
 	_label.position = Vector2(2, 2)
 	_label.add_theme_font_size_override("font_size", 8)
@@ -22,7 +23,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"debug_toggle"):
+	if event.is_action_pressed(&"debug_toggle") and OS.is_debug_build():
 		visible = not visible
 		get_viewport().set_input_as_handled()
 
