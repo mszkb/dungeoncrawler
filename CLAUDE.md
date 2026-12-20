@@ -16,6 +16,22 @@ Bezeichner Englisch.
 - Assets nur **CC0/CC-BY**, jede Datei in `CREDITS.md`.
 - Datengetrieben: Inhalte unter `data/` (JSON/.tres), nicht hart codiert.
 
+## Godot installieren (Linux, headless nutzbar)
+
+Version **4.8-stable** (Standard, nicht .NET):
+
+```bash
+mkdir -p /opt/godot
+curl -sSL -o /opt/godot/g.zip https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+unzip -q -o /opt/godot/g.zip -d /opt/godot
+ln -sf /opt/godot/Godot_v4.8-stable_linux.x86_64 /usr/local/bin/godot
+pip install "gdtoolkit==4.*"
+# Export-Templates (nur für Exporte, ~1.3 GB):
+#   .../4.8-stable/Godot_v4.8-stable_export_templates.tpz -> ~/.local/share/godot/export_templates/4.8.stable/
+```
+
+Die Cloud-Umgebung `dungeoncrawler` installiert Godot + gdtoolkit per Setup-Skript.
+
 ## Werkzeuge
 
 ```bash

@@ -1,0 +1,61 @@
+{
+  "id": "forest_prisoner",
+  "start": "root",
+  "speaker": "gerold",
+  "speakers": {
+    "gerold": {"name": "Gerold Krämer", "portrait": "res://assets/gfx/portraits/npc_merchant.png"}
+  },
+  "keywords": {
+    "name|wer|gerold": "who",
+    "schlüssel": "key",
+    "wegelagerer|räuber": "bandits",
+    "kerze|mann|velmor": "saw"
+  },
+  "nodes": {
+    "root": {"branch": [
+      {"if": {"item": "cage_key"}, "node": "has_key"},
+      {"if": {"quest": "forest_prisoner"}, "node": "waiting"},
+      {"node": "hello"}
+    ]},
+    "hello": {
+      "text": "Psst! Hier drüben! Ja, im Käfig. Gerold Krämer, fahrender Händler, derzeit eher stehender Händler. Die Wegelagerer haben mich eingesperrt und meine Ware „beschlagnahmt“.",
+      "next": "menu"
+    },
+    "menu": {
+      "text": "Also? Holt ihr mich hier raus?",
+      "choices": [
+        {"text": "Wir holen dich raus.", "if": {"quest": "forest_prisoner", "state": "inactive"}, "effects": [{"quest_start": "forest_prisoner"}], "next": "key"},
+        {"text": "Was haben die Wegelagerer vor?", "next": "bandits"},
+        {"text": "Hast du etwas Seltsames gesehen?", "next": "saw"},
+        {"text": "Viel Glück noch.", "next": "end"}
+      ]
+    },
+    "who": {"text": "Gerold Krämer! Bekannt für faire Preise und lange Gespräche. Vor allem lange Gespräche.", "next": "menu"},
+    "key": {"text": "Ihr seid Engel! Der Anführer der Wegelagerer trägt den Schlüssel am Gürtel. Fragt ihn höflich. Oder unhöflich, mit Waffen. Eher unhöflich.", "next": "menu"},
+    "bandits": {"text": "Sie warten auf ihren Hauptmann. Der kommt nie, weil er vergessen hat, dass er ihr Hauptmann ist. Haha. Ha. Eigentlich ist das traurig.", "next": "menu"},
+    "saw": {
+      "text": "Allerdings! Ein Mann ohne Kerze und ohne Schatten. Ging Richtung Krummer Krug, mit einem Buch unterm Arm, so groß wie ein Scheunentor. Er sah mich an und sagte: „Dich kennt hier niemand. Uninteressant.“ Frechheit!",
+      "effects": [{"quest_stage": "main_names", "stage": 1}],
+      "next": "menu"
+    },
+    "waiting": {
+      "text": "Der Schlüssel! Der Anführer hat ihn. Ich warte. Ich bin gut im Warten, ich hatte viel Übung.",
+      "choices": [
+        {"text": "Erzähl noch etwas.", "next": "menu"},
+        {"text": "Wir sind gleich zurück.", "next": "end"}
+      ]
+    },
+    "has_key": {
+      "text": "Ist das … der Schlüssel? Ihr seid wunderbar!",
+      "choices": [
+        {
+          "text": "(Käfig aufschließen)",
+          "effects": [{"take_item": "cage_key"}, {"quest_complete": "forest_prisoner"}, {"set_flag": "prisoner_freed"}],
+          "next": "freed"
+        },
+        {"text": "Noch einen Moment.", "next": "end"}
+      ]
+    },
+    "freed": {"text": "Frei! Ich gehe zum Krummen Krug und richte mir im Keller ein Lager ein. Besucht mich dort, für euch gibt es Rabatt. Zwanzig Prozent! Gut, fünfzehn. Na schön, zwanzig.", "next": "end"}
+  }
+}

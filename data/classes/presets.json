@@ -1,0 +1,39 @@
+{
+	"presets": [
+		{
+			"id": "classic",
+			"name": "Klassische Gruppe",
+			"description": "Krieger, Krieger, Kleriker, Magier – ausgewogen für den Einstieg.",
+			"members": [
+				{"name": "Brann", "class": "warrior", "race": "dwarf", "row": 0, "portrait": "warrior_1"},
+				{"name": "Ilse", "class": "warrior", "race": "human", "row": 0, "portrait": "warrior_2"},
+				{"name": "Oswin", "class": "cleric", "race": "human", "row": 1, "portrait": "cleric_1"},
+				{"name": "Maelis", "class": "mage", "race": "elf", "row": 1, "portrait": "mage_1"}
+			]
+		},
+		{
+			"id": "explorer",
+			"name": "Entdecker",
+			"description": "Mit Dieb/Waldläufer für Fallen, Schlösser und Geheimtüren.",
+			"members": [
+				{"name": "Brann", "class": "warrior", "race": "dwarf", "row": 0, "portrait": "warrior_1"},
+				{"name": "Pip", "class": "rogue", "race": "halfling", "row": 0, "portrait": "rogue_1"},
+				{"name": "Oswin", "class": "cleric", "race": "human", "row": 1, "portrait": "cleric_1"},
+				{"name": "Maelis", "class": "mage", "race": "elf", "row": 1, "portrait": "mage_1"}
+			]
+		},
+		{
+			"id": "full",
+			"name": "Volle Gruppe",
+			"description": "Sechs Abenteurer, alle Klassen vertreten.",
+			"members": [
+				{"name": "Brann", "class": "warrior", "race": "dwarf", "row": 0, "portrait": "warrior_1"},
+				{"name": "Ilse", "class": "warrior", "race": "human", "row": 0, "portrait": "warrior_2"},
+				{"name": "Oswin", "class": "cleric", "race": "human", "row": 0, "portrait": "cleric_1"},
+				{"name": "Pip", "class": "rogue", "race": "halfling", "row": 1, "portrait": "rogue_1"},
+				{"name": "Maelis", "class": "mage", "race": "elf", "row": 1, "portrait": "mage_1"},
+				{"name": "Theda", "class": "mage", "race": "human", "row": 1, "portrait": "mage_2"}
+			]
+		}
+	]
+}

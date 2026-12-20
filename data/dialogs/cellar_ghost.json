@@ -1,0 +1,74 @@
+{
+  "id": "cellar_ghost",
+  "start": "root",
+  "speaker": "ulf",
+  "speakers": {
+    "ulf": {"name": "Der alte Ulf", "portrait": "res://assets/gfx/portraits/npc_ghost.png"}
+  },
+  "keywords": {
+    "name|wer|ulf": "who",
+    "ring|siegelring": "ring_kw",
+    "losungswort|wort|siegel": "abbey",
+    "bier|hopfen": "beer",
+    "hopfenseele": "after"
+  },
+  "nodes": {
+    "root": {"branch": [
+      {"if": {"quest": "cellar_ghost", "state": "done"}, "node": "after"},
+      {"if": {"item": "ulf_ring"}, "node": "ring"},
+      {"if": {"quest": "cellar_ghost"}, "node": "waiting"},
+      {"node": "hello"}
+    ]},
+    "hello": {
+      "text": "Huuuh … huuuuh. Oh, Lebende. Entschuldigt, das Heulen ist Gewohnheit. Ich bin, nein, ich war Ulf, Braumeister im Krummen Krug.",
+      "next": "menu"
+    },
+    "menu": {
+      "text": "Was wollt ihr von einem armen Geist?",
+      "choices": [
+        {"text": "Warum spukst du hier?", "next": "why"},
+        {"text": "Weißt du etwas über die Abtei unter dem Keller?", "next": "abbey"},
+        {"text": "Ruhe in Frieden, Ulf.", "next": "end"}
+      ]
+    },
+    "why": {
+      "text": "Mein Siegelring! Ohne ihn finde ich keine Ruhe. Ich hab ihn verloren, als ich … nun ja … in den Bottich fiel. Irgendwo hier unten muss er sein. Bringt ihr ihn mir?",
+      "choices": [
+        {"text": "Wir suchen ihn.", "if": {"quest": "cellar_ghost", "state": "inactive"}, "effects": [{"quest_start": "cellar_ghost"}], "next": "ring_desc"},
+        {"text": "Kein Interesse.", "next": "menu"}
+      ]
+    },
+    "ring_desc": {"text": "Er ist golden, mit einem Hopfenblatt darauf. Ihr erkennt ihn, er riecht nach Malz. Noch immer.", "next": "end"},
+    "abbey": {"text": "Das Siegel der Abtei öffnet sich nur mit Schlüssel und Losungswort. Das Wort kenne ich. Ich verrate es aber nur dem, der mir meinen Ring zurückbringt. Auch Geister müssen verhandeln.", "next": "menu"},
+    "waiting": {
+      "text": "Mein Ring … habt ihr ihn? Golden, mit Hopfenblatt, riecht nach Malz.",
+      "choices": [
+        {"text": "Erzähl uns von der Abtei.", "next": "abbey"},
+        {"text": "Noch nicht.", "next": "end"}
+      ]
+    },
+    "ring_kw": {"branch": [
+      {"if": {"item": "ulf_ring"}, "node": "ring"},
+      {"node": "why"}
+    ]},
+    "ring": {
+      "text": "Mein Ring! Mein schöner Ring! Ich rieche ihn schon!",
+      "choices": [
+        {
+          "text": "Hier, Ulf.",
+          "effects": [{"take_item": "ulf_ring"}, {"quest_complete": "cellar_ghost"}, {"quest_stage": "main_names", "stage": 2}],
+          "next": "password"
+        },
+        {"text": "Noch einen Moment.", "next": "end"}
+      ]
+    },
+    "password": {
+      "text": "Danke! Ich fühle mich schon … durchsichtiger. Hört gut zu: Das Losungswort für das Siegel lautet „Hopfenseele“. Die Mönche haben es mir verraten, und ich habe ihnen dafür das Bier gebraut. Guter Tausch.",
+      "effects": [{"set_flag": "vault_seal_password"}],
+      "next": "end"
+    },
+    "after": {"text": "Hopfenseele. Vergesst es nicht. Ich habe es auch nie vergessen, und ich bin tot.", "next": "end"},
+    "who": {"text": "Ulf. Der beste Braumeister der Hagenmark. Und der einzige, der im eigenen Bier ertrunken ist.", "next": "menu"},
+    "beer": {"text": "Das Geheimnis ist Geduld. Und eine Prise Moos. Sagt das bloß nicht Berta.", "next": "menu"}
+  }
+}

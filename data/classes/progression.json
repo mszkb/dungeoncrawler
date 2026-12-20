@@ -1,0 +1,72 @@
+{
+	"_doc": "Balancing-Tabelle Klassen & Party (#24, #30). Siehe docs/classes.md.",
+	"attributes": {
+		"str": "Stärke",
+		"dex": "Agilität",
+		"con": "Vitalität",
+		"int": "Intelligenz",
+		"wis": "Frömmigkeit",
+		"cha": "Glück"
+	},
+	"attribute_order": ["str", "dex", "con", "int", "wis", "cha"],
+	"attribute_min": 3,
+	"attribute_max": 25,
+	"attribute_neutral": 10,
+	"max_level": 20,
+	"xp_curve": {"base": 100, "exponent": 1.8, "table": []},
+	"attribute_points_per_level": 1,
+	"skill_points_per_level": 1,
+	"creation": {
+		"base_attribute": 8,
+		"creation_max": 18,
+		"bonus_roll": {"dice": 4, "sides": 4, "plus": 2},
+		"point_buy": 12
+	},
+	"party": {"min_start": 4, "max": 6, "front_max": 3, "start_gold": 100, "start_rations": 2},
+	"derived": {
+		"attack": {"base": 1, "str": 0.5, "dex": 0.25, "level": 0.5},
+		"defense": {"base": 0, "dex": 0.25, "con": 0.25, "level": 0.25},
+		"speed": {"base": 10, "dex": 0.5, "cha": 0.1},
+		"magic": {"base": 0, "magic_attr": 0.5, "level": 0.5},
+		"hit": {"base": 70, "dex": 1.5, "cha": 0.5, "level": 1.0},
+		"evasion": {"base": 5, "dex": 1.0, "cha": 0.5},
+		"crit": {"base": 5, "dex": 0.25, "cha": 0.75},
+		"carry": {"base": 40, "str": 3.0, "con": 1.0},
+		"resist_physical": {"base": 0},
+		"resist_fire": {"base": 0, "con": 0.5},
+		"resist_ice": {"base": 0, "con": 0.5},
+		"resist_lightning": {"base": 0, "dex": 0.5},
+		"resist_arcane": {"base": 0, "int": 0.5, "wis": 0.5},
+		"resist_holy": {"base": 0},
+		"resist_nature": {"base": 0, "con": 0.5},
+		"resist_poison": {"base": 0, "con": 2.0},
+		"resist_magic": {"base": 0, "wis": 1.0}
+	},
+	"resist_cap": 90,
+	"status_stats": {
+		"bless": {"attack": 1, "hit": 2},
+		"shield": {"defense": 1},
+		"haste": {"speed": 1, "evasion": 1},
+		"blind": {"hit": -5, "evasion": -2}
+	},
+	"rest": {
+		"item": "ration",
+		"per_member": 1,
+		"hp_fraction": 1.0,
+		"mp_fraction": 1.0,
+		"hours": 8,
+		"clears_status": ["sleep", "blind", "silence", "paralyze"]
+	},
+	"revive": {"hp_fraction": 0.25, "gold_per_level": 50},
+	"simulation": {
+		"monster_hp_base": 8,
+		"monster_hp_per_level": 6,
+		"monster_defense_base": 0,
+		"monster_defense_per_level": 0.5,
+		"monster_attack_base": 3,
+		"monster_attack_per_level": 1.2,
+		"unarmed_damage": [1, 2],
+		"gear_damage_per_level": 0.6,
+		"crit_mult": 2.0
+	}
+}

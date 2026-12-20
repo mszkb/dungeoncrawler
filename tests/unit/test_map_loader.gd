@@ -93,3 +93,10 @@ func test_all_shipped_maps_valid() -> void:
 		var m := MapLoader.load_map(MapLoader.MAP_DIR + f)
 		assert_not_null(m, f)
 		assert_eq(MapLoader.last_errors.size(), 0, "%s: %s" % [f, MapLoader.last_errors])
+
+
+func test_legend_facing_parsed() -> void:
+	var d := SMALL.duplicate(true)
+	d["legend"]["c"]["facing"] = "W"
+	var m := MapLoader.from_dict(d)
+	assert_eq(m.get_entities_at(Vector2i(2, 0))[0]["facing"], Dir.W)

@@ -1,0 +1,187 @@
+# Story & Figuren (Issue #48)
+
+Ton: **düster, mit leichtem Augenzwinkern** (Wizardry-Charme). Die Welt ist
+gefährlich, die Leute darin sind schrullig. Niemand hält lange Reden, und der
+Bösewicht ist eher eitel als dämonisch. Kein Grimdark-Zynismus, kein Klamauk.
+
+## Rahmenhandlung: „Die gestohlenen Namen“
+
+**Setting.** Die Hagenmark, ein vergessenes Grenzland. Am Rand des
+*Düsterforsts* steht das Wirtshaus **„Zum Krummen Krug“**. Darunter liegt ein alter
+Keller, und noch tiefer das **Gewölbe** der aufgegebenen Abtei Sankt Ambrosius.
+Dort lagerten die Mönche einst das *Namensbuch* der Mark, das Register aller
+Geborenen.
+
+**Das Problem.** Seit dem letzten Neumond vergessen die Menschen der Mark ihre
+Namen. Zuerst die Kleinigkeiten (die Wirtin weiß nicht mehr, wie ihr Hund heißt),
+dann sich selbst. Wer seinen Namen ganz verliert, wird zum *Schemen*: eine
+graue Gestalt, die durch den Wald irrt und Reisende anfällt.
+
+**Der Antagonist.** **Magister Velmor, der Kerzenlose**: ein Archivar der
+Abtei, der sich vor hundert Jahren weigerte zu sterben, bevor er „das Register
+vollendet“ hat. Er tilgt die Namen der Lebenden aus dem Namensbuch und schreibt
+sie in sein eigenes Buch, damit er für immer der Einzige ist, an den man sich
+erinnert. Er ist eitel, pedantisch, korrigiert gern die Grammatik der Party und
+hält sich für den Helden der Geschichte.
+
+**Die Party.** Eine Gruppe glückloser Abenteurer, angelockt von einem Aushang
+des Dorfvorstehers (*„Belohnung: 300 Gold. Und ein Name, falls noch übrig.“*).
+Sie ist noch nicht betroffen, weil sie fremd ist. Niemand in der Mark kennt ihre
+Namen, also kann Velmor sie auch nicht stehlen. Das macht sie zu den Einzigen,
+die ins Gewölbe gehen können.
+
+### Ziel pro Biom
+
+| Biom | Karte | Ziel | Wendepunkt |
+|---|---|---|---|
+| **Wald** (Düsterforst) | `forest_1` | Den Weg zum Krummen Krug finden, erste Schemen, Hinweise sammeln | Der Einsiedler erkennt, dass die Schemen Menschen ohne Namen sind. Der befreite Händler hat gesehen, wie ein „Mann ohne Kerze“ in den Keller des Wirtshauses stieg. |
+| **Keller** (Krummer Krug) | `cellar_1` | Durch den verfallenen Keller zur Abtei-Treppe | Der Geist des Braumeisters und die verschüttete Wache verraten, wie man das Siegel des Gewölbes öffnet: mit dem **Gewölbeschlüssel** der Wache und dem **Losungswort**, das der Geist kennt. |
+| **Gewölbe** (Abtei) | `vault_1` | Velmor stellen, das Namensbuch zurückgewinnen | Die Chronistin verrät Velmors Schwäche: Er kann nicht ertragen, wenn man ihn bei seinem eigenen, längst vergessenen Namen nennt (**„Wendelin“**). Mit ihm geschwächt, kommt es zum Endkampf. |
+
+**Finale/Outro.** Velmor zerfällt zu Staub und Tintenflecken. Die Namen
+fließen ins Namensbuch zurück, und oben im Wirtshaus erinnert sich die Wirtin an
+den Namen ihres Hundes (Knurrhahn). Der Dorfvorsteher zahlt, verwechselt aber die
+Namen der Party. Ende mit Augenzwinkern.
+
+## Intro (Text)
+
+> Die Hagenmark. Ein Landstrich, den selbst die Landkarten vergessen haben.
+>
+> Seit dem letzten Neumond vergessen auch die Menschen hier: erst die Namen ihrer
+> Hunde, dann die ihrer Kinder, dann ihre eigenen. Wer seinen Namen ganz verliert,
+> wird zum Schemen und wandert grau und stumm durch den Düsterforst.
+>
+> Am Dorfbrunnen hing ein Aushang: *„Mutige gesucht. Belohnung: 300 Gold. Und ein
+> Name, falls noch übrig.“*
+>
+> Ihr seid fremd hier. Niemand kennt eure Namen. Vielleicht ist das euer Glück.
+
+## Outro (Text)
+
+> Mit einem letzten, beleidigten Seufzer zerfällt Magister Velmor zu Staub und
+> Tintenklecksen. Die Seiten des Namensbuchs flattern, und Name um Name kehrt
+> zurück: geflüstert, gerufen, gelacht.
+>
+> Oben im Krummen Krug ruft Berta plötzlich: „Knurrhahn! Der Hund heißt Knurrhahn!“
+>
+> Der Dorfvorsteher zahlt euch die versprochenen 300 Gold aus und bedankt sich
+> herzlich bei „Gunther, Hilde und den anderen beiden“.
+>
+> Manche Dinge vergisst man eben trotzdem.
+
+## Figuren
+
+| Figur | Rolle | Ton / Charakter |
+|---|---|---|
+| **Bruder Moos** | Einsiedler im Wald, ehemaliger Mönch der Abtei | gutmütig, zerstreut, redet mit Pilzen. Weiß mehr über die Abtei, als er zugibt |
+| **Der Wegweiser „Pfahl“** | verzauberter, sprechender Wegweiser | gelangweilt, sarkastisch, zeigt grundsätzlich in die falsche Richtung, außer man ist höflich |
+| **Gerold Krämer** | gefangener Händler im Käfig der Wegelagerer | geschwätzig, geschäftstüchtig; nach der Befreiung Händler im Keller |
+| **Berta Krummkrug** | Wirtin des Krummen Krugs, Händlerin und Herberge | resolut, laut, herzlich; hat den Namen ihres Hundes vergessen und ist darüber empört |
+| **Der alte Ulf** | Geist des Braumeisters im Keller | melancholisch und vergesslich (er ist ja tot); kennt das Losungswort, wenn man ihm seinen Ring bringt |
+| **Hauptmann Rigo** | verschüttete Wache der Abtei, unter Trümmern eingeklemmt | pflichtbewusst, trocken, schlechte Witze; besitzt den Gewölbeschlüssel |
+| **Archivarin Selene** | Geist der letzten Chronistin der Abtei | würdevoll, präzise, bitter gegenüber Velmor; kennt seinen wahren Namen |
+| **Magister Velmor, der Kerzenlose** | Endboss im Gewölbe | eitel, pedantisch, korrigiert Grammatik; hält sich für den Helden |
+| **Dorfvorsteher Anselm** | Auftraggeber (nur Intro/Outro-Text) | wohlmeinend, vergesslich |
+
+## NPC-Liste (stabile IDs, für den Levels-Bereich)
+
+Der **Levels-Bereich** platziert diese NPCs auf den Karten als Entity vom Typ
+`npc`, mit `props.dialog` = Dialog-ID und `props.sprite` (Platzhalter bis Grafik
+liefert). NPCs sollten `"blocks": true` haben. Die Entity-ID **muss** der NPC-ID
+entsprechen, weil Dialog-Effekte (z. B. „Gefangener verlässt den Käfig“) die
+Entity über diese ID ansprechen.
+
+```json
+{"id": "npc_forest_hermit", "type": "npc", "x": 0, "y": 0, "facing": "S",
+ "props": {"dialog": "forest_hermit", "sprite": "res://assets/gfx/npc/hermit.png", "blocks": true}}
+```
+
+| NPC-ID (= Entity-ID) | Karte | Figur | Dialog-ID (`props.dialog`) | Sprite (`props.sprite`) | Platzierung / Hinweis |
+|---|---|---|---|---|---|
+| `npc_forest_signpost` | `forest_1` | Wegweiser „Pfahl“ | `forest_signpost` | `npc/signpost.png` | nahe Start, an einer Weggabelung |
+| `npc_forest_hermit` | `forest_1` | Bruder Moos | `forest_hermit` | `npc/hermit.png` | Lichtung/Hütte, abseits des Hauptwegs |
+| `npc_forest_prisoner` | `forest_1` | Gerold Krämer (im Käfig) | `forest_prisoner` | `npc/merchant.png` | Lager der Wegelagerer; in der Nähe eine Begegnung (`forest_bandits`), deren Anführer den `cage_key` fallen lässt |
+| `npc_cellar_innkeeper` | `cellar_1` | Berta Krummkrug | `cellar_innkeeper` | `npc/innkeeper.png` | nahe Start/Treppe von oben (Schankraum-Keller) |
+| `npc_cellar_merchant` | `cellar_1` | Gerold Krämer (befreit) | `cellar_merchant` | `npc/merchant.png` | erscheint, sobald Flag `prisoner_freed` gesetzt ist (siehe unten) |
+| `npc_cellar_ghost` | `cellar_1` | Der alte Ulf | `cellar_ghost` | `npc/ghost.png` | altes Braugewölbe, hinterer Teil; `ulf_ring` irgendwo im Keller (Truhe/Fass) |
+| `npc_cellar_guard` | `cellar_1` | Hauptmann Rigo | `cellar_guard` | `npc/guard.png` | eingestürzter Gang vor der Treppe ins Gewölbe |
+| `npc_vault_chronicler` | `vault_1` | Archivarin Selene | `vault_chronicler` | `npc/chronicler.png` | Skriptorium, vor der Boss-Halle |
+| `npc_vault_boss` | `vault_1` | Magister Velmor | `vault_boss` | `npc/velmor.png` | Boss-Halle; Dialog startet den Endkampf (Begegnung `vault_boss`) |
+
+Sprite-Pfade relativ zu `res://assets/gfx/` (Manifest des Grafik-Bereichs,
+`docs/assets.md`). `hermit`, `merchant`, `innkeeper` und `guard` stehen dort
+schon; `signpost`, `ghost`, `chronicler` und `velmor` sind neu (siehe unten).
+Fehlt ein Sprite, sollte Levels vorerst ein vorhandenes Platzhalter-Billboard nehmen.
+
+**Bedingte NPCs:** Ein NPC mit `props.requires_flag: "<flag>"` ist nur
+ansprechbar, wenn das Flag gesetzt ist; mit `props.hidden_flag: "<flag>"` ist er
+verschwunden, sobald das Flag gesetzt ist. Der Dialog-Autoload entfernt bzw.
+ignoriert solche NPCs selbst; Levels muss nur die Props setzen:
+
+- `npc_forest_prisoner`: `"hidden_flag": "prisoner_freed"`
+- `npc_cellar_merchant`: `"requires_flag": "prisoner_freed"`
+- `npc_vault_boss`: `"hidden_flag": "velmor_defeated"`
+
+### Weitere Dialog-IDs (ohne NPC)
+
+| Dialog-ID | Auslöser |
+|---|---|
+| `intro` | Spielstart (Bereich UI/Hauptablauf: `Events.dialog_requested.emit("intro", "")`) |
+| `outro` | wird automatisch nach dem Sieg über Velmor gestartet |
+| `demo` | Testdialog für `scenes/dialog/dialog_box.tscn` (eigenständig lauffähig) |
+
+## Quests (IDs)
+
+| Quest-ID | Typ | Gegeben von | Ziel | Belohnung |
+|---|---|---|---|---|
+| `main_names` | Hauptquest | Intro | Die gestohlenen Namen: Velmor finden und besiegen | 300 Gold (Outro) |
+| `forest_herbs` | Nebenquest | Bruder Moos | 3× Nebelkraut (`fog_herb`) sammeln | Heiltränke, Hinweis zur Abtei |
+| `forest_prisoner` | Nebenquest | Gerold Krämer | Käfigschlüssel (`cage_key`) besorgen und ihn befreien | Händler im Keller, Rabatt |
+| `cellar_ghost` | Nebenquest | Der alte Ulf | Ulfs Siegelring (`ulf_ring`) im Keller finden | Losungswort „Hopfenseele“ |
+| `cellar_guard` | Nebenquest | Hauptmann Rigo | Rigo befreien (Brecheisen `crowbar` **oder** Krieger in der Party) | Gewölbeschlüssel (`vault_key`) |
+
+## Umsetzung (#49)
+
+Alle Dialoge liegen als Daten in `data/dialogs/`, die Quests in `data/quests/`,
+die Händler in `data/dialogs/shops/` (`innkeeper`, `merchant` mit 20 % Rabatt nach
+der Befreiung). Format: `data/dialogs/README.md`. `tests/dialog/test_story_flow.gd`
+spielt die Story von Intro bis Outro durch.
+
+![Dialogfenster](images/dialog_box.png) ![Händler](images/dialog_shop.png)
+![Einsiedler](images/dialog_hermit.png) ![Journal](images/journal.png)
+
+### Ablauf der Hauptquest `main_names`
+
+| Stufe | Gesetzt durch |
+|---|---|
+| 0 | Intro |
+| 1 | Bruder Moos (nach dem Nebelkraut) oder Gerold („etwas Seltsames gesehen?“) |
+| 2 | Berta („Wohin führt der Keller?“) oder Ulf (Ring zurück) |
+| 3 | Hauptmann Rigo nach der Befreiung |
+| 4 | Selene verrät Velmors wahren Namen |
+| erledigt | Outro nach dem Sieg über Velmor (300 Gold, 500 XP) |
+
+Stufen gehen nur vorwärts, deshalb dürfen Hinweise in beliebiger Reihenfolge kommen.
+
+## Abhängigkeiten zu anderen Bereichen (IDs)
+
+- **Items** (Klassen & Party, `data/items/`): `fog_herb`, `cage_key`, `ulf_ring`,
+  `crowbar`, `vault_key`, `healing_potion`, `mana_potion`, `torch`, `rations`,
+  `names_book` (Questgegenstand). Fundorte platziert Levels (Truhen/Loot).
+- **Begegnungen** (Kampf, `data/encounters/`): `vault_boss` (Velmor + 2 Tintenschemen),
+  `forest_bandits` (Wegelagerer am Käfig, Loot `cage_key`).
+- **Flags**, die Levels nutzen kann (z. B. für Türen/Siegel):
+  `vault_seal_password` (Losungswort bekannt), `vault_key_obtained`,
+  `velmor_defeated`, `prisoner_freed`, `guard_freed`.
+- **Portraits** (Grafik, 32×32 laut Manifest; die Dialog-UI skaliert ganzzahlig):
+  `res://assets/gfx/portraits/npc_<rolle>.png` mit den Rollen `hermit`, `merchant`,
+  `innkeeper`, `guard` (schon im Manifest) und neu `signpost`, `ghost`,
+  `chronicler`, `velmor`, `mayor`. Fehlt eine Datei, erzeugt die Dialog-UI einen
+  Platzhalter (Silhouette).
+- **NPC-Billboards** (Grafik, 64×64): neu `npc/signpost.png`, `npc/ghost.png`,
+  `npc/chronicler.png`, `npc/velmor.png` (Boss evtl. 128×128 als Monster-Sprite, Kampf).
+- **Kampf**: Hat der Spieler Velmor mit seinem wahren Namen angesprochen, ist das
+  Flag `velmor_weakened` gesetzt. Der Kampf-Bereich kann es auswerten, z. B. mit
+  weniger HP oder einer schwächeren Verteidigung für Velmor. Nach dem Sieg
+  (`Events.combat_ended`, `result: "victory"`, `entity_id: "npc_vault_boss"`)
+  setzt Dialog `velmor_defeated`, gibt `names_book` und startet das Outro.

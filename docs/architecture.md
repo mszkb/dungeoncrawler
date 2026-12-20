@@ -116,6 +116,8 @@ bevor die eigentliche Implementierung fertig ist.
 
 ## Tests & CI
 
+Godot-Installation (URL, Version, Befehle): siehe `CLAUDE.md`, Abschnitt „Godot installieren“.
+
 - `tools/run_tests.sh` – Import + alle GUT-Tests headless (`.gutconfig.json`).
 - Lint: `gdlint scripts tests tools`, `gdformat --check scripts tests tools`.
 - GitHub Actions: `.github/workflows/ci.yml` (Lint, Tests, Exporte Linux/Windows/Web

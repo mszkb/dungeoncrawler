@@ -1,0 +1,67 @@
+{
+  "id": "cellar_innkeeper",
+  "start": "root",
+  "speaker": "berta",
+  "speakers": {
+    "berta": {"name": "Berta Krummkrug", "portrait": "res://assets/gfx/portraits/npc_innkeeper.png"}
+  },
+  "keywords": {
+    "name|wer|berta": "who",
+    "hund|knurrhahn": "dog_kw",
+    "ulf|geist|spuk": "ghost_hint",
+    "keller|treppe|abtei|gang": "cellar_hint",
+    "bier": "beer"
+  },
+  "nodes": {
+    "root": {"branch": [
+      {"if": {"flag": "velmor_defeated"}, "node": "after_win"},
+      {"if": {"seen": "hello"}, "node": "menu"},
+      {"node": "hello"}
+    ]},
+    "hello": {
+      "text": "Na, ihr seht aus, als hättet ihr Durst und keinen Namen! Willkommen im Krummen Krug. Ich bin Berta. Hier unten im Keller ist nicht viel los, seit es spukt.",
+      "effects": [{"set_flag": "met_innkeeper"}],
+      "next": "menu"
+    },
+    "menu": {
+      "text": "Was darf's sein? Ihr habt {gold} Gold, das reicht für einiges.",
+      "choices": [
+        {"text": "Zeig uns deine Waren.", "next": "shop"},
+        {"text": "Wir möchten rasten. (10 Gold)", "if": {"gold": 10}, "show_disabled": true, "next": "rest"},
+        {"text": "Spukt es hier?", "next": "ghost_hint"},
+        {"text": "Wohin führt der Keller?", "next": "cellar_hint"},
+        {"text": "Wie heißt dein Hund?", "next": "dog"},
+        {"text": "Bis später, Berta.", "next": "end"}
+      ]
+    },
+    "shop": {"shop": "innkeeper", "next": "menu"},
+    "rest": {
+      "text": "Ein Strohsack, eine Decke, ein Krug Dünnbier. Ihr schlaft wie Steine und wacht ein bisschen weniger tot auf.",
+      "effects": [{"take_gold": 10}, {"heal_party": true}],
+      "next": "menu"
+    },
+    "ghost_hint": {"text": "Das ist der alte Ulf, unser Braumeister. Ist vor zwanzig Jahren in den Gärbottich gefallen. Ein glücklicher Tod, sagen manche. Seitdem jammert er im Braugewölbe nach seinem Ring.", "next": "menu"},
+    "cellar_hint": {
+      "text": "Ganz hinten ist der Gang eingestürzt. Dahinter soll eine Treppe zu irgendeinem uralten Klosterkram führen. Neulich hab ich da jemanden rufen hören. Klang nach Uniform.",
+      "effects": [{"quest_stage": "main_names", "stage": 2}],
+      "next": "menu"
+    },
+    "dog": {"text": "Mein Hund! Er heißt … er heißt … Verflixt! Seit Neumond weiß ich's nicht mehr. Wer meinem Hund den Namen klaut, kriegt's mit mir zu tun!", "next": "menu"},
+    "dog_kw": {"branch": [
+      {"if": {"flag": "velmor_defeated"}, "node": "after_win"},
+      {"node": "dog"}
+    ]},
+    "who": {"text": "Berta Krummkrug. Das weiß ich zum Glück noch.", "next": "menu"},
+    "beer": {"text": "Seit Ulf tot ist, schmeckt es wie Spülwasser. Ich schenk's trotzdem aus. Das Geschäft muss laufen.", "next": "menu"},
+    "after_win": {
+      "text": "Knurrhahn! Der Hund heißt Knurrhahn! Ihr wart das, oder? Die Runde geht aufs Haus!",
+      "choices": [
+        {"text": "Zeig uns deine Waren.", "next": "shop_after"},
+        {"text": "Wir möchten rasten.", "effects": [{"heal_party": true}], "next": "rest_free"},
+        {"text": "Prost, Berta!", "next": "end"}
+      ]
+    },
+    "shop_after": {"shop": "innkeeper", "next": "after_win"},
+    "rest_free": {"text": "Für euch umsonst! Und Knurrhahn bewacht eure Stiefel.", "next": "after_win"}
+  }
+}
