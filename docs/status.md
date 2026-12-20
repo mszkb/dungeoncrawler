@@ -1,6 +1,6 @@
 # Projektstand (Integration, 2026-12-20)
 
-Stand von Branch `claude/integration`: alle acht Bereiche gemergt, **523 GUT-Tests grün**,
+Stand von Branch `claude/integration`: alle acht Bereiche gemergt, **540 GUT-Tests grün**,
 gdlint/gdformat sauber, CI grün inkl. Exporte Linux/Windows/Web; der Web-Build wird
 automatisch nach Branch `web-build` veröffentlicht. Startkarte: `forest_1`.
 
@@ -49,6 +49,7 @@ Legende: ✅ erledigt · 🟡 teilweise · ⬜ offen
 | 56–59 | Idle: Konzept, Engine, Offline, Auto-Erkundung | ✅ | `docs/idle-design.md` |
 | 60 | Test & CI | ✅ | GUT, gdtoolkit, Actions, Exporte, web-build |
 | 61 | MVP-Meilensteine & Board | ⬜ | nicht bearbeitet |
+| 71 | Debug-Werkzeuge für Playtests | 🟡 | Truhen-Bug behoben, F3/F4/F1/F6 (Cheats mit `?debug=1`), `docs/controls.md`; Pausemenü-Einträge folgen (UI) |
 
 ## Bekannte Punkte / Empfehlungen
 
