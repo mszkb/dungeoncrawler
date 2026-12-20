@@ -49,7 +49,7 @@ enabled=PackedStringArray("res://addons/gut/plugin.cfg")
 
 [game]
 
-start_map="test_16"
+start_map="forest_1"
 
 [gui]
 

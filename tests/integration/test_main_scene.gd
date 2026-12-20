@@ -2,13 +2,21 @@ extends GutTest
 ## Smoke-Test: Hauptszene startet, Karte wird geladen, Bewegung + Tür funktionieren.
 
 var main: Node
+var _old_start: Variant
 
 
 func before_each() -> void:
+	# Diese Tests nutzen die Engine-Testkarte, unabhängig von der Spiel-Startkarte.
+	_old_start = ProjectSettings.get_setting("game/start_map")
+	ProjectSettings.set_setting("game/start_map", "test_16")
 	Game.reset()
 	main = load("res://scenes/main/main.tscn").instantiate()
 	add_child_autofree(main)
 	await wait_process_frames(2)
+
+
+func after_each() -> void:
+	ProjectSettings.set_setting("game/start_map", _old_start)
 
 
 func test_main_loads_start_map() -> void:

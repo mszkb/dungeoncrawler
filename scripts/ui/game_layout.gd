@@ -333,6 +333,10 @@ func _on_mode_changed(_old: int, new_mode: int) -> void:
 	move_pad.visible = not in_combat
 	# Eigene Kampfleiste nur ohne Kampf-UI (die hat ein eigenes Befehlsmenü)
 	combat_bar.visible = in_combat and combat_ui == null
+	# Die Kampf-UI zeichnet Party (party_rect) und Log (log_rect) selbst an diesen Stellen
+	var combat_overlay := in_combat and combat_ui != null
+	party_bar.visible = not combat_overlay
+	message_log.visible = not combat_overlay
 	for b in action_bar.get_children():
 		(b as BaseButton).disabled = not (
 			new_mode == Game.Mode.EXPLORE or new_mode == Game.Mode.IDLE
