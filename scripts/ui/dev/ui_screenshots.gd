@@ -71,6 +71,7 @@ func _run() -> void:
 		layout.screens.close_all()
 	if _wanted("offline_report"):
 		layout.show_offline_report(UiData.idle().compute_offline(3 * 3600 + 25 * 60))
+		layout.screens.get_screen("offline_report").get("_text").skip()
 		await _shot("offline_report")
 		layout.screens.close_all()
 	if _wanted("combat"):

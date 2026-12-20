@@ -70,9 +70,11 @@ static func format_amount(v: float) -> String:
 		return "%.1fM" % (v / 1000000.0)
 	if absf(v) >= 10000.0:
 		return "%.1fk" % (v / 1000.0)
-	if absf(v - roundf(v)) < 0.05 or absf(v) >= 100.0:
+	if absf(v) >= 100.0 or absf(v - roundf(v)) < 0.005:
 		return str(int(roundf(v)))
-	return "%.1f" % v
+	if absf(v) < 1.0:
+		return ("%.2f" % v).rstrip("0").replace(".", ",")
+	return ("%.1f" % v).replace(".", ",")
 
 
 static func format_duration(seconds: int) -> String:
