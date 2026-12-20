@@ -29,6 +29,7 @@
 		{"skill": "mana_shield", "level": 8, "requires": ["meditation"]}
 	],
 	"spell_schools": ["fire", "ice", "lightning", "arcane"],
-	"spell_levels": {"1": 1, "3": 2, "5": 3, "7": 4, "10": 5, "13": 6, "16": 7},
+	"spell_levels": {"1": 1, "3": 2, "5": 3, "7": 4, "9": 5, "11": 6, "13": 7},
+	"spell_progression": [1, 3, 5, 7, 9, 11, 13],
 	"titles": {"1": "Lehrling", "5": "Adept", "10": "Hexer", "15": "Erzmagier", "20": "Meister der Elemente"}
 }

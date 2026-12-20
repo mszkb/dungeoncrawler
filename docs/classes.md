@@ -72,8 +72,11 @@ das Zauberattribut der Klasse.
   Klasse (`rogue`), der Waldläufer-Aspekt kommt über Waldbonus, Bogen und Naturzauber.
 
 **Zauberstufen** (`spell_levels`: Charakterlevel → höchste Zauberstufe):
-Magier 1→1, 3→2, 5→3, 7→4, 10→5, 13→6, 16→7 · Kleriker 1→1, 4→2, 6→3, 9→4, 12→5, 15→6, 18→7 ·
-Dieb/Waldläufer 8→1, 12→2, 16→3.
+Magier und Kleriker 1→1, 3→2, 5→3, 7→4, 9→5, 11→6, 13→7 ·
+Dieb/Waldläufer 8→1, 12→2, 16→3. Dieselbe Tabelle steht als Array
+`spell_progression` (Level für Stufe 1, 2, …) in der Klassendatei – das Format,
+das der Bereich Zauber liest (`docs/spells.md`). Beide Felder müssen übereinstimmen
+(Test `test_spell_tables_consistent`).
 
 ## Formation & Party (#25)
 
@@ -112,11 +115,11 @@ Die echte Kampfformel gehört dem Bereich Kampf – die Tabelle dient nur zum Ab
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 0 | 16 | 13 | 0 | 4 | 4 | 67 | 1 | 3.2 | 14 | 4.4 | 8 |
 | 2 | 100 | 22 | 20 | 1 | 5 | 5 | 68 | 1 | 3.6 | 20 | 5.5 | 9 |
-| 3 | 348 | 31 | 26 | 1 | 6 | 6 | 69 | 1 | 4.1 | 26 | 6.3 | 11 |
-| 5 | 1213 | 46 | 39 | 2 | 7 | 8 | 71 | 2 | 5.1 | 38 | 7.4 | 9 |
-| 8 | 3320 | 75 | 72 | 4 | 9 | 14 | 74 | 3 | 6.8 | 56 | 8.3 | 10 |
-| 10 | 5220 | 92 | 100 | 5 | 10 | 18 | 76 | 4 | 7.9 | 68 | 8.6 | 10 |
-| 15 | 11562 | 163 | 156 | 7 | 13 | 23 | 81 | 6 | 11.0 | 98 | 8.9 | 12 |
+| 3 | 348 | 31 | 26 | 1 | 6 | 6 | 69 | 2 | 4.1 | 26 | 6.3 | 11 |
+| 5 | 1213 | 46 | 39 | 2 | 7 | 8 | 71 | 3 | 5.1 | 38 | 7.4 | 9 |
+| 8 | 3320 | 75 | 72 | 4 | 9 | 14 | 74 | 4 | 6.8 | 56 | 8.3 | 10 |
+| 10 | 5220 | 92 | 100 | 5 | 10 | 18 | 76 | 5 | 7.9 | 68 | 8.6 | 10 |
+| 15 | 11562 | 163 | 156 | 7 | 13 | 23 | 81 | 7 | 11.0 | 98 | 8.9 | 12 |
 | 20 | 20033 | 249 | 223 | 10 | 16 | 28 | 86 | 7 | 14.4 | 128 | 8.9 | 14 |
 
 ### Magier (`mage`)
@@ -129,7 +132,7 @@ Die echte Kampfformel gehört dem Bereich Kampf – die Tabelle dient nur zum Ab
 | 5 | 1213 | 25 | 46 | 3 | 4 | 15 | 81 | 3 | 5.5 | 38 | 6.9 | 4 |
 | 8 | 3320 | 37 | 85 | 4 | 5 | 19 | 85 | 4 | 6.9 | 56 | 8.1 | 4 |
 | 10 | 5220 | 45 | 108 | 6 | 6 | 22 | 89 | 5 | 8.9 | 68 | 7.7 | 4 |
-| 15 | 11562 | 65 | 164 | 9 | 8 | 38 | 98 | 6 | 13.1 | 98 | 7.5 | 4 |
+| 15 | 11562 | 65 | 164 | 9 | 8 | 38 | 98 | 7 | 13.1 | 98 | 7.5 | 4 |
 | 20 | 20033 | 85 | 250 | 12 | 10 | 44 | 106 | 7 | 16.2 | 128 | 7.9 | 4 |
 
 ### Dieb/Waldläufer (`rogue`)

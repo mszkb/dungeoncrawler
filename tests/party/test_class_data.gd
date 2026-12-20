@@ -78,3 +78,20 @@ func test_xp_curve_monotonic() -> void:
 func test_titles() -> void:
 	assert_eq(ClassRegistry.title_for("warrior", 1), "Rekrut")
 	assert_eq(ClassRegistry.title_for("warrior", 7), "Kämpe")
+
+
+func test_spell_tables_consistent() -> void:
+	# spell_levels (Party) und spell_progression (Zauber) müssen dasselbe sagen.
+	for class_id: String in ClassRegistry.class_ids():
+		var prog: Array = ClassRegistry.get_class_data(class_id).get("spell_progression", [])
+		if prog.is_empty():
+			assert_eq(ClassRegistry.max_spell_level(class_id, 20), 0, class_id)
+			continue
+		for lvl in range(1, 21):
+			var expected := 0
+			for i in prog.size():
+				if lvl >= int(prog[i]):
+					expected = i + 1
+			assert_eq(
+				ClassRegistry.max_spell_level(class_id, lvl), expected, "%s L%d" % [class_id, lvl]
+			)
