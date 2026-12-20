@@ -29,6 +29,18 @@ func show_report(p_report: Dictionary) -> void:
 
 static func report_text(r: Dictionary) -> String:
 	var lines: PackedStringArray = []
+	# Idle liefert fertige deutsche Zeilen ("lines") inkl. Gewinnen -> direkt anzeigen
+	if r.get("lines") is Array and not (r.lines as Array).is_empty():
+		for l: Variant in r.lines:
+			lines.append(str(l).replace("[", "[lb]"))
+		if str(r.get("clock_warning", "")) != "":
+			lines.append(
+				(
+					"[color=#%s]Die Systemuhr wirkt verstellt.[/color]"
+					% UiPalette.ORANGE.to_html(false)
+				)
+			)
+		return "\n".join(lines)
 	var secs := int(r.get("seconds", r.get("offline_seconds", 0)))
 	if secs > 0:
 		lines.append("Ihr wart %s fort." % UiWidgets.format_duration(secs))
@@ -41,7 +53,7 @@ static func report_text(r: Dictionary) -> String:
 			var v := float(gains[res])
 			if v != 0.0:
 				lines.append("  +%s %s" % [UiWidgets.format_amount(v), UiData.resource_name(res)])
-	for key in ["events", "lines", "messages"]:
+	for key in ["events", "messages"]:
 		for e: Variant in r.get(key, []):
 			lines.append("• " + str(e))
 	if lines.is_empty():

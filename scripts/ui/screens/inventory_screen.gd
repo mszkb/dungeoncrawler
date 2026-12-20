@@ -6,7 +6,17 @@ extends UiScreen
 
 const COLS := 8
 const ROWS := 5
-## Paperdoll-Anordnung: Slot -> Position im Panel
+## Paperdoll-Anordnung echter Slots (ItemDB.SLOTS): Slot -> Position im Panel
+const DOLL_REAL := {
+	"head": Vector2(52, 0),
+	"accessory": Vector2(86, 4),
+	"weapon": Vector2(18, 30),
+	"body": Vector2(52, 30),
+	"offhand": Vector2(86, 30),
+	"hands": Vector2(18, 62),
+	"feet": Vector2(52, 90),
+}
+## Paperdoll-Anordnung der Mock-Slots
 const DOLL := {
 	"head": Vector2(52, 0),
 	"amulet": Vector2(80, 4),
@@ -54,12 +64,7 @@ func build() -> void:
 	_doll = Control.new()
 	_doll.custom_minimum_size = Vector2(130, 116)
 	left.add_child(_doll)
-	for slot: String in DOLL:
-		var s := _make_slot("equip", slot)
-		s.placeholder = UiData.SLOTS[slot]
-		s.position = DOLL[slot]
-		_doll.add_child(s)
-		_equip_slots[slot] = s
+	_build_doll()
 	_stats = UiWidgets.label("")
 	_stats.name = "Stats"
 	left.add_child(_stats)
@@ -104,6 +109,22 @@ func build() -> void:
 	Events.character_changed.connect(func(_c: Object) -> void: _refresh_if_open())
 
 
+## Ausrüstungsplätze passend zu den aktiven Slots (echt oder Mock) anlegen.
+func _build_doll() -> void:
+	var layout: Dictionary = DOLL_REAL if UiData.has_real_party() else DOLL
+	if _equip_slots.size() == layout.size() and _equip_slots.has(layout.keys()[0]):
+		return
+	for s: Node in _equip_slots.values():
+		s.queue_free()
+	_equip_slots.clear()
+	for slot: String in layout:
+		var s := _make_slot("equip", slot)
+		s.placeholder = UiData.slot_name(slot)
+		s.position = layout[slot]
+		_doll.add_child(s)
+		_equip_slots[slot] = s
+
+
 ## arg: Charakter-Index oder {"member": int, "shop": bool}
 func setup(arg: Variant) -> void:
 	if arg is Dictionary:
@@ -133,6 +154,7 @@ func _refresh_if_open() -> void:
 
 
 func refresh() -> void:
+	_build_doll()
 	_rebuild_tabs()
 	var c := current_character()
 	for slot: String in _equip_slots:
@@ -150,6 +172,12 @@ func refresh() -> void:
 		else:
 			_inv_slots[i].set_item("")
 	_gold.text = "  %d Gold" % UiData.gold()
+	var party := UiData.party()
+	if party.has_method("total_weight") and party.has_method("carry_capacity"):
+		var w := float(party.total_weight())
+		var cap := int(party.carry_capacity())
+		_gold.text += "  Last %s/%d" % [UiWidgets.format_amount(w), cap]
+		_gold.add_theme_color_override("font_color", UiPalette.RED if w > cap else UiPalette.GOLD)
 	if selected_slot and selected_slot.item_id.is_empty():
 		_select(null)
 	_update_stats(c)
@@ -328,7 +356,7 @@ func _turn_page(delta: int) -> void:
 
 func tooltip_for(s: UiItemSlot) -> String:
 	if s.item_id.is_empty():
-		return UiData.SLOTS.get(str(s.slot_id), "") if s.kind == "equip" else ""
+		return UiData.slot_name(str(s.slot_id)) if s.kind == "equip" else ""
 	var item := UiData.item_data(s.item_id)
 	var compare := {}
 	var c := current_character()

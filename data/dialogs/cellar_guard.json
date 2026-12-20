@@ -1,0 +1,63 @@
+{
+  "id": "cellar_guard",
+  "start": "root",
+  "speaker": "rigo",
+  "speakers": {
+    "rigo": {"name": "Hauptmann Rigo", "portrait": "res://assets/gfx/portraits/npc_guard.png"}
+  },
+  "keywords": {
+    "name|wer|rigo": "who",
+    "schlüssel|gewölbe": "key_kw",
+    "velmor|magister": "velmor",
+    "chronistin|selene": "advice_kw"
+  },
+  "nodes": {
+    "root": {"branch": [
+      {"if": {"quest": "cellar_guard", "state": "done"}, "node": "after"},
+      {"if": {"quest": "cellar_guard"}, "node": "stuck"},
+      {"node": "hello"}
+    ]},
+    "hello": {
+      "text": "He! Ihr da! Hauptmann Rigo, Wache der Abtei Sankt Ambrosius. Ich stecke hier ein wenig fest. Welcher Tag ist heute?",
+      "choices": [
+        {"text": "Wie lange liegst du schon hier?", "next": "how_long"},
+        {"text": "Wir helfen dir.", "effects": [{"quest_start": "cellar_guard"}], "next": "stuck"},
+        {"text": "Später.", "next": "end"}
+      ]
+    },
+    "how_long": {"text": "Schwer zu sagen. Ich habe dreimal mein Mittagessen verpasst. Oder dreihundertmal. Die Decke kam runter, als der Magister seine Kerze ausblies.", "next": "hello"},
+    "stuck": {
+      "text": "Der Balken liegt auf meinem Bein. Irgendwer müsste ihn anheben, mit einem Brecheisen oder mit sehr viel Muskel.",
+      "choices": [
+        {"text": "(Brecheisen ansetzen)", "if": {"item": "crowbar"}, "effects": [{"quest_complete": "cellar_guard"}], "next": "freed"},
+        {"text": "(Krieger: den Balken stemmen)", "if": {"class": "warrior"}, "effects": [{"quest_complete": "cellar_guard"}], "next": "freed"},
+        {"text": "Wir suchen etwas, womit es geht.", "next": "end"}
+      ]
+    },
+    "freed": {"text": "Ah, mein Bein! Es ist noch dran. Danke! Hier, nehmt den Gewölbeschlüssel. Ich habe geschworen, ihn nie herzugeben. Aber ich habe auch geschworen, nie unter einem Balken zu liegen.", "next": "advice"},
+    "advice": {
+      "text": "Das Siegel braucht Schlüssel und Losungswort. Das Wort kannte nur der Braumeister, Gott hab ihn selig. Unten sprecht ihr zuerst mit der Chronistin, dann mit dem Magister. Er redet gern. Lasst ihn reden, dann wird er unvorsichtig.",
+      "effects": [{"quest_stage": "main_names", "stage": 3}],
+      "next": "end"
+    },
+    "advice_kw": {"branch": [
+      {"if": {"quest": "cellar_guard", "state": "done"}, "node": "advice"},
+      {"node": "busy"}
+    ]},
+    "key_kw": {"branch": [
+      {"if": {"quest": "cellar_guard", "state": "done"}, "node": "advice"},
+      {"node": "key_locked"}
+    ]},
+    "key_locked": {"text": "Den Gewölbeschlüssel? Den bekommt nur, wer einen Hauptmann unter einem Balken hervorzieht. Rein zufällig.", "next": "stuck"},
+    "busy": {"text": "Erzähl ich euch gern, sobald ich mein Bein wieder spüre.", "next": "stuck"},
+    "velmor": {"text": "Der Magister. Hat nie gegrüßt und mich immer „Wache Nummer drei“ genannt. Dabei war ich der Einzige.", "next": "root"},
+    "who": {"text": "Rigo. Hauptmann Rigo. Hauptmann von mir selbst, um genau zu sein.", "next": "root"},
+    "after": {
+      "text": "Ich halte hier weiter Wache, im Sitzen. Ärztliche Anordnung.",
+      "choices": [
+        {"text": "Erzähl nochmal vom Gewölbe.", "next": "advice"},
+        {"text": "Halt die Stellung, Hauptmann.", "next": "end"}
+      ]
+    }
+  }
+}

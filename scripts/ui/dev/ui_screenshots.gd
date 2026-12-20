@@ -25,8 +25,7 @@ func _ready() -> void:
 	):
 		out_dir = ProjectSettings.globalize_path("res://").path_join(out_dir)
 	DirAccess.make_dir_recursive_absolute(out_dir)
-	UiData.force_mocks = true
-	UiData.reset_mocks()
+	# Mocks nur, falls die echten Autoloads fehlen (UiData entscheidet selbst)
 	await _run()
 	get_tree().quit()
 
@@ -39,6 +38,8 @@ func _run() -> void:
 	var dbg := main.get_node_or_null("DebugOverlay") as CanvasLayer
 	if dbg:
 		dbg.visible = false
+	_decorate_party()
+	layout.party_bar.refresh()
 	Game.mover.place(Vector2i(1, 5), Dir.S)
 	Game.mover.perform(GridMover.Action.FORWARD)
 	Game.mover.perform(GridMover.Action.FORWARD)
@@ -61,6 +62,8 @@ func _run() -> void:
 		["options", null],
 		["save_slots", null],
 		["credits", null],
+		["spellbook", null],
+		["game_over", null],
 	]:
 		if not _wanted(spec[0]):
 			continue
@@ -94,6 +97,23 @@ func _run() -> void:
 		if _wanted("party_setup"):
 			main.call("begin_new_game")
 			await _shot("party_setup")
+
+
+## Etwas Abwechslung für die Bilder: Schaden, Status, freie Punkte, Lager.
+func _decorate_party() -> void:
+	var members := UiData.members()
+	if members.size() >= 2:
+		members[0].hp = maxi(1, int(members[0].hp_max * 0.7))
+		members[0].attribute_points = 2
+		members[1].status["poison"] = {"turns": 3, "power": 2, "source": "spinne"}
+	var inv := UiData.inventory()
+	for item_id in ["long_sword", "leather_cap", "potion_heal", "potion_mana"]:
+		if inv and not UiData.item_data(item_id).is_empty():
+			inv.add_item(item_id, 1)
+	var idle := UiData.idle()
+	if idle and "resources" in idle:
+		for r: String in idle.resources:
+			idle.resources[r] = float(idle.resources[r]) + 180.0
 
 
 func _wanted(shot: String) -> bool:

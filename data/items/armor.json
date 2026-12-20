@@ -1,0 +1,16 @@
+{
+	"items": [
+		{"id": "robe", "name": "Robe", "type": "armor", "slot": "body", "category": "robe", "icon": "res://assets/gfx/icons/items/robe.png", "value": 10, "weight": 2, "stats": {"defense": 1, "mp_max": 2}, "description": "Leichter Stoff mit eingestickten Runen."},
+		{"id": "leather_armor", "name": "Lederrüstung", "type": "armor", "slot": "body", "category": "light", "icon": "res://assets/gfx/icons/items/leather_armor.png", "value": 25, "weight": 6, "stats": {"defense": 2}, "description": "Leicht und beweglich."},
+		{"id": "chain_mail", "name": "Kettenhemd", "type": "armor", "slot": "body", "category": "medium", "icon": "res://assets/gfx/icons/items/chain_mail.png", "value": 80, "weight": 12, "stats": {"defense": 4, "speed": -1}, "description": "Mittlere Rüstung aus Eisenringen."},
+		{"id": "plate_armor", "name": "Plattenpanzer", "type": "armor", "slot": "body", "category": "heavy", "icon": "res://assets/gfx/icons/items/plate_armor.png", "value": 250, "weight": 20, "stats": {"defense": 7, "speed": -2, "evasion": -3}, "description": "Schwer, aber nahezu undurchdringlich."},
+		{"id": "leather_cap", "name": "Lederkappe", "type": "armor", "slot": "head", "category": "light", "icon": "res://assets/gfx/icons/items/leather_cap.png", "value": 8, "weight": 1, "stats": {"defense": 1}, "description": "Besser als nichts."},
+		{"id": "iron_helm", "name": "Eisenhelm", "type": "armor", "slot": "head", "category": "heavy", "icon": "res://assets/gfx/icons/items/iron_helm.png", "value": 40, "weight": 4, "stats": {"defense": 2}, "description": "Schützt vor Schlägen auf den Kopf."},
+		{"id": "leather_gloves", "name": "Lederhandschuhe", "type": "armor", "slot": "hands", "category": "light", "icon": "res://assets/gfx/icons/items/leather_gloves.png", "value": 10, "weight": 1, "stats": {"hit": 2}, "description": "Fester Griff."},
+		{"id": "leather_boots", "name": "Lederstiefel", "type": "armor", "slot": "feet", "category": "light", "icon": "res://assets/gfx/icons/items/leather_boots.png", "value": 12, "weight": 2, "stats": {"defense": 1, "speed": 1}, "description": "Bequem auf langen Märschen."},
+		{"id": "wooden_shield", "name": "Holzschild", "type": "armor", "slot": "offhand", "category": "shield", "icon": "res://assets/gfx/icons/items/wooden_shield.png", "value": 15, "weight": 4, "stats": {"defense": 1, "evasion": 2}, "description": "Einfacher Rundschild."},
+		{"id": "iron_shield", "name": "Eisenschild", "type": "armor", "slot": "offhand", "category": "shield", "icon": "res://assets/gfx/icons/items/iron_shield.png", "value": 60, "weight": 8, "stats": {"defense": 3, "evasion": 2}, "description": "Schwerer Schild mit Eisenbeschlag."},
+		{"id": "amulet_wisdom", "name": "Amulett der Weisheit", "type": "armor", "slot": "accessory", "category": "jewelry", "icon": "res://assets/gfx/icons/items/amulet_wisdom.png", "value": 150, "weight": 0, "stats": {"wis": 2, "resist_magic": 5}, "description": "Ein silbernes Auge an feiner Kette."},
+		{"id": "ring_vigor", "name": "Ring der Lebenskraft", "type": "armor", "slot": "accessory", "category": "jewelry", "icon": "res://assets/gfx/icons/items/ring_vigor.png", "value": 150, "weight": 0, "stats": {"con": 2, "hp_max": 5}, "description": "Warm am Finger."}
+	]
+}

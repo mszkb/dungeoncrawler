@@ -10,7 +10,7 @@ extends RefCounted
 const ITEM_DIR := "res://data/items/"
 const MOCK_ITEMS := "res://scripts/ui/mocks/mock_items.json"
 
-## Ausrüstungs-Slots (Paperdoll). Slot-ID -> Anzeigename.
+## Ausrüstungs-Slots der Mocks (Paperdoll). Slot-ID -> Anzeigename. Echte Slots: slots().
 const SLOTS := {
 	"head": "Kopf",
 	"amulet": "Amulett",
@@ -22,6 +22,16 @@ const SLOTS := {
 	"ring_1": "Ring",
 	"ring_2": "Ring",
 }
+## Anzeigenamen der echten Slots (ItemDB.SLOTS, Bereich Klassen & Party).
+const REAL_SLOT_NAMES := {
+	"weapon": "Waffe",
+	"offhand": "Nebenhand",
+	"head": "Kopf",
+	"body": "Körper",
+	"hands": "Hände",
+	"feet": "Füße",
+	"accessory": "Schmuck",
+}
 const ATTRIBUTES := {
 	"str": "Stärke",
 	"dex": "Geschick",
@@ -31,7 +41,14 @@ const ATTRIBUTES := {
 	"cha": "Charisma",
 }
 const DERIVED := {
-	"attack": "Angriff", "defense": "Verteidigung", "speed": "Tempo", "magic": "Magie"
+	"attack": "Angriff",
+	"defense": "Verteidigung",
+	"speed": "Tempo",
+	"magic": "Magie",
+	"hit": "Treffer %",
+	"evasion": "Ausweichen %",
+	"crit": "Kritisch %",
+	"carry": "Tragkraft",
 }
 const CLASSES := {"warrior": "Krieger", "mage": "Magier", "cleric": "Kleriker", "rogue": "Schurke"}
 const RARITY_COLORS := {
@@ -48,6 +65,7 @@ static var _mock_party: UiMockParty
 static var _mock_idle: UiMockIdle
 static var _items: Dictionary = {}
 static var _items_loaded := false
+static var _items_mock_mode := false
 
 
 static func autoload(node_name: String) -> Node:
@@ -97,6 +115,10 @@ static func create_default_party() -> void:
 	if p.has_method("create_default_party"):
 		p.call("create_default_party")
 		return
+	var gen := global_class_script("CharacterGenerator")
+	if gen and p.has_method("start_new_party"):
+		p.call("start_new_party", gen.call("build_preset", "classic"))
+		return
 	var char_script := global_class_script("Character")
 	if char_script == null or not p.has_method("add_member"):
 		return
@@ -114,7 +136,38 @@ static func global_class_script(global_name: String) -> Script:
 	return null
 
 
+## Aktive Ausrüstungs-Slots: Slot-ID -> Anzeigename.
+static func slots() -> Dictionary:
+	return REAL_SLOT_NAMES if has_real_party() else SLOTS
+
+
+static func slot_name(slot: String) -> String:
+	return str(slots().get(slot, SLOTS.get(slot, REAL_SLOT_NAMES.get(slot, slot))))
+
+
+## Anzeigename eines Attributs (echt: ClassRegistry, z. B. „Agilität“).
+static func attribute_name(attr: String) -> String:
+	if has_real_party():
+		return ClassRegistry.attribute_name(attr)
+	return str(ATTRIBUTES.get(attr, attr))
+
+
+## Effektiver Attributwert (inkl. Ausrüstung, falls der Charakter das kann).
+static func attribute_value(c: Object, attr: String) -> int:
+	if c.has_method("get_attribute"):
+		return int(c.get_attribute(attr))
+	return int(c.attributes.get(attr, 0))
+
+
+static func skill_name(skill_id: String) -> String:
+	if has_real_party():
+		return str(ClassRegistry.get_skill(skill_id).get("name", skill_id.capitalize()))
+	return skill_id.capitalize()
+
+
 static func class_name_of(c: Object) -> String:
+	if c.has_method("class_display_name"):
+		return str(c.class_display_name())
 	var cid := str(c.get("class_id"))
 	return CLASSES.get(cid, cid.capitalize())
 
@@ -161,10 +214,18 @@ static func inventory_items() -> Array:
 
 ## Item-Daten (Dictionary nach docs/interfaces.md). Unbekannte IDs -> Platzhalter.
 static func item_data(item_id: String) -> Dictionary:
+	if not force_mocks and has_item_db():
+		var real: Dictionary = ItemDB.get_item(item_id)
+		if not real.is_empty():
+			return real
 	_ensure_items()
 	if _items.has(item_id):
 		return _items[item_id]
 	return {"id": item_id, "name": item_id.capitalize(), "type": "misc", "stats": {}}
+
+
+static func has_item_db() -> bool:
+	return global_class_script("ItemDB") != null
 
 
 static func reload_items() -> void:
@@ -173,11 +234,15 @@ static func reload_items() -> void:
 
 
 static func _ensure_items() -> void:
-	if _items_loaded:
+	if _items_loaded and _items_mock_mode == force_mocks:
 		return
+	_items.clear()
 	_items_loaded = true
+	_items_mock_mode = force_mocks
 	_add_items_from(MOCK_ITEMS)
-	# Echte Daten (Klassen & Party) überschreiben die Mocks.
+	# Echte Daten (Klassen & Party) überschreiben die Mocks – außer im Mock-Modus.
+	if force_mocks:
+		return
 	if not DirAccess.dir_exists_absolute(ITEM_DIR):
 		return
 	var dir := DirAccess.open(ITEM_DIR)
@@ -212,6 +277,10 @@ static func _add_items_from(path: String) -> void:
 
 
 static func item_icon(item: Dictionary) -> Texture2D:
+	if not force_mocks and has_item_db() and item.has("id"):
+		var tex: Texture2D = ItemDB.get_icon(str(item.id))
+		if tex:
+			return tex
 	var path := str(item.get("icon", ""))
 	if not path.is_empty() and ResourceLoader.exists(path):
 		return load(path) as Texture2D
@@ -240,6 +309,8 @@ static func idle() -> Object:
 
 static func resource_name(res_id: String) -> String:
 	var i := idle()
+	if i and "engine" in i and i.engine and i.engine.has_method("resource_name"):
+		return str(i.engine.resource_name(res_id))
 	if i and i.has_method("display_name"):
 		return str(i.display_name(res_id))
 	return UiMockIdle.NAMES.get(res_id, res_id.capitalize())

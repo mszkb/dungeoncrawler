@@ -1,0 +1,15 @@
+{
+  "id": "main_names",
+  "title": "Die gestohlenen Namen",
+  "description": "Die Menschen der Hagenmark vergessen ihre Namen. Der Dorfvorsteher zahlt 300 Gold für Antworten.",
+  "main": true,
+  "stages": [
+    "Der Aushang verspricht 300 Gold. Im Düsterforst soll es Antworten geben. Und Schemen.",
+    "Ein dürrer Mann ohne Kerze ist mit einem riesigen Buch in den Keller des Krummen Krugs gestiegen. Dorthin!",
+    "Unter dem Keller liegt das Gewölbe der Abtei Sankt Ambrosius. Das Siegel braucht einen Schlüssel und ein Losungswort.",
+    "Hauptmann Rigo rät: Erst mit der Chronistin im Gewölbe sprechen, dann Magister Velmor stellen.",
+    "Velmors wahrer Name ist Wendelin Krötenfuß. Damit können wir ihn schwächen. Auf in die Boss-Halle!"
+  ],
+  "done_text": "Velmor ist zu Staub und Tinte zerfallen. Die Namen sind zurück in der Mark.",
+  "rewards": {"gold": 300, "xp": 500}
+}

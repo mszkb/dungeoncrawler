@@ -1,0 +1,44 @@
+{
+  "id": "vault_chronicler",
+  "start": "root",
+  "speaker": "selene",
+  "speakers": {
+    "selene": {"name": "Archivarin Selene", "portrait": "res://assets/gfx/portraits/npc_chronicler.png"}
+  },
+  "keywords": {
+    "name|wer|selene": "who",
+    "velmor|magister": "who_velmor",
+    "wendelin|krötenfuß|schwäche": "weakness",
+    "buch|namensbuch|register": "book"
+  },
+  "nodes": {
+    "root": {"branch": [
+      {"if": {"flag": "velmor_defeated"}, "node": "after"},
+      {"if": {"seen": "hello"}, "node": "menu"},
+      {"node": "hello"}
+    ]},
+    "hello": {"text": "Lebende im Gewölbe … nach hundert Jahren. Ich bin Selene, Chronistin von Sankt Ambrosius, oder was von mir übrig ist. Velmor hat mir meinen Namen gelassen. Aus Bosheit: Ich sollte mich erinnern.", "next": "menu"},
+    "menu": {
+      "text": "Was wollt ihr wissen?",
+      "choices": [
+        {"text": "Wer ist Velmor?", "next": "who_velmor"},
+        {"text": "Wie besiegen wir ihn?", "next": "weakness"},
+        {"text": "Was ist das Namensbuch?", "next": "book"},
+        {"text": "Wir gehen.", "next": "end"}
+      ]
+    },
+    "who_velmor": {"text": "Der Archivar. Er hielt das Register der Mark für sein Werk und nicht für das der Menschen darin. Als der Tod zu ihm kam, hat er ihn korrigiert. Mit roter Tinte.", "next": "menu"},
+    "weakness": {
+      "text": "Er hat alle Namen gesammelt, nur seinen eigenen nicht. Den hat er gestrichen, aus Scham. Er hieß Wendelin. Wendelin Krötenfuß. Nennt ihn so, und seine Macht wankt.",
+      "effects": [{"set_flag": "knows_true_name"}, {"quest_stage": "main_names", "stage": 4}],
+      "next": "menu"
+    },
+    "book": {"text": "Das Namensbuch der Mark verzeichnet jeden Namen, der hier je geboren wurde. Velmor schreibt sie ab und tilgt sie aus dem Original. Wer gestrichen ist, wird zum Schemen. Holt das Buch zurück, dann kehren die Namen heim.", "next": "menu"},
+    "who": {"text": "Selene. Ich habe vierzig Jahre lang die Chronik geführt. Jede Hochzeit, jede Missernte, jedes entlaufene Schwein.", "next": "menu"},
+    "after": {
+      "text": "Die Namen sind zurück. Ich kann sie hören wie Regen auf dem Dach. Danke. Jetzt kann auch ich ruhen.",
+      "effects": [{"set_flag": "chronicler_rests"}],
+      "next": "end"
+    }
+  }
+}

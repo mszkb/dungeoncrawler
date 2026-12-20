@@ -9,6 +9,8 @@ extends Node
 const CHARACTER_CREATION := "res://scenes/party/character_creation.tscn"
 ## Mögliche Signalnamen des Charakter-Generators (#31) – Duck-Typing.
 const CREATION_DONE_SIGNALS := ["finished", "party_created", "completed", "confirmed", "done"]
+## Dialog, der nach der Party-Erstellung startet (Bereich Dialoge)
+const INTRO_DIALOG := "intro"
 const CREATION_CANCEL_SIGNALS := ["cancelled", "canceled", "back", "aborted"]
 
 @export var start_map: String = "test_16"
@@ -16,6 +18,8 @@ const CREATION_CANCEL_SIGNALS := ["cancelled", "canceled", "back", "aborted"]
 @export var show_title_menu: bool = true
 ## Titelmenü auch eingebettet erzwingen (Tests).
 var force_title := false
+## Szene des Charakter-Generators ("" = Platzhalter verwenden).
+var character_creation_path := CHARACTER_CREATION
 var creation_scene: Node = null
 
 @onready var layout: GameLayout = $GameLayout
@@ -62,6 +66,7 @@ func show_title() -> void:
 	layout.screens.close_all()
 	Game.mode = Game.Mode.MENU
 	layout.visible = false
+	layout.process_mode = Node.PROCESS_MODE_DISABLED  # keine HUD-/Journal-Tasten im Menü
 	var title := menus.open("title") as UiTitleMenu
 	if title and not title.new_game_requested.is_connected(begin_new_game):
 		title.continue_requested.connect(continue_game)
@@ -94,7 +99,11 @@ func quit_game() -> void:
 
 ## Neues Spiel: Charakter-Generator (#31), falls vorhanden, sonst Platzhalter.
 func begin_new_game() -> void:
-	creation_scene = UiData.instantiate_if_exists(CHARACTER_CREATION)
+	creation_scene = (
+		UiData.instantiate_if_exists(character_creation_path)
+		if not character_creation_path.is_empty()
+		else null
+	)
 	if creation_scene:
 		_connect_creation(creation_scene)
 		$Menus.add_child(creation_scene)
@@ -110,9 +119,10 @@ func _connect_creation(node: Node) -> void:
 	for sig: Dictionary in node.get_signal_list():
 		var n: int = sig.args.size()
 		if sig.name in CREATION_DONE_SIGNALS:
-			node.connect(sig.name, _on_party_ready.unbind(n))
+			node.connect(sig.name, _on_party_ready.unbind(n) if n > 0 else _on_party_ready)
 		elif sig.name in CREATION_CANCEL_SIGNALS:
-			node.connect(sig.name, _on_creation_cancelled.unbind(n))
+			var cb := _on_creation_cancelled
+			node.connect(sig.name, cb.unbind(n) if n > 0 else cb)
 
 
 func _on_creation_cancelled() -> void:
@@ -131,6 +141,7 @@ func _on_party_ready() -> void:
 	if UiData.members().is_empty():
 		UiData.create_default_party()
 	start_game(false)
+	Events.dialog_requested.emit(INTRO_DIALOG, "")
 
 
 ## Startet ein Spiel auf der Startkarte. `default_party`: Standard-Party anlegen.
@@ -149,6 +160,7 @@ func start_game(default_party := true) -> void:
 func _enter_game() -> void:
 	get_tree().paused = false
 	menus.close_all()
+	layout.process_mode = Node.PROCESS_MODE_INHERIT
 	layout.visible = true
 	layout.party_bar.refresh()
 	layout.mini_map.sync()

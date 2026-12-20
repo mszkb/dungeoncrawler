@@ -59,7 +59,11 @@ func _draw() -> void:
 	var alive: bool = character.is_alive()
 	# Portrait
 	var pr := Rect2(1, 1, PORTRAIT, PORTRAIT)
-	var tex: Texture2D = character.get("portrait")
+	var tex: Texture2D = (
+		character.get_portrait()
+		if character.has_method("get_portrait")
+		else character.get("portrait")
+	)
 	if tex:
 		draw_texture_rect(tex, pr, false, Color.WHITE if alive else Color(0.4, 0.4, 0.4))
 	else:

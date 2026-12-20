@@ -109,14 +109,18 @@ func refresh() -> void:
 	_points.text = "Attributpunkte: %d" % remaining_attr()
 	if skill_points() > 0:
 		_points.text += "   Skillpunkte: %d" % remaining_skill()
-	_fill(
-		_attr_grid, UiData.ATTRIBUTES, character.attributes, attr_alloc, add_attr, remaining_attr()
-	)
+	var attr_names := {}
+	for a: String in UiData.ATTRIBUTES:
+		attr_names[a] = UiData.attribute_name(a)
+	_fill(_attr_grid, attr_names, character.attributes, attr_alloc, add_attr, remaining_attr())
 	_skill_box.visible = skill_points() > 0
 	if _skill_box.visible:
 		var names := {}
 		for s: String in character.skills:
-			names[s] = s.capitalize()
+			names[s] = UiData.skill_name(s)
+		if character.has_method("learnable_skills"):
+			for s: String in character.learnable_skills():
+				names[s] = UiData.skill_name(s)
 		_fill(_skill_grid, names, character.skills, skill_alloc, add_skill, remaining_skill())
 	_btn_ok.disabled = _sum(attr_alloc) + _sum(skill_alloc) == 0
 
@@ -161,6 +165,13 @@ func apply() -> void:
 			"apply_level_up",
 			{"attributes": attr_alloc.duplicate(), "skills": skill_alloc.duplicate()}
 		)
+	elif character.has_method("spend_attribute_point"):
+		for attr: String in attr_alloc:
+			for i in int(attr_alloc[attr]):
+				character.spend_attribute_point(attr)
+		for skill: String in skill_alloc:
+			for i in int(skill_alloc[skill]):
+				character.learn_skill(skill)
 	else:
 		for attr: String in attr_alloc:
 			character.attributes[attr] = (

@@ -1,0 +1,34 @@
+{
+  "id": "cellar_merchant",
+  "start": "root",
+  "speaker": "gerold",
+  "speakers": {
+    "gerold": {"name": "Gerold Krämer", "portrait": "res://assets/gfx/portraits/npc_merchant.png"}
+  },
+  "keywords": {
+    "name|wer|gerold": "who",
+    "rabatt|preis": "discount",
+    "brecheisen": "crowbar"
+  },
+  "nodes": {
+    "root": {"branch": [
+      {"if": {"seen": "hello"}, "node": "menu"},
+      {"node": "hello"}
+    ]},
+    "hello": {"text": "Meine Retter! Willkommen in Krämers Kellerkontor. Für euch zwanzig Prozent Rabatt, wie versprochen. Krämer hält Wort. Meistens.", "next": "menu"},
+    "menu": {
+      "text": "Was braucht ihr?",
+      "choices": [
+        {"text": "Zeig uns deine Waren.", "next": "shop"},
+        {"text": "Wo hast du die Waren her?", "next": "stock"},
+        {"text": "Brauchen wir hier unten etwas Bestimmtes?", "next": "crowbar"},
+        {"text": "Bis später.", "next": "end"}
+      ]
+    },
+    "shop": {"shop": "merchant", "next": "menu"},
+    "stock": {"text": "Die Wegelagerer haben sie liegen lassen, als sie vergessen haben, wozu sie sie gestohlen haben. Rechtlich gesehen eine Grauzone. Moralisch eher hellgrau.", "next": "menu"},
+    "crowbar": {"text": "Hinten im Gang liegt jemand unter einem Balken, hab ich gehört. Ein Brecheisen wirkt da Wunder. Zufällig habe ich eins. Was für ein Zufall!", "next": "menu"},
+    "discount": {"text": "Zwanzig Prozent. Ich habe nachgerechnet, und es tut immer noch weh.", "next": "menu"},
+    "who": {"text": "Gerold Krämer, inzwischen sesshaft. Der Keller ist feucht, aber die Miete ist niedrig. Berta weiß noch nicht, dass ich hier bin.", "next": "menu"}
+  }
+}

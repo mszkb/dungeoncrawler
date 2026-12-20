@@ -1,0 +1,388 @@
+{
+  "format": 1,
+  "id": "cellar_1",
+  "name": "Der alte Keller",
+  "biome": "cellar",
+  "start": {
+    "x": 2,
+    "y": 2,
+    "facing": "E"
+  },
+  "legend": {
+    "x": {
+      "type": "deco",
+      "props": {
+        "sprite": "res://assets/gfx/deco/cellar/crate.png",
+        "blocks": true
+      }
+    },
+    "r": {
+      "type": "monster_spawn",
+      "props": {
+        "group": "cellar_rats",
+        "sprite": "res://assets/gfx/monsters/cellar/rat.png",
+        "blocks": true
+      }
+    },
+    "s": {
+      "type": "monster_spawn",
+      "props": {
+        "group": "cellar_slimes",
+        "sprite": "res://assets/gfx/monsters/cellar/slime.png",
+        "blocks": true
+      }
+    },
+    "K": {
+      "type": "monster_spawn",
+      "props": {
+        "group": "cellar_rat_king",
+        "sprite": "res://assets/gfx/monsters/cellar/rat.png",
+        "blocks": true,
+        "boss": true,
+        "sprite_size": 1.0
+      },
+      "id": "boss_rat_king"
+    },
+    "m": {
+      "type": "npc",
+      "id": "npc_merchant",
+      "props": {
+        "dialog": "merchant_cellar",
+        "sprite": "res://assets/gfx/npc/merchant.png",
+        "blocks": true
+      }
+    },
+    "t": {
+      "type": "trap",
+      "id": "trap_spikes_hall",
+      "props": {
+        "kind": "spikes",
+        "damage": 6,
+        "hidden": true,
+        "difficulty": 1
+      }
+    },
+    "a": {
+      "type": "trap",
+      "id": "trap_arrows_hall",
+      "props": {
+        "kind": "arrow",
+        "damage": 8,
+        "hidden": true,
+        "difficulty": 2
+      }
+    },
+    "P": {
+      "type": "trap",
+      "id": "trap_pit_cistern",
+      "props": {
+        "kind": "pit",
+        "damage": 5,
+        "hidden": true,
+        "difficulty": 2,
+        "target_map": "cellar_2",
+        "target_x": 16,
+        "target_y": 12,
+        "target_facing": "N"
+      }
+    },
+    "p": {
+      "type": "plate",
+      "id": "plate_niche",
+      "props": {
+        "targets": [
+          "gate_niche"
+        ],
+        "once": true,
+        "text": "Klick – eine Platte senkt sich. Seitlich hebt sich ein Gitter."
+      }
+    },
+    "=": {
+      "type": "gate",
+      "id": "gate_niche",
+      "cell": "G"
+    },
+    "J": {
+      "type": "gate",
+      "id": "gate_lair",
+      "cell": "G",
+      "props": {
+        "text": "Ein schweres Eisengitter. Dahinter quieken unzählige Ratten."
+      }
+    },
+    "L": {
+      "type": "door",
+      "id": "door_lever_room",
+      "cell": "D",
+      "props": {
+        "locked": true,
+        "key": "cellar_key",
+        "locked_text": "Eine eisenbeschlagene Tür. Das Schlüsselloch ist rostig, aber intakt."
+      }
+    },
+    "6": {
+      "type": "chest",
+      "id": "chest_armory",
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "mace",
+          "shield"
+        ],
+        "locked": true,
+        "difficulty": 2,
+        "locked_text": "Die Waffentruhe ist verschlossen. Ein geschickter Dieb könnte sie öffnen."
+      }
+    },
+    "7": {
+      "type": "chest",
+      "id": "chest_niche",
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "potion_health:2",
+          "gold:30"
+        ]
+      }
+    },
+    "8": {
+      "type": "chest",
+      "id": "chest_cistern",
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "cellar_key",
+          "gold:20"
+        ],
+        "trap": {
+          "kind": "gas",
+          "damage": 4
+        }
+      }
+    },
+    "9": {
+      "type": "chest",
+      "id": "chest_rat_king",
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "potion_mana",
+          "gold:80",
+          "ring"
+        ]
+      }
+    },
+    "0": {
+      "type": "chest",
+      "id": "chest_merchant_stash",
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "potion_health",
+          "torch",
+          "gold:40"
+        ]
+      }
+    },
+    "k": {
+      "type": "item",
+      "props": {
+        "item": "torch",
+        "name": "Fackel",
+        "sprite": "res://assets/gfx/icons/items/torch.png",
+        "sprite_size": 0.4
+      }
+    }
+  },
+  "blocks": [
+    "########################",
+    "#<....#####.x...x#.....#",
+    "#.....#####......#...6.#",
+    "#.....D.......r..S.....#",
+    "#.....#####......#.....#",
+    "#.....#####.....x#######",
+    "###.#########.##########",
+    "###D#########.##########",
+    "#.....#######t##########",
+    "#.....#######.##########",
+    "#m....#..#..#p##########",
+    "#.....S..#7.=.##########",
+    "#.....#.0#..#.##########",
+    "#############a#####....#",
+    "#############.#####....#",
+    "#........k........L....#",
+    "#.....#############....#",
+    "#..s..#############....#",
+    "#.....##############J###",
+    "#.P..8#########........#",
+    "###############...K....#",
+    "###############........#",
+    "###############9......>#",
+    "########################"
+  ],
+  "entities": [
+    {
+      "id": "stairs_up_forest",
+      "type": "stairs",
+      "x": 1,
+      "y": 1,
+      "props": {
+        "target_map": "forest_1",
+        "target_x": 21,
+        "target_y": 2,
+        "target_facing": "S",
+        "text": "Ihr klettert zurück ans Tageslicht."
+      }
+    },
+    {
+      "id": "stairs_down_sewers",
+      "type": "stairs",
+      "x": 22,
+      "y": 22,
+      "props": {
+        "target_map": "cellar_2",
+        "target_x": 2,
+        "target_y": 2,
+        "target_facing": "E",
+        "text": "Eine glitschige Treppe führt hinab in die Kanäle."
+      }
+    },
+    {
+      "id": "button_stash",
+      "type": "secret",
+      "x": 5,
+      "y": 9,
+      "facing": "E",
+      "props": {
+        "edge": [
+          6,
+          11,
+          "W"
+        ],
+        "reveal": "button",
+        "wall_sprite": "res://assets/gfx/deco/common/button.png",
+        "text": "Ihr drückt den losen Stein. Ein Stück Wand gleitet zur Seite!"
+      }
+    },
+    {
+      "id": "sign_lever_room",
+      "type": "sign",
+      "x": 19,
+      "y": 13,
+      "facing": "N",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png",
+        "text": "Gekritzelt: \"Erst die Mitte, dann der Norden, zuletzt der Süden.\""
+      }
+    },
+    {
+      "id": "lever_north",
+      "type": "lever",
+      "x": 22,
+      "y": 13,
+      "facing": "E",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/common/lever_up.png",
+        "sprite_on": "res://assets/gfx/deco/common/lever_down.png",
+        "targets": [],
+        "sequence": "seq_lair"
+      }
+    },
+    {
+      "id": "lever_middle",
+      "type": "lever",
+      "x": 22,
+      "y": 15,
+      "facing": "E",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/common/lever_up.png",
+        "sprite_on": "res://assets/gfx/deco/common/lever_down.png",
+        "targets": [],
+        "sequence": "seq_lair"
+      }
+    },
+    {
+      "id": "lever_south",
+      "type": "lever",
+      "x": 22,
+      "y": 17,
+      "facing": "E",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/common/lever_up.png",
+        "sprite_on": "res://assets/gfx/deco/common/lever_down.png",
+        "targets": [],
+        "sequence": "seq_lair"
+      }
+    },
+    {
+      "id": "seq_lair",
+      "type": "sequence",
+      "x": 20,
+      "y": 15,
+      "props": {
+        "order": [
+          "lever_middle",
+          "lever_north",
+          "lever_south"
+        ],
+        "targets": [
+          "gate_lair"
+        ],
+        "text": "Mit lautem Rasseln hebt sich das Eisengitter im Süden!",
+        "fail_text": "Ein Klacken – dann fallen alle Hebel in ihre Ausgangslage zurück."
+      }
+    },
+    {
+      "id": "safe_merchant",
+      "type": "safe_zone",
+      "x": 1,
+      "y": 8,
+      "props": {
+        "w": 5,
+        "h": 5
+      }
+    },
+    {
+      "id": "zone_cellar_corridor",
+      "type": "encounter_zone",
+      "x": 6,
+      "y": 15,
+      "props": {
+        "w": 12,
+        "h": 1,
+        "table": "cellar_halls",
+        "chance": 0.1
+      }
+    },
+    {
+      "id": "trigger_lair",
+      "type": "trigger",
+      "x": 20,
+      "y": 19,
+      "props": {
+        "text": "Ein fetter, gekrönter Rattenleib erhebt sich aus dem Unrat!",
+        "category": "warning"
+      }
+    }
+  ],
+  "meta": {
+    "author": "levels",
+    "level": 2,
+    "recommended_party_level": [
+      3,
+      5
+    ],
+    "enter_text": "Der alte Keller. Moder, Fässer und das Trippeln kleiner Füße.",
+    "notes": "Level 2 (#52): Händler (Rastplatz), Druckplatte+Gitter, versteckte Fallen, Fallgrube nach cellar_2, Geheimtür per Wandknopf, Waffenkammer (Dietrich), Hebelrätsel (Reihenfolge), Mini-Boss Rattenkönig."
+  }
+}

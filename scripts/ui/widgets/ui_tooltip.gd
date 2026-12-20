@@ -42,17 +42,34 @@ static func item_text(item: Dictionary, compare_with: Dictionary = {}) -> String
 	}
 	meta.append(types.get(type, type))
 	var slot := str(item.get("slot", ""))
-	if UiData.SLOTS.has(slot):
-		meta.append(UiData.SLOTS[slot])
+	if not slot.is_empty():
+		meta.append(UiData.slot_name(slot))
+	if item.get("two_handed", false):
+		meta.append("zweihändig")
 	lines.append("[color=#%s]%s[/color]" % [UiPalette.GREY.to_html(false), ", ".join(meta)])
+	var dmg: Dictionary = item.get("damage", {}) if item.get("damage") is Dictionary else {}
+	if not dmg.is_empty():
+		lines.append(
+			(
+				"Schaden %d–%d %s"
+				% [int(dmg.get("min", 0)), int(dmg.get("max", 0)), dmg.get("type", "")]
+			)
+		)
 	lines.append_array(stat_lines(item.get("stats", {}), compare_with.get("stats", {})))
 	var req: Dictionary = item.get("requires", {})
 	for attr in req:
-		lines.append("Benötigt %s %s" % [UiData.ATTRIBUTES.get(attr, attr), req[attr]])
+		lines.append("Benötigt %s %s" % [UiData.attribute_name(attr), req[attr]])
 	if item.has("description"):
 		lines.append(str(item.description))
+	var extra: PackedStringArray = []
+	if float(item.get("weight", 0.0)) > 0.0:
+		extra.append("Gewicht %s" % UiWidgets.format_amount(float(item.weight)))
 	if int(item.get("value", 0)) > 0:
-		lines.append("Wert: %d Gold" % int(item.value))
+		extra.append("Wert %d Gold" % int(item.value))
+	if item.get("quest", false):
+		extra.append("Questgegenstand")
+	if not extra.is_empty():
+		lines.append(", ".join(extra))
 	return "\n".join(lines)
 
 
@@ -65,7 +82,7 @@ static func stat_lines(stats: Dictionary, compare: Dictionary = {}) -> PackedStr
 			keys.append(k)
 	for k in keys:
 		var v := int(stats.get(k, 0))
-		var label: String = UiData.DERIVED.get(k, UiData.ATTRIBUTES.get(k, str(k)))
+		var label: String = UiData.DERIVED.get(k, UiData.attribute_name(str(k)))
 		var line := "%s %+d" % [label, v]
 		if not compare.is_empty():
 			var diff := v - int(compare.get(k, 0))

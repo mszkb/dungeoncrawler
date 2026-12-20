@@ -142,7 +142,7 @@ func refresh() -> void:
 	var c := current_character()
 	if c == null:
 		return
-	var tex: Texture2D = c.get("portrait")
+	var tex: Texture2D = c.get_portrait() if c.has_method("get_portrait") else c.get("portrait")
 	_portrait.texture = tex
 	_portrait_bg.color = UiWidgets.class_color(str(c.class_id))
 	_initial.text = "" if tex else str(c.display_name).left(1).to_upper()
@@ -208,6 +208,8 @@ static func unspent_points(c: Object) -> int:
 
 
 static func xp_for_next(c: Object) -> int:
+	if c.has_method("xp_for_next_level"):
+		return int(c.call("xp_for_next_level"))
 	if c.has_method("xp_to_next_level"):
 		return int(c.call("xp_to_next_level"))
 	if "xp_next" in c:
@@ -218,13 +220,18 @@ static func xp_for_next(c: Object) -> int:
 static func attribute_rows(c: Object) -> Array:
 	var rows := []
 	for attr: String in UiData.ATTRIBUTES:
-		rows.append([UiData.ATTRIBUTES[attr], int(c.attributes.get(attr, 0))])
+		var base := int(c.attributes.get(attr, 0))
+		var eff := UiData.attribute_value(c, attr)
+		var text := str(eff) if eff == base else "%d (%+d)" % [eff, eff - base]
+		rows.append([UiData.attribute_name(attr), text if eff != base else eff])
 	return rows
 
 
 static func derived_rows(c: Object) -> Array:
 	var rows := []
 	for stat: String in UiData.DERIVED:
+		if not UiData.has_real_party() and stat in ["hit", "evasion", "crit", "carry"]:
+			continue
 		var v := int(c.get_stat(stat))
 		if not UiData.has_real_party():
 			for slot: String in c.equipment:
@@ -239,7 +246,9 @@ static func resistance_rows(c: Object) -> Array:
 	var rows := []
 	var row := []
 	for school: String in SCHOOLS:
-		var v := int(res.get(school, c.get_stat("res_" + school)))
+		var v := int(res.get(school, 0))
+		if not res.has(school):
+			v = int(c.get_stat("resist_" + school)) + int(c.get_stat("res_" + school))
 		row.append_array([SCHOOLS[school], "%d%%" % v])
 		if row.size() == 4:
 			rows.append(row)
@@ -250,17 +259,17 @@ static func resistance_rows(c: Object) -> Array:
 static func skills_text(c: Object) -> String:
 	var parts: PackedStringArray = []
 	for skill: String in c.skills:
-		parts.append("%s %s" % [skill.capitalize(), c.skills[skill]])
+		parts.append("%s %s" % [UiData.skill_name(skill), c.skills[skill]])
 	return ", ".join(parts) if not parts.is_empty() else "–"
 
 
 static func equipment_text(c: Object) -> String:
 	var lines: PackedStringArray = []
-	for slot: String in UiData.SLOTS:
+	for slot: String in UiData.slots():
 		var item_id := str(c.equipment.get(slot, ""))
 		if not item_id.is_empty():
 			lines.append(
-				"%s: %s" % [UiData.SLOTS[slot], UiData.item_data(item_id).get("name", item_id)]
+				"%s: %s" % [UiData.slot_name(slot), UiData.item_data(item_id).get("name", item_id)]
 			)
 	return "\n".join(lines) if not lines.is_empty() else "–"
 

@@ -1,0 +1,10 @@
+{
+  "id": "forest_prisoner",
+  "title": "Der stehende Händler",
+  "description": "Gerold Krämer sitzt im Käfig der Wegelagerer.",
+  "stages": [
+    "Gerold Krämer sitzt im Käfig der Wegelagerer. Ihr Anführer trägt den Käfigschlüssel am Gürtel."
+  ],
+  "done_text": "Gerold ist frei und will im Keller des Krummen Krugs einen Laden eröffnen, mit Rabatt für uns.",
+  "rewards": {"xp": 60, "flags": {"prisoner_freed": true}}
+}

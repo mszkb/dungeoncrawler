@@ -16,6 +16,8 @@ static func slot_accepts(slot: String, item: Dictionary) -> bool:
 		return false
 	if item_slot == slot:
 		return true
+	if UiData.has_real_party():
+		return false  # echte Items haben genau einen Slot
 	if item_slot in ["hand", "hand_r", "hand_l"] and slot in HAND_SLOTS:
 		return true
 	if item_slot.begins_with("ring") and slot in RING_SLOTS:
@@ -26,7 +28,7 @@ static func slot_accepts(slot: String, item: Dictionary) -> bool:
 ## Erster passender Slot für ein Item (freie bevorzugt), "" wenn keiner.
 static func default_slot(c: Object, item: Dictionary) -> String:
 	var candidates := []
-	for slot: String in UiData.SLOTS:
+	for slot: String in UiData.slots():
 		if slot_accepts(slot, item):
 			candidates.append(slot)
 	var eq: Dictionary = c.equipment
@@ -42,6 +44,10 @@ static func equip_problem(c: Object, item: Dictionary, slot: String = "") -> Str
 		return "Kann nicht ausgerüstet werden."
 	if not slot.is_empty() and not slot_accepts(slot, item):
 		return "Passt nicht in diesen Platz."
+	if c.has_method("can_equip") and item.has("id"):
+		if not c.can_equip(str(item.id)):
+			return "%s kann das nicht tragen." % UiData.class_name_of(c)
+		return ""
 	var req: Dictionary = item.get("requires", {})
 	var attrs: Dictionary = c.attributes
 	for attr: String in req:
@@ -50,7 +56,7 @@ static func equip_problem(c: Object, item: Dictionary, slot: String = "") -> Str
 			if not classes.has(c.class_id):
 				return "Nur für: %s" % ", ".join(classes)
 		elif int(attrs.get(attr, 0)) < int(req[attr]):
-			return "%s zu niedrig (%d nötig)." % [UiData.ATTRIBUTES.get(attr, attr), int(req[attr])]
+			return "%s zu niedrig (%d nötig)." % [UiData.attribute_name(attr), int(req[attr])]
 	return ""
 
 
@@ -63,10 +69,11 @@ static func equip(c: Object, item_id: String, slot: String = "") -> bool:
 	var inv := UiData.inventory()
 	if inv == null or int(inv.count(item_id)) <= 0:
 		return false
-	if c.has_method("equip"):
-		var ok: Variant = c.call("equip", item_id, slot)
+	var party := UiData.party()
+	if party.has_method("equip"):
+		var ok := bool(party.call("equip", c, item_id))
 		Events.character_changed.emit(c)
-		return ok != false
+		return ok
 	if not inv.remove_item(item_id, 1):
 		return false
 	var old := str(c.equipment.get(slot, ""))
@@ -81,10 +88,11 @@ static func unequip(c: Object, slot: String) -> bool:
 	var item_id := str(c.equipment.get(slot, ""))
 	if item_id.is_empty():
 		return false
-	if c.has_method("unequip"):
-		c.call("unequip", slot)
+	var party := UiData.party()
+	if party.has_method("unequip"):
+		var ok := bool(party.call("unequip", c, slot))
 		Events.character_changed.emit(c)
-		return true
+		return ok
 	var inv := UiData.inventory()
 	if inv == null:
 		return false
@@ -123,9 +131,12 @@ static func use_item(c: Object, item_id: String) -> bool:
 	if not can_use(item) or inv == null or int(inv.count(item_id)) <= 0:
 		return false
 	if party.has_method("use_item"):
-		var ok: Variant = party.call("use_item", item_id, c)
+		var res: Variant = party.call("use_item", item_id, c)
+		var ok: bool = res.get("ok", false) if res is Dictionary else res != false
+		if not ok and res is Dictionary:
+			Events.log_message(str(res.get("text", "")), "warning")
 		Events.character_changed.emit(c)
-		return ok != false
+		return ok
 	var use: Dictionary = item.use
 	var amount := int(use.get("amount", 0))
 	var msg := ""
@@ -154,8 +165,8 @@ static func drop_item(item_id: String, n: int = 1) -> bool:
 	if inv == null:
 		return false
 	var item := UiData.item_data(item_id)
-	if str(item.get("type", "")) == "key":
-		Events.log_message("Schlüssel wirft man nicht weg.", "warning")
+	if str(item.get("type", "")) == "key" or bool(item.get("quest", false)):
+		Events.log_message("Das sollte man besser behalten.", "warning")
 		return false
 	if inv.remove_item(item_id, n):
 		Events.log_message("%s abgelegt." % item.get("name", item_id), "info")
@@ -169,13 +180,16 @@ static func sell_item(item_id: String) -> bool:
 	var party := UiData.party()
 	var item := UiData.item_data(item_id)
 	var price := int(item.get("value", 0)) / 2
-	if inv == null or price <= 0 or str(item.get("type", "")) == "key":
+	if inv == null or price <= 0 or str(item.get("type", "")) == "key" or item.get("quest", false):
 		return false
 	if party.has_method("sell_item"):
 		return party.call("sell_item", item_id) != false
 	if not inv.remove_item(item_id, 1):
 		return false
-	party.gold = int(party.gold) + price
+	if party.has_method("add_gold"):
+		party.call("add_gold", price)
+	else:
+		party.gold = int(party.gold) + price
 	Events.log_message("%s für %d Gold verkauft." % [item.get("name", item_id), price], "loot")
 	Events.party_changed.emit()
 	return true

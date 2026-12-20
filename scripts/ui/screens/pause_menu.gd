@@ -5,6 +5,7 @@ extends UiScreen
 
 signal main_menu_requested
 signal quit_requested
+signal journal_requested
 
 
 func build() -> void:
@@ -22,6 +23,7 @@ func build() -> void:
 		["Weiter", close],
 		["Speichern", func() -> void: _open_sub("save_slots", "save")],
 		["Laden", func() -> void: _open_sub("save_slots", "load")],
+		["Journal", _journal],
 		["Optionen", func() -> void: _open_sub("options", null)],
 		["Hauptmenü", _ask_main_menu],
 		["Beenden", _ask_quit],
@@ -44,6 +46,11 @@ func close() -> void:
 	super.close()
 	get_tree().paused = false
 	Events.game_paused.emit(false)
+
+
+func _journal() -> void:
+	close()
+	journal_requested.emit()
 
 
 func _open_sub(screen_name: String, arg: Variant) -> void:

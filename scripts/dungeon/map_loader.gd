@@ -119,6 +119,8 @@ static func from_dict(data: Dictionary) -> DungeonMap:
 					if tmpl.has("type"):
 						var ent := tmpl.duplicate(true)
 						ent.erase("cell")
+						if ent.has("facing"):
+							ent["facing"] = Dir.parse(ent["facing"])
 						ent["x"] = p.x
 						ent["y"] = p.y
 						if not ent.has("id"):

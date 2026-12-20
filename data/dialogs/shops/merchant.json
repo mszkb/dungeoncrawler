@@ -1,0 +1,14 @@
+{
+  "id": "merchant",
+  "greeting": "Krämers Kellerkontor! Alles fast neu, kaum gestohlen.",
+  "leave": "Vielleicht später.",
+  "discount_flag": "prisoner_freed",
+  "discount": 0.2,
+  "items": [
+    {"item": "healing_potion", "price": 25, "name": "Heiltrank"},
+    {"item": "mana_potion", "price": 30, "name": "Manatrank"},
+    {"item": "crowbar", "price": 40, "name": "Brecheisen", "if": {"not": {"quest": "cellar_guard", "state": "done"}}},
+    {"item": "torch", "price": 5, "name": "Fackel"},
+    {"item": "rations", "price": 4, "count": 3, "name": "Proviant (3)"}
+  ]
+}

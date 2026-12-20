@@ -41,11 +41,41 @@ func test_title_shown_first() -> void:
 	assert_null(Game.map)
 
 
+func test_new_game_via_character_creation() -> void:
+	UiData.force_mocks = false
+	main.begin_new_game()
+	assert_not_null(main.creation_scene, "Generator #31 wird instanziert")
+	assert_false(main.menus.is_open("title"))
+	var members := CharacterGenerator.build_preset("classic")
+	Party.start_new_party(members)
+	main.creation_scene.party_created.emit(members)
+	assert_null(main.creation_scene)
+	assert_not_null(Game.map)
+	assert_true(main.layout.visible)
+	assert_eq(UiData.members().size(), members.size())
+	assert_true(Game.mode == Game.Mode.EXPLORE or Game.mode == Game.Mode.DIALOG, "ggf. Intro")
+	if Dialog.has_method("end") and Dialog.is_active():
+		Dialog.end()
+	Party.reset()
+	UiData.force_mocks = true
+
+
+func test_character_creation_cancel() -> void:
+	main.begin_new_game()
+	main.creation_scene.cancelled.emit()
+	assert_true(main.menus.is_open("title"))
+	assert_eq(Game.mode, Game.Mode.MENU)
+
+
 func test_new_game_via_placeholder() -> void:
+	main.character_creation_path = ""
 	main.begin_new_game()
 	assert_true(main.menus.is_open("party_setup"), "ohne #31 der Platzhalter")
 	var setup: UiPartySetup = main.menus.get_screen("party_setup")
 	setup._confirm()
+	assert_true(Game.mode == Game.Mode.EXPLORE or Game.mode == Game.Mode.DIALOG, "ggf. Intro")
+	if Dialog.is_active():
+		Dialog.end()
 	assert_eq(Game.mode, Game.Mode.EXPLORE)
 	assert_not_null(Game.map)
 	assert_eq(Game.map.id, "test_16")
@@ -55,6 +85,7 @@ func test_new_game_via_placeholder() -> void:
 
 
 func test_party_setup_back_returns_to_title() -> void:
+	main.character_creation_path = ""
 	main.begin_new_game()
 	var setup: UiPartySetup = main.menus.get_screen("party_setup")
 	setup.close()

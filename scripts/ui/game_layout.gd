@@ -12,7 +12,7 @@ signal quit_requested
 
 const COMBAT_UI := "res://scenes/combat/combat_ui.tscn"
 const DIALOG_BOX := "res://scenes/dialog/dialog_box.tscn"
-const SPELLBOOK := "res://scenes/spells/spellbook.tscn"
+const JOURNAL := "res://scenes/dialog/journal.tscn"
 const QUICK_SLOT := 1
 
 ## [Icon, GridMover.Action, Input-Action, Tooltip]
@@ -43,6 +43,9 @@ const COMBAT_BUTTONS := [
 
 var combat_ui: Node = null
 var dialog_box: Node = null
+var journal: Node = null
+## Charaktere mit Stufenaufstieg, deren Dialog noch aussteht (z. B. nach dem Kampf).
+var pending_level_ups: Array = []
 
 @onready var dungeon_view: DungeonView = $DungeonView
 @onready var party_bar: UiPartyBar = %PartyBar
@@ -52,6 +55,7 @@ var dialog_box: Node = null
 @onready var combat_bar: GridContainer = %CombatBar
 @onready var action_bar: GridContainer = %ActionBar
 @onready var overlay_host: Control = %OverlayHost
+@onready var full_overlay: Control = %FullOverlay
 @onready var screens: UiScreenHost = %Screens
 
 
@@ -64,8 +68,10 @@ func _ready() -> void:
 	Events.game_mode_changed.connect(_on_mode_changed)
 	Events.combat_started.connect(_on_combat_started)
 	Events.combat_ended.connect(_on_combat_ended)
-	Events.dialog_started.connect(func(_id: String) -> void: _set_overlay(dialog_box, true))
-	Events.dialog_ended.connect(func(_id: String) -> void: _set_overlay(dialog_box, false))
+	Events.party_wiped.connect(show_game_over)
+	var party := UiData.autoload("Party")
+	if party and party.has_signal("character_leveled_up"):
+		party.connect("character_leveled_up", _on_character_leveled_up)
 	Events.idle_report_ready.connect(show_offline_report)
 	Events.game_saved.connect(
 		func(slot: int) -> void:
@@ -203,6 +209,7 @@ func open_pause() -> void:
 	if s and not s.is_connected("main_menu_requested", _on_pause_main_menu):
 		s.connect("main_menu_requested", _on_pause_main_menu)
 		s.connect("quit_requested", func() -> void: quit_requested.emit())
+		s.connect("journal_requested", open_journal)
 
 
 func _on_pause_main_menu() -> void:
@@ -211,26 +218,58 @@ func _on_pause_main_menu() -> void:
 
 
 func open_spellbook() -> void:
-	if not can_open_screens():
-		return
-	var book := UiData.instantiate_if_exists(SPELLBOOK)
-	if book == null:
-		Events.log_message("Das Zauberbuch ist noch nicht verfügbar.", "system")
-		return
-	screens.add_child(book)
-	if book.has_method("open"):
-		book.call("open")
+	if can_open_screens():
+		screens.toggle("spellbook")
 
 
+func open_journal() -> void:
+	if journal and journal.has_method("open"):
+		screens.close_all()
+		journal.call("open")
+
+
+## Rasten: Party (TP, Proviant, Status) und Spells (beschleunigte Mana-Regeneration).
 func rest() -> void:
 	if not can_open_screens():
 		return
 	var p := UiData.party()
-	if p and p.has_method("rest"):
-		p.call("rest")
-		party_bar.refresh()
-	else:
+	if p == null or not p.has_method("rest"):
 		Events.log_message("Rasten ist noch nicht möglich.", "system")
+		return
+	var res: Variant = p.call("rest")
+	if res is Dictionary and not res.get("ok", true):
+		Events.log_message(str(res.get("text", "Rasten nicht möglich.")), "warning")
+		return
+	var spells := UiData.autoload("Spells")
+	if UiData.has_real_party() and spells and spells.has_method("rest"):
+		spells.call("rest")
+	party_bar.refresh()
+
+
+func show_game_over() -> void:
+	var s := screens.open("game_over")
+	if s and not s.is_connected("main_menu_requested", _on_pause_main_menu):
+		s.connect("main_menu_requested", _on_pause_main_menu)
+
+
+func _on_character_leveled_up(c: Object, _level: int) -> void:
+	if not pending_level_ups.has(c):
+		pending_level_ups.append(c)
+	_show_pending_level_up.call_deferred()
+
+
+## Öffnet den Level-Up-Dialog für den nächsten wartenden Charakter (nur beim Erkunden).
+func _show_pending_level_up() -> void:
+	if pending_level_ups.is_empty() or not can_open_screens() or screens.any_open():
+		return
+	var c: Object = pending_level_ups.pop_front()
+	var idx := UiData.members().find(c)
+	if idx < 0 or UiCharacterScreen.unspent_points(c) <= 0:
+		_show_pending_level_up()
+		return
+	var dlg := screens.open("level_up", idx)
+	if dlg and not dlg.closed.is_connected(_show_pending_level_up):
+		dlg.closed.connect(func() -> void: _show_pending_level_up.call_deferred())
 
 
 func quick_save() -> void:
@@ -274,6 +313,8 @@ func _on_mode_changed(_old: int, new_mode: int) -> void:
 		(b as BaseButton).disabled = not (
 			new_mode == Game.Mode.EXPLORE or new_mode == Game.Mode.IDLE
 		)
+	if new_mode == Game.Mode.EXPLORE:
+		_show_pending_level_up.call_deferred()
 
 
 func _mount_overlays() -> void:
@@ -282,11 +323,15 @@ func _mount_overlays() -> void:
 		combat_ui.name = "CombatUI"
 		overlay_host.add_child(combat_ui)
 		_set_overlay(combat_ui, Game.mode == Game.Mode.COMBAT)
+	# Dialog-Box (480×270-Overlay) blendet sich selbst ein/aus (auto_bind)
 	dialog_box = UiData.instantiate_if_exists(DIALOG_BOX)
 	if dialog_box:
 		dialog_box.name = "DialogBox"
-		overlay_host.add_child(dialog_box)
-		_set_overlay(dialog_box, Game.mode == Game.Mode.DIALOG)
+		full_overlay.add_child(dialog_box)
+	journal = UiData.instantiate_if_exists(JOURNAL)
+	if journal:
+		journal.name = "Journal"
+		full_overlay.add_child(journal)
 
 
 func _set_overlay(node: Node, show_it: bool) -> void:

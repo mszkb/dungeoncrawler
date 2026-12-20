@@ -21,6 +21,8 @@ const SCENES := {
 	"title": "res://scenes/ui/title_menu.tscn",
 	"party_setup": "res://scenes/ui/party_setup.tscn",
 	"textbox": "res://scenes/ui/textbox.tscn",
+	"spellbook": "res://scenes/ui/spellbook_screen.tscn",
+	"game_over": "res://scenes/ui/game_over_screen.tscn",
 }
 ## Fenster, die über anderen liegen dürfen (schließen das darunter nicht).
 const STACKABLE := [

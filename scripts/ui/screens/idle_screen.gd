@@ -11,6 +11,7 @@ var _upg_list: VBoxContainer
 var _res_labels: Dictionary = {}
 var _upg_rows: Dictionary = {}
 var _timer := 0.0
+var _auto_btn: Button
 
 
 func build() -> void:
@@ -28,6 +29,9 @@ func build() -> void:
 	_res_grid.add_theme_constant_override("h_separation", 6)
 	left.add_child(_res_grid)
 	left.add_child(UiWidgets.spacer())
+	_auto_btn = UiWidgets.button("Auto-Erkundung", _start_auto)
+	_auto_btn.name = "AutoExplore"
+	left.add_child(_auto_btn)
 	left.add_child(
 		UiWidgets.label("Die Basis arbeitet weiter,\nauch wenn ihr fort seid.", UiPalette.GREY)
 	)
@@ -48,6 +52,27 @@ func build() -> void:
 func refresh() -> void:
 	_rebuild_resources()
 	_rebuild_upgrades()
+	_update_auto()
+
+
+func _update_auto() -> void:
+	var idle := UiData.idle()
+	_auto_btn.visible = idle.has_method("start_auto_explore")
+	if not _auto_btn.visible:
+		return
+	var reason := str(idle.can_auto_explore()) if idle.has_method("can_auto_explore") else ""
+	_auto_btn.disabled = not reason.is_empty() or Game.map == null
+	_auto_btn.tooltip_text = reason if not reason.is_empty() else "Gruppe erkundet selbstständig"
+
+
+func _start_auto() -> void:
+	var idle := UiData.idle()
+	if idle.has_method("start_auto_explore") and idle.start_auto_explore():
+		var host := get_parent() as UiScreenHost
+		if host:
+			host.close_all()
+		else:
+			close()
 
 
 func _process(delta: float) -> void:
@@ -72,11 +97,39 @@ static func rates_of(idle: Object) -> Dictionary:
 static func upgrades_of(idle: Object) -> Array:
 	if idle and idle.has_method("get_upgrades"):
 		return idle.get_upgrades()
+	if idle and "engine" in idle and idle.engine:
+		var eng: Object = idle.engine
+		var out := []
+		for uid: String in eng.upgrade_order:
+			var d: Dictionary = eng.upgrade_defs[uid]
+			(
+				out
+				. append(
+					{
+						"id": uid,
+						"name": d.get("name", uid),
+						"description": d.get("description", ""),
+						"level": eng.upgrade_level(uid),
+						"max_level": int(d.get("max_level", 0)),
+						"cost": idle.upgrade_cost(uid),
+					}
+				)
+			)
+		return out
 	return []
+
+
+## Ressourcen-IDs in Anzeigereihenfolge.
+static func resource_order(idle: Object) -> Array:
+	if idle and "engine" in idle and idle.engine and not idle.engine.resource_order.is_empty():
+		return Array(idle.engine.resource_order)
+	return resources_of(idle).keys()
 
 
 ## Kann das Upgrade gekauft werden? (Idle.can_buy, sonst aus Kosten berechnet)
 static func can_afford(idle: Object, upgrade: Dictionary) -> bool:
+	if idle.has_method("can_buy_upgrade"):
+		return bool(idle.can_buy_upgrade(str(upgrade.get("id", ""))))
 	if idle.has_method("can_buy"):
 		return bool(idle.can_buy(str(upgrade.get("id", ""))))
 	if int(upgrade.get("level", 0)) >= int(upgrade.get("max_level", 999999)):
@@ -100,8 +153,7 @@ func _rebuild_resources() -> void:
 	for child in _res_grid.get_children():
 		child.queue_free()
 	_res_labels.clear()
-	var res := resources_of(UiData.idle())
-	for r: String in res:
+	for r: String in resource_order(UiData.idle()):
 		_res_grid.add_child(UiWidgets.label(UiData.resource_name(r), UiPalette.GREY))
 		var amount := UiWidgets.label("", UiPalette.text())
 		amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

@@ -34,6 +34,9 @@ bis Grafik & Audio eine Pixel-Font liefert.
 | Pause (#21) | Esc | `pause_menu.tscn` |
 | Optionen, Speicherplätze, Credits (#21) | Pause / Titel | `options_screen.tscn`, `save_slots.tscn`, `credits_screen.tscn` |
 | Textbox (#23) | – (API) | `textbox.tscn` |
+| Zauberbuch | B | `spellbook_screen.tscn` (rahmt `scenes/spells/spell_menu.tscn`) |
+| Journal | J / Pausemenü | `scenes/dialog/journal.tscn` (Bereich Dialoge) |
+| Game-Over | `Events.party_wiped` | `game_over_screen.tscn` |
 
 Schnellspeichern F5 / Schnellladen F9 (Platz 1), Autosave (Platz 0) beim
 Ebenenwechsel. Offene Fenster setzen `Game.push_input_block("ui_<Name>")`;
@@ -55,8 +58,8 @@ Esc schließt das oberste. Fenster öffnen nur in `EXPLORE`/`IDLE`, Pause immer.
   `godot -- --skip-menu` startet sofort ein Spiel mit Standard-Party.
 - „Neues Spiel“ instanziert `scenes/party/character_creation.tscn` (#31), sobald es
   sie gibt, und wartet auf eines der Signale `finished`/`party_created`/`completed`/
-  `confirmed`/`done` (Abbruch: `cancelled`/`back`). Bis dahin: Platzhalter mit
-  Standard-Party.
+  `confirmed`/`done` (Abbruch: `cancelled`/`back`); der Generator ruft selbst
+  `Party.start_new_party()`. Ohne Generator: Platzhalter mit Preset-Party „classic“.
 - Laden setzt nach `Events.game_loaded` den Modus `EXPLORE` und blendet das HUD ein.
 
 ## Andere Bereiche einhängen
@@ -65,7 +68,10 @@ Esc schließt das oberste. Fenster öffnen nur in `EXPLORE`/`IDLE`, Pause immer.
   `OverlayHost` (320×200 über der Ego-Ansicht) instanziert und bei
   `combat_started`/`combat_ended` bzw. `dialog_started`/`dialog_ended` ein-/ausgeblendet.
   Wer mehr Platz braucht, darf sich auf den ganzen Bildschirm vergrößern.
-- **Zauberbuch**: `scenes/spells/spellbook.tscn` mit `open()`, Taste B.
+- **Dialog-Box & Journal (#46/#47)**: liegen im `FullOverlay` (480×270) und blenden sich
+  selbst ein; nach der Party-Erstellung startet `Events.dialog_requested("intro", "")`.
+- **Zauberbuch**: `scenes/spells/spell_menu.tscn` (`SpellMenu`), Taste B.
+- **Level-Up**: `Party.character_leveled_up` öffnet den Dialog, sobald wieder erkundet wird.
 - Optionale Methoden, die die UI nutzt: [`docs/interfaces.md`](interfaces.md#ui-erwartungen-optional-besitz-ui--nachtrag-v01).
 
 ## Barrierefreiheit & Optionen (#21, #23)

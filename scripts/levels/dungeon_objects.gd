@@ -1,54 +1,699 @@
 class_name DungeonObjects
 extends Node
-## Interaktive Dungeon-Objekte (Bereich Levels, #55). M0-Grundversion:
-## - Türen vor der Party öffnen/schließen (Taste "interact")
-## - Schilder (type "sign") vorlesen
-## - Treppen (type "stairs", props.target_*) beim Betreten benutzen
-## Wird vom Levels-Bereich erweitert (Schalter, Fallen, Truhen, Geheimtüren ...).
+## Interaktive Dungeon-Objekte (Bereich Levels, #55). Hört auf den Events-Bus:
+## - `interact_requested` (Taste vor einem Feld): Türen, Hebel/Schalter, Schilder,
+##   Truhen, Gegenstände, Geheimtüren suchen, Fallen entschärfen
+## - `cell_entered`: Treppen, Teleporter, Fallen, Druckplatten, Gegenstände,
+##   Trigger, Rast-Zonen
+## - `player_bumped`: Illusionswände (man läuft hindurch)
+## - `player_moved`: Fallen entdecken (Wahrnehmung des Diebs)
+## Kartenzustand ändert sich nur über `Game.set_edge()` bzw. Entity-Props +
+## `Events.entity_changed` – das Savegame (Game.map_states) speichert ihn mit.
+## Props-Referenz: docs/level-design.md, Abschnitt "Objekte".
+##
+## Ambiente & Ebenenwechsel (#54) übernimmt das Kind `LevelAmbience`.
+
+const SAVE_KEY := "levels"
+const SFX := "res://assets/sfx/%s.ogg"
+const PIT_DAMAGE := 4
+## Wahrscheinlichkeiten (0..1) = Basis + Skill * Faktor - Schwierigkeit * Faktor
+const DISARM_BASE := 0.35
+const PERCEPTION_BASE := 0.2
+const SKILL_FACTOR := 0.08
+## Geschlossener Kantenwert, wenn eine Kanten-Entity offen startet.
+const CLOSED_BY_TYPE := {
+	"door": DungeonMap.Edge.DOOR,
+	"gate": DungeonMap.Edge.GRATE,
+	"secret": DungeonMap.Edge.SECRET,
+	"illusion": DungeonMap.Edge.SECRET,
+}
+
+## Zugriff auf Party/Inventar (tolerant gegenüber Stub-Autoload).
+var party := PartyAccess.new()
+## Spiel-Log-Zeilen dieses Objekts (für Tests/Debug, letzte 20).
+var last_messages: PackedStringArray = PackedStringArray()
+var ambience: LevelAmbience
+
+var _last_cell := Vector2i(-999, -999)
+var _last_map_id := ""
 
 
 func _ready() -> void:
 	Events.interact_requested.connect(_on_interact)
 	Events.cell_entered.connect(_on_cell_entered)
+	Events.player_bumped.connect(_on_player_bumped)
+	Events.player_moved.connect(_on_player_moved)
+	Events.map_loaded.connect(_on_map_loaded)
+	SaveSystem.register_provider(SAVE_KEY, self)
+	ambience = LevelAmbience.new()
+	ambience.name = "LevelAmbience"
+	add_child(ambience)
+
+
+func _exit_tree() -> void:
+	SaveSystem.unregister_provider(SAVE_KEY)
+
+
+func _map() -> DungeonMap:
+	return Game.map
+
+
+func _say(text: String, category := "info") -> void:
+	last_messages.append(text)
+	if last_messages.size() > 20:
+		last_messages.remove_at(0)
+	Events.log_message(text, category)
+
+
+func _sfx(id: String) -> void:
+	Audio.play_sfx(SFX % id)
+
+
+func _changed(e: Dictionary) -> void:
+	Events.entity_changed.emit(str(e.get("id", "")))
+
+
+# --- Interaktion ------------------------------------------------------------------------
 
 
 func _on_interact(cell: Vector2i, dir: int) -> void:
-	var map := Game.map
+	var map := _map()
+	if map == null:
+		return
 	var here := Game.mover.pos
-	var edge := map.get_edge(here, dir)
-	if edge == DungeonMap.Edge.DOOR:
-		if _door_locked(here, dir):
-			Events.log_message("Die Tür ist verschlossen.", "info")
+	# 1. Wand-Objekte an der Wand vor der Party (eigene Zelle, facing == dir)
+	for e in map.get_entities_at(here):
+		if e.has("facing") and int(e["facing"]) == dir and _use_wall_object(e):
 			return
-		Game.set_edge(here, dir, DungeonMap.Edge.DOOR_OPEN)
-		Events.log_message("Die Tür öffnet sich.", "info")
+	# 2. Kante vor der Party (Tür, Geheimtür, Gitter)
+	if _use_edge(here, dir):
 		return
-	if edge == DungeonMap.Edge.DOOR_OPEN:
-		Game.set_edge(here, dir, DungeonMap.Edge.DOOR)
-		Events.log_message("Die Tür schließt sich.", "info")
+	# 3. Objekte auf dem Feld davor (nur wenn die Kante nicht blockiert)
+	if map.edge_blocks_sight(here, dir) and map.get_edge(here, dir) != DungeonMap.Edge.GRATE:
 		return
-	# Wand-Objekte der eigenen Zelle (facing == dir) und Objekte im Feld davor
-	for e in map.get_entities_at(here) + map.get_entities_at(cell):
-		if e.get("type") == "sign":
-			Events.log_message(str(e.get("props", {}).get("text", "...")), "info")
+	for e in map.get_entities_at(cell):
+		if _use_floor_object(e):
 			return
 
 
-func _door_locked(cell: Vector2i, dir: int) -> bool:
-	for e in Game.map.get_entities_of_type("door"):
-		if Vector2i(int(e.get("x", -1)), int(e.get("y", -1))) == cell:
-			if int(e.get("facing", -1)) == dir and e.get("props", {}).get("locked", false):
+## Benutzt ein Wand-Objekt. true = behandelt.
+func _use_wall_object(e: Dictionary) -> bool:
+	match str(e.get("type", "")):
+		"lever", "switch":
+			activate_switch(e)
+			return true
+		"sign":
+			_say(str(e.get("props", {}).get("text", "...")))
+			return true
+		"secret":
+			var p: Dictionary = e.get("props", {})
+			if p.has("edge") and str(p.get("reveal", "button")) == "button":
+				reveal_secret(e)
 				return true
 	return false
 
 
-func _on_cell_entered(cell: Vector2i) -> void:
-	for e in Game.map.get_entities_at(cell):
-		if e.get("type") == "stairs":
-			var p: Dictionary = e.get("props", {})
-			if p.has("target_map"):
-				var target := Vector2i(int(p.get("target_x", -1)), int(p.get("target_y", -1)))
-				Events.log_message("Ihr nehmt die Treppe.", "info")
-				Events.map_change_requested.emit(
-					str(p["target_map"]), target, Dir.parse(p.get("target_facing", "N"))
+func _use_edge(here: Vector2i, dir: int) -> bool:
+	var map := _map()
+	var edge := map.get_edge(here, dir)
+	match edge:
+		DungeonMap.Edge.DOOR:
+			_try_open_door(here, dir)
+			return true
+		DungeonMap.Edge.DOOR_OPEN:
+			var door := LevelRules.edge_entity_at(map, here, dir, ["door"])
+			if door.get("props", {}).get("mechanism", false):
+				_say("Die Tür bewegt sich keinen Zoll.")
+				return true
+			Game.set_edge(here, dir, DungeonMap.Edge.DOOR)
+			_sfx("door_close")
+			_say("Die Tür schließt sich.")
+			return true
+		DungeonMap.Edge.SECRET:
+			var sec := LevelRules.edge_entity_at(map, here, dir, ["secret", "illusion"])
+			if sec.is_empty():
+				Game.set_edge(here, dir, DungeonMap.Edge.OPEN)
+				_sfx("secret")
+				_say("Ihr tastet die Wand ab ... ein verborgener Durchgang!")
+				return true
+			var reveal := str(sec.get("props", {}).get("reveal", "search"))
+			if sec.get("type") == "secret" and reveal == "search":
+				reveal_secret(sec)
+				return true
+			return false
+		DungeonMap.Edge.GRATE:
+			var gate := LevelRules.edge_entity_at(map, here, dir, ["gate"])
+			_say(str(gate.get("props", {}).get("text", "Ein schweres Gitter versperrt den Weg.")))
+			return true
+	return false
+
+
+func _try_open_door(here: Vector2i, dir: int) -> void:
+	var map := _map()
+	var door := LevelRules.edge_entity_at(map, here, dir, ["door"])
+	var p: Dictionary = door.get("props", {})
+	if p.get("mechanism", false):
+		_say(str(p.get("text", "Die Tür hat keinen Griff. Irgendwo muss ein Mechanismus sein.")))
+		_sfx("door_locked")
+		return
+	if p.get("locked", false):
+		if not _unlock(door, "Tür"):
+			return
+	Game.set_edge(here, dir, DungeonMap.Edge.DOOR_OPEN)
+	_sfx("door_open")
+	_say("Die Tür öffnet sich.")
+
+
+## Versucht eine verschlossene Tür/Truhe aufzuschließen (Schlüssel, Flags).
+## true = jetzt offen. Meldet selbst, was fehlt.
+func _unlock(e: Dictionary, what: String) -> bool:
+	var p: Dictionary = e.get("props", {})
+	var flag := str(p.get("requires_flag", ""))
+	if not flag.is_empty() and not Game.get_flag(flag):
+		_say(str(p.get("locked_text", "Die %s ist verschlossen." % what)))
+		_sfx("door_locked")
+		return false
+	var keys := LevelRules.required_keys(p)
+	var missing: Array[String] = []
+	for k in keys:
+		if not party.has_item(k):
+			missing.append(k)
+	if keys.is_empty() and flag.is_empty():
+		# verschlossen ohne Schlüssel: nur Dietrich (Dieb) oder Mechanismus
+		var lp := party.best_skill(PartyAccess.SKILL_LOCKPICK)
+		if lp[0] > 0 and _roll(DISARM_BASE, int(lp[0]), int(p.get("difficulty", 1))):
+			_say("%s knackt das Schloss." % PartyAccess.member_name(lp[1]))
+		else:
+			_say(str(p.get("locked_text", "Die %s ist verschlossen." % what)))
+			_sfx("door_locked")
+			return false
+	elif not missing.is_empty():
+		var n := keys.size()
+		if n > 1:
+			_say(
+				(
+					"Die %s hat %d Schlösser – euch fehlen noch %d Schlüssel."
+					% [what, n, missing.size()]
 				)
+			)
+		else:
+			_say(str(p.get("locked_text", "Die %s ist verschlossen." % what)))
+		_sfx("door_locked")
+		return false
+	else:
+		for k in keys:
+			if p.get("consume_key", false):
+				party.remove_item(k)
+		_say(str(p.get("unlock_text", "Ihr schließt die %s auf." % what)))
+	p["locked"] = false
+	e["props"] = p
+	_changed(e)
+	return true
+
+
+func _use_floor_object(e: Dictionary) -> bool:
+	match str(e.get("type", "")):
+		"chest":
+			open_chest(e)
+			return true
+		"sign":
+			_say(str(e.get("props", {}).get("text", "...")))
+			return true
+		"item":
+			pick_up(e)
+			return true
+		"trap":
+			var p: Dictionary = e.get("props", {})
+			if p.get("armed", true) and not p.get("hidden", false):
+				try_disarm(e)
+				return true
+		"switch", "lever":
+			if not e.has("facing"):
+				activate_switch(e)
+				return true
+	return false
+
+
+# --- Schalter, Hebel, Platten, Sequenzen ------------------------------------------------
+
+
+## Hebel/Schalter umlegen (öffentlich, z. B. für Zauber "Telekinese").
+func activate_switch(e: Dictionary) -> void:
+	var p: Dictionary = e.get("props", {})
+	if p.get("once", false) and p.get("used", false):
+		_say(str(p.get("used_text", "Es rührt sich nichts mehr.")))
+		return
+	var on := not bool(p.get("on", false))
+	p["on"] = on
+	p["used"] = true
+	if p.has("sprite_on"):
+		if not p.has("sprite_off"):
+			p["sprite_off"] = p.get("wall_sprite", p.get("sprite", ""))
+		var key := "wall_sprite" if e.has("facing") else "sprite"
+		p[key] = p["sprite_on"] if on else p["sprite_off"]
+	e["props"] = p
+	_changed(e)
+	_sfx("lever")
+	if p.has("text"):
+		_say(str(p["text"]))
+	elif e.get("type") == "lever":
+		_say("Ihr legt den Hebel um. Irgendwo rumpelt es.")
+	else:
+		_say("Klick.")
+	if p.has("sequence"):
+		_sequence_input(str(p["sequence"]), str(e.get("id", "")))
+	else:
+		apply_targets(e, "toggle" if not p.has("action") else str(p["action"]))
+
+
+func _activate_plate(e: Dictionary) -> void:
+	var p: Dictionary = e.get("props", {})
+	if p.get("once", false) and p.get("used", false):
+		return
+	p["used"] = true
+	p["on"] = true
+	e["props"] = p
+	_sfx("lever")
+	_say(str(p.get("text", "Klick – eine Platte senkt sich unter euren Füßen.")))
+	if p.has("sequence"):
+		_sequence_input(str(p["sequence"]), str(e.get("id", "")))
+	else:
+		apply_targets(e, str(p.get("action", "toggle")))
+
+
+func _release_plate(e: Dictionary) -> void:
+	var p: Dictionary = e.get("props", {})
+	if not p.get("momentary", false) or not p.get("on", false):
+		return
+	p["on"] = false
+	e["props"] = p
+	apply_targets(e, "toggle")
+
+
+func _sequence_input(seq_id: String, switch_id: String) -> void:
+	var seq := _map().get_entity(seq_id)
+	if seq.is_empty():
+		return
+	var p: Dictionary = seq.get("props", {})
+	if p.get("solved", false):
+		return
+	var order: Array = p.get("order", [])
+	var progress: Array = p.get("progress", [])
+	if progress.size() < order.size() and str(order[progress.size()]) == switch_id:
+		progress.append(switch_id)
+	else:
+		progress = []
+		if str(order[0]) == switch_id:
+			progress.append(switch_id)
+		else:
+			_say(str(p.get("fail_text", "Die Runen flackern und erlöschen.")))
+	p["progress"] = progress
+	if progress.size() == order.size():
+		p["solved"] = true
+		_sfx("secret")
+		_say(str(p.get("text", "Die Runen leuchten auf – ein Mechanismus setzt sich in Gang!")))
+		seq["props"] = p
+		apply_targets(seq, str(p.get("action", "open")))
+	seq["props"] = p
+	_changed(seq)
+
+
+## Wendet die Ziele eines Aktivators an. action: "toggle" | "open" | "close".
+func apply_targets(source: Dictionary, action: String) -> void:
+	for t in LevelRules.targets_of(source):
+		apply_target(t, action)
+
+
+func apply_target(target: String, action: String) -> void:
+	var map := _map()
+	var pt := LevelRules.parse_target(target)
+	match pt["kind"]:
+		"flag":
+			var f: String = pt["flag"]
+			var v := not bool(Game.get_flag(f)) if action == "toggle" else action == "open"
+			Game.set_flag(f, v)
+		"edge":
+			_operate_edge(pt["cell"], pt["dir"], action, {})
+		"entity":
+			var e := map.get_entity(pt["id"])
+			if e.is_empty():
+				push_warning("Ziel '%s' fehlt auf Karte '%s'" % [target, map.id])
+				return
+			var t := str(e.get("type", ""))
+			var p: Dictionary = e.get("props", {})
+			if t in LevelRules.EDGE_TYPES:
+				var ed := LevelRules.entity_edge(e)
+				if not ed.is_empty():
+					_operate_edge(ed[0], ed[1], action, e)
+			elif t == "trap":
+				p["armed"] = action == "close" or (action == "toggle" and not p.get("armed", true))
+				e["props"] = p
+				_changed(e)
+			elif t in ["lever", "switch"]:
+				activate_switch(e)
+			elif t == "trigger":
+				_fire_trigger(e, true)
+			else:
+				# Teleporter, Treppen, Deko-Blocker ...: aktiv umschalten
+				var active := LevelRules.is_active(e)
+				active = not active if action == "toggle" else action == "open"
+				p["active"] = active
+				if p.has("blocks_when_active"):
+					p["blocks"] = active
+				if p.has("sprite_inactive") or p.has("sprite_active"):
+					p["sprite"] = p.get("sprite_active" if active else "sprite_inactive", "")
+					if str(p["sprite"]).is_empty():
+						p.erase("sprite")
+				e["props"] = p
+				_changed(e)
+
+
+## Öffnet/schließt eine Kante. Der geschlossene Wert wird in der Entity gemerkt
+## (props.closed_edge), damit z. B. ein Gitter wieder zum Gitter wird.
+func _operate_edge(cell: Vector2i, dir: int, action: String, e: Dictionary) -> void:
+	var map := _map()
+	var cur := map.get_edge(cell, dir)
+	var p: Dictionary = e.get("props", {})
+	var closed := int(p.get("closed_edge", -1))
+	if closed < 0:
+		closed = cur
+		if LevelRules.is_open_edge(cur):
+			closed = CLOSED_BY_TYPE.get(str(e.get("type", "")), DungeonMap.Edge.WALL)
+		if not e.is_empty():
+			p["closed_edge"] = closed
+			e["props"] = p
+	var is_open := LevelRules.is_open_edge(cur)
+	var want_open := not is_open if action == "toggle" else action == "open"
+	if want_open == is_open:
+		return
+	if want_open:
+		if closed == DungeonMap.Edge.DOOR and p.get("locked", false):
+			p["locked"] = false
+		Game.set_edge(cell, dir, LevelRules.opened_edge(closed))
+		_sfx("grate" if closed == DungeonMap.Edge.GRATE else "door_open")
+	else:
+		Game.set_edge(cell, dir, closed)
+		_sfx("grate" if closed == DungeonMap.Edge.GRATE else "door_close")
+	if not e.is_empty():
+		_changed(e)
+
+
+# --- Geheimtüren & Illusionen -----------------------------------------------------------
+
+
+func reveal_secret(e: Dictionary) -> void:
+	var ed := LevelRules.entity_edge(e)
+	if ed.is_empty():
+		return
+	var p: Dictionary = e.get("props", {})
+	if _map().get_edge(ed[0], ed[1]) != DungeonMap.Edge.SECRET:
+		_say("Hier ist nichts mehr zu finden.")
+		return
+	Game.set_edge(ed[0], ed[1], DungeonMap.Edge.OPEN)
+	p["revealed"] = true
+	e["props"] = p
+	_changed(e)
+	_sfx("secret")
+	_say(str(p.get("text", "Ein Stein gibt nach – eine Geheimtür öffnet sich!")))
+
+
+func _on_player_bumped(pos: Vector2i, dir: int, reason: String) -> void:
+	var map := _map()
+	if map == null or reason != "wall":
+		return
+	if map.get_edge(pos, dir) != DungeonMap.Edge.SECRET:
+		return
+	var ill := LevelRules.edge_entity_at(map, pos, dir, ["illusion"])
+	if ill.is_empty():
+		return
+	Game.set_edge(pos, dir, DungeonMap.Edge.OPEN)
+	var p: Dictionary = ill.get("props", {})
+	p["revealed"] = true
+	ill["props"] = p
+	_changed(ill)
+	_say(str(p.get("text", "Eure Hand greift durch den Stein – eine Illusion!")))
+	Game.mover.step(dir)
+
+
+# --- Truhen & Gegenstände ---------------------------------------------------------------
+
+
+func open_chest(e: Dictionary) -> void:
+	var p: Dictionary = e.get("props", {})
+	if p.get("opened", false):
+		_say("Die Truhe ist leer.")
+		return
+	if p.get("locked", false) and not _unlock(e, "Truhe"):
+		return
+	var trap: Variant = p.get("trap", null)
+	if trap is Dictionary and (trap as Dictionary).get("armed", true):
+		_say("Eine Falle schnappt zu!", "warning")
+		_trap_effect(trap, str(e.get("id", "")))
+		trap["armed"] = false
+		p["trap"] = trap
+	p["opened"] = true
+	if p.has("sprite_open"):
+		p["sprite"] = p["sprite_open"]
+	e["props"] = p
+	_sfx("chest_open")
+	var loot: Array = p.get("loot", [])
+	if loot.is_empty():
+		_say("Die Truhe ist leer.")
+	for entry in loot:
+		_give(LevelRules.parse_loot(entry))
+	_changed(e)
+
+
+func pick_up(e: Dictionary) -> void:
+	var p: Dictionary = e.get("props", {})
+	_give([str(p.get("item", "")), int(p.get("count", 1))], str(p.get("name", "")))
+	_map().remove_entity(str(e.get("id", "")))
+	_changed(e)
+
+
+func _give(loot: Array, display := "") -> void:
+	var item_id: String = loot[0]
+	var n: int = loot[1]
+	if item_id.is_empty():
+		return
+	party.add_item(item_id, n)
+	if item_id == "gold":
+		_sfx("pickup_gold")
+		_say("Ihr findet %d Gold." % n, "loot")
+	else:
+		_sfx("pickup_item")
+		var label := display if not display.is_empty() else item_id
+		_say("Gefunden: %s%s" % [label, " x%d" % n if n > 1 else ""], "loot")
+
+
+# --- Fallen -----------------------------------------------------------------------------
+
+
+func _trigger_trap(e: Dictionary) -> void:
+	var p: Dictionary = e.get("props", {})
+	if not p.get("armed", true):
+		return
+	var was_hidden: bool = p.get("hidden", false)
+	p["hidden"] = false
+	if p.get("once", true) and str(p.get("kind", "spikes")) != "pit":
+		p["armed"] = false
+	e["props"] = p
+	_changed(e)
+	if was_hidden:
+		_say("Eine versteckte Falle!", "warning")
+	_trap_effect(p, str(e.get("id", "")))
+
+
+func _trap_effect(p: Dictionary, source_id: String) -> void:
+	var dmg := int(p.get("damage", 5))
+	_sfx("trap")
+	match str(p.get("kind", "spikes")):
+		"pit":
+			_sfx("fall")
+			_say(str(p.get("text", "Der Boden gibt nach – ihr stürzt in die Tiefe!")), "warning")
+			party.damage(dmg, "physical", "all")
+			if p.has("target_map"):
+				Events.map_change_requested.emit(
+					str(p["target_map"]),
+					Vector2i(int(p.get("target_x", -1)), int(p.get("target_y", -1))),
+					Dir.parse(p.get("target_facing", "N"))
+				)
+		"arrow":
+			_say(str(p.get("text", "Pfeile zischen aus der Wand!")), "warning")
+			party.damage(dmg, "physical", "one")
+		"gas":
+			_say(str(p.get("text", "Giftiges Gas strömt aus!")), "warning")
+			party.damage(dmg, "poison", "all")
+			for c: Object in party.alive_members():
+				if "status" in c and c.get("status") is Dictionary:
+					var st: Dictionary = c.get("status")
+					st["poison"] = {"turns": 5, "power": maxi(1, dmg / 2), "source": source_id}
+		"fire":
+			_say(str(p.get("text", "Flammen schlagen empor!")), "warning")
+			party.damage(dmg, "fire", "front")
+		"alarm":
+			_say(str(p.get("text", "Ein Gong hallt durch die Gänge!")), "warning")
+			if p.has("group"):
+				Events.encounter_triggered.emit(
+					{"group": str(p["group"]), "source": "map", "entity_id": source_id}
+				)
+		_:
+			_say(str(p.get("text", "Spitze Dornen schießen aus dem Boden!")), "warning")
+			party.damage(dmg, "physical", "front")
+
+
+## Entschärfen durch den Dieb (Skill "disarm"). true = entschärft.
+func try_disarm(e: Dictionary, skill_override: int = -1) -> bool:
+	var p: Dictionary = e.get("props", {})
+	var skill := skill_override
+	var who_name := "Ihr"
+	if skill < 0:
+		var best := party.best_skill(PartyAccess.SKILL_DISARM)
+		skill = int(best[0])
+		if best[1] != null:
+			who_name = PartyAccess.member_name(best[1])
+	if skill <= 0:
+		_say("Niemand in der Gruppe versteht sich aufs Entschärfen.")
+		return false
+	if _roll(DISARM_BASE, skill, int(p.get("difficulty", 1))):
+		p["armed"] = false
+		e["props"] = p
+		_changed(e)
+		_say("%s entschärft die Falle." % who_name)
+		return true
+	_say("%s scheitert an der Falle." % who_name, "warning")
+	if Game.rng.randf() < 0.25:
+		_trigger_trap(e)
+	return false
+
+
+func _roll(base: float, skill: int, difficulty: int) -> bool:
+	var chance := clampf(base + skill * SKILL_FACTOR - difficulty * SKILL_FACTOR, 0.05, 0.95)
+	return Game.rng.randf() < chance
+
+
+## Wahrnehmung: versteckte Fallen in Sichtweite (2 Felder) einmalig prüfen.
+func _detect_traps() -> void:
+	var map := _map()
+	var best := party.best_skill(PartyAccess.SKILL_PERCEPTION)
+	if int(best[0]) <= 0:
+		return
+	for c in map.visible_cells(Game.mover.pos, Game.mover.facing, 2, 0):
+		for e in map.get_entities_at(c):
+			var p: Dictionary = e.get("props", {})
+			if e.get("type") != "trap" or not p.get("hidden", false) or p.get("checked", false):
+				continue
+			p["checked"] = true
+			if _roll(PERCEPTION_BASE, int(best[0]), int(p.get("difficulty", 1))):
+				p["hidden"] = false
+				_say("%s bemerkt eine Falle." % PartyAccess.member_name(best[1]), "warning")
+				_changed(e)
+			e["props"] = p
+
+
+# --- Betreten von Feldern -----------------------------------------------------------------
+
+
+func _on_player_moved(_pos: Vector2i, _facing: int) -> void:
+	if _map() != null:
+		_detect_traps()
+
+
+func _on_map_loaded(m: DungeonMap) -> void:
+	_last_cell = Game.mover.pos
+	_last_map_id = m.id
+
+
+func _on_cell_entered(cell: Vector2i) -> void:
+	var map := _map()
+	if map == null:
+		return
+	var prev := _last_cell
+	_last_cell = cell
+	if map.in_bounds(prev) and _last_map_id == map.id:
+		for e in map.get_entities_at(prev):
+			if e.get("type") == "plate":
+				_release_plate(e)
+	_last_map_id = map.id
+	if LevelRules.is_safe(map, cell) and not LevelRules.is_safe(map, prev):
+		_say("Ein sicherer Ort. Hier könnt ihr rasten.")
+	var has_trap := false
+	# Kopie, da Gegenstände beim Aufheben entfernt werden
+	for e in map.get_entities_at(cell).duplicate():
+		var p: Dictionary = e.get("props", {})
+		match str(e.get("type", "")):
+			"stairs", "teleporter":
+				if LevelRules.is_active(e):
+					_transport(e)
+					return
+			"trap":
+				has_trap = true
+				_trigger_trap(e)
+			"plate":
+				_activate_plate(e)
+			"item":
+				if p.get("auto_pickup", true):
+					pick_up(e)
+			"trigger":
+				_fire_trigger(e, false)
+	if not has_trap and map.get_cell(cell) == DungeonMap.Cell.PIT:
+		_say("Ihr stolpert in eine Grube.", "warning")
+		party.damage(PIT_DAMAGE, "physical", "all")
+
+
+func _transport(e: Dictionary) -> void:
+	var p: Dictionary = e.get("props", {})
+	var map := _map()
+	var target_map := str(p.get("target_map", map.id))
+	var target := Vector2i(int(p.get("target_x", -1)), int(p.get("target_y", -1)))
+	var facing := Dir.parse(p.get("target_facing", Dir.name_of(Game.mover.facing)))
+	if e.get("type") == "teleporter":
+		_sfx("secret")
+		_say(str(p.get("text", "Die Welt verschwimmt – ihr steht woanders.")))
+	else:
+		_sfx("stairs")
+		_say(str(p.get("text", "Ihr nehmt die Treppe.")))
+	Events.map_change_requested.emit(target_map, target, facing)
+
+
+## Trigger: props.text, set_flag, dialog, encounter (Gruppe), once, requires_flag.
+func _fire_trigger(e: Dictionary, forced: bool) -> void:
+	var p: Dictionary = e.get("props", {})
+	if p.get("once", true) and p.get("fired", false):
+		return
+	var need := str(p.get("requires_flag", ""))
+	if not forced and not need.is_empty() and not Game.get_flag(need):
+		return
+	p["fired"] = true
+	e["props"] = p
+	if p.has("text"):
+		_say(str(p["text"]), str(p.get("category", "info")))
+	if p.has("set_flag"):
+		Game.set_flag(str(p["set_flag"]), p.get("flag_value", true))
+	if p.has("dialog"):
+		Events.dialog_requested.emit(str(p["dialog"]), str(p.get("speaker", "")))
+	if p.has("encounter"):
+		Events.encounter_triggered.emit(
+			{"group": str(p["encounter"]), "source": "map", "entity_id": str(e.get("id", ""))}
+		)
+	if p.has("targets"):
+		apply_targets(e, str(p.get("action", "open")))
+
+
+# --- Öffentliche Abfragen -------------------------------------------------------------------
+
+
+## Darf die Party hier rasten? (Rast-Zone der aktuellen Karte)
+func can_rest_here() -> bool:
+	return LevelRules.is_safe(_map(), Game.mover.pos)
+
+
+# --- SaveSystem-Provider --------------------------------------------------------------------
+
+
+func save_data() -> Dictionary:
+	return {"party_fallback": party.save_data()}
+
+
+func load_data(data: Dictionary) -> void:
+	party.load_data(data.get("party_fallback", {}))

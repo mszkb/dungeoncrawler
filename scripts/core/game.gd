@@ -18,8 +18,11 @@ var map_states: Dictionary = {}
 ## Story-/Welt-Flags (z. B. "door_cellar_opened": true). Dialog/Quests nutzen das.
 var flags: Dictionary = {}
 var playtime_seconds: float = 0.0
-## Licht-Bonus in Tiles (Fackeln, Licht-Zauber). Setzen über set_light_bonus().
+## Wirksamer Licht-Bonus in Tiles = stärkste aktive Lichtquelle. Nur lesen;
+## setzen über set_light_bonus(bonus, source).
 var light_bonus: float = 0.0
+## Aktive Lichtquellen: source -> Bonus in Tiles (z. B. "torch", "spell").
+var light_sources: Dictionary = {}
 var rng := RandomNumberGenerator.new()
 
 var _input_blocks: Dictionary = {}
@@ -62,6 +65,7 @@ func reset() -> void:
 	flags.clear()
 	playtime_seconds = 0.0
 	light_bonus = 0.0
+	light_sources.clear()
 	_input_blocks.clear()
 	mover.map = null
 	mode = Mode.MENU
@@ -106,8 +110,17 @@ func set_edge(cell: Vector2i, dir: int, edge: int) -> void:
 	Events.edge_changed.emit(cell, dir, edge)
 
 
-func set_light_bonus(bonus: float) -> void:
-	light_bonus = maxf(0.0, bonus)
+## Setzt den Licht-Bonus einer Quelle (0 = Quelle entfernen). Mehrere Quellen
+## überschreiben sich nicht: es gilt die stärkste.
+func set_light_bonus(bonus: float, source: String = "default") -> void:
+	if bonus <= 0.0:
+		light_sources.erase(source)
+	else:
+		light_sources[source] = bonus
+	var best := 0.0
+	for v: float in light_sources.values():
+		best = maxf(best, v)
+	light_bonus = best
 	Events.light_bonus_changed.emit(light_bonus)
 
 
