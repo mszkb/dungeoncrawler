@@ -1,0 +1,15 @@
+{
+  "offline_cap_seconds": 28800,
+  "offline_efficiency": 0.5,
+  "offline_max_efficiency": 0.95,
+  "suspicious_seconds": 2592000,
+  "mastery_per_run": 0.05,
+  "mastery_max_runs": 20,
+  "tick_step": 0.25,
+  "auto_explore": {
+    "step_interval": 0.35,
+    "retreat_hp_ratio": 0.3,
+    "max_steps": 2000
+  },
+  "report_min_seconds": 60
+}
