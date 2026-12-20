@@ -61,6 +61,13 @@ func build() -> void:
 	var hint := UiWidgets.label("Pfeiltasten + Enter oder Maus", UiPalette.MID)
 	hint.position = Vector2(4, 258)
 	add_child(hint)
+	# Hinweiszeile fürs Spiel (Tasten aus der InputMap, damit sie bei Umbelegung stimmen)
+	var tip := UiWidgets.label(tip_text(), UiPalette.MID)
+	tip.name = "Tip"
+	tip.position = Vector2(0, 244)
+	tip.size = Vector2(480, 10)
+	tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(tip)
 	# Version unten rechts (Quelle: Git-Tag via build_info.json, siehe docs/releases.md)
 	_version = UiWidgets.label("", UiPalette.MID)
 	_version.name = "Version"
@@ -81,6 +88,29 @@ func _add(vb: VBoxContainer, text: String, sig: Signal) -> Button:
 func refresh() -> void:
 	_continue.visible = latest_save_slot() >= 0
 	_version.text = BuildInfo.display_version()
+
+
+## „Im Spiel: Leertaste/F = Benutzen · F1 = Hilfe“ mit den aktuell belegten Tasten.
+static func tip_text() -> String:
+	var use := _all_keys(&"interact")
+	var help := _all_keys(&"show_controls")
+	var parts := PackedStringArray()
+	if not use.is_empty():
+		parts.append("%s = Benutzen" % use)
+	if not help.is_empty():
+		parts.append("%s = Hilfe" % help)
+	return "Im Spiel: " + " · ".join(parts) if not parts.is_empty() else ""
+
+
+## Alle Tastatur-Tasten einer Action, z. B. "Leertaste/F".
+static func _all_keys(action: StringName) -> String:
+	if not InputMap.has_action(action):
+		return ""
+	var names := PackedStringArray()
+	for ev in InputMap.action_get_events(action):
+		if ev is InputEventKey:
+			names.append(UiInputHints.event_name(ev))
+	return "/".join(names)
 
 
 ## Neuester belegter Speicherplatz (-1 wenn keiner).
