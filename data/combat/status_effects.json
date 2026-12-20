@@ -131,7 +131,7 @@
   },
   "dead": {
     "name": "Tot",
-    "icon": "†",
+    "icon": "#",
     "kind": "special",
     "stack": "none",
     "skip_turn": true,

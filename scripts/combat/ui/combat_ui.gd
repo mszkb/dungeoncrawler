@@ -21,7 +21,6 @@ const NUMBER_FRAMES := 45
 const FLASH_FRAMES := 8
 const SPRITE_FRONT := 64
 const SPRITE_BACK := 44
-const MAX_LOG := 5
 const ACTION_NAMES := {
 	"attack": "Angriff",
 	"defend": "Verteidigen",
@@ -33,6 +32,8 @@ const ACTION_NAMES := {
 }
 # Palette Resurrect 64
 const C_PANEL := Color("2e222fdd")
+## Deckend für Bereiche, die UI-Elemente des Layouts überdecken (Party-Leiste, Log).
+const C_PANEL_SOLID := Color("2e222f")
 const C_PANEL_LIGHT := Color("3e3546")
 const C_TEXT := Color("ffffff")
 const C_DIM := Color("9babb2")
@@ -81,6 +82,9 @@ var _blink := 0
 var _standalone := false
 var _last_round := -1
 var _marker: Polygon2D
+## Zeilenhöhe der Theme-Schrift (Projekt-Theme ui/theme.tres); Layout richtet sich danach.
+var _lh := 12
+var _max_log := 4
 
 
 func _ready() -> void:
@@ -105,7 +109,21 @@ func _exit_tree() -> void:
 # --- Aufbau -------------------------------------------------------------------------------
 
 
+## Zeilenhöhe der geerbten Label-Schrift (keine festen Fonts/Größen in der Kampf-UI).
+func _measure_font() -> void:
+	var f := get_theme_font("font", "Label")
+	var sz := get_theme_font_size("font_size", "Label")
+	if f != null:
+		_lh = maxi(8, ceili(f.get_height(sz)))
+	_max_log = maxi(2, int((log_rect.size.y - 2) / _lh))
+
+
+func _menu_height() -> int:
+	return _lh * 5 + 4
+
+
 func _build() -> void:
+	_measure_font()
 	_enemy_layer = Control.new()
 	_enemy_layer.name = "Enemies"
 	_enemy_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -114,27 +132,31 @@ func _build() -> void:
 	add_child(_enemy_layer)
 
 	_round_label = _label(self, view_rect.position + Vector2(4, 2), C_GOLD)
-	_auto_label = _label(self, view_rect.position + Vector2(view_rect.size.x - 70, 2), C_DIM)
-	_auto_label.size = Vector2(66, 10)
+	_auto_label = _label(self, view_rect.position + Vector2(view_rect.size.x - 124, 2), C_DIM)
+	_auto_label.size = Vector2(120, _lh)
 	_auto_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_auto_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	_auto_label.gui_input.connect(_on_auto_label_input)
-	_target_label = _label(self, view_rect.position + Vector2(0, 12), C_GOLD)
-	_target_label.size = Vector2(view_rect.size.x, 10)
+	_target_label = _label(self, view_rect.position + Vector2(0, 2 + _lh), C_GOLD)
+	_target_label.size = Vector2(view_rect.size.x, _lh)
 	_target_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
-	_menu_panel = _panel(Rect2(view_rect.position.x, view_rect.end.y - 52, view_rect.size.x, 52))
+	var mh := _menu_height()
+	_menu_panel = _panel(Rect2(view_rect.position.x, view_rect.end.y - mh, view_rect.size.x, mh))
 	_menu_title = _label(_menu_panel, Vector2(4, 1), C_GOLD)
+	_menu_title.size = Vector2(view_rect.size.x - 8, _lh)
+	_menu_title.clip_text = true
 	for i in 8:
 		var col := i / 4
 		var row := i % 4
-		var l := _label(_menu_panel, Vector2(8 + col * 156, 12 + row * 9), C_TEXT)
-		l.size = Vector2(150, 9)
+		var l := _label(_menu_panel, Vector2(8 + col * 156, 2 + _lh * (row + 1)), C_TEXT)
+		l.size = Vector2(150, _lh)
+		l.clip_text = true
 		l.mouse_filter = Control.MOUSE_FILTER_STOP
 		l.gui_input.connect(_on_menu_label_input.bind(i))
 		_menu_labels.append(l)
 
-	var log_panel := _panel(log_rect)
+	var log_panel := _panel(log_rect, true)
 	log_panel.name = "LogPanel"
 	_log_label = _label(log_panel, Vector2(4, 1), C_TEXT)
 	_log_label.size = log_rect.size - Vector2(8, 2)
@@ -142,7 +164,7 @@ func _build() -> void:
 	_log_label.clip_text = true
 
 	_result_label = _label(self, Vector2.ZERO, C_GOLD)
-	_result_label.size = Vector2(view_rect.size.x, 12)
+	_result_label.size = Vector2(view_rect.size.x, _lh + 2)
 	_result_label.position = Vector2(view_rect.position.x, view_rect.position.y + 60)
 	_result_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
@@ -161,20 +183,18 @@ func _build() -> void:
 func _label(parent: Node, pos: Vector2, color: Color) -> Label:
 	var l := Label.new()
 	l.position = pos
-	l.add_theme_font_size_override("font_size", 8)
 	l.add_theme_color_override("font_color", color)
-	l.add_theme_constant_override("line_spacing", 0)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(l)
 	return l
 
 
-func _panel(rect: Rect2) -> Panel:
+func _panel(rect: Rect2, solid := false) -> Panel:
 	var p := Panel.new()
 	p.position = rect.position
 	p.size = rect.size
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = C_PANEL
+	sb.bg_color = C_PANEL_SOLID if solid else C_PANEL
 	sb.border_color = C_PANEL_LIGHT
 	sb.set_border_width_all(1)
 	p.add_theme_stylebox_override("panel", sb)
@@ -291,7 +311,8 @@ func _build_enemies() -> void:
 		var sz := int(mini(base, int(avail / list.size()) - 2))
 		var total := list.size() * (sz + 2)
 		var x0 := int((view_rect.size.x - total) / 2)
-		var bottom := 90 if r == 1 else 140
+		var front_bottom := int(view_rect.size.y) - _menu_height() - 6
+		var bottom := front_bottom - 50 if r == 1 else front_bottom
 		for i in list.size():
 			var e: CombatUnit = list[i]
 			_add_enemy_node(e, Rect2(x0 + i * (sz + 2), bottom - sz, sz, sz))
@@ -324,23 +345,29 @@ func _build_party() -> void:
 	for c in _party_nodes.values():
 		c["panel"].queue_free()
 	_party_nodes.clear()
-	var h := mini(40, int(party_rect.size.y / maxi(1, engine.party.size())))
+	var h := mini(_lh * 4 + 1, int(party_rect.size.y / maxi(1, engine.party.size())))
 	for i in engine.party.size():
 		var u := engine.party[i]
 		var p := _panel(
-			Rect2(party_rect.position + Vector2(0, i * h), Vector2(party_rect.size.x, h - 1))
+			Rect2(party_rect.position + Vector2(0, i * h), Vector2(party_rect.size.x, h - 1)), true
 		)
 		p.mouse_filter = Control.MOUSE_FILTER_STOP
 		p.gui_input.connect(_on_party_input.bind(u.id))
 		var name_l := _label(p, Vector2(3, 0), C_TEXT)
+		name_l.size = Vector2(party_rect.size.x - 40, _lh)
+		name_l.clip_text = true
 		var status_l := _label(p, Vector2(party_rect.size.x - 40, 0), C_RED)
-		status_l.size = Vector2(37, 9)
+		status_l.size = Vector2(37, _lh)
 		status_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		var hp_bar := _bar(p, Rect2(3, 11, 60, 3), C_GREEN)
-		var hp_l := _label(p, Vector2(66, 8), C_DIM)
-		var mp_bar := _bar(p, Rect2(3, 19, 60, 2), C_BLUE)
-		var mp_l := _label(p, Vector2(66, 16), C_DIM)
-		var cmd_l := _label(p, Vector2(3, 25), C_GOLD)
+		var hp_bar := _bar(p, Rect2(3, _lh + 4, 60, 3), C_GREEN)
+		var hp_l := _label(p, Vector2(66, _lh), C_DIM)
+		var mp_bar := _bar(p, Rect2(3, _lh * 2 + 4, 60, 2), C_BLUE)
+		var mp_l := _label(p, Vector2(66, _lh * 2), C_DIM)
+		# Befehlszeile: eigene Zeile, wenn Platz ist, sonst statt der MP-Zeile.
+		var cmd_shares := h < _lh * 4
+		var cmd_l := _label(p, Vector2(3, _lh * (2 if cmd_shares else 3)), C_GOLD)
+		cmd_l.size = Vector2(party_rect.size.x - 6, _lh)
+		cmd_l.clip_text = true
 		mp_bar[0].visible = u.mp_max > 0
 		mp_l.visible = u.mp_max > 0
 		_party_nodes[u.id] = {
@@ -352,6 +379,7 @@ func _build_party() -> void:
 			"mp_bar": mp_bar[1],
 			"mp": mp_l,
 			"cmd": cmd_l,
+			"cmd_shares": cmd_shares,
 		}
 	move_child(_fx_layer, -1)
 	_update_party()
@@ -390,6 +418,9 @@ func _update_party() -> void:
 		var cmd := engine.get_command(u.id)
 		var show_cmd := phase in [Phase.INPUT, Phase.TARGET] and not cmd.is_empty()
 		n["cmd"].text = _command_text(cmd) if show_cmd else ""
+		var hide_mp: bool = show_cmd and n["cmd_shares"]
+		n["mp"].visible = u.mp_max > 0 and not hide_mp
+		n["mp_bar"].get_parent().visible = u.mp_max > 0 and not hide_mp
 		var active := u == _actor and phase in [Phase.INPUT, Phase.TARGET]
 		var targeted := phase == Phase.TARGET and _current_target() == u
 		var col := C_GOLD if active else (C_GREEN if targeted else C_TEXT)
@@ -561,7 +592,7 @@ func _begin_targeting(pool: Array[CombatUnit], hint: String) -> void:
 	_targets = pool
 	_target_index = 0
 	phase = Phase.TARGET
-	_menu_title.text = "%s: %s – ◄ ► Enter, Esc zurück" % [_actor.display_name, hint]
+	_menu_title.text = "%s: %s – Pfeile, Enter, Esc" % [_actor.display_name, hint]
 	_refresh_menu()
 	_refresh_target()
 
@@ -663,33 +694,8 @@ func _play_event(ev: Dictionary) -> void:
 
 ## Kampf-SFX laut docs/assets.md (Audio.sfx). Zauber über Spells spielen selbst.
 func _play_sfx(ev: Dictionary) -> void:
-	if not Audio.has_method("sfx") or ev.get("logged", false):
-		return
-	if ev.get("item", "") != "":
-		Audio.sfx("potion")
-		return
-	var id := ""
-	for hit: Dictionary in ev.get("hits", []):
-		var t := engine.get_unit(str(hit["target"])) if engine else null
-		var party_target := t != null and t.is_party()
-		match str(hit["kind"]):
-			"damage":
-				if hit.get("dead", false) or hit.get("down", false):
-					id = "party_die" if party_target else "monster_die"
-				elif id.is_empty():
-					id = "hit_crit" if hit.get("crit", false) else "hit"
-					if str(ev.get("type", "")) == "tick":
-						id = "party_hurt" if party_target else "monster_hurt"
-			"miss":
-				if id.is_empty():
-					id = "miss"
-			"block":
-				if id.is_empty():
-					id = "block"
-			"heal":
-				if id.is_empty():
-					id = "spell_heal"
-	if not id.is_empty():
+	var id := CombatSfx.for_event(engine, ev)
+	if not id.is_empty() and Audio.has_method("sfx"):
 		Audio.sfx(id)
 
 
@@ -789,8 +795,8 @@ func _spawn_number(unit_id: String, hit: Dictionary) -> void:
 	l.text = text
 	l.add_theme_color_override("font_outline_color", C_DARK)
 	l.add_theme_constant_override("outline_size", 2)
-	l.size = Vector2(60, 10)
-	l.position = pos - Vector2(30, 0)
+	l.size = Vector2(80, _lh)
+	l.position = pos - Vector2(40, 0)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_numbers.append({"node": l, "frames": NUMBER_FRAMES, "y": l.position.y})
 
@@ -837,8 +843,8 @@ func _animate_fx() -> void:
 
 func _add_log(text: String) -> void:
 	_log_lines.append(text)
-	if _log_lines.size() > MAX_LOG:
-		_log_lines = _log_lines.slice(_log_lines.size() - MAX_LOG)
+	if _log_lines.size() > _max_log:
+		_log_lines = _log_lines.slice(_log_lines.size() - _max_log)
 	_log_label.text = "\n".join(_log_lines)
 
 
