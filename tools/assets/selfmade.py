@@ -587,6 +587,17 @@ def mushrooms():
     return img
 
 
+def icon_sling():
+    img = _icon()
+    d = ImageDraw.Draw(img)
+    d.arc([2, 1, 14, 13], 200, 340, fill=c(21))
+    d.line([(3, 9), (7, 14)], fill=c(21))
+    d.line([(13, 9), (9, 14)], fill=c(21))
+    d.ellipse([6, 11, 10, 14], fill=c(20))
+    d.point((8, 12), fill=c(2))
+    return img
+
+
 def icon_bone():
     img = _icon()
     d = ImageDraw.Draw(img)
@@ -647,6 +658,7 @@ BY_PATH = {
     G + "vfx/holy.png": vfx_holy,
     G + "deco/forest/mushrooms.png": mushrooms,
     G + "icons/items/bone.png": icon_bone,
+    G + "icons/items/sling.png": icon_sling,
 }
 OUTLINED = {p for p in BY_PATH if "/icons/" in p}
 

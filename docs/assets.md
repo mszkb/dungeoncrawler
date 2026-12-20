@@ -5,7 +5,7 @@ auf diese Pfade** (in `data/*.json`, `.tres`, Code). Der Bereich Grafik & Audio
 garantiert, dass jede hier gelistete Datei existiert – anfangs als Platzhalter,
 später durch echte Assets ersetzt (**gleicher Pfad, gleiche Größe**).
 
-Status: **v1 – alle Pfade mit echten Assets belegt** (offene CC0/CC-BY-Pakete plus
+Status: **v1.1 – alle Pfade mit echten Assets belegt** (offene CC0/CC-BY-Pakete plus
 selbst erzeugte CC0-Pixelart für Lücken, siehe `CREDITS.md`). Neue Einträge nur
 additiv; Pfade werden nicht umbenannt. Fehlt etwas: Issue im Bereich (#9–#16)
 oder Eintrag im eigenen Abschnitt erbitten.
@@ -47,17 +47,21 @@ Biome: `forest`, `cellar`, `vault`.
 
 | Biom | IDs |
 |---|---|
-| forest | `wolf`, `bandit`, `giant_spider`, `boar` |
-| cellar | `rat`, `skeleton`, `slime`, `bat` |
-| vault | `zombie`, `golem`, `dark_mage`, `ghost`, `lich` (Boss, 128×128) |
+| forest | `wolf`, `bandit`, `giant_spider`, `boar`, `bandit_archer`, `druid`, `treant`, `ogre` |
+| cellar | `rat`, `skeleton`, `slime`, `bat`, `cultist`, `ghoul`, `giant_rat`, `rat_king` (Boss, 128×128) |
+| vault | `zombie`, `golem`, `dark_mage`, `ghost`, `lich` (Boss, 128×128), `skeleton`, `skeleton_archer`, `rune_golem`, `wraith` |
+
+Die IDs decken `data/monsters/*.json` ab: Pfad = `res://assets/gfx/monsters/<biome>/<id>.png`.
 
 Beispiel: `res://assets/gfx/monsters/cellar/skeleton.png`.
 
 ## NPCs & Portraits
 
-- NPC-Billboards: `merchant`, `innkeeper`, `hermit`, `guard`, `priest`
+- NPC-Billboards: `merchant`, `innkeeper`, `hermit`, `guard`, `priest`, `signpost`, `ghost`,
+  `chronicler`, `velmor`, `prisoner`, `mayor`
 - Portraits Party: `warrior`, `mage`, `cleric`, `rogue` (je `_1`, `_2`, z. B. `portraits/warrior_1.png`)
-- Portraits NPC: `npc_merchant`, `npc_innkeeper`, `npc_hermit`, `npc_guard`, `npc_priest`
+- Portraits NPC: `npc_<id>` für alle NPC-Billboards oben, dazu Aliase `forest_hermit`,
+  `cellar_innkeeper` (von Dialogen genutzt)
 
 ## Deko & Objekte
 
@@ -74,7 +78,9 @@ Beispiel: `res://assets/gfx/monsters/cellar/skeleton.png`.
 `shield`, `helmet`, `armor_leather`, `armor_chain`, `robe`, `boots`, `gloves`,
 `ring`, `amulet`, `potion_health`, `potion_mana`, `potion_antidote`, `key`,
 `key_gold`, `scroll`, `book`, `gold`, `food`, `torch`, `wood`, `stone`, `ore`,
-`herb`, `gem`, `bone`, `pelt`.
+`herb`, `gem`, `bone`, `pelt`. Außerdem je ein Icon für jede Item-ID aus
+`data/items/*.json` (`res://assets/gfx/icons/items/<item_id>.png`, z. B. `long_sword`,
+`potion_heal`, `seal_moon`, `wine_key`; vollständige Liste in `assets/manifest.json`).
 
 **Zauber** (`icons/spells/`): `fireball`, `flame`, `ice_shard`, `frost`,
 `lightning`, `chain_lightning`, `magic_missile`, `heal`, `heal_all`, `cure`,

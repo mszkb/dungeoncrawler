@@ -20,10 +20,15 @@ MONSTERS = {
     "cellar": ["rat", "skeleton", "slime", "bat"],
     "vault": ["zombie", "golem", "dark_mage", "ghost", "lich"],
 }
-BOSSES = {"lich"}
-NPCS = ["merchant", "innkeeper", "hermit", "guard", "priest"]
+# v1.1 (additiv): IDs aus data/monsters, Levels-Gegner, Dialog-NPCs, Item-IDs aus data/items
+MONSTERS["forest"] += ["bandit_archer", "druid", "treant", "ogre"]
+MONSTERS["cellar"] += ["cultist", "ghoul", "giant_rat", "rat_king"]
+MONSTERS["vault"] += ["skeleton", "skeleton_archer", "rune_golem", "wraith"]
+BOSSES = {"lich", "rat_king"}
+NPCS = ["merchant", "innkeeper", "hermit", "guard", "priest",
+        "signpost", "ghost", "chronicler", "velmor", "prisoner", "mayor"]
 PORTRAITS = ([f"{c}_{i}" for c in ["warrior", "mage", "cleric", "rogue"] for i in (1, 2)]
-             + [f"npc_{n}" for n in NPCS])
+             + [f"npc_{n}" for n in NPCS] + ["forest_hermit", "cellar_innkeeper"])
 DECO = {
     "common": ["chest", "chest_open", "sign", "lever_up", "lever_down", "torch_wall",
                "button", "keyhole"],
@@ -35,7 +40,14 @@ ITEMS = ["sword", "dagger", "axe", "mace", "staff", "bow", "shield", "helmet",
          "armor_leather", "armor_chain", "robe", "boots", "gloves", "ring", "amulet",
          "potion_health", "potion_mana", "potion_antidote", "key", "key_gold", "scroll",
          "book", "gold", "food", "torch", "wood", "stone", "ore", "herb", "gem", "bone",
-         "pelt"]
+         "pelt",
+         "amulet_wisdom", "antidote", "battle_axe", "cage_key", "cellar_key", "chain_mail",
+         "crowbar", "fog_herb", "forest_key", "iron_helm", "iron_shield", "leather_armor",
+         "leather_boots", "leather_cap", "leather_gloves", "lockpick", "long_bow", "long_sword",
+         "names_book", "oak_staff", "plate_armor", "potion_heal", "potion_minor_heal", "ration",
+         "ring_vigor", "rusty_key", "scroll_revive", "seal_moon", "seal_star", "seal_sun",
+         "short_bow", "short_sword", "sling", "smelling_salts", "spear", "ulf_ring", "vault_key",
+         "war_hammer", "wine_key", "wooden_shield"]
 SPELLS = ["fireball", "flame", "ice_shard", "frost", "lightning", "chain_lightning",
           "magic_missile", "heal", "heal_all", "cure", "holy_light", "shield", "haste",
           "bless", "sleep", "light", "poison", "entangle", "regen", "silence"]
