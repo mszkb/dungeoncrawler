@@ -1,0 +1,215 @@
+{
+	"school": "holy",
+	"spells": [
+		{
+			"id": "heal",
+			"name": "Heilen",
+			"description": "Heilt die Wunden eines Gefährten.",
+			"category": "healing",
+			"level": 1,
+			"mp_cost": 3,
+			"target": "ally",
+			"context": "both",
+			"classes": [
+				"cleric"
+			],
+			"effect": {
+				"type": "heal",
+				"power": 8,
+				"variance": 4
+			},
+			"vfx": "sparkle",
+			"icon": "res://assets/gfx/icons/spells/heal.png"
+		},
+		{
+			"id": "cure_poison",
+			"name": "Entgiften",
+			"description": "Entfernt Gift aus dem Körper eines Gefährten.",
+			"category": "healing",
+			"level": 1,
+			"mp_cost": 3,
+			"target": "ally",
+			"context": "both",
+			"classes": [
+				"cleric"
+			],
+			"effect": {
+				"type": "cure",
+				"statuses": [
+					"poison"
+				]
+			},
+			"vfx": "sparkle",
+			"icon": "res://assets/gfx/icons/spells/cure.png"
+		},
+		{
+			"id": "bless",
+			"name": "Segen",
+			"description": "Segnet die Gruppe: bessere Treffer und Abwehr.",
+			"category": "support",
+			"level": 1,
+			"mp_cost": 4,
+			"target": "party",
+			"context": "both",
+			"classes": [
+				"cleric"
+			],
+			"effect": {
+				"type": "status",
+				"status": "bless",
+				"turns": 5,
+				"power": 2
+			},
+			"vfx": "sparkle",
+			"icon": "res://assets/gfx/icons/spells/bless.png"
+		},
+		{
+			"id": "shield",
+			"name": "Schild",
+			"description": "Ein schimmernder Schild schützt einen Gefährten.",
+			"category": "protection",
+			"level": 1,
+			"mp_cost": 3,
+			"target": "ally",
+			"context": "both",
+			"classes": [
+				"cleric"
+			],
+			"effect": {
+				"type": "status",
+				"status": "shield",
+				"turns": 5,
+				"power": 3
+			},
+			"vfx": "shield",
+			"icon": "res://assets/gfx/icons/spells/shield.png"
+		},
+		{
+			"id": "holy_smite",
+			"name": "Heiliger Zorn",
+			"description": "Heiliges Feuer – doppelt wirksam gegen Untote.",
+			"category": "attack",
+			"level": 2,
+			"mp_cost": 5,
+			"target": "enemy",
+			"context": "combat",
+			"classes": [
+				"cleric"
+			],
+			"effect": {
+				"type": "damage",
+				"power": 7,
+				"variance": 4,
+				"bonus": {
+					"undead": 2.0
+				}
+			},
+			"vfx": "flash",
+			"icon": "res://assets/gfx/icons/spells/holy_light.png"
+		},
+		{
+			"id": "purify",
+			"name": "Läutern",
+			"description": "Befreit einen Gefährten von Gift, Lähmung, Schlaf, Stille und Blindheit.",
+			"category": "healing",
+			"level": 2,
+			"mp_cost": 6,
+			"target": "ally",
+			"context": "both",
+			"classes": [
+				"cleric"
+			],
+			"effect": {
+				"type": "cure",
+				"statuses": [
+					"all"
+				]
+			},
+			"vfx": "sparkle",
+			"icon": "res://assets/gfx/icons/spells/cure.png"
+		},
+		{
+			"id": "heal_all",
+			"name": "Gruppenheilung",
+			"description": "Heilt die ganze Gruppe.",
+			"category": "healing",
+			"level": 3,
+			"mp_cost": 9,
+			"target": "party",
+			"context": "both",
+			"classes": [
+				"cleric"
+			],
+			"effect": {
+				"type": "heal",
+				"power": 6,
+				"variance": 4,
+				"scale": 0.75
+			},
+			"vfx": "sparkle",
+			"icon": "res://assets/gfx/icons/spells/heal_all.png"
+		},
+		{
+			"id": "barrier",
+			"name": "Schutzwall",
+			"description": "Ein Schutzwall umgibt die ganze Gruppe.",
+			"category": "protection",
+			"level": 3,
+			"mp_cost": 8,
+			"target": "party",
+			"context": "both",
+			"classes": [
+				"cleric"
+			],
+			"effect": {
+				"type": "status",
+				"status": "shield",
+				"turns": 4,
+				"power": 3
+			},
+			"vfx": "shield",
+			"icon": "res://assets/gfx/icons/spells/shield.png"
+		},
+		{
+			"id": "regeneration",
+			"name": "Regeneration",
+			"description": "Ein Gefährte heilt einige Runden lang von selbst.",
+			"category": "healing",
+			"level": 3,
+			"mp_cost": 7,
+			"target": "ally",
+			"context": "both",
+			"classes": [
+				"cleric"
+			],
+			"effect": {
+				"type": "status",
+				"status": "regen",
+				"turns": 5,
+				"power": 3
+			},
+			"vfx": "sparkle",
+			"icon": "res://assets/gfx/icons/spells/regen.png"
+		},
+		{
+			"id": "revive",
+			"name": "Wiederbeleben",
+			"description": "Holt einen gefallenen Gefährten ins Leben zurück.",
+			"category": "healing",
+			"level": 4,
+			"mp_cost": 16,
+			"target": "ally",
+			"context": "both",
+			"classes": [
+				"cleric"
+			],
+			"effect": {
+				"type": "revive",
+				"hp_percent": 25
+			},
+			"vfx": "flash",
+			"icon": "res://assets/gfx/icons/spells/holy_light.png",
+			"learn": "teacher"
+		}
+	]
+}

@@ -102,3 +102,20 @@ Nachrichten-Log: `Events.log_message(text, category)`.
 
 `Game.set_light_bonus(tiles: float)` → `Events.light_bonus_changed(bonus)`;
 `DungeonView` verlängert den hellen Bereich. Die Sichtgrenze bleibt 5 Tiles.
+
+### Zauber – Erweiterungen v1 (additiv, Bereich Zauber)
+
+- Zusätzliches Ziel `"enemy_row"` (eine Gegnerreihe, z. B. Blitzschlag); die Zielwahl
+  trifft weiterhin Kampf/UI, `Spells.cast` wirkt auf alle übergebenen Ziele.
+- Zusätzliche Felder: `description`, `category` (`attack`|`healing`|`protection`|`support`|`utility`),
+  `learn` (`level`|`scroll`|`teacher`), `vfx_sprite`. `effect` darf ein Objekt oder ein Array sein.
+- `known_spells` liefert Zauber-**IDs**; `can_cast(character, id, context := "")`
+  (leer = aus `Game.mode`). `cast_check(...) -> String` liefert den Ablehnungsgrund.
+- Neuer Status `slow` (Eis). Zauber setzen `status[id] = {"turns", "power", "source": <spell_id>}`.
+- Gegner dürfen Objekte **oder** Dictionaries sein (`hp`, `hp_max`, `defense`, `status`,
+  optional `resist: {element: faktor}`, `immune: [status]`, `tags: ["undead"]`).
+- Mana: `Spells.regenerate(character, seconds, mult := 1.0) -> int`,
+  `regenerate_party(seconds, mult)`, `rest(seconds)`, `restore_mp(character, n)`,
+  `regen_multiplier` (Idle-Upgrades). Lernen: `learn_spell(character, id) -> bool`.
+- Erkundung: `Spells.is_levitating()` (Levels: Gruben/Platten ignorieren),
+  `has_party_effect(id)`, `party_effect_steps(id)`. Details: `docs/spells.md`.

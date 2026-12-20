@@ -1,0 +1,93 @@
+{
+	"school": "lightning",
+	"spells": [
+		{
+			"id": "spark",
+			"name": "Funke",
+			"description": "Ein knisternder Funke mit unberechenbarer Wucht.",
+			"category": "attack",
+			"level": 1,
+			"mp_cost": 3,
+			"target": "enemy",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "damage",
+				"power": 4,
+				"variance": 6
+			},
+			"vfx": "beam",
+			"icon": "res://assets/gfx/icons/spells/lightning.png"
+		},
+		{
+			"id": "lightning_bolt",
+			"name": "Blitzschlag",
+			"description": "Ein Blitz durchschlägt eine ganze Reihe von Gegnern.",
+			"category": "attack",
+			"level": 2,
+			"mp_cost": 6,
+			"target": "enemy_row",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "damage",
+				"power": 8,
+				"variance": 6,
+				"scale": 0.8
+			},
+			"vfx": "beam",
+			"icon": "res://assets/gfx/icons/spells/lightning.png"
+		},
+		{
+			"id": "chain_lightning",
+			"name": "Kettenblitz",
+			"description": "Ein Blitz springt von Gegner zu Gegner und wird dabei schwächer.",
+			"category": "attack",
+			"level": 3,
+			"mp_cost": 10,
+			"target": "enemy_group",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "damage",
+				"power": 12,
+				"variance": 6,
+				"falloff": 0.8
+			},
+			"vfx": "beam",
+			"icon": "res://assets/gfx/icons/spells/chain_lightning.png"
+		},
+		{
+			"id": "thunderstorm",
+			"name": "Gewittersturm",
+			"description": "Blitze schlagen in alle Gegner ein und können sie lähmen.",
+			"category": "attack",
+			"level": 4,
+			"mp_cost": 15,
+			"target": "all_enemies",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "damage",
+				"power": 12,
+				"variance": 8,
+				"scale": 0.6,
+				"apply": {
+					"status": "paralyze",
+					"turns": 1,
+					"chance": 25
+				}
+			},
+			"vfx": "beam",
+			"icon": "res://assets/gfx/icons/spells/chain_lightning.png"
+		}
+	]
+}

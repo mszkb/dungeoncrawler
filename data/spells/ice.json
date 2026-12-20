@@ -1,0 +1,107 @@
+{
+	"school": "ice",
+	"spells": [
+		{
+			"id": "frost_shard",
+			"name": "Eissplitter",
+			"description": "Ein scharfer Eissplitter, der den Gegner verlangsamen kann.",
+			"category": "attack",
+			"level": 1,
+			"mp_cost": 3,
+			"target": "enemy",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "damage",
+				"power": 5,
+				"variance": 3,
+				"apply": {
+					"status": "slow",
+					"turns": 2,
+					"chance": 50
+				}
+			},
+			"vfx": "bolt",
+			"icon": "res://assets/gfx/icons/spells/ice_shard.png"
+		},
+		{
+			"id": "frost_breath",
+			"name": "Frosthauch",
+			"description": "Eisiger Atem lässt eine Gruppe erstarren und verlangsamt sie.",
+			"category": "attack",
+			"level": 2,
+			"mp_cost": 6,
+			"target": "enemy_group",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "damage",
+				"power": 6,
+				"variance": 4,
+				"scale": 0.6,
+				"apply": {
+					"status": "slow",
+					"turns": 2,
+					"chance": 60
+				}
+			},
+			"vfx": "mist",
+			"icon": "res://assets/gfx/icons/spells/frost.png"
+		},
+		{
+			"id": "freeze",
+			"name": "Einfrieren",
+			"description": "Schließt einen Gegner in Eis ein – er kann erstarren.",
+			"category": "attack",
+			"level": 3,
+			"mp_cost": 9,
+			"target": "enemy",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "damage",
+				"power": 8,
+				"variance": 4,
+				"apply": {
+					"status": "paralyze",
+					"turns": 2,
+					"chance": 70
+				}
+			},
+			"vfx": "burst",
+			"icon": "res://assets/gfx/icons/spells/ice_shard.png"
+		},
+		{
+			"id": "blizzard",
+			"name": "Blizzard",
+			"description": "Ein Schneesturm trifft alle Gegner und verlangsamt sie.",
+			"category": "attack",
+			"level": 4,
+			"mp_cost": 15,
+			"target": "all_enemies",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "damage",
+				"power": 10,
+				"variance": 6,
+				"scale": 0.6,
+				"apply": {
+					"status": "slow",
+					"turns": 3,
+					"chance": 50
+				}
+			},
+			"vfx": "mist",
+			"icon": "res://assets/gfx/icons/spells/frost.png"
+		}
+	]
+}
