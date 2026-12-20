@@ -96,7 +96,7 @@
       "y": 9,
       "props": {
         "sprite": "res://assets/gfx/placeholder/monster.png",
-        "group": "skeletons_weak",
+        "group": "cellar_rats",
         "blocks": true
       }
     }
