@@ -78,6 +78,8 @@ Esc schließt das oberste. Fenster öffnen nur in `EXPLORE`/`IDLE`, Pause immer.
   selbst ein; nach der Party-Erstellung startet `Events.dialog_requested("intro", "")`.
 - **Zauberbuch**: `scenes/spells/spell_menu.tscn` (`SpellMenu`), Taste B.
 - **Level-Up**: `Party.character_leveled_up` öffnet den Dialog, sobald wieder erkundet wird.
+- **Auto-Kampf (#39)**: Preset je Charakter im Charakterbogen (`Combat.set_auto_rules`).
+- **Game-Over**: bei `Events.party_wiped` und bei `combat_ended` mit `"defeat"`.
 - Optionale Methoden, die die UI nutzt: [`docs/interfaces.md`](interfaces.md#ui-erwartungen-optional-besitz-ui--nachtrag-v01).
 
 ## Barrierefreiheit & Optionen (#21, #23)

@@ -33,11 +33,12 @@ const ACTION_BUTTONS := [
 	["Rasten", "rest", &"rest", "Rasten"],
 	["Basis", "open_idle", &"", "Basis & Idle-Fortschritt"],
 ]
-## Kampfaktionen -> Combat.request_action(id) (falls vorhanden).
+## Rückfall-Kampfleiste (nur ohne Kampf-UI): Befehle für alle wartenden Charaktere
+## über Combat.submit_command, Rest per Auto-Regeln, dann resolve_round().
 const COMBAT_BUTTONS := [
 	["Angriff", "attack"],
-	["Zauber", "spell"],
-	["Item", "item"],
+	["Abwehr", "defend"],
+	["Auto", "auto"],
 	["Fliehen", "flee"],
 ]
 
@@ -105,6 +106,10 @@ func _build_buttons() -> void:
 	for spec: Array in COMBAT_BUTTONS:
 		var b := UiWidgets.button(spec[0], combat_action.bind(spec[1]))
 		b.icon = UiIcons.asset_icon(spec[1])
+		if b.icon:
+			b.text = ""
+			b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.tooltip_text = spec[0]
 		b.custom_minimum_size = Vector2(37, 19)
 		b.focus_mode = Control.FOCUS_NONE
 		b.name = str(spec[1]).to_pascal_case()
@@ -293,8 +298,25 @@ func combat_action(action_id: String) -> void:
 	var combat := UiData.autoload("Combat")
 	if combat and combat.has_method("request_action"):
 		combat.call("request_action", action_id)
-	else:
-		Events.log_message("Kampfaktion '%s' (Kampfsystem folgt)." % action_id, "system")
+		return
+	if combat == null or not combat.has_method("in_combat") or not combat.call("in_combat"):
+		Events.log_message("Gerade findet kein Kampf statt.", "system")
+		return
+	if action_id == "auto":
+		combat.set("auto_mode", not bool(combat.get("auto_mode")))
+		Events.log_message(
+			"Auto-Kampf %s." % ("an" if combat.get("auto_mode") else "aus"), "system"
+		)
+		return
+	var engine: Object = combat.get("engine")
+	if engine == null:
+		return
+	if action_id in ["defend", "flee"] and engine.has_method("pending_units"):
+		for u: Object in engine.call("pending_units"):
+			combat.call("submit_command", str(u.get("id")), {"action": action_id})
+	if engine.has_method("auto_fill_commands"):
+		engine.call("auto_fill_commands")
+	combat.call("resolve_round")
 
 
 func show_offline_report(report: Dictionary) -> void:
@@ -311,6 +333,10 @@ func _on_mode_changed(_old: int, new_mode: int) -> void:
 	move_pad.visible = not in_combat
 	# Eigene Kampfleiste nur ohne Kampf-UI (die hat ein eigenes Befehlsmenü)
 	combat_bar.visible = in_combat and combat_ui == null
+	# Die Kampf-UI zeichnet Party (party_rect) und Log (log_rect) selbst an diesen Stellen
+	var combat_overlay := in_combat and combat_ui != null
+	party_bar.visible = not combat_overlay
+	message_log.visible = not combat_overlay
 	for b in action_bar.get_children():
 		(b as BaseButton).disabled = not (
 			new_mode == Game.Mode.EXPLORE or new_mode == Game.Mode.IDLE
@@ -348,6 +374,8 @@ func _on_combat_started(_encounter: Dictionary) -> void:
 
 func _on_combat_ended(result: Dictionary) -> void:
 	party_bar.refresh()
+	if str(result.get("result", "")) == "defeat":
+		show_game_over.call_deferred()
 	match str(result.get("result", "")):
 		"victory":
 			Events.log_message("Sieg! %d EP." % int(result.get("xp", 0)), "combat")
