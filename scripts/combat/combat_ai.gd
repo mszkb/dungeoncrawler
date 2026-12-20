@@ -6,7 +6,13 @@ extends RefCounted
 
 const HEAL_THRESHOLD := 0.5
 const DEFAULT_RULES := [
-	{"when": "self_hp_below", "value": 25, "do": "item", "item": "potion", "target": "self"},
+	{
+		"when": "self_hp_below",
+		"value": 25,
+		"do": "item",
+		"item": ["potion_minor_heal", "potion_heal", "potion"],
+		"target": "self"
+	},
 	{"when": "always", "do": "attack", "target": "weakest_enemy"},
 ]
 
@@ -81,6 +87,13 @@ static func pick_target(
 ) -> CombatUnit:
 	if pool.is_empty():
 		return null
+	# Provozieren (Krieger): erreichbare Provokateure ziehen alle Angriffe auf sich.
+	var taunters: Array[CombatUnit] = []
+	for p in pool:
+		if p.status.has("taunt"):
+			taunters.append(p)
+	if not taunters.is_empty():
+		return taunters[rng.randi_range(0, taunters.size() - 1)]
 	if ai == "ranged":
 		var back: Array[CombatUnit] = []
 		for p in pool:
@@ -124,22 +137,26 @@ static func condition_met(engine: CombatEngine, unit: CombatUnit, rule: Dictiona
 	var value := float(rule.get("value", 0))
 	if rule.has("unless_status") and unit.status.has(str(rule["unless_status"])):
 		return false
+	var ok := false
 	match str(rule.get("when", "always")):
 		"always":
-			return true
+			ok = true
 		"self_hp_below":
-			return unit.hp_ratio() * 100.0 < value
+			ok = unit.hp_ratio() * 100.0 < value
 		"ally_hp_below":
-			return _weakest(engine.alive(engine.allies_of(unit)), value / 100.0) != null
+			ok = _weakest(engine.alive(engine.allies_of(unit)), value / 100.0) != null
 		"self_mp_above":
-			return unit.mp_max > 0 and unit.mp * 100.0 / unit.mp_max > value
+			ok = unit.mp_max > 0 and unit.mp * 100.0 / unit.mp_max > value
 		"enemy_count_at_least":
-			return engine.alive(engine.opponents_of(unit)).size() >= int(value)
+			ok = engine.alive(engine.opponents_of(unit)).size() >= int(value)
 		"ally_has_status":
-			return _status_ally(engine, unit, str(rule.get("status", ""))) != null
+			ok = _status_ally(engine, unit, str(rule.get("status", ""))) != null
 		"round_at_least":
-			return engine.round_number >= int(value)
-	return false
+			ok = engine.round_number >= int(value)
+		"enemy_has_tag":
+			for o in engine.alive(engine.opponents_of(unit)):
+				ok = ok or o.has_tag(str(rule.get("tag", "")))
+	return ok
 
 
 static func build_command(engine: CombatEngine, unit: CombatUnit, rule: Dictionary) -> Dictionary:
@@ -150,23 +167,52 @@ static func build_command(engine: CombatEngine, unit: CombatUnit, rule: Dictiona
 		"attack":
 			target_type = "melee"
 		"spell":
-			var sid := str(rule.get("spell", ""))
+			var sid := _first_spell(engine, unit, rule.get("spell", ""))
+			if sid.is_empty():
+				return {}
 			cmd["spell"] = sid
 			target_type = str(engine.spell_info(sid).get("target", "enemy"))
 		"item":
-			var iid := str(rule.get("item", ""))
+			var iid := _first_item(engine, rule.get("item", ""))
+			if iid.is_empty():
+				return {}
 			cmd["item"] = iid
-			target_type = str(CombatData.item(iid).get("use", {}).get("target", "ally"))
+			target_type = str(CombatData.item_use(CombatData.item(iid))["target"])
+		"skill":
+			var kid := str(rule.get("skill", ""))
+			cmd["skill"] = kid
+			target_type = engine.skill_target_type(engine.skill_info(kid))
 		"defend", "flee":
 			return cmd
 		_:
 			return {}
-	if target_type in ["melee", "enemy", "enemy_group", "ally"]:
+	if target_type in ["melee", "enemy", "enemy_group", "enemy_row", "ally"]:
 		var t := choose_target(engine, unit, rule, target_type)
 		if t == null:
 			return {}
 		cmd["target"] = t.id
 	return cmd
+
+
+## Erster wirkbarer Zauber aus einer ID oder Liste von IDs ("" = keiner).
+static func _first_spell(engine: CombatEngine, unit: CombatUnit, spec: Variant) -> String:
+	var ids: Array = spec if spec is Array else [spec]
+	var known := engine.spell_ids(unit)
+	for sid in ids:
+		if str(sid) in known and engine.can_cast_spell(unit, str(sid)):
+			return str(sid)
+	return ""
+
+
+## Erstes vorhandenes Item aus einer ID oder Liste von IDs ("" = keins).
+static func _first_item(engine: CombatEngine, spec: Variant) -> String:
+	var ids: Array = spec if spec is Array else [spec]
+	if engine.inventory == null:
+		return ""
+	for iid in ids:
+		if int(engine.inventory.count(str(iid))) > 0:
+			return str(iid)
+	return ""
 
 
 static func choose_target(
@@ -179,39 +225,49 @@ static func choose_target(
 		pool = engine.alive(engine.allies_of(unit))
 	else:
 		pool = engine.alive(engine.opponents_of(unit))
-	var mode := str(
-		rule.get("target", "weakest_enemy" if target_type != "ally" else "weakest_ally")
-	)
-	match mode:
-		"self":
-			return unit if target_type == "ally" else null
-		"status_ally":
-			return _status_ally(engine, unit, str(rule.get("status", "")))
-		"weakest_ally":
-			if target_type != "ally":
-				return null
-			return _weakest(pool, 1.01)
-	if pool.is_empty() or target_type == "ally":
+	var default_mode := "weakest_ally" if target_type == "ally" else "weakest_enemy"
+	var mode := str(rule.get("target", default_mode))
+	if target_type == "ally":
+		match mode:
+			"self":
+				return unit
+			"status_ally":
+				return _status_ally(engine, unit, str(rule.get("status", "")))
+			"weakest_ally":
+				return _weakest(pool, 1.01)
 		return null
+	if pool.is_empty() or mode in ["self", "status_ally", "weakest_ally"]:
+		return null
+	return _pick_enemy(engine, pool, mode, rule)
+
+
+static func _pick_enemy(
+	engine: CombatEngine, pool: Array[CombatUnit], mode: String, rule: Dictionary
+) -> CombatUnit:
+	var best: CombatUnit = _weakest(pool, 1.01)
 	match mode:
 		"strongest_enemy":
-			var best := pool[0]
+			best = pool[0]
 			for p in pool:
 				if p.hp > best.hp:
 					best = p
-			return best
 		"random_enemy":
-			return pool[engine.rng.randi_range(0, pool.size() - 1)]
+			best = pool[engine.rng.randi_range(0, pool.size() - 1)]
 		"largest_group":
 			var counts := {}
 			for p in pool:
 				counts[p.group] = int(counts.get(p.group, 0)) + 1
-			var best_unit := pool[0]
+			best = pool[0]
 			for p in pool:
-				if counts[p.group] > counts[best_unit.group]:
-					best_unit = p
-			return best_unit
-	return _weakest(pool, 1.01)
+				if counts[p.group] > counts[best.group]:
+					best = p
+		"status_enemy":
+			best = null
+			for p in pool:
+				for sid in rule.get("status", []):
+					if best == null and p.status.has(str(sid)):
+						best = p
+	return best
 
 
 ## Verbündeter (auch tot/bewusstlos) mit Status `status_id`.

@@ -1,0 +1,15 @@
+{
+  "id": "vault_zombies",
+  "name": "Leichname",
+  "biome": "vault",
+  "level": 3,
+  "monsters": [
+    {
+      "id": "zombie",
+      "count": [
+        2,
+        4
+      ]
+    }
+  ]
+}

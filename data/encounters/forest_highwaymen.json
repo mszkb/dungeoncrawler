@@ -1,0 +1,22 @@
+{
+  "id": "forest_highwaymen",
+  "name": "Straßenräuber",
+  "biome": "forest",
+  "level": 2,
+  "monsters": [
+    {
+      "id": "bandit",
+      "count": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "bandit_archer",
+      "count": [
+        0,
+        1
+      ]
+    }
+  ]
+}

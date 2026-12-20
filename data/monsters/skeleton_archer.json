@@ -3,7 +3,7 @@
   "name": "Skelettschütze",
   "biome": "vault",
   "level": 3,
-  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "sprite": "res://assets/gfx/monsters/vault/skeleton_archer.png",
   "tint": "#c0b890",
   "hp": 18,
   "attack": 7,
@@ -36,13 +36,10 @@
       ]
     },
     {
-      "item": "arrows",
-      "chance": 0.3,
-      "count": [
-        3,
-        8
-      ],
-      "rarity": "common"
+      "item": "gem",
+      "chance": 0.1,
+      "count": 1,
+      "rarity": "uncommon"
     }
   ],
   "abilities": [

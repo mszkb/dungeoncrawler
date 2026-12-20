@@ -327,5 +327,5 @@ func test_loot_roll_items_and_materials() -> void:
 	rng.seed = 1
 	var r := CombatLoot.roll([H.enemy(mon, 1), H.enemy(mon, 2)], [], rng)
 	assert_eq(r["xp"], 20)
-	assert_eq(r["loot"], [{"item": "potion", "count": 4, "rarity": "common"}])
+	assert_eq(r["loot"], [{"item": "potion", "id": "potion", "count": 4, "rarity": "common"}])
 	assert_eq(r["materials"], {"bone": 6})

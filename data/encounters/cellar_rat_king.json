@@ -1,0 +1,23 @@
+{
+  "id": "cellar_rat_king",
+  "name": "Rattenkönig",
+  "biome": "cellar",
+  "level": 3,
+  "monsters": [
+    {
+      "id": "rat_king",
+      "count": 1
+    },
+    {
+      "id": "giant_rat",
+      "count": 2
+    },
+    {
+      "id": "rat",
+      "count": [
+        1,
+        3
+      ]
+    }
+  ]
+}

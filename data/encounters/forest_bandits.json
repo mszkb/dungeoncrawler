@@ -1,22 +1,23 @@
 {
   "id": "forest_bandits",
-  "name": "Wegelagerer",
+  "name": "Wegelagerer am Käfig",
   "biome": "forest",
-  "level": 2,
+  "level": 3,
   "monsters": [
     {
-      "id": "bandit",
-      "count": [
-        2,
-        3
-      ]
+      "id": "bandit_leader",
+      "count": 1
     },
     {
-      "id": "bandit_archer",
+      "id": "bandit",
       "count": [
         1,
         2
       ]
+    },
+    {
+      "id": "bandit_archer",
+      "count": 1
     }
   ]
 }

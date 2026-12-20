@@ -3,7 +3,7 @@
   "name": "Gespenst",
   "biome": "vault",
   "level": 4,
-  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "sprite": "res://assets/gfx/monsters/vault/ghost.png",
   "tint": "#a0c0e0",
   "hp": 22,
   "attack": 7,

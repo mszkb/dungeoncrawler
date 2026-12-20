@@ -1,16 +1,16 @@
 {
-  "id": "lich",
-  "name": "Lich Morvath",
+  "id": "velmor",
+  "name": "Magister Velmor",
   "biome": "vault",
   "level": 7,
-  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "sprite": "res://assets/gfx/monsters/vault/velmor.png",
   "tint": "#9a40c0",
-  "hp": 160,
+  "hp": 180,
   "attack": 12,
   "defense": 6,
   "speed": 10,
   "magic": 14,
-  "xp": 400,
+  "xp": 500,
   "gold": [
     80,
     150
@@ -31,13 +31,7 @@
   ],
   "loot": [
     {
-      "item": "lich_crown",
-      "chance": 1.0,
-      "count": 1,
-      "rarity": "epic"
-    },
-    {
-      "item": "potion",
+      "item": "potion_heal",
       "chance": 1.0,
       "count": [
         2,
@@ -56,8 +50,8 @@
   ],
   "abilities": [
     {
-      "id": "shadow_bolt",
-      "name": "Schattenblitz",
+      "id": "red_ink",
+      "name": "Rote Tinte",
       "chance": 0.35,
       "kind": "effect",
       "target": "enemy",
@@ -70,8 +64,8 @@
       }
     },
     {
-      "id": "frost_nova",
-      "name": "Frostnova",
+      "id": "erratum",
+      "name": "Erratum",
       "chance": 0.2,
       "kind": "effect",
       "target": "all_enemies",
@@ -89,8 +83,22 @@
       }
     },
     {
-      "id": "dark_mend",
-      "name": "Finstere Erneuerung",
+      "id": "footnote",
+      "name": "Fußnote der Stille",
+      "chance": 0.12,
+      "kind": "effect",
+      "target": "enemy",
+      "effect": {
+        "status": {
+          "id": "silence",
+          "turns": 2,
+          "chance": 0.6
+        }
+      }
+    },
+    {
+      "id": "self_edit",
+      "name": "Selbstkorrektur",
       "chance": 0.0,
       "kind": "effect",
       "target": "self",
@@ -102,16 +110,18 @@
       }
     }
   ],
+  "mp": 99,
+  "sprite_size": 1.0,
   "phases": [
     {
       "hp_below": 0.5,
-      "text": "Lich Morvath reißt die Runen der Gruft an sich – seine Augen lodern violett!",
+      "text": "Velmor zischt: „Das ist grammatikalisch falsch!“ – Tinte quillt aus seinen Ärmeln.",
       "attack": 15,
       "speed": 13,
       "abilities": [
         {
-          "id": "soul_storm",
-          "name": "Seelensturm",
+          "id": "strike_out",
+          "name": "Durchstreichen",
           "chance": 0.3,
           "kind": "effect",
           "target": "all_enemies",
@@ -124,8 +134,8 @@
           }
         },
         {
-          "id": "shadow_bolt",
-          "name": "Schattenblitz",
+          "id": "red_ink",
+          "name": "Rote Tinte",
           "chance": 0.3,
           "kind": "effect",
           "target": "enemy",
@@ -138,8 +148,8 @@
           }
         },
         {
-          "id": "curse",
-          "name": "Fluch der Gruft",
+          "id": "footnote",
+          "name": "Fußnote der Stille",
           "chance": 0.2,
           "kind": "effect",
           "target": "all_enemies",
@@ -152,8 +162,8 @@
           }
         },
         {
-          "id": "dark_mend",
-          "name": "Finstere Erneuerung",
+          "id": "self_edit",
+          "name": "Selbstkorrektur",
           "chance": 0.0,
           "kind": "effect",
           "target": "self",
@@ -168,7 +178,7 @@
     },
     {
       "hp_below": 0.2,
-      "text": "Morvath kreischt: „Die Gruft wird euch verschlingen!“",
+      "text": "Velmor kreischt: „Ich bin der Held dieser Geschichte!“",
       "ai": "aggressive",
       "attack": 18
     }

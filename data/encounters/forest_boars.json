@@ -1,0 +1,15 @@
+{
+  "id": "forest_boars",
+  "name": "Keilerrotte",
+  "biome": "forest",
+  "level": 2,
+  "monsters": [
+    {
+      "id": "boar",
+      "count": [
+        1,
+        3
+      ]
+    }
+  ]
+}

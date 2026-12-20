@@ -73,7 +73,7 @@ static func _cell(e: Dictionary) -> Vector2i:
 static func sprite_of(e: Dictionary) -> String:
 	var props: Dictionary = e.get("props", {})
 	if props.has("actor_sprite"):
-		return str(props["actor_sprite"])
+		return CombatData.sprite_path(str(props["actor_sprite"]))
 	return CombatData.group_sprite(str(props.get("group", "")))
 
 

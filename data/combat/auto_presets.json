@@ -1,39 +1,272 @@
 {
-  "_comment": "Auto-Kampf-Presets (#39). Regeln von oben nach unten, erste ausführbare gewinnt. Format: docs/combat.md.",
+  "_comment": "Auto-Kampf-Presets (#39). Regeln von oben nach unten, erste ausführbare gewinnt. item/spell dürfen Listen sein (erste verfügbare). Format: docs/combat.md.",
   "presets": [
-    {"id": "balanced", "name": "Ausgewogen", "rules": [
-      {"when": "self_hp_below", "value": 25, "do": "item", "item": "potion", "target": "self"},
-      {"when": "always", "do": "attack", "target": "weakest_enemy"}
-    ]},
-    {"id": "warrior", "name": "Kämpfer", "rules": [
-      {"when": "self_hp_below", "value": 20, "do": "item", "item": "potion", "target": "self"},
-      {"when": "always", "do": "attack", "target": "weakest_enemy"},
-      {"when": "always", "do": "defend"}
-    ]},
-    {"id": "rogue", "name": "Schurke", "rules": [
-      {"when": "self_hp_below", "value": 30, "do": "item", "item": "potion", "target": "self"},
-      {"when": "always", "do": "attack", "target": "weakest_enemy"}
-    ]},
-    {"id": "mage", "name": "Magier", "rules": [
-      {"when": "enemy_count_at_least", "value": 3, "do": "spell", "spell": "sleep", "target": "largest_group"},
-      {"when": "enemy_count_at_least", "value": 3, "do": "spell", "spell": "frost_wave", "target": "largest_group"},
-      {"when": "always", "do": "spell", "spell": "fire_bolt", "target": "strongest_enemy"},
-      {"when": "always", "do": "attack", "target": "weakest_enemy"},
-      {"when": "always", "do": "defend"}
-    ]},
-    {"id": "cleric", "name": "Heiler", "rules": [
-      {"when": "ally_has_status", "status": "dead", "do": "spell", "spell": "revive", "target": "status_ally"},
-      {"when": "ally_hp_below", "value": 45, "do": "spell", "spell": "heal", "target": "weakest_ally"},
-      {"when": "ally_has_status", "status": "poison", "do": "spell", "spell": "cure", "target": "status_ally"},
-      {"when": "ally_hp_below", "value": 30, "do": "item", "item": "potion", "target": "weakest_ally"},
-      {"when": "self_mp_above", "value": 50, "unless_status": "bless", "do": "spell", "spell": "bless"},
-      {"when": "always", "do": "attack", "target": "weakest_enemy"},
-      {"when": "always", "do": "defend"}
-    ]},
-    {"id": "defensive", "name": "Vorsichtig", "rules": [
-      {"when": "self_hp_below", "value": 50, "do": "item", "item": "potion", "target": "self"},
-      {"when": "self_hp_below", "value": 35, "do": "defend"},
-      {"when": "always", "do": "attack", "target": "weakest_enemy"}
-    ]}
+    {
+      "id": "balanced",
+      "name": "Ausgewogen",
+      "rules": [
+        {
+          "when": "self_hp_below",
+          "value": 25,
+          "do": "item",
+          "item": [
+            "potion_heal",
+            "potion_minor_heal",
+            "potion"
+          ],
+          "target": "self"
+        },
+        {
+          "when": "always",
+          "do": "attack",
+          "target": "weakest_enemy"
+        }
+      ]
+    },
+    {
+      "id": "warrior",
+      "name": "Kämpfer",
+      "rules": [
+        {
+          "when": "self_hp_below",
+          "value": 20,
+          "do": "item",
+          "item": [
+            "potion_heal",
+            "potion_minor_heal",
+            "potion"
+          ],
+          "target": "self"
+        },
+        {
+          "when": "enemy_count_at_least",
+          "value": 3,
+          "unless_status": "taunt",
+          "do": "skill",
+          "skill": "taunt"
+        },
+        {
+          "when": "always",
+          "do": "skill",
+          "skill": "power_strike",
+          "target": "strongest_enemy"
+        },
+        {
+          "when": "always",
+          "do": "attack",
+          "target": "weakest_enemy"
+        },
+        {
+          "when": "always",
+          "do": "skill",
+          "skill": "shield_block"
+        },
+        {
+          "when": "always",
+          "do": "defend"
+        }
+      ]
+    },
+    {
+      "id": "rogue",
+      "name": "Schurke",
+      "rules": [
+        {
+          "when": "self_hp_below",
+          "value": 30,
+          "do": "item",
+          "item": [
+            "potion_heal",
+            "potion_minor_heal",
+            "potion"
+          ],
+          "target": "self"
+        },
+        {
+          "when": "always",
+          "do": "skill",
+          "skill": "assassinate",
+          "target": "status_enemy",
+          "status": [
+            "sleep",
+            "paralyze"
+          ]
+        },
+        {
+          "when": "round_at_least",
+          "value": 1,
+          "do": "skill",
+          "skill": "ambush",
+          "target": "strongest_enemy"
+        },
+        {
+          "when": "always",
+          "do": "attack",
+          "target": "weakest_enemy"
+        }
+      ]
+    },
+    {
+      "id": "mage",
+      "name": "Magier",
+      "rules": [
+        {
+          "when": "enemy_count_at_least",
+          "value": 3,
+          "do": "spell",
+          "spell": "sleep",
+          "target": "largest_group"
+        },
+        {
+          "when": "enemy_count_at_least",
+          "value": 3,
+          "do": "spell",
+          "spell": [
+            "chain_lightning",
+            "fireball",
+            "frost_breath",
+            "frost_wave"
+          ],
+          "target": "largest_group"
+        },
+        {
+          "when": "always",
+          "do": "spell",
+          "spell": [
+            "disintegrate",
+            "freeze",
+            "arcane_blast",
+            "fire_dart",
+            "frost_shard",
+            "spark",
+            "magic_missile",
+            "fire_bolt"
+          ],
+          "target": "strongest_enemy"
+        },
+        {
+          "when": "always",
+          "do": "attack",
+          "target": "weakest_enemy"
+        },
+        {
+          "when": "always",
+          "do": "defend"
+        }
+      ]
+    },
+    {
+      "id": "cleric",
+      "name": "Heiler",
+      "rules": [
+        {
+          "when": "ally_has_status",
+          "status": "dead",
+          "do": "spell",
+          "spell": "revive",
+          "target": "status_ally"
+        },
+        {
+          "when": "ally_has_status",
+          "status": "unconscious",
+          "do": "spell",
+          "spell": "heal",
+          "target": "status_ally"
+        },
+        {
+          "when": "ally_hp_below",
+          "value": 45,
+          "do": "spell",
+          "spell": "heal",
+          "target": "weakest_ally"
+        },
+        {
+          "when": "ally_hp_below",
+          "value": 45,
+          "do": "skill",
+          "skill": "healing_hands",
+          "target": "weakest_ally"
+        },
+        {
+          "when": "ally_has_status",
+          "status": "poison",
+          "do": "spell",
+          "spell": [
+            "cure_poison",
+            "purify",
+            "cure"
+          ],
+          "target": "status_ally"
+        },
+        {
+          "when": "ally_hp_below",
+          "value": 30,
+          "do": "item",
+          "item": [
+            "potion_heal",
+            "potion_minor_heal",
+            "potion"
+          ],
+          "target": "weakest_ally"
+        },
+        {
+          "when": "enemy_has_tag",
+          "tag": "undead",
+          "do": "skill",
+          "skill": "turn_undead",
+          "target": "largest_group"
+        },
+        {
+          "when": "self_mp_above",
+          "value": 50,
+          "unless_status": "bless",
+          "do": "spell",
+          "spell": "bless"
+        },
+        {
+          "when": "enemy_has_tag",
+          "tag": "undead",
+          "do": "spell",
+          "spell": "holy_smite",
+          "target": "strongest_enemy"
+        },
+        {
+          "when": "always",
+          "do": "attack",
+          "target": "weakest_enemy"
+        },
+        {
+          "when": "always",
+          "do": "defend"
+        }
+      ]
+    },
+    {
+      "id": "defensive",
+      "name": "Vorsichtig",
+      "rules": [
+        {
+          "when": "self_hp_below",
+          "value": 50,
+          "do": "item",
+          "item": [
+            "potion_heal",
+            "potion_minor_heal",
+            "potion"
+          ],
+          "target": "self"
+        },
+        {
+          "when": "self_hp_below",
+          "value": 35,
+          "do": "defend"
+        },
+        {
+          "when": "always",
+          "do": "attack",
+          "target": "weakest_enemy"
+        }
+      ]
+    }
   ]
 }

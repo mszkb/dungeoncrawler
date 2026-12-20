@@ -18,7 +18,8 @@ func test_monsters_follow_contract() -> void:
 		for key in REQUIRED:
 			assert_true(m.has(key), "%s: Feld %s fehlt" % [mid, key])
 		assert_true(str(m["biome"]) in BIOMES, "%s: Biom" % mid)
-		assert_true(ResourceLoader.exists(str(m["sprite"])), "%s: Sprite fehlt" % mid)
+		assert_true(str(m["sprite"]).begins_with("res://"), "%s: Sprite-Pfad" % mid)
+		assert_true(ResourceLoader.exists(CombatData.sprite_path(str(m["sprite"]))))
 		assert_gt(int(m["hp"]), 0)
 		for t in m.get("resist", {}):
 			assert_true(t in CombatRules.DAMAGE_TYPES, "%s: unbekannte Schadensart %s" % [mid, t])
@@ -33,7 +34,8 @@ func test_monsters_follow_contract() -> void:
 func test_groups_reference_existing_monsters() -> void:
 	for gid in CombatData.group_ids():
 		var g := CombatData.group(gid)
-		assert_eq(str(g["id"]), gid)
+		if gid != str(g["id"]):
+			continue  # Alias (alias_of) → Zielgruppe wird selbst geprüft
 		assert_true(
 			gid.begins_with(str(g.get("biome", "?")) + "_"), "ID-Schema <biom>_<name>: " + gid
 		)
@@ -57,13 +59,70 @@ func test_each_biome_has_several_groups_and_table() -> void:
 			assert_false(CombatData.group(str(e["group"])).is_empty(), str(e["group"]))
 
 
-func test_vault_boss_exists_and_cannot_flee() -> void:
-	var g := CombatData.group("vault_boss_lich")
+func test_vault_boss_velmor_cannot_flee_and_weakens() -> void:
+	var g := CombatData.group("vault_boss")
 	assert_false(g.is_empty())
-	assert_true(CombatData.is_no_flee({"group": "vault_boss_lich"}))
-	var lich := CombatData.monster("lich")
-	assert_true("boss" in lich["tags"])
-	assert_false(lich.get("phases", []).is_empty())
+	assert_eq(CombatData.group("vault_lich"), g, "Alias")
+	assert_true(CombatData.is_no_flee({"group": "vault_boss"}))
+	var velmor := CombatData.monster("velmor")
+	assert_true("boss" in velmor["tags"])
+	assert_false(velmor.get("phases", []).is_empty())
+	var rng := RandomNumberGenerator.new()
+	var normal := CombatData.build_enemies({"group": "vault_boss"}, rng)
+	var weak := CombatData.build_enemies({"group": "vault_boss", "weakened": true}, rng)
+	assert_lt(weak[-1].hp_max, normal[-1].hp_max, "velmor_weakened → schwächer")
+
+
+func test_forest_bandits_drop_cage_key() -> void:
+	var found := false
+	for entry in CombatData.group("forest_bandits")["monsters"]:
+		for l in CombatData.monster(str(entry["id"])).get("loot", []):
+			if l.get("item", "") == "cage_key" and float(l.get("chance", 0)) >= 1.0:
+				found = true
+	assert_true(found)
+
+
+## Alle Gruppen/Tabellen, die andere Bereiche referenzieren, existieren.
+func test_referenced_groups_and_tables_exist() -> void:
+	var groups := [
+		"vault_boss", "forest_bandits", "cellar_rats", "forest_wolves", "vault_guardians"
+	]
+	var tables := ["forest_paths", "cellar_halls", "cellar_sewers", "vault_crypt"]
+	for path in _map_files():
+		var m: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+		for e in m.get("entities", []):
+			var props: Dictionary = e.get("props", {})
+			if e.get("type", "") == "monster_spawn" and props.has("group"):
+				groups.append(str(props["group"]))
+			if e.get("type", "") == "encounter_zone" and props.has("table"):
+				tables.append(str(props["table"]))
+			if props.has("encounter"):
+				groups.append(str(props["encounter"]))
+	for gid in groups:
+		assert_false(CombatData.group(gid).is_empty(), "Gruppe fehlt: " + gid)
+	for tid in tables:
+		assert_false(
+			CombatData.table(tid).is_empty() and CombatData.group(tid).is_empty(),
+			"Tabelle fehlt: " + tid
+		)
+
+
+func test_loot_items_exist_in_item_db() -> void:
+	for mid in CombatData.monster_ids():
+		for l in CombatData.monster(mid).get("loot", []):
+			if l.has("item"):
+				assert_true(ItemDB.has_item(str(l["item"])), "%s: Item %s" % [mid, l["item"]])
+
+
+func _map_files() -> Array:
+	var out: Array = []
+	var dir := DirAccess.open("res://data/maps/")
+	if dir == null:
+		return out
+	for f in dir.get_files():
+		if f.ends_with(".json"):
+			out.append("res://data/maps/" + f)
+	return out
 
 
 func test_build_enemies_creates_groups_and_scales() -> void:
@@ -96,7 +155,9 @@ func test_presets_valid() -> void:
 	for pid in ["balanced", "warrior", "mage", "cleric", "rogue", "defensive"]:
 		assert_true(presets.has(pid), "Preset fehlt: " + pid)
 		for rule in presets[pid]["rules"]:
-			assert_true(str(rule.get("do", "")) in ["attack", "defend", "spell", "item", "flee"])
+			assert_true(
+				str(rule.get("do", "")) in ["attack", "defend", "spell", "item", "skill", "flee"]
+			)
 
 
 func test_fallback_spells_and_items() -> void:

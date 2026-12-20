@@ -180,7 +180,7 @@ func test_simulate_batch_aggregates_and_stops_on_defeat() -> void:
 	assert_eq(rep["victories"] + rep["defeats"] + rep["fled"], rep["fights"])
 	assert_gt(rep["fights"], 0)
 	var weak := [CombatMockCharacter.create("w", "W", "warrior", 0, {"con": 1, "str": 1})]
-	var rep2 := Combat.simulate_batch("vault_boss_lich", 5, weak, {"seed": 1})
+	var rep2 := Combat.simulate_batch("vault_boss", 5, weak, {"seed": 1})
 	assert_eq(rep2["defeats"], 1)
 	assert_eq(rep2["fights"], 1, "Abbruch nach Niederlage")
 

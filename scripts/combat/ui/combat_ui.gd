@@ -27,6 +27,7 @@ const ACTION_NAMES := {
 	"defend": "Verteidigen",
 	"spell": "Zauber",
 	"item": "Item",
+	"skill": "Fähigkeit",
 	"flee": "Fliehen",
 	"wait": "Warten",
 }
@@ -309,7 +310,7 @@ func _add_enemy_node(e: CombatUnit, rect: Rect2) -> void:
 	spr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	spr.texture = load(str(e.data.get("sprite", CombatData.PLACEHOLDER_SPRITE))) as Texture2D
 	spr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var tint := str(e.data.get("tint", ""))
+	var tint := str(e.data.get("tint", "")) if e.data.get("placeholder", true) else ""
 	var base_col := Color(tint) if not tint.is_empty() else Color.WHITE
 	spr.modulate = base_col
 	root.add_child(spr)
@@ -403,8 +404,10 @@ func _command_text(cmd: Dictionary) -> String:
 		s = "> " + str(engine.spell_info(str(cmd.get("spell", ""))).get("name", "Zauber"))
 	elif a == "item":
 		s = "> " + str(CombatData.item(str(cmd.get("item", ""))).get("name", "Item"))
+	elif a == "skill":
+		s = "> " + str(engine.skill_info(str(cmd.get("skill", ""))).get("name", "Fähigkeit"))
 	var t := engine.get_unit(str(cmd.get("target", "")))
-	if t != null and a in ["attack", "spell", "item"]:
+	if t != null and a in ["attack", "spell", "item", "skill"]:
 		s += " " + t.display_name
 	return s
 
@@ -449,7 +452,7 @@ func _open_menu(mode: String) -> void:
 	match mode:
 		"main":
 			var acts := engine.available_actions(_actor)
-			for a in ["attack", "defend", "spell", "item", "flee"]:
+			for a in ["attack", "defend", "spell", "skill", "item", "flee"]:
 				_menu_items.append({"text": ACTION_NAMES[a], "action": a, "enabled": a in acts})
 			_menu_title.text = "%s – Befehl?" % _actor.display_name
 		"spell":
@@ -482,6 +485,17 @@ func _open_menu(mode: String) -> void:
 					)
 				)
 			_menu_title.text = "%s – Item" % _actor.display_name
+		"skill":
+			for sk in CombatSkills.skill_list(engine, _actor):
+				var entry := {
+					"text": str(sk["name"]),
+					"action": "skill",
+					"id": sk["id"],
+					"target": sk["target"],
+					"enabled": sk["usable"],
+				}
+				_menu_items.append(entry)
+			_menu_title.text = "%s – Fähigkeit" % _actor.display_name
 	while _menu_index < _menu_items.size() - 1 and not _menu_items[_menu_index]["enabled"]:
 		_menu_index += 1
 	_menu_panel.visible = true
@@ -516,18 +530,27 @@ func _choose(index: int) -> void:
 			_begin_targeting(engine.melee_targets(_actor), "Ziel für Angriff")
 		"defend", "flee":
 			_commit({"action": action})
-		"spell", "item":
+		"spell", "item", "skill":
 			if _menu_mode == "main":
 				_open_menu(action)
 				return
 			_pending_cmd = {"action": action}
-			_pending_cmd["spell" if action == "spell" else "item"] = it["id"]
+			_pending_cmd[action] = it["id"]
 			var ttype := str(it["target"])
 			var pool := engine.selectable_targets(_actor, ttype)
+			if action == "skill":
+				var info := engine.skill_info(str(it["id"]))
+				pool = pool.filter(
+					func(u: CombatUnit) -> bool: return CombatSkills.target_status_ok(info, u)
+				)
 			if pool.is_empty():
 				_commit(_pending_cmd)
 			else:
-				var hint := "Ziel (Gruppe)" if ttype == "enemy_group" else "Ziel"
+				var hint := "Ziel"
+				if ttype == "enemy_group":
+					hint = "Ziel (Gruppe)"
+				elif ttype == "enemy_row":
+					hint = "Ziel (Reihe)"
 				_begin_targeting(pool, hint)
 
 
@@ -624,7 +647,8 @@ func _play_event(ev: Dictionary) -> void:
 	var text := str(ev.get("text", ""))
 	if not text.is_empty():
 		_add_log(text)
-		Events.log_message(text, "combat")
+		if not ev.get("logged", false):
+			Events.log_message(text, "combat")
 	for hit: Dictionary in ev.get("hits", []):
 		var tid := str(hit["target"])
 		_shown_hp[tid] = int(hit["hp"])
@@ -698,6 +722,9 @@ func _spawn_number(unit_id: String, hit: Dictionary) -> void:
 		"heal":
 			text = "+%d" % int(hit["amount"])
 			col = C_GREEN
+		"mana":
+			text = "+%d MP" % int(hit["amount"])
+			col = C_BLUE
 		"miss":
 			text = "Verfehlt"
 			col = C_DIM

@@ -28,6 +28,8 @@ var defending: bool = false
 var phase: int = -1
 ## Zuletzt angewendeter Schaden vor dem HP-Abschneiden (für Schadenszahlen).
 var last_damage: int = 0
+## Zusatzboni auf abgeleitete Werte (z. B. Idle-Upgrades: attack, defense, magic).
+var bonus: Dictionary = {}
 
 var hp: int:
 	get:
@@ -65,6 +67,14 @@ var class_id: String:
 var attributes: Dictionary:
 	get:
 		return source.attributes if source != null else {}
+## Für Spells (SpellEffects.prop): Status-Immunitäten und Tags. `resist` wird
+## bewusst NICHT angeboten – Resistenzen wendet take_damage() an (sonst doppelt).
+var immune: Array:
+	get:
+		return _immune_list()
+var tags: Array:
+	get:
+		return data.get("tags", []) if source == null else []
 
 var _hp: int = 1
 var _hp_max: int = 1
@@ -127,6 +137,56 @@ func can_act() -> bool:
 	return is_alive() and not CombatStatus.is_incapacitated(self)
 
 
+## Echter Character (Bereich Klassen & Party) statt Mock: der rechnet Status-
+## Boni, Resistenzen und Waffen selbst.
+func is_real_character() -> bool:
+	return source != null and source.has_method("can_attack_from_row")
+
+
+## Reichweite des Standardangriffs: "melee", "reach" (aus Reihe 2 auf Reihe 1)
+## oder "ranged" (alle Reihen).
+func reach() -> String:
+	if source != null:
+		if source.has_method("attack_range"):
+			return str(source.attack_range())
+		return "ranged" if base_stat("range") > 0 else "melee"
+	if str(data.get("ai", "")) == "ranged" or str(data.get("range", "")) == "ranged":
+		return "ranged"
+	return str(data.get("range", "melee"))
+
+
+## Schadensart des Standardangriffs.
+func damage_type() -> String:
+	if source != null and source.has_method("get_damage_type"):
+		return str(source.get_damage_type())
+	return str(data.get("attack_type", "physical"))
+
+
+## Grundschaden eines Standardangriffs (vor Verteidigung).
+## Echter Charakter: Waffenschaden + Angriff; sonst Angriff ×0.8–1.2.
+func roll_base_damage(rng: RandomNumberGenerator) -> int:
+	var atk := get_stat("attack")
+	if source != null and source.has_method("get_damage_range"):
+		var dr: Vector2i = source.get_damage_range()
+		return rng.randi_range(dr.x, maxi(dr.x, dr.y)) + maxi(0, atk)
+	return rng.randi_range(ceili(atk * 0.8), ceili(atk * 1.2))
+
+
+## Ausweichen in Prozentpunkten (echte Charaktere: evasion, Monster: Daten).
+func evasion() -> int:
+	if is_real_character():
+		return get_stat("evasion")
+	return int(data.get("evasion", 0))
+
+
+func _immune_list() -> Array:
+	var out: Array = []
+	for sid in CombatStatus.defs():
+		if is_immune(str(sid)):
+			out.append(sid)
+	return out
+
+
 func has_tag(tag: String) -> bool:
 	return tag in data.get("tags", [])
 
@@ -152,7 +212,9 @@ func base_stat(stat_name: String) -> int:
 
 ## Abgeleiteter Wert inkl. Statuseffekte (Eile/Verlangsamung, Schutz).
 func get_stat(stat_name: String) -> int:
-	var v := base_stat(stat_name)
+	var v := base_stat(stat_name) + int(bonus.get(stat_name, 0))
+	if is_real_character():
+		return v  # Character rechnet Statuseffekte (status_stats) selbst ein
 	match stat_name:
 		"speed":
 			return roundi(v * CombatStatus.speed_mult(self))
@@ -203,7 +265,9 @@ func take_damage(amount: int, damage_type: String = "physical") -> int:
 		if is_party() and status.has("unconscious"):
 			_set_dead()
 		return 0
-	var final := roundi(amount * resist_mult(damage_type))
+	# Echte Charaktere wenden resist_<typ> in take_damage selbst an.
+	var mult := 1.0 if is_real_character() else resist_mult(damage_type)
+	var final := roundi(amount * mult)
 	if defending:
 		final = final / 2
 	last_damage = maxi(final, 0)
@@ -226,7 +290,10 @@ func heal(amount: int) -> int:
 	if amount <= 0 or status.has("dead"):
 		return 0
 	var before := hp
-	if source != null and source.has_method("heal"):
+	if hp <= 0:
+		# Bewusstlose: Character.heal() heilt nur Lebende → direkt setzen.
+		hp = mini(hp_max, amount)
+	elif source != null and source.has_method("heal"):
 		source.heal(amount)
 	else:
 		hp = mini(hp_max, hp + amount)
@@ -237,7 +304,7 @@ func heal(amount: int) -> int:
 
 ## Tote zurückholen (Kleriker-Zauber, Tempel).
 func revive(revive_hp: int = 1) -> bool:
-	if not status.has("dead") and not status.has("unconscious"):
+	if is_alive():
 		return false
 	status.erase("dead")
 	status.erase("unconscious")

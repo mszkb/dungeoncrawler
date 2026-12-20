@@ -3,7 +3,7 @@
   "name": "Runengolem",
   "biome": "vault",
   "level": 5,
-  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "sprite": "res://assets/gfx/monsters/vault/rune_golem.png",
   "tint": "#5a6aa0",
   "hp": 60,
   "attack": 11,
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "item": "rune_shield",
+      "item": "iron_shield",
       "chance": 0.08,
       "count": 1,
       "rarity": "rare"
