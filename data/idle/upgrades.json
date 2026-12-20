@@ -1,0 +1,100 @@
+{
+  "upgrades": [
+    {
+      "id": "treasury",
+      "name": "Schatzkammer",
+      "description": "+15 % Gold pro Stufe.",
+      "max_level": 0,
+      "cost": {"gold": 25},
+      "growth": 1.25,
+      "effects": [{"type": "rate_mult", "resource": "gold", "value": 0.15}]
+    },
+    {
+      "id": "training_ground",
+      "name": "Übungsplatz",
+      "description": "+15 % Erfahrung pro Stufe.",
+      "max_level": 0,
+      "cost": {"gold": 60},
+      "growth": 1.3,
+      "effects": [{"type": "rate_mult", "resource": "xp", "value": 0.15}]
+    },
+    {
+      "id": "sawmill",
+      "name": "Sägewerk",
+      "description": "+20 % Holz pro Stufe.",
+      "max_level": 0,
+      "cost": {"gold": 150, "wood": 20},
+      "growth": 1.35,
+      "effects": [{"type": "rate_mult", "resource": "wood", "value": 0.2}]
+    },
+    {
+      "id": "smithy",
+      "name": "Schmiede",
+      "description": "+20 % Erz und +1 Angriff für die Party pro Stufe.",
+      "max_level": 20,
+      "cost": {"gold": 200, "ore": 15},
+      "growth": 1.4,
+      "effects": [
+        {"type": "rate_mult", "resource": "ore", "value": 0.2},
+        {"type": "bonus", "key": "attack", "value": 1}
+      ]
+    },
+    {
+      "id": "armory",
+      "name": "Rüstkammer",
+      "description": "+1 Verteidigung für die Party pro Stufe.",
+      "max_level": 20,
+      "cost": {"gold": 250, "ore": 25, "wood": 10},
+      "growth": 1.45,
+      "effects": [{"type": "bonus", "key": "defense", "value": 1}]
+    },
+    {
+      "id": "library",
+      "name": "Bibliothek",
+      "description": "+20 % Essenz und +1 Magie pro Stufe.",
+      "max_level": 20,
+      "cost": {"gold": 500, "essence": 10},
+      "growth": 1.5,
+      "effects": [
+        {"type": "rate_mult", "resource": "essence", "value": 0.2},
+        {"type": "bonus", "key": "magic", "value": 1}
+      ]
+    },
+    {
+      "id": "temple",
+      "name": "Tempel",
+      "description": "+3 maximale Lebenspunkte pro Charakter und Stufe.",
+      "max_level": 20,
+      "cost": {"gold": 400, "essence": 5},
+      "growth": 1.5,
+      "effects": [{"type": "bonus", "key": "hp_max", "value": 3}]
+    },
+    {
+      "id": "warehouse",
+      "name": "Lagerhaus",
+      "description": "Offline-Deckel +1 Stunde pro Stufe.",
+      "max_level": 4,
+      "cost": {"gold": 300, "wood": 40},
+      "growth": 1.6,
+      "effects": [{"type": "offline_cap", "value": 3600}]
+    },
+    {
+      "id": "scouts",
+      "name": "Kundschafter",
+      "description": "Offline-Effizienz +5 % pro Stufe.",
+      "max_level": 6,
+      "cost": {"gold": 250},
+      "growth": 1.55,
+      "effects": [{"type": "offline_efficiency", "value": 0.05}]
+    },
+    {
+      "id": "torchmaker",
+      "name": "Fackelmacher",
+      "description": "+0,25 Tiles Licht im Dungeon pro Stufe (Sicht bleibt max. 5).",
+      "max_level": 4,
+      "cost": {"gold": 180, "wood": 15},
+      "growth": 1.5,
+      "effects": [{"type": "bonus", "key": "light", "value": 0.25}]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "resources": [
+    {"id": "gold", "name": "Gold", "icon": ""},
+    {"id": "xp", "name": "Erfahrung", "icon": ""},
+    {"id": "wood", "name": "Holz", "icon": ""},
+    {"id": "ore", "name": "Erz", "icon": ""},
+    {"id": "essence", "name": "Essenz", "icon": ""}
+  ]
+}
