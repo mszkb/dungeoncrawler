@@ -151,6 +151,24 @@ Biom-Musik und -Ambient), `auto_footsteps` (Schritt `BiomeTheme.step_sfx` bei
 und zurück zur vorherigen Musik). Andere Bereiche spielen ihre Sounds selbst,
 z. B. Levels `Audio.sfx("door_open")`, Zauber `Audio.play_sfx(spell["sfx"])`.
 
+## Übersicht & Lücken
+
+![Sprites: Gegner, NPCs, Portraits, Deko](images/assets_sprites.png)
+![Icons und VFX](images/assets_icons.png)
+
+Bekannte Lücken / Kandidaten für Eigenproduktion (#9):
+
+- **Gegner-Animation (#14):** derzeit je ein Einzelbild; Idle-2-Frame, Treffer- und
+  Tod-Frame fehlen (Renderer kann bisher nur Einzelbilder). Vorschlag: zusätzliche
+  Dateien `<id>_hit.png`, `<id>_idle2.png` (additiv, gleiche Größe).
+- **Wald (#11):** Baumwände, Tor, Gitter sind prozedural (`selfmade.py`), Himmel ist
+  eine Farbe; Wasser/Sumpf-Boden fehlt.
+- **Portraits:** Kopfausschnitte aus Dungeon-Crawl-Sprites (32×32, grob); echte
+  Portrait-Grafiken wären schöner.
+- **VFX:** `slash`, `hit`, `lightning`, `arcane`, `holy`, `nature`, `buff` prozedural.
+- **Deko:** Fass, Regal, Hebel, Fackel, Schild, Spinnennetz, Knochen prozedural.
+- **Musik:** `title` und `vault` sind ruhige Ambient-Stücke; ein eigenes Titelthema fehlt.
+
 ## Pipeline (Issue #10)
 
 ```bash
