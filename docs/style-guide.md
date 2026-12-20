@@ -1,0 +1,79 @@
+# Stil-Guide & Palette (Issue #8)
+
+Ziel: ein einheitlicher Pixelart-Look, auch wenn Assets aus verschiedenen offenen
+Quellen stammen. Referenzen: Wizardry 6/7, Dungeon Master, Legend of Grimrock.
+
+![Biome: Wald, Keller, Gewölbe – oben roh, unten mit Paletten-Shader](images/biomes_overview.png)
+
+*Platzhalter-Texturen (selbst generiert, `tools/gen_placeholders.py`). Oben:
+Renderer normal, unten: mit Paletten-Quantisierung.*
+
+## Auflösung & Größen
+
+| Element | Größe | Hinweis |
+|---|---|---|
+| Interne Auflösung | **480×270** | Stretch `viewport`, Integer-Skalierung (×2 = 960×540, ×3, ×4 = 1080p) |
+| Dungeon-Viewport | ca. **320×200** | Größe legt das UI-Layout fest (#17); 3D rendert exakt in dieser Auflösung |
+| Wand-/Boden-/Decken-Texturen | **64×64**, kachelbar | 32×32 erlaubt (wird 2× gezeichnet), nie größer als 64 |
+| Türen, Gitter, offene Türrahmen | 64×64 mit Alpha | Alpha hart (0 oder 255), Schwellwert 0.5 |
+| Gegner/NPC-Sprites | **64×64** (Boss 128×128) | Fußpunkt unten mittig, ~2 px Rand |
+| Deko-Billboards (Fass, Statue) | 64×64 | wie Gegner |
+| Wand-Sprites (Hebel, Fackel, Schild) | 64×64 mit Alpha | wird flach vor die Wand gelegt |
+| Item-Icons | **16×16** (Inventar 2× = 32 px) | 1 px dunkle Outline |
+| Portraits | **32×32** oder 48×48 | Party-Leiste |
+| UI-Font | Pixel-Font, 8 px Höhe (Kleinbuchstaben 5–6 px) | s. u. |
+
+Texturimport: `Lossless`, keine Mipmaps, kein 3D-VRAM-Komprimieren (als
+`importer_defaults` in `project.godot` gesetzt), Filter **Nearest** (Projekt-Default).
+
+## Palette
+
+**Resurrect 64** von Kerrie Lake (Lospec) –
+`assets/palettes/resurrect-64.hex` / `.png` (64×1, für Shader).
+Gewählt, weil sie viele gedeckte Erd-, Grün- und Blau-Violett-Töne für alle drei
+Biome plus kräftige Akzente (Feuer, Magie, Blut, Gold) bietet.
+
+Regeln:
+
+- Eigene Assets nur mit Palettenfarben.
+- Fremd-Assets: per Skript auf die Palette reduzieren (Asset-Pipeline #10) **oder**
+  zur Laufzeit `DungeonView.palette_enabled = true` (Shader
+  `assets/shaders/palette_quantize.gdshader`, optional leichtes Bayer-Dithering).
+- Tiefen-Abdunkelung macht der Renderer (`BiomeTheme.light_*`) – Texturen also
+  **hell und kontrastreich** anlegen, nicht vorab abdunkeln.
+
+## Biom-Stimmungen
+
+| Biom | Leitfarben (Palette-Index) | Nebel/Hintergrund | Licht |
+|---|---|---|---|
+| **Wald** (`forest`) | Grün 29/30/35/36, Rinde 24/25, Akzent Moosgrün 31 | Nebelgrün `#1a2b26`, kein Deckel (Himmel) | weich, weiter Abfall (`light_full` 1.2), kein Flackern |
+| **Keller** (`cellar`) | Ziegel/Ocker 3/4/5, Stein 1/2/34, Holz 20/21 | fast schwarz `#0c0a0e` | Fackel, Flackern 0.05 |
+| **Gewölbe** (`vault`) | Blau/Violett 44/45/46, Runen Türkis 41/42, Violett 51/52 | Blauschwarz `#0a0a1a` | kalt, kurzer Vollicht-Bereich (0.6), leichtes Flackern |
+
+Neue Biome: `BiomeTheme`-Resource in `data/biomes/<id>.tres` anlegen.
+
+## Pixel-Regeln
+
+- **Outline:** Sprites (Gegner, Items, Icons) mit 1 px Outline in der dunkelsten
+  Nachbarfarbe (nicht reines Schwarz; Index 0 `#2e222f` ist das „Schwarz“).
+  Wandtexturen **ohne** Outline.
+- **Licht von oben links**, Highlights 1 px, maximal 3–4 Schattierungsstufen je Material.
+- **Dithering:** sparsam, nur 50 %-Schachbrett für Übergänge großer Flächen
+  (Himmel, Nebel, Magie-Effekte). Kein Rauschen auf Sprites.
+- **Keine Anti-Aliasing-Kanten** gegen Transparenz (Alpha nur 0/255).
+- Animation: höchstens 2–4 Frames für Idle (Fackel, Gegner-Wackeln); **keine**
+  Bewegungsanimation der Party.
+- Kachelbarkeit prüfen (Textur 2×2 nebeneinander ansehen).
+
+## Schrift
+
+Pixel-Font mit offener Lizenz (OFL/CC0), Auswahl im Asset-Issue #9. Kandidaten:
+Kenney Fonts (CC0, z. B. „Kenney Mini“/„Kenney Pixel“), „m5x7“/„m6x11“ von Daniel
+Linssen (frei, Credits erwünscht), „Pixel Operator“ (CC0). Anforderung: deutsche
+Umlaute + ß, 8 px Zeilenhöhe bei 480×270, Antialiasing aus.
+Bis dahin nutzt das Projekt den Godot-Standardfont in 8 px.
+
+## Lizenzen
+
+Nur **CC0** oder **CC-BY** (3.0/4.0). Jede Datei in `CREDITS.md` mit Autor,
+Quelle (URL), Lizenz und Änderungen eintragen. Kein CC-BY-SA/NC/ND ohne Rücksprache.

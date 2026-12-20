@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/render/dungeon_view.gd" id="1_view"]
+
+[node name="DungeonView" type="SubViewportContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(320, 200)
+offset_right = 320.0
+offset_bottom = 200.0
+stretch = true
+script = ExtResource("1_view")

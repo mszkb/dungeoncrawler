@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BiomeTheme" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/render/biome_theme.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/forest_wall.png" id="2_forest_wall"]
+[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/forest_floor.png" id="3_forest_floor"]
+[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/forest_door.png" id="4_forest_door"]
+[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/forest_door_open.png" id="5_forest_door_open"]
+[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/forest_grate.png" id="6_forest_grate"]
+[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/forest_stairs_down.png" id="7_forest_stairs_down"]
+[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/forest_pit.png" id="8_forest_pit"]
+
+[resource]
+script = ExtResource("1_script")
+id = "forest"
+display_name = "Wald"
+wall = ExtResource("2_forest_wall")
+floor_tex = ExtResource("3_forest_floor")
+door = ExtResource("4_forest_door")
+door_open = ExtResource("5_forest_door_open")
+grate = ExtResource("6_forest_grate")
+stairs_down = ExtResource("7_forest_stairs_down")
+pit = ExtResource("8_forest_pit")
+has_ceiling = false
+sky_color = Color(0.1020, 0.1686, 0.1490, 1)
+fog_color = Color(0.1020, 0.1686, 0.1490, 1)
+light_radius = 5.0
+light_full = 1.2
+ambient = 0.0
+light_steps = 5
+flicker = 0.0

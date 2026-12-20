@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BiomeTheme" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/render/biome_theme.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/cellar_wall.png" id="2_cellar_wall"]
+[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/cellar_floor.png" id="3_cellar_floor"]
+[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/cellar_ceiling.png" id="4_cellar_ceiling"]
+[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/cellar_door.png" id="5_cellar_door"]
+[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/cellar_door_open.png" id="6_cellar_door_open"]
+[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/cellar_grate.png" id="7_cellar_grate"]
+[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/cellar_stairs_down.png" id="8_cellar_stairs_down"]
+[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/cellar_stairs_up.png" id="9_cellar_stairs_up"]
+[ext_resource type="Texture2D" path="res://assets/gfx/placeholder/cellar_pit.png" id="10_cellar_pit"]
+
+[resource]
+script = ExtResource("1_script")
+id = "cellar"
+display_name = "Keller"
+wall = ExtResource("2_cellar_wall")
+floor_tex = ExtResource("3_cellar_floor")
+ceiling = ExtResource("4_cellar_ceiling")
+door = ExtResource("5_cellar_door")
+door_open = ExtResource("6_cellar_door_open")
+grate = ExtResource("7_cellar_grate")
+stairs_down = ExtResource("8_cellar_stairs_down")
+stairs_up = ExtResource("9_cellar_stairs_up")
+pit = ExtResource("10_cellar_pit")
+has_ceiling = true
+sky_color = Color(0.0000, 0.0000, 0.0000, 1)
+fog_color = Color(0.0471, 0.0392, 0.0549, 1)
+light_radius = 5.0
+light_full = 0.8
+ambient = 0.0
+light_steps = 5
+flicker = 0.05
