@@ -1,0 +1,133 @@
+class_name UiScreen
+extends Control
+## Basis für modale Fenster (Inventar, Charakterbogen, Karte, Menüs ...).
+## Deckt den Bildschirm ab (abgedunkelt), sperrt Bewegung über
+## `Game.push_input_block()` und schließt mit Esc / Abbrechen.
+
+signal opened
+signal closed
+
+## Hintergrund abdunkeln (Alpha). 0 = transparent, Klicks gehen trotzdem nicht durch.
+@export var dim_alpha: float = 0.6
+## Esc/ui_cancel schließt das Fenster.
+@export var close_on_cancel: bool = true
+
+var is_open := false
+
+var _dim: ColorRect
+
+
+func _init() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	visible = false
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _ready() -> void:
+	_dim = ColorRect.new()
+	_dim.color = Color(0, 0, 0, dim_alpha)
+	_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_dim)
+	move_child(_dim, 0)
+	build()
+
+
+## Unterklassen bauen hier ihre Nodes (einmalig).
+func build() -> void:
+	pass
+
+
+## Unterklassen aktualisieren hier ihre Anzeige (bei jedem Öffnen).
+func refresh() -> void:
+	pass
+
+
+func input_block_reason() -> String:
+	return "ui_%s" % name
+
+
+func open() -> void:
+	if is_open:
+		refresh()
+		return
+	is_open = true
+	visible = true
+	Game.push_input_block(input_block_reason())
+	refresh()
+	_focus_first.call_deferred()
+	opened.emit()
+
+
+func close() -> void:
+	if not is_open:
+		return
+	is_open = false
+	visible = false
+	Game.pop_input_block(input_block_reason())
+	closed.emit()
+
+
+func toggle() -> void:
+	if is_open:
+		close()
+	else:
+		open()
+
+
+func _exit_tree() -> void:
+	if is_open:
+		Game.pop_input_block(input_block_reason())
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_open or not close_on_cancel:
+		return
+	if event.is_action_pressed(&"pause") or event.is_action_pressed(&"ui_cancel"):
+		close()
+		get_viewport().set_input_as_handled()
+
+
+func _focus_first() -> void:
+	if not is_open:
+		return
+	var btn := _find_focusable(self)
+	if btn:
+		btn.grab_focus()
+
+
+static func _find_focusable(node: Node) -> Control:
+	for child in node.get_children():
+		if child is BaseButton and child.visible and not child.disabled:
+			return child
+		var found := _find_focusable(child)
+		if found:
+			return found
+	return null
+
+
+# --- Bau-Hilfen ------------------------------------------------------------------------
+
+
+## Zentriertes Panel mit Titelzeile; gibt den Inhalts-Container zurück.
+func make_window(title: String, rect: Rect2) -> VBoxContainer:
+	var panel := PanelContainer.new()
+	panel.name = "Window"
+	panel.position = rect.position
+	panel.size = rect.size
+	panel.custom_minimum_size = rect.size
+	add_child(panel)
+	var vb := VBoxContainer.new()
+	panel.add_child(vb)
+	var head := HBoxContainer.new()
+	vb.add_child(head)
+	var lbl := UiWidgets.label(title, UiPalette.accent())
+	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(lbl)
+	var x := UiWidgets.button("x", close)
+	x.tooltip_text = "Schließen [Esc]"
+	x.custom_minimum_size = Vector2(12, 12)
+	head.add_child(x)
+	head.name = "TitleBar"
+	return vb

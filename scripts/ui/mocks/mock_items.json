@@ -1,0 +1,14 @@
+{
+	"items": [
+		{"id": "healing_potion", "name": "Heiltrank", "type": "consumable", "value": 25, "rarity": "common", "stats": {}, "use": {"effect": "heal", "amount": 15}, "description": "Heilt 15 TP."},
+		{"id": "mana_potion", "name": "Manatrank", "type": "consumable", "value": 30, "rarity": "common", "stats": {}, "use": {"effect": "mana", "amount": 10}, "description": "Stellt 10 MP her."},
+		{"id": "short_sword", "name": "Kurzschwert", "type": "weapon", "slot": "hand_r", "value": 40, "rarity": "common", "stats": {"attack": 3}},
+		{"id": "long_sword", "name": "Langschwert", "type": "weapon", "slot": "hand_r", "value": 90, "rarity": "uncommon", "stats": {"attack": 5, "speed": -1}, "requires": {"str": 12}},
+		{"id": "dagger", "name": "Dolch", "type": "weapon", "slot": "hand_r", "value": 15, "rarity": "common", "stats": {"attack": 2, "speed": 1}},
+		{"id": "wooden_shield", "name": "Holzschild", "type": "armor", "slot": "hand_l", "value": 20, "rarity": "common", "stats": {"defense": 2}},
+		{"id": "leather_armor", "name": "Lederwams", "type": "armor", "slot": "body", "value": 35, "rarity": "common", "stats": {"defense": 3}},
+		{"id": "leather_cap", "name": "Lederkappe", "type": "armor", "slot": "head", "value": 12, "rarity": "common", "stats": {"defense": 1}},
+		{"id": "rusty_key", "name": "Rostiger Schlüssel", "type": "key", "value": 0, "rarity": "common", "stats": {}, "description": "Passt vielleicht in ein Kellerschloss."},
+		{"id": "torch", "name": "Fackel", "type": "misc", "value": 2, "rarity": "common", "stats": {}, "use": {"effect": "light", "amount": 2}}
+	]
+}

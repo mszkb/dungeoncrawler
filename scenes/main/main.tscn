@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/main/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/ui/game_layout.tscn" id="2_layout"]
 [ext_resource type="Script" path="res://scripts/dungeon/player_controller.gd" id="3_ctrl"]
 [ext_resource type="Script" path="res://scripts/levels/dungeon_objects.gd" id="4_objs"]
 [ext_resource type="Script" path="res://scripts/debug/debug_overlay.gd" id="5_debug"]
+[ext_resource type="Script" path="res://scripts/ui/screens/screen_host.gd" id="6_host"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -19,3 +20,16 @@ script = ExtResource("4_objs")
 
 [node name="DebugOverlay" type="CanvasLayer" parent="."]
 script = ExtResource("5_debug")
+
+[node name="Menus" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 10
+
+[node name="MenuScreens" type="Control" parent="Menus"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_host")

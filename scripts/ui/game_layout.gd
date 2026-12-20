@@ -1,23 +1,360 @@
+class_name GameLayout
 extends Control
-## Hauptlayout im Spiel (Bereich UI, #17). M0-Platzhalter:
-## Dungeon-Viewport links oben, rechts Party-Leiste, unten Nachrichten-Log.
+## Hauptlayout im Spiel (#17), Wizardry-7-artig (480×270):
+## links Ego-Ansicht (DungeonView 320×200) mit Rahmen, darunter Nachrichten-Log;
+## rechts Party-Leiste, Mini-Map, Bewegungs-Pfeilkreuz bzw. Kampfleiste, Kompass,
+## Aktionsleiste. Fenster (Inventar, Charakter, Karte, Basis, Pause) liegen im
+## `Screens`-Host. Kampf-/Dialog-UI anderer Bereiche werden im `OverlayHost`
+## eingehängt, sobald ihre Szenen existieren.
 
-var _lines: PackedStringArray = []
+signal main_menu_requested
+signal quit_requested
 
-@onready var log_label: RichTextLabel = %Log
+const COMBAT_UI := "res://scenes/combat/combat_ui.tscn"
+const DIALOG_BOX := "res://scenes/dialog/dialog_box.tscn"
+const JOURNAL := "res://scenes/dialog/journal.tscn"
+const QUICK_SLOT := 1
+
+## [Icon, GridMover.Action, Input-Action, Tooltip]
+const MOVE_BUTTONS := [
+	["turn_left", GridMover.Action.TURN_LEFT, &"turn_left", "Links drehen"],
+	["up", GridMover.Action.FORWARD, &"move_forward", "Vorwärts"],
+	["turn_right", GridMover.Action.TURN_RIGHT, &"turn_right", "Rechts drehen"],
+	["left", GridMover.Action.STRAFE_LEFT, &"strafe_left", "Seitlich links"],
+	["down", GridMover.Action.BACK, &"move_back", "Rückwärts"],
+	["right", GridMover.Action.STRAFE_RIGHT, &"strafe_right", "Seitlich rechts"],
+]
+## [Beschriftung, Methode, Input-Action, Tooltip]
+const ACTION_BUTTONS := [
+	["Inventar", "open_inventory", &"open_inventory", "Inventar & Ausrüstung"],
+	["Charakter", "open_character", &"open_character", "Charakterbogen"],
+	["Zauber", "open_spellbook", &"open_spellbook", "Zauberbuch"],
+	["Karte", "toggle_automap", &"toggle_automap", "Automap"],
+	["Rasten", "rest", &"rest", "Rasten"],
+	["Basis", "open_idle", &"", "Basis & Idle-Fortschritt"],
+]
+## Kampfaktionen -> Combat.request_action(id) (falls vorhanden).
+const COMBAT_BUTTONS := [
+	["Angriff", "attack"],
+	["Zauber", "spell"],
+	["Item", "item"],
+	["Fliehen", "flee"],
+]
+
+var combat_ui: Node = null
+var dialog_box: Node = null
+var journal: Node = null
+## Charaktere mit Stufenaufstieg, deren Dialog noch aussteht (z. B. nach dem Kampf).
+var pending_level_ups: Array = []
+
+@onready var dungeon_view: DungeonView = $DungeonView
+@onready var party_bar: UiPartyBar = %PartyBar
+@onready var message_log: UiMessageLog = %Log
+@onready var mini_map: UiAutomapView = %MiniMap
+@onready var move_pad: GridContainer = %MovePad
+@onready var combat_bar: GridContainer = %CombatBar
+@onready var action_bar: GridContainer = %ActionBar
+@onready var overlay_host: Control = %OverlayHost
+@onready var full_overlay: Control = %FullOverlay
+@onready var screens: UiScreenHost = %Screens
 
 
 func _ready() -> void:
-	Events.message_logged.connect(_on_message)
-	Events.player_bumped.connect(
-		func(_p: Vector2i, _d: int, r: String) -> void:
-			if r == "door":
-				_on_message("Eine geschlossene Tür.", "info")
+	UiAutomapNotes.get_instance()
+	_build_buttons()
+	party_bar.member_selected.connect(func(i: int) -> void: open_character(i))
+	mini_map.cell_clicked.connect(func(_c: Vector2i, _b: int) -> void: toggle_automap())
+	_mount_overlays()
+	Events.game_mode_changed.connect(_on_mode_changed)
+	Events.combat_started.connect(_on_combat_started)
+	Events.combat_ended.connect(_on_combat_ended)
+	Events.party_wiped.connect(show_game_over)
+	var party := UiData.autoload("Party")
+	if party and party.has_signal("character_leveled_up"):
+		party.connect("character_leveled_up", _on_character_leveled_up)
+	Events.idle_report_ready.connect(show_offline_report)
+	Events.game_saved.connect(
+		func(slot: int) -> void:
+			Events.log_message("Spiel gespeichert (Platz %d)." % slot, "system")
 	)
+	_on_mode_changed(Game.mode, Game.mode)
+	dungeon_view.palette_enabled = bool(UiSettings.get_value("palette"))
 
 
-func _on_message(text: String, _category: String) -> void:
-	_lines.append(text)
-	if _lines.size() > 4:
-		_lines = _lines.slice(_lines.size() - 4)
-	log_label.text = "\n".join(_lines)
+func _build_buttons() -> void:
+	for spec: Array in MOVE_BUTTONS:
+		var b := UiWidgets.button("", perform_move.bind(spec[1]))
+		b.icon = UiIcons.get_icon(spec[0])
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.tooltip_text = UiInputHints.tip(spec[2], spec[3])
+		b.custom_minimum_size = Vector2(24, 19)
+		b.focus_mode = Control.FOCUS_NONE
+		b.name = "Move%d" % spec[1]
+		move_pad.add_child(b)
+	move_pad.add_theme_constant_override("h_separation", 2)
+	move_pad.add_theme_constant_override("v_separation", 2)
+	for spec: Array in ACTION_BUTTONS:
+		var b := UiWidgets.button(spec[0], Callable(self, spec[1]))
+		b.tooltip_text = UiInputHints.tip(spec[2], spec[3])
+		b.custom_minimum_size = Vector2(46, 19)
+		b.focus_mode = Control.FOCUS_NONE
+		b.name = str(spec[1]).to_pascal_case()
+		action_bar.add_child(b)
+	action_bar.add_theme_constant_override("h_separation", 3)
+	action_bar.add_theme_constant_override("v_separation", 2)
+	for spec: Array in COMBAT_BUTTONS:
+		var b := UiWidgets.button(spec[0], combat_action.bind(spec[1]))
+		b.custom_minimum_size = Vector2(37, 19)
+		b.focus_mode = Control.FOCUS_NONE
+		b.name = str(spec[1]).to_pascal_case()
+		combat_bar.add_child(b)
+
+
+# --- Eingaben ---------------------------------------------------------------------------
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if Game.mode == Game.Mode.MENU or not visible:
+		return
+	var handled := true
+	if event.is_action_pressed(&"pause"):
+		if screens.any_open():
+			screens.close_all()
+		else:
+			open_pause()
+	elif event.is_action_pressed(&"toggle_automap"):
+		toggle_automap()
+	elif event.is_action_pressed(&"open_inventory"):
+		_toggle_or_open("inventory", open_inventory)
+	elif event.is_action_pressed(&"open_character"):
+		_toggle_or_open("character", open_character)
+	elif event.is_action_pressed(&"open_spellbook"):
+		open_spellbook()
+	elif event.is_action_pressed(&"rest"):
+		rest()
+	elif event.is_action_pressed(&"quick_save"):
+		quick_save()
+	elif event.is_action_pressed(&"quick_load"):
+		quick_load()
+	else:
+		handled = false
+	if handled:
+		get_viewport().set_input_as_handled()
+
+
+func _toggle_or_open(screen_name: String, opener: Callable) -> void:
+	if screens.is_open(screen_name):
+		screens.close(screen_name)
+	else:
+		opener.call()
+
+
+## Fenster nur außerhalb von Kampf/Dialog (Pause geht immer).
+func can_open_screens() -> bool:
+	return Game.mode == Game.Mode.EXPLORE or Game.mode == Game.Mode.IDLE
+
+
+func perform_move(action: int) -> bool:
+	var ctrl := _controller()
+	if ctrl:
+		return ctrl.perform(action)
+	if Game.mode == Game.Mode.EXPLORE and not Game.is_input_blocked() and Game.map:
+		return Game.mover.perform(action)
+	return false
+
+
+func interact() -> void:
+	var ctrl := _controller()
+	if ctrl:
+		ctrl.interact()
+
+
+func _controller() -> PlayerController:
+	var p := get_parent()
+	if p == null:
+		return null
+	for child in p.get_children():
+		if child is PlayerController:
+			return child
+	return null
+
+
+# --- Aktionen ---------------------------------------------------------------------------
+
+
+func open_inventory(member_index: int = 0) -> void:
+	if can_open_screens():
+		screens.open("inventory", member_index)
+
+
+func open_character(member_index: int = 0) -> void:
+	if can_open_screens():
+		screens.open("character", member_index)
+
+
+func toggle_automap() -> void:
+	if screens.is_open("automap"):
+		screens.close("automap")
+	elif can_open_screens():
+		screens.open("automap")
+
+
+func open_idle() -> void:
+	if can_open_screens():
+		screens.open("idle")
+
+
+func open_pause() -> void:
+	var s := screens.open("pause")
+	if s and not s.is_connected("main_menu_requested", _on_pause_main_menu):
+		s.connect("main_menu_requested", _on_pause_main_menu)
+		s.connect("quit_requested", func() -> void: quit_requested.emit())
+		s.connect("journal_requested", open_journal)
+
+
+func _on_pause_main_menu() -> void:
+	screens.close_all()
+	main_menu_requested.emit()
+
+
+func open_spellbook() -> void:
+	if can_open_screens():
+		screens.toggle("spellbook")
+
+
+func open_journal() -> void:
+	if journal and journal.has_method("open"):
+		screens.close_all()
+		journal.call("open")
+
+
+## Rasten: Party (TP, Proviant, Status) und Spells (beschleunigte Mana-Regeneration).
+func rest() -> void:
+	if not can_open_screens():
+		return
+	var p := UiData.party()
+	if p == null or not p.has_method("rest"):
+		Events.log_message("Rasten ist noch nicht möglich.", "system")
+		return
+	var res: Variant = p.call("rest")
+	if res is Dictionary and not res.get("ok", true):
+		Events.log_message(str(res.get("text", "Rasten nicht möglich.")), "warning")
+		return
+	var spells := UiData.autoload("Spells")
+	if UiData.has_real_party() and spells and spells.has_method("rest"):
+		spells.call("rest")
+	party_bar.refresh()
+
+
+func show_game_over() -> void:
+	var s := screens.open("game_over")
+	if s and not s.is_connected("main_menu_requested", _on_pause_main_menu):
+		s.connect("main_menu_requested", _on_pause_main_menu)
+
+
+func _on_character_leveled_up(c: Object, _level: int) -> void:
+	if not pending_level_ups.has(c):
+		pending_level_ups.append(c)
+	_show_pending_level_up.call_deferred()
+
+
+## Öffnet den Level-Up-Dialog für den nächsten wartenden Charakter (nur beim Erkunden).
+func _show_pending_level_up() -> void:
+	if pending_level_ups.is_empty() or not can_open_screens() or screens.any_open():
+		return
+	var c: Object = pending_level_ups.pop_front()
+	var idx := UiData.members().find(c)
+	if idx < 0 or UiCharacterScreen.unspent_points(c) <= 0:
+		_show_pending_level_up()
+		return
+	var dlg := screens.open("level_up", idx)
+	if dlg and not dlg.closed.is_connected(_show_pending_level_up):
+		dlg.closed.connect(func() -> void: _show_pending_level_up.call_deferred())
+
+
+func quick_save() -> void:
+	if Game.mode == Game.Mode.EXPLORE:
+		SaveSystem.save_game(QUICK_SLOT)
+
+
+func quick_load() -> void:
+	if not SaveSystem.has_save(QUICK_SLOT):
+		Events.log_message("Kein Schnellspeicherstand vorhanden.", "warning")
+		return
+	screens.close_all()
+	if SaveSystem.load_game(QUICK_SLOT) == OK:
+		Game.mode = Game.Mode.EXPLORE
+		Events.log_message("Schnellspeicherstand geladen.", "system")
+		party_bar.refresh()
+
+
+func combat_action(action_id: String) -> void:
+	var combat := UiData.autoload("Combat")
+	if combat and combat.has_method("request_action"):
+		combat.call("request_action", action_id)
+	else:
+		Events.log_message("Kampfaktion '%s' (Kampfsystem folgt)." % action_id, "system")
+
+
+func show_offline_report(report: Dictionary) -> void:
+	var s := screens.open("offline_report")
+	if s:
+		s.call("show_report", report)
+
+
+# --- Modi, Kampf, Dialog -------------------------------------------------------------------
+
+
+func _on_mode_changed(_old: int, new_mode: int) -> void:
+	var in_combat := new_mode == Game.Mode.COMBAT
+	move_pad.visible = not in_combat
+	combat_bar.visible = in_combat
+	for b in action_bar.get_children():
+		(b as BaseButton).disabled = not (
+			new_mode == Game.Mode.EXPLORE or new_mode == Game.Mode.IDLE
+		)
+	if new_mode == Game.Mode.EXPLORE:
+		_show_pending_level_up.call_deferred()
+
+
+func _mount_overlays() -> void:
+	combat_ui = UiData.instantiate_if_exists(COMBAT_UI)
+	if combat_ui:
+		combat_ui.name = "CombatUI"
+		overlay_host.add_child(combat_ui)
+		_set_overlay(combat_ui, Game.mode == Game.Mode.COMBAT)
+	# Dialog-Box (480×270-Overlay) blendet sich selbst ein/aus (auto_bind)
+	dialog_box = UiData.instantiate_if_exists(DIALOG_BOX)
+	if dialog_box:
+		dialog_box.name = "DialogBox"
+		full_overlay.add_child(dialog_box)
+	journal = UiData.instantiate_if_exists(JOURNAL)
+	if journal:
+		journal.name = "Journal"
+		full_overlay.add_child(journal)
+
+
+func _set_overlay(node: Node, show_it: bool) -> void:
+	if node is CanvasItem:
+		(node as CanvasItem).visible = show_it
+
+
+func _on_combat_started(encounter: Dictionary) -> void:
+	screens.close_all()
+	_set_overlay(combat_ui, true)
+	if combat_ui == null:
+		Events.log_message("Ein Kampf beginnt!", "combat")
+	elif combat_ui.has_method("open"):
+		combat_ui.call("open", encounter)
+
+
+func _on_combat_ended(result: Dictionary) -> void:
+	_set_overlay(combat_ui, false)
+	party_bar.refresh()
+	match str(result.get("result", "")):
+		"victory":
+			Events.log_message("Sieg! %d EP." % int(result.get("xp", 0)), "combat")
+		"fled":
+			Events.log_message("Die Gruppe ist geflohen.", "combat")
+		"defeat":
+			Events.log_message("Die Gruppe wurde besiegt …", "combat")

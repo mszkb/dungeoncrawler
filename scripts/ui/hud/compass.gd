@@ -1,0 +1,62 @@
+class_name UiCompass
+extends Control
+## Kompass (#17): Blickrichtung groß in der Mitte, links/rechts die Nachbarn.
+## Darunter Kartenname. Folgt Events.player_moved/player_turned.
+
+const NAMES_DE: Array[String] = ["N", "O", "S", "W"]
+
+var facing := Dir.N
+var map_name := ""
+
+
+func _ready() -> void:
+	add_to_group(&"ui_redraw")
+	mouse_filter = Control.MOUSE_FILTER_PASS
+	Events.player_turned.connect(_on_turned)
+	Events.player_moved.connect(func(_p: Vector2i, f: int) -> void: _on_turned(f))
+	Events.map_loaded.connect(
+		func(m: DungeonMap) -> void:
+			map_name = m.display_name if not m.display_name.is_empty() else m.id
+			queue_redraw()
+	)
+	if Game.map:
+		map_name = Game.map.display_name if not Game.map.display_name.is_empty() else Game.map.id
+		facing = Game.mover.facing
+
+
+func _on_turned(f: int) -> void:
+	facing = f
+	tooltip_text = "Blickrichtung: %s" % ["Norden", "Osten", "Süden", "Westen"][facing]
+	queue_redraw()
+
+
+func _draw() -> void:
+	var font := get_theme_default_font()
+	draw_rect(Rect2(Vector2.ZERO, size), UiPalette.bg())
+	draw_rect(Rect2(Vector2(0.5, 0.5), size - Vector2.ONE), UiPalette.border(), false, 1.0)
+	var cx := size.x / 2.0
+	var left := NAMES_DE[Dir.turn_left(facing)]
+	var right := NAMES_DE[Dir.turn_right(facing)]
+	draw_string(
+		font,
+		Vector2(cx - 5, 10),
+		NAMES_DE[facing],
+		HORIZONTAL_ALIGNMENT_CENTER,
+		10,
+		8,
+		UiPalette.accent()
+	)
+	draw_string(font, Vector2(4, 10), left, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, UiPalette.GREY)
+	draw_string(
+		font, Vector2(size.x - 4 - 10, 10), right, HORIZONTAL_ALIGNMENT_RIGHT, 10, 8, UiPalette.GREY
+	)
+	if size.y >= 18:
+		draw_string(
+			font,
+			Vector2(2, 19),
+			map_name,
+			HORIZONTAL_ALIGNMENT_CENTER,
+			size.x - 4,
+			8,
+			UiPalette.text()
+		)

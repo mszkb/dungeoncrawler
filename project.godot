@@ -54,6 +54,8 @@ start_map="test_16"
 [gui]
 
 theme/default_font_size=8
+theme/custom="res://ui/theme.tres"
+theme/default_font_antialiasing=0
 
 [input]
 
