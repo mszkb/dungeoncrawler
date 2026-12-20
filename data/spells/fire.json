@@ -1,0 +1,88 @@
+{
+	"school": "fire",
+	"spells": [
+		{
+			"id": "fire_dart",
+			"name": "Feuerpfeil",
+			"description": "Ein Pfeil aus Flammen trifft einen Gegner.",
+			"category": "attack",
+			"level": 1,
+			"mp_cost": 3,
+			"target": "enemy",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "damage",
+				"power": 6,
+				"variance": 4
+			},
+			"vfx": "bolt",
+			"icon": "res://assets/gfx/icons/spells/flame.png"
+		},
+		{
+			"id": "fireball",
+			"name": "Feuerball",
+			"description": "Eine explodierende Feuerkugel versengt eine ganze Gegnergruppe.",
+			"category": "attack",
+			"level": 2,
+			"mp_cost": 7,
+			"target": "enemy_group",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "damage",
+				"power": 8,
+				"variance": 6,
+				"scale": 0.75
+			},
+			"vfx": "burst",
+			"icon": "res://assets/gfx/icons/spells/fireball.png"
+		},
+		{
+			"id": "flame_wall",
+			"name": "Flammenwand",
+			"description": "Eine Wand aus Feuer erfasst eine Reihe von Gegnern.",
+			"category": "attack",
+			"level": 3,
+			"mp_cost": 9,
+			"target": "enemy_row",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "damage",
+				"power": 10,
+				"variance": 6,
+				"scale": 0.75
+			},
+			"vfx": "burst",
+			"icon": "res://assets/gfx/icons/spells/flame.png"
+		},
+		{
+			"id": "inferno",
+			"name": "Inferno",
+			"description": "Ein Feuersturm verschlingt alle Gegner.",
+			"category": "attack",
+			"level": 4,
+			"mp_cost": 16,
+			"target": "all_enemies",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "damage",
+				"power": 14,
+				"variance": 8,
+				"scale": 0.6
+			},
+			"vfx": "burst",
+			"icon": "res://assets/gfx/icons/spells/fireball.png"
+		}
+	]
+}

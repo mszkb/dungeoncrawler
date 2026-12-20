@@ -1,0 +1,131 @@
+{
+	"school": "arcane",
+	"spells": [
+		{
+			"id": "magic_missile",
+			"name": "Magisches Geschoss",
+			"description": "Ein Geschoss reiner Magie – Rüstung hilft nicht.",
+			"category": "attack",
+			"level": 1,
+			"mp_cost": 2,
+			"target": "enemy",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "damage",
+				"power": 4,
+				"variance": 2,
+				"ignore_armor": true
+			},
+			"vfx": "bolt",
+			"icon": "res://assets/gfx/icons/spells/magic_missile.png"
+		},
+		{
+			"id": "sleep",
+			"name": "Schlaf",
+			"description": "Versetzt eine Gegnergruppe in tiefen Schlaf.",
+			"category": "support",
+			"level": 2,
+			"mp_cost": 5,
+			"target": "enemy_group",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "status",
+				"status": "sleep",
+				"turns": 3,
+				"chance": 60
+			},
+			"vfx": "mist",
+			"icon": "res://assets/gfx/icons/spells/sleep.png"
+		},
+		{
+			"id": "arcane_blast",
+			"name": "Arkaner Stoß",
+			"description": "Eine Welle arkaner Kraft, die Rüstung durchdringt.",
+			"category": "attack",
+			"level": 2,
+			"mp_cost": 5,
+			"target": "enemy",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "damage",
+				"power": 9,
+				"variance": 3,
+				"ignore_armor": true
+			},
+			"vfx": "burst",
+			"icon": "res://assets/gfx/icons/spells/magic_missile.png"
+		},
+		{
+			"id": "silence",
+			"name": "Stille",
+			"description": "Bringt gegnerische Zauberer zum Schweigen.",
+			"category": "support",
+			"level": 3,
+			"mp_cost": 6,
+			"target": "enemy_group",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "status",
+				"status": "silence",
+				"turns": 3,
+				"chance": 55
+			},
+			"vfx": "mist",
+			"icon": "res://assets/gfx/icons/spells/silence.png"
+		},
+		{
+			"id": "haste",
+			"name": "Eile",
+			"description": "Beschleunigt die ganze Gruppe.",
+			"category": "support",
+			"level": 3,
+			"mp_cost": 8,
+			"target": "party",
+			"context": "both",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "status",
+				"status": "haste",
+				"turns": 3,
+				"power": 1
+			},
+			"vfx": "sparkle",
+			"icon": "res://assets/gfx/icons/spells/haste.png"
+		},
+		{
+			"id": "disintegrate",
+			"name": "Zersetzung",
+			"description": "Zerlegt einen Gegner in seine Bestandteile – ignoriert Rüstung.",
+			"category": "attack",
+			"level": 4,
+			"mp_cost": 14,
+			"target": "enemy",
+			"context": "combat",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "damage",
+				"power": 22,
+				"variance": 8,
+				"ignore_armor": true
+			},
+			"vfx": "beam",
+			"icon": "res://assets/gfx/icons/spells/magic_missile.png"
+		}
+	]
+}

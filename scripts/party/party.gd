@@ -360,7 +360,7 @@ func _apply_item_effect(item: Dictionary, use: Dictionary, target: Character) ->
 			if ok:
 				_wiped = false
 		"light":
-			Game.set_light_bonus(float(use.get("amount", 1.0)))
+			Game.set_light_bonus(float(use.get("amount", 1.0)), "torch")
 			ok = true
 			text = "%s entzündet." % item.get("name", "Licht")
 	return {"ok": ok, "text": text}

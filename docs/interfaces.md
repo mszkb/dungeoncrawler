@@ -90,6 +90,29 @@ und ruft `Dialog.choose(index)`.
 `Idle.compute_offline(seconds) -> Dictionary` (Bericht),
 Bericht an UI via `Events.idle_report_ready(report)`.
 
+**Erweiterung (Idle, additiv):** Design in `docs/idle-design.md`.
+
+| Methode / Feld | Bedeutung |
+|---|---|
+| `Idle.compute_offline(seconds, apply := true, emit_report := true)` | `apply=false` = Vorschau |
+| `Idle.last_report` | letzter Bericht (für später geöffnete UI) |
+| `Idle.engine` | `IdleEngine` (Definitionen: `resource_defs/order`, `source_defs/order`, `upgrade_defs/order`, `upgrade_level(id)`, `is_source_unlocked(id)`, `mastery`) |
+| `Idle.upgrade_cost(id) -> Dictionary`, `can_buy_upgrade(id)`, `buy_upgrade(id) -> bool` | Lager-Upgrades |
+| `Idle.get_bonus(key) -> float` | Dungeon-Boni aus dem Lager: `attack`, `defense`, `magic`, `hp_max`, `light` – Party/Kampf/Engine addieren sie selbst |
+| `Idle.unlock_source(id)`, `Idle.check_unlocks()` | Quellen; automatisch per Flag `area_cleared_<map_id>` oder Erkundungsgrad |
+| `Idle.format_number(v) -> String` | `1.23K`, `4.50M`, `7.89B`, `1.00T`, `1.00aa` … |
+| `Idle.start_auto_explore(source := "") -> bool`, `stop_auto_explore(reason)`, `is_auto_exploring()`, `can_auto_explore() -> String` | Auto-Erkundung (#59), setzt `Game.mode = IDLE` |
+| Signale `Idle.resources_changed(res)`, `rates_changed(rates)`, `source_unlocked(id)`, `upgrade_bought(id, level)` | für die Idle-UI |
+| Signale `Idle.auto_run.run_started(source)`, `run_step(pos, facing)`, `run_finished(summary)` | Auto-Erkundung |
+
+Bericht (`idle_report_ready`, Beispiel `data/idle/example_report.json`):
+`{"seconds_raw", "seconds_counted", "cap_seconds", "capped", "efficiency",
+"gains": {res: float}, "runs": {source: int}, "clock_warning": ""|"negative"|"too_large",
+"applied", "resources_after", "lines": [deutsche Textzeilen]}`.
+`IdleReportPanel` (`scripts/idle/idle_report_panel.gd`) ist ein einbindbares Referenz-Panel.
+Auto-Kampf ruft `Combat.simulate(encounter, party)` mit
+`encounter = {"group", "source": "idle", "entity_id"?}`; solange es fehlt: `IdleCombatMock`.
+
 ## UI-Einstiegspunkte (Besitz: UI)
 
 Hauptlayout `scenes/ui/game_layout.tscn` enthält die `DungeonView`-Instanz.
@@ -100,7 +123,9 @@ Nachrichten-Log: `Events.log_message(text, category)`.
 
 ## Licht (Besitz: Engine)
 
-`Game.set_light_bonus(tiles: float)` → `Events.light_bonus_changed(bonus)`;
+`Game.set_light_bonus(tiles: float, source := "default")` → `Events.light_bonus_changed(bonus)`.
+Pro Quelle (`"torch"`, `"spell"` …) ein Wert, wirksam ist der stärkste (`Game.light_bonus`);
+`0` entfernt die Quelle.
 `DungeonView` verlängert den hellen Bereich. Die Sichtgrenze bleibt 5 Tiles.
 
 ## Klassen & Party – Erweiterungen v1 (Besitz: Klassen & Party)
@@ -170,3 +195,20 @@ enthalten. `use.effect`: `heal`, `restore_mp`, `cure` (`status: [...]`), `revive
 `Party.start_new_party(members)` auf; `start_preset` = Start-Preset (`"classic"`).
 Der UI-Bereich instanziiert sie aus dem Hauptmenü und wechselt nach
 `party_created` ins Spiel. Ohne eigenes Theme setzt die Szene eine 8-px-Fallback-Schrift.
+
+## Zauber – Erweiterungen v1 (additiv, Bereich Zauber)
+
+- Zusätzliches Ziel `"enemy_row"` (eine Gegnerreihe, z. B. Blitzschlag); die Zielwahl
+  trifft weiterhin Kampf/UI, `Spells.cast` wirkt auf alle übergebenen Ziele.
+- Zusätzliche Felder: `description`, `category` (`attack`|`healing`|`protection`|`support`|`utility`),
+  `learn` (`level`|`scroll`|`teacher`), `vfx_sprite`. `effect` darf ein Objekt oder ein Array sein.
+- `known_spells` liefert Zauber-**IDs**; `can_cast(character, id, context := "")`
+  (leer = aus `Game.mode`). `cast_check(...) -> String` liefert den Ablehnungsgrund.
+- Neuer Status `slow` (Eis). Zauber setzen `status[id] = {"turns", "power", "source": <spell_id>}`.
+- Gegner dürfen Objekte **oder** Dictionaries sein (`hp`, `hp_max`, `defense`, `status`,
+  optional `resist: {element: faktor}`, `immune: [status]`, `tags: ["undead"]`).
+- Mana: `Spells.regenerate(character, seconds, mult := 1.0) -> int`,
+  `regenerate_party(seconds, mult)`, `rest(seconds)`, `restore_mp(character, n)`,
+  `regen_multiplier` (Idle-Upgrades). Lernen: `learn_spell(character, id) -> bool`.
+- Erkundung: `Spells.is_levitating()` (Levels: Gruben/Platten ignorieren),
+  `has_party_effect(id)`, `party_effect_steps(id)`. Details: `docs/spells.md`.

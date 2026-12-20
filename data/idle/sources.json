@@ -1,0 +1,60 @@
+{
+  "sources": [
+    {
+      "id": "camp_patrol",
+      "name": "Lagerwache",
+      "description": "Die Wachen sammeln rund um das Lager ein paar Münzen.",
+      "rates": {"gold": 1.0},
+      "unlock": {"always": true},
+      "run_seconds": 60
+    },
+    {
+      "id": "test_cellar",
+      "name": "Testkeller",
+      "description": "Die Party durchstreift den bereits erkundeten Testkeller.",
+      "map": "test_16",
+      "rates": {"gold": 2.0, "xp": 1.0, "ore": 0.2},
+      "unlock": {"flag": "area_cleared_test_16", "explored": {"map": "test_16", "ratio": 0.6}},
+      "run_seconds": 90,
+      "run_reward": {"gold": 50, "xp": 25, "ore": 5},
+      "encounter_chance": 0.05,
+      "encounter_group": "cellar_rats"
+    },
+    {
+      "id": "forest_paths",
+      "name": "Waldpfade",
+      "description": "Holzfäller und Spurenleser folgen den gesicherten Pfaden.",
+      "map": "forest_1",
+      "rates": {"gold": 4.0, "xp": 2.0, "wood": 1.0},
+      "unlock": {"flag": "area_cleared_forest_1", "explored": {"map": "forest_1", "ratio": 0.8}},
+      "run_seconds": 120,
+      "run_reward": {"gold": 120, "xp": 60, "wood": 30},
+      "encounter_chance": 0.06,
+      "encounter_group": "forest_wolves"
+    },
+    {
+      "id": "cellar_depths",
+      "name": "Kellertiefen",
+      "description": "Erzadern in den alten Kellergewölben werden abgebaut.",
+      "map": "cellar_1",
+      "rates": {"gold": 9.0, "xp": 5.0, "ore": 1.5},
+      "unlock": {"flag": "area_cleared_cellar_1", "explored": {"map": "cellar_1", "ratio": 0.8}},
+      "run_seconds": 150,
+      "run_reward": {"gold": 300, "xp": 150, "ore": 40},
+      "encounter_chance": 0.07,
+      "encounter_group": "cellar_rats"
+    },
+    {
+      "id": "vault_halls",
+      "name": "Gewölbehallen",
+      "description": "Arkane Essenz sickert aus den Mauern der Gewölbe.",
+      "map": "vault_1",
+      "rates": {"gold": 20.0, "xp": 12.0, "essence": 0.8},
+      "unlock": {"flag": "area_cleared_vault_1", "explored": {"map": "vault_1", "ratio": 0.8}},
+      "run_seconds": 180,
+      "run_reward": {"gold": 800, "xp": 400, "essence": 25},
+      "encounter_chance": 0.08,
+      "encounter_group": "vault_guardians"
+    }
+  ]
+}

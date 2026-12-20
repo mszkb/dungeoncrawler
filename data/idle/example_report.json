@@ -1,0 +1,33 @@
+{
+  "applied": true,
+  "cap_seconds": 28800,
+  "capped": true,
+  "clock_warning": "",
+  "efficiency": 0.55,
+  "gains": {
+    "gold": 56469.6,
+    "ore": 3326.4,
+    "xp": 16632.0
+  },
+  "lines": [
+    "Willkommen zurück! Du warst 10 h 12 min weg.",
+    "Dein Lager hat nur 8 h 0 min Vorrat gesammelt (Deckel).",
+    "Effizienz unterwegs: 55 %",
+    "+56.5K Gold",
+    "+16.6K Erfahrung",
+    "+3.33K Erz"
+  ],
+  "resources_after": {
+    "essence": 0.0,
+    "gold": 57989.6,
+    "ore": 3338.4,
+    "wood": 0.0,
+    "xp": 16972.0
+  },
+  "runs": {
+    "camp_patrol": 264,
+    "test_cellar": 176
+  },
+  "seconds_counted": 28800,
+  "seconds_raw": 36754
+}

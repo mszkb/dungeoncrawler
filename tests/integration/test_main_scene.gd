@@ -55,3 +55,13 @@ func test_light_bonus_and_group() -> void:
 	var mat: ShaderMaterial = view._materials.values()[0]
 	assert_almost_eq(float(mat.get_shader_parameter("light_full")), 2.8, 0.01)
 	Game.set_light_bonus(0.0)
+
+
+func test_light_sources_do_not_override() -> void:
+	Game.set_light_bonus(1.0, "torch")
+	Game.set_light_bonus(2.0, "spell")
+	assert_eq(Game.light_bonus, 2.0)
+	Game.set_light_bonus(0.0, "spell")
+	assert_eq(Game.light_bonus, 1.0)
+	Game.set_light_bonus(0.0, "torch")
+	assert_eq(Game.light_bonus, 0.0)
