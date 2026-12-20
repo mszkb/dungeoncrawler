@@ -42,6 +42,10 @@ func _run() -> void:
 	Game.mover.place(Vector2i(1, 5), Dir.S)
 	Game.mover.perform(GridMover.Action.FORWARD)
 	Game.mover.perform(GridMover.Action.FORWARD)
+	# etwas erkunden für die Automap
+	for a in [0, 0, 4, 0, 0, 0, 5, 0, 0, 5, 0, 0, 0]:
+		Game.mover.perform(a)
+	UiAutomapNotes.get_instance().set_note(Game.map.id, Vector2i(1, 5), "Fass mit Pfeilen")
 	Events.log_message("Willkommen im Keller unter der alten Mühle.", "system")
 	Events.log_message("Ihr findet 12 Gold.", "loot")
 	Events.log_message("Eine Ratte greift an! Brann trifft für 4 Schaden.", "combat")
