@@ -60,11 +60,13 @@
 	"revive": {"hp_fraction": 0.25, "gold_per_level": 50},
 	"simulation": {
 		"monster_hp_base": 8,
-		"monster_hp_per_level": 7,
+		"monster_hp_per_level": 6,
 		"monster_defense_base": 0,
 		"monster_defense_per_level": 0.5,
 		"monster_attack_base": 3,
 		"monster_attack_per_level": 1.2,
-		"unarmed_damage": [1, 2]
+		"unarmed_damage": [1, 2],
+		"gear_damage_per_level": 0.6,
+		"crit_mult": 2.0
 	}
 }
