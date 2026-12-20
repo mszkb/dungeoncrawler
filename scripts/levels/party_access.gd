@@ -6,10 +6,16 @@ extends RefCounted
 ## Gegenstände/Gold in einem eigenen Fallback-Vorrat (wird von DungeonObjects
 ## gespeichert), damit Schlüssel und Türen schon jetzt spielbar sind.
 
-## Skill-IDs (Annahme, s. docs/level-design.md). Erster vorhandener Wert zählt.
-const SKILL_DISARM := ["disarm", "disarm_traps", "traps"]
-const SKILL_LOCKPICK := ["lockpick", "lockpicking", "locks"]
-const SKILL_PERCEPTION := ["perception", "search", "awareness"]
+## Skill-IDs: der erste Eintrag ist die Party-ID (`Party.skill_check`, interfaces.md
+## "Klassen & Party – Erweiterungen v1"), die übrigen gelten für Mocks/ältere Daten.
+const SKILL_DISARM := ["disarm_traps", "disarm", "traps"]
+const SKILL_LOCKPICK := ["pick_locks", "lockpick", "lockpicking"]
+const SKILL_PERCEPTION := ["find_secret", "perception", "search"]
+## Fallback-Probe ohne Party.skill_check: Basis + Skill * Faktor - Schwierigkeit * Faktor
+const FALLBACK_BASE := 0.35
+const FALLBACK_FACTOR := 0.08
+## Schwierigkeit in Karten (1..5) -> Abzug in Prozent für Party.skill_check.
+const DIFFICULTY_PERCENT := 10
 
 ## Fallback-Inventar (ID -> Anzahl) und -Gold, solange Party.inventory fehlt.
 var fallback_items: Dictionary = {}
@@ -48,16 +54,22 @@ func has_item(item_id: String) -> bool:
 	return count(item_id) > 0
 
 
-func add_item(item_id: String, amount: int = 1) -> void:
+## Gegenstand/Gold gutschreiben. true = die Party hat selbst geloggt (Party.pick_up).
+func add_item(item_id: String, amount: int = 1) -> bool:
+	var p := _party()
+	if p != null and p.has_method("pick_up"):
+		p.call("pick_up", item_id, amount)
+		return true
 	if item_id == "gold":
 		add_gold(amount)
-		return
+		return false
 	var inv := _inventory()
 	if inv != null and inv.has_method("add_item"):
 		inv.call("add_item", item_id, amount)
 	else:
 		fallback_items[item_id] = int(fallback_items.get(item_id, 0)) + amount
 	Events.item_picked_up.emit(item_id, amount)
+	return false
 
 
 func remove_item(item_id: String, amount: int = 1) -> bool:
@@ -147,6 +159,25 @@ func best_skill(skill_ids: Array) -> Array:
 			best = v
 			who = c
 	return [best, who]
+
+
+## Fertigkeitsprobe der Party. difficulty = Karten-Schwierigkeit (1..5).
+## Nutzt `Party.skill_check` (Prozent), sonst eigene Formel mit best_skill().
+## Rückgabe: [erfolg: bool, charakter-oder-null]; charakter null = niemand kann es.
+func check(skill_ids: Array, difficulty: int) -> Array:
+	var p := _party()
+	if p != null and p.has_method("skill_check"):
+		var r: Dictionary = p.call(
+			"skill_check", str(skill_ids[0]), difficulty * DIFFICULTY_PERCENT, Game.rng
+		)
+		return [bool(r.get("success", false)), r.get("character", null)]
+	var best := best_skill(skill_ids)
+	if int(best[0]) <= 0:
+		return [false, null]
+	var chance := clampf(
+		FALLBACK_BASE + int(best[0]) * FALLBACK_FACTOR - difficulty * FALLBACK_FACTOR, 0.05, 0.95
+	)
+	return [Game.rng.randf() < chance, best[1]]
 
 
 func save_data() -> Dictionary:

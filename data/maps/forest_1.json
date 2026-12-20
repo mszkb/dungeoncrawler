@@ -63,6 +63,18 @@
   ],
   "entities": [
     {
+      "id": "npc_forest_prisoner",
+      "type": "npc",
+      "x": 1,
+      "y": 1,
+      "props": {
+        "dialog": "forest_prisoner",
+        "sprite": "res://assets/gfx/npc/merchant.png",
+        "blocks": true,
+        "hidden_flag": "prisoner_freed"
+      }
+    },
+    {
       "id": "item_5_1",
       "type": "item",
       "x": 5,
@@ -198,6 +210,17 @@
       }
     },
     {
+      "id": "npc_forest_hermit",
+      "type": "npc",
+      "x": 14,
+      "y": 14,
+      "props": {
+        "dialog": "forest_hermit",
+        "sprite": "res://assets/gfx/npc/hermit.png",
+        "blocks": true
+      }
+    },
+    {
       "id": "gate_meadow",
       "type": "gate",
       "x": 20,
@@ -234,13 +257,13 @@
       }
     },
     {
-      "id": "npc_hermit",
+      "id": "npc_forest_signpost",
       "type": "npc",
       "x": 2,
       "y": 19,
       "props": {
-        "dialog": "hermit_intro",
-        "sprite": "res://assets/gfx/npc/hermit.png",
+        "dialog": "forest_signpost",
+        "sprite": "res://assets/gfx/deco/forest/signpost.png",
         "blocks": true
       }
     },
@@ -317,7 +340,8 @@
         "target_x": 2,
         "target_y": 2,
         "target_facing": "E",
-        "text": "Ihr klettert den alten Brunnenschacht hinab ..."
+        "text": "Ihr klettert den alten Brunnenschacht hinab ...",
+        "clears_area": true
       }
     },
     {
@@ -407,6 +431,6 @@
       3
     ],
     "enter_text": "Der Düsterwald. Irgendwo hier soll der Eingang zum alten Keller liegen.",
-    "notes": "Level 1 (#51): Lager mit Einsiedler (Tutorial), Banditenlager mit Waldschlüssel, Hebel-Gatter, 2 Geheimpfade, Mini-Boss Oger, Brunnen -> cellar_1."
+    "notes": "Level 1 (#51): Lager mit Wegweiser Pfahl (Weggabelung), Einsiedler Bruder Moos an der Lichtung, Banditenlager mit Gefangenem (Käfigschlüssel droppen die forest_bandits) und Waldschlüssel, Hebel-Gatter, 2 Geheimpfade, Mini-Boss Oger, Brunnen -> cellar_1."
   }
 }
