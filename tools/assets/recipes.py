@@ -84,6 +84,20 @@ r(M + "vault/dark_mage.png", src=MON + "necromancer_new.png")
 r(M + "vault/ghost.png", src=MON + "undead/ghost_new.png")
 r(M + "vault/lich.png", src=MON + "undead/ancient_lich_new.png")
 
+# v1.1: weitere Gegner (IDs aus data/monsters bzw. Levels)
+r(M + "forest/bandit_archer.png", src=MON + "deep_elf_master_archer.png")
+r(M + "forest/druid.png", src=MON + "dryad.png")
+r(M + "forest/treant.png", src=MON + "fungi_plants/treant.png")
+r(M + "forest/ogre.png", src=MON + "ogre_new.png")
+r(M + "cellar/cultist.png", src=MON + "necromancer_old.png")
+r(M + "cellar/ghoul.png", src=MON + "undead/necrophage_new.png")
+r(M + "cellar/giant_rat.png", src=MON + "animals/grey_rat.png")
+r(M + "cellar/rat_king.png", src=MON + "animals/orange_rat.png", hue=-20)
+r(M + "vault/skeleton.png", src=MON + "undead/skeletal_warrior_old.png")
+r(M + "vault/skeleton_archer.png", src=MON + "undead/skeletons/skeleton_humanoid_large_new.png")
+r(M + "vault/rune_golem.png", src=MON + "nonliving/crystal_golem.png")
+r(M + "vault/wraith.png", src=MON + "undead/wraith.png")
+
 # ------------------------------------------------------------------ NPCs & Portraits
 NPC = {
     "merchant": MON + "halfling_new.png",
@@ -91,10 +105,20 @@ NPC = {
     "hermit": MON + "human.png",
     "guard": MON + "vault/vault_guard_new.png",
     "priest": MON + "deep_elf_priest.png",
+    "ghost": MON + "human_monk_ghost.png",
+    "chronicler": MON + "deep_elf_sorcerer.png",
+    "velmor": MON + "deep_elf_death_mage.png",
+    "prisoner": MON + "human_slave.png",
+    "mayor": MON + "deep_dwarf.png",
+    "signpost": "self:res://assets/gfx/deco/forest/signpost.png",
 }
 for _n, _s in NPC.items():
     r(f"res://assets/gfx/npc/{_n}.png", src=_s)
     r(f"res://assets/gfx/portraits/npc_{_n}.png", src=_s, portrait=True, bg=36)
+
+r("res://assets/gfx/portraits/forest_hermit.png", src="out:res://assets/gfx/portraits/npc_hermit.png")
+r("res://assets/gfx/portraits/cellar_innkeeper.png",
+  src="out:res://assets/gfx/portraits/npc_innkeeper.png")
 
 CLASS_PORTRAITS = {
     "warrior_1": (MON + "unique/edmund_new.png", 3),
@@ -161,6 +185,49 @@ ITEM_ICONS = {
     "ore": ky(0, 10),
     "gem": ky(1, 7),
 }
+IT = "out:res://assets/gfx/icons/items/"
+ITEM_ICONS.update({
+    # v1.1: Item-IDs aus data/items (Varianten bzw. Verweis auf Grund-Icons)
+    "amulet_wisdom": dict(src=IT + "amulet.png"),
+    "antidote": dict(src=IT + "potion_antidote.png"),
+    "battle_axe": dict(src=IT + "axe.png"),
+    "cage_key": ky(5, 10),
+    "cellar_key": ky(3, 10),
+    "forest_key": ky(12, 10),
+    "rusty_key": ky(8, 10),
+    "vault_key": ky(11, 10),
+    "wine_key": ky(4, 10),
+    "chain_mail": dict(src=IT + "armor_chain.png"),
+    "plate_armor": dict(src=SH + "armours.png", grid=[0, 13, 16]),
+    "crowbar": dict(src=OW + "sceptre.png", tint=7),
+    "fog_herb": dict(src=IT + "herb.png", hue=60),
+    "iron_helm": dict(src=IT + "helmet.png"),
+    "iron_shield": ky(2, 15),
+    "wooden_shield": dict(src=IT + "shield.png"),
+    "leather_armor": dict(src=IT + "armor_leather.png"),
+    "leather_boots": dict(src=IT + "boots.png"),
+    "leather_cap": ky(4, 9),
+    "leather_gloves": dict(src=IT + "gloves.png"),
+    "lockpick": dict(src=OW + "pen.png", tint=7),
+    "long_bow": ky(12, 3),
+    "short_bow": dict(src=IT + "bow.png"),
+    "long_sword": dict(src=SW, grid=[6, 1, 16]),
+    "short_sword": dict(src=SW, grid=[2, 1, 16]),
+    "names_book": ky(3, 1),
+    "oak_staff": dict(src=IT + "staff.png"),
+    "potion_heal": dict(src=IT + "potion_health.png"),
+    "potion_minor_heal": ky(1, 12),
+    "smelling_salts": ky(5, 12),
+    "ration": dict(src=IT + "food.png"),
+    "ring_vigor": ky(2, 14),
+    "ulf_ring": ky(4, 14),
+    "scroll_revive": ky(10, 14),
+    "seal_sun": ky(0, 12),
+    "seal_moon": ky(12, 11),
+    "seal_star": ky(13, 11),
+    "spear": dict(src=SW, grid=[15, 1, 16]),
+    "war_hammer": dict(src=SW, grid=[22, 10, 16]),
+})
 for _n, _spec in ITEM_ICONS.items():
     r(I16 + f"items/{_n}.png", **_spec)
 
