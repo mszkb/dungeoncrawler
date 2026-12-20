@@ -24,7 +24,11 @@ func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--out="):
 			out_dir = arg.substr(6)
-	if not out_dir.begins_with("res://") and not out_dir.begins_with("user://"):
+	if (
+		not out_dir.begins_with("res://")
+		and not out_dir.begins_with("user://")
+		and not out_dir.is_absolute_path()
+	):
 		out_dir = ProjectSettings.globalize_path("res://").path_join(out_dir)
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	await _run()
