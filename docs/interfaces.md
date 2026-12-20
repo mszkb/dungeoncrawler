@@ -186,3 +186,20 @@ enthalten. `use.effect`: `heal`, `restore_mp`, `cure` (`status: [...]`), `revive
 `ItemDB.get_item(id)`, `ItemDB.has_item(id)`, `ItemDB.get_icon(id) -> Texture2D|null`
 (Icon fehlt → UI zeigt Platzhalter), `ItemDB.register(item)` (Laufzeit/Tests).
 `Inventory`: zusätzlich `has(id, n)`, `list_ids(type)`, `total_weight()`, Signal `changed(id, count)`.
+
+### Zauber – Erweiterungen v1 (additiv, Bereich Zauber)
+
+- Zusätzliches Ziel `"enemy_row"` (eine Gegnerreihe, z. B. Blitzschlag); die Zielwahl
+  trifft weiterhin Kampf/UI, `Spells.cast` wirkt auf alle übergebenen Ziele.
+- Zusätzliche Felder: `description`, `category` (`attack`|`healing`|`protection`|`support`|`utility`),
+  `learn` (`level`|`scroll`|`teacher`), `vfx_sprite`. `effect` darf ein Objekt oder ein Array sein.
+- `known_spells` liefert Zauber-**IDs**; `can_cast(character, id, context := "")`
+  (leer = aus `Game.mode`). `cast_check(...) -> String` liefert den Ablehnungsgrund.
+- Neuer Status `slow` (Eis). Zauber setzen `status[id] = {"turns", "power", "source": <spell_id>}`.
+- Gegner dürfen Objekte **oder** Dictionaries sein (`hp`, `hp_max`, `defense`, `status`,
+  optional `resist: {element: faktor}`, `immune: [status]`, `tags: ["undead"]`).
+- Mana: `Spells.regenerate(character, seconds, mult := 1.0) -> int`,
+  `regenerate_party(seconds, mult)`, `rest(seconds)`, `restore_mp(character, n)`,
+  `regen_multiplier` (Idle-Upgrades). Lernen: `learn_spell(character, id) -> bool`.
+- Erkundung: `Spells.is_levitating()` (Levels: Gruben/Platten ignorieren),
+  `has_party_effect(id)`, `party_effect_steps(id)`. Details: `docs/spells.md`.
