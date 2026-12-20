@@ -1,0 +1,12 @@
+{
+  "id": "vault_golem",
+  "name": "Runengolem",
+  "biome": "vault",
+  "level": 5,
+  "monsters": [
+    {
+      "id": "rune_golem",
+      "count": 1
+    }
+  ]
+}

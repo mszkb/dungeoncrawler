@@ -1,0 +1,58 @@
+{
+  "id": "skeleton_archer",
+  "name": "Skelettschütze",
+  "biome": "vault",
+  "level": 3,
+  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "tint": "#c0b890",
+  "hp": 18,
+  "attack": 7,
+  "defense": 3,
+  "speed": 9,
+  "magic": 0,
+  "xp": 20,
+  "gold": [
+    2,
+    6
+  ],
+  "row": 1,
+  "ai": "ranged",
+  "attack_type": "physical",
+  "resist": {
+    "physical": 0.8,
+    "holy": 2.0
+  },
+  "immune": [],
+  "tags": [
+    "undead"
+  ],
+  "loot": [
+    {
+      "material": "bone",
+      "chance": 0.7,
+      "count": [
+        1,
+        2
+      ]
+    },
+    {
+      "item": "arrows",
+      "chance": 0.3,
+      "count": [
+        3,
+        8
+      ],
+      "rarity": "common"
+    }
+  ],
+  "abilities": [
+    {
+      "id": "bone_arrow",
+      "name": "Knochenpfeil",
+      "chance": 0.3,
+      "kind": "attack",
+      "range": "ranged",
+      "damage_mult": 1.3
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "rune_golem",
+  "name": "Runengolem",
+  "biome": "vault",
+  "level": 5,
+  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "tint": "#5a6aa0",
+  "hp": 60,
+  "attack": 11,
+  "defense": 8,
+  "speed": 4,
+  "magic": 0,
+  "xp": 55,
+  "gold": [
+    5,
+    20
+  ],
+  "row": 0,
+  "ai": "aggressive",
+  "attack_type": "physical",
+  "resist": {
+    "physical": 0.7,
+    "lightning": 1.5,
+    "poison": 0.0
+  },
+  "immune": [
+    "poison",
+    "sleep",
+    "fear",
+    "blind"
+  ],
+  "tags": [
+    "construct"
+  ],
+  "loot": [
+    {
+      "material": "rune_shard",
+      "chance": 0.9,
+      "count": [
+        1,
+        3
+      ]
+    },
+    {
+      "item": "rune_shield",
+      "chance": 0.08,
+      "count": 1,
+      "rarity": "rare"
+    }
+  ],
+  "abilities": [
+    {
+      "id": "slam",
+      "name": "Hammerschlag",
+      "chance": 0.25,
+      "kind": "attack",
+      "range": "melee",
+      "damage_mult": 1.5,
+      "status": {
+        "id": "stun",
+        "turns": 1,
+        "chance": 0.4
+      }
+    }
+  ]
+}

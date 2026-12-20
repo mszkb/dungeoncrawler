@@ -1,0 +1,19 @@
+{
+  "id": "cellar_cultists",
+  "name": "Kultisten",
+  "biome": "cellar",
+  "level": 3,
+  "monsters": [
+    {
+      "id": "ghoul",
+      "count": 1
+    },
+    {
+      "id": "cultist",
+      "count": [
+        2,
+        3
+      ]
+    }
+  ]
+}

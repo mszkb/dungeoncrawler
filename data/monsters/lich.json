@@ -1,0 +1,176 @@
+{
+  "id": "lich",
+  "name": "Lich Morvath",
+  "biome": "vault",
+  "level": 7,
+  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "tint": "#9a40c0",
+  "hp": 160,
+  "attack": 12,
+  "defense": 6,
+  "speed": 10,
+  "magic": 14,
+  "xp": 400,
+  "gold": [
+    80,
+    150
+  ],
+  "row": 1,
+  "ai": "boss",
+  "attack_type": "dark",
+  "resist": {
+    "physical": 0.8,
+    "holy": 2.0,
+    "dark": 0.0,
+    "ice": 0.5
+  },
+  "immune": [],
+  "tags": [
+    "undead",
+    "boss"
+  ],
+  "loot": [
+    {
+      "item": "lich_crown",
+      "chance": 1.0,
+      "count": 1,
+      "rarity": "epic"
+    },
+    {
+      "item": "potion",
+      "chance": 1.0,
+      "count": [
+        2,
+        3
+      ],
+      "rarity": "common"
+    },
+    {
+      "material": "soul_gem",
+      "chance": 1.0,
+      "count": [
+        1,
+        2
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "id": "shadow_bolt",
+      "name": "Schattenblitz",
+      "chance": 0.35,
+      "kind": "effect",
+      "target": "enemy",
+      "effect": {
+        "damage": [
+          8,
+          14
+        ],
+        "element": "dark"
+      }
+    },
+    {
+      "id": "frost_nova",
+      "name": "Frostnova",
+      "chance": 0.2,
+      "kind": "effect",
+      "target": "all_enemies",
+      "effect": {
+        "damage": [
+          4,
+          8
+        ],
+        "element": "ice",
+        "status": {
+          "id": "slow",
+          "turns": 2,
+          "chance": 0.4
+        }
+      }
+    },
+    {
+      "id": "dark_mend",
+      "name": "Finstere Erneuerung",
+      "chance": 0.0,
+      "kind": "effect",
+      "target": "self",
+      "effect": {
+        "heal": [
+          10,
+          16
+        ]
+      }
+    }
+  ],
+  "phases": [
+    {
+      "hp_below": 0.5,
+      "text": "Lich Morvath reißt die Runen der Gruft an sich – seine Augen lodern violett!",
+      "attack": 15,
+      "speed": 13,
+      "abilities": [
+        {
+          "id": "soul_storm",
+          "name": "Seelensturm",
+          "chance": 0.3,
+          "kind": "effect",
+          "target": "all_enemies",
+          "effect": {
+            "damage": [
+              7,
+              12
+            ],
+            "element": "dark"
+          }
+        },
+        {
+          "id": "shadow_bolt",
+          "name": "Schattenblitz",
+          "chance": 0.3,
+          "kind": "effect",
+          "target": "enemy",
+          "effect": {
+            "damage": [
+              9,
+              16
+            ],
+            "element": "dark"
+          }
+        },
+        {
+          "id": "curse",
+          "name": "Fluch der Gruft",
+          "chance": 0.2,
+          "kind": "effect",
+          "target": "all_enemies",
+          "effect": {
+            "status": {
+              "id": "silence",
+              "turns": 2,
+              "chance": 0.5
+            }
+          }
+        },
+        {
+          "id": "dark_mend",
+          "name": "Finstere Erneuerung",
+          "chance": 0.0,
+          "kind": "effect",
+          "target": "self",
+          "effect": {
+            "heal": [
+              10,
+              16
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "hp_below": 0.2,
+      "text": "Morvath kreischt: „Die Gruft wird euch verschlingen!“",
+      "ai": "aggressive",
+      "attack": 18
+    }
+  ]
+}

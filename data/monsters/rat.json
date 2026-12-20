@@ -1,0 +1,49 @@
+{
+  "id": "rat",
+  "name": "Ratte",
+  "biome": "cellar",
+  "level": 1,
+  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "tint": "#8a6a5a",
+  "hp": 7,
+  "attack": 4,
+  "defense": 0,
+  "speed": 10,
+  "magic": 0,
+  "xp": 4,
+  "gold": [
+    0,
+    1
+  ],
+  "row": 0,
+  "ai": "aggressive",
+  "attack_type": "physical",
+  "resist": {},
+  "immune": [],
+  "tags": [
+    "beast"
+  ],
+  "loot": [
+    {
+      "material": "rat_tail",
+      "chance": 0.4,
+      "count": 1
+    }
+  ],
+  "abilities": [
+    {
+      "id": "filthy_bite",
+      "name": "Schmutziger Biss",
+      "chance": 0.15,
+      "kind": "attack",
+      "range": "melee",
+      "damage_mult": 0.8,
+      "status": {
+        "id": "poison",
+        "turns": 3,
+        "chance": 0.4,
+        "power": 1
+      }
+    }
+  ]
+}

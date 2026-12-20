@@ -1,0 +1,41 @@
+{
+  "id": "bandit",
+  "name": "Wegelagerer",
+  "biome": "forest",
+  "level": 2,
+  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "tint": "#a0603a",
+  "hp": 20,
+  "attack": 7,
+  "defense": 3,
+  "speed": 9,
+  "magic": 0,
+  "xp": 14,
+  "gold": [
+    3,
+    10
+  ],
+  "row": 0,
+  "ai": "aggressive",
+  "attack_type": "physical",
+  "resist": {},
+  "immune": [],
+  "tags": [
+    "humanoid"
+  ],
+  "loot": [
+    {
+      "item": "potion",
+      "chance": 0.25,
+      "count": 1,
+      "rarity": "common"
+    },
+    {
+      "item": "short_sword",
+      "chance": 0.05,
+      "count": 1,
+      "rarity": "uncommon"
+    }
+  ],
+  "abilities": []
+}

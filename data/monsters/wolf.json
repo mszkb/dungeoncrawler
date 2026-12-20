@@ -1,0 +1,55 @@
+{
+  "id": "wolf",
+  "name": "Wolf",
+  "biome": "forest",
+  "level": 1,
+  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "tint": "#9a9a9a",
+  "hp": 14,
+  "attack": 6,
+  "defense": 2,
+  "speed": 11,
+  "magic": 0,
+  "xp": 8,
+  "gold": [
+    0,
+    1
+  ],
+  "row": 0,
+  "ai": "aggressive",
+  "attack_type": "physical",
+  "resist": {
+    "ice": 0.5,
+    "fire": 1.5
+  },
+  "immune": [],
+  "tags": [
+    "beast"
+  ],
+  "loot": [
+    {
+      "material": "pelt",
+      "chance": 0.6,
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "id": "howl",
+      "name": "Heulen",
+      "chance": 0.12,
+      "kind": "effect",
+      "target": "all_enemies",
+      "effect": {
+        "status": {
+          "id": "fear",
+          "turns": 2,
+          "chance": 0.35
+        }
+      }
+    }
+  ]
+}
