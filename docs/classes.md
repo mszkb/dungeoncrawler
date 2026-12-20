@@ -86,11 +86,15 @@ Dieb/Waldläufer 8→1, 12→2, 16→3.
 
 ## Charakter-Generator (#31)
 
+![Charakter-Generator](images/character_creation.png)
+
 Szene `scenes/party/character_creation.tscn` (Logik `CharacterGenerator`):
 Name, Volk, Klasse, Portrait, Bonuspunkte würfeln (4W4+2) oder feste Punkte (12),
 Verteilung per +/−, Klassen-Mindestwerte, Reihe, Presets. Validierung: Fehler
 blockieren (leer, > 6, doppelte Namen, Anforderungen, > 3 vorne), Hinweise warnen
 (kein Krieger vorne, niemand vorne, < 4 Mitglieder).
+Signale: `party_created(members)`, `cancelled`. Screenshot neu erzeugen:
+`xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 -s res://scripts/party/tools/creation_screenshot.gd`
 
 ## Balancing-Tabellen
 

@@ -163,3 +163,10 @@ enthalten. `use.effect`: `heal`, `restore_mp`, `cure` (`status: [...]`), `revive
 `ItemDB.get_item(id)`, `ItemDB.has_item(id)`, `ItemDB.get_icon(id) -> Texture2D|null`
 (Icon fehlt → UI zeigt Platzhalter), `ItemDB.register(item)` (Laufzeit/Tests).
 `Inventory`: zusätzlich `has(id, n)`, `list_ids(type)`, `total_weight()`, Signal `changed(id, count)`.
+
+**Charakter-Generator (#31):** Szene `scenes/party/character_creation.tscn`
+(Control, 480×270). Signale `party_created(members: Array[Character])` und
+`cancelled`. Mit `commit_to_party = true` (Standard) ruft die Szene vorher
+`Party.start_new_party(members)` auf; `start_preset` = Start-Preset (`"classic"`).
+Der UI-Bereich instanziiert sie aus dem Hauptmenü und wechselt nach
+`party_created` ins Spiel. Ohne eigenes Theme setzt die Szene eine 8-px-Fallback-Schrift.
