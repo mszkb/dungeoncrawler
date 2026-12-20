@@ -4,7 +4,6 @@
   "biome": "vault",
   "level": 5,
   "sprite": "res://assets/gfx/monsters/vault/wraith.png",
-  "tint": "#5a4a7a",
   "hp": 30,
   "attack": 9,
   "defense": 3,

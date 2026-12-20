@@ -4,7 +4,6 @@
   "biome": "cellar",
   "level": 2,
   "sprite": "res://assets/gfx/monsters/cellar/giant_rat.png",
-  "tint": "#6a4a3a",
   "hp": 16,
   "attack": 6,
   "defense": 1,

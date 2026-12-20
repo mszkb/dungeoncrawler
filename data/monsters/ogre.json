@@ -4,7 +4,6 @@
   "biome": "forest",
   "level": 4,
   "sprite": "res://assets/gfx/monsters/forest/ogre.png",
-  "tint": "#7a8a4a",
   "hp": 70,
   "attack": 12,
   "defense": 4,

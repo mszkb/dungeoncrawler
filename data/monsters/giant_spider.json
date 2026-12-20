@@ -4,7 +4,6 @@
   "biome": "forest",
   "level": 2,
   "sprite": "res://assets/gfx/monsters/forest/giant_spider.png",
-  "tint": "#4a3a5a",
   "hp": 18,
   "attack": 6,
   "defense": 3,

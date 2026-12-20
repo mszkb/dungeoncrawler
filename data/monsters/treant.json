@@ -4,7 +4,6 @@
   "biome": "forest",
   "level": 3,
   "sprite": "res://assets/gfx/monsters/forest/treant.png",
-  "tint": "#5a7a3a",
   "hp": 45,
   "attack": 9,
   "defense": 6,

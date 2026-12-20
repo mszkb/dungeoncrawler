@@ -4,7 +4,6 @@
   "biome": "cellar",
   "level": 3,
   "sprite": "res://assets/gfx/monsters/cellar/ghoul.png",
-  "tint": "#7a8a7a",
   "hp": 26,
   "attack": 8,
   "defense": 3,

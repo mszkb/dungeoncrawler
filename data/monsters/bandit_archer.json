@@ -4,7 +4,6 @@
   "biome": "forest",
   "level": 2,
   "sprite": "res://assets/gfx/monsters/forest/bandit_archer.png",
-  "tint": "#7a8a3a",
   "hp": 15,
   "attack": 6,
   "defense": 2,

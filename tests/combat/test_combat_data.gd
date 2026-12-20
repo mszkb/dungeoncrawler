@@ -82,15 +82,17 @@ func test_forest_bandits_drop_cage_key() -> void:
 	assert_true(found)
 
 
-## Alle Gruppen/Tabellen, die andere Bereiche referenzieren, existieren.
+## Alle Gruppen/Tabellen, die andere Bereiche referenzieren, existieren:
+## Karten (monster_spawn.props.group, encounter_zone.props.table, props.encounter),
+## Dialoge ("encounter") und Idle ("encounter_group").
 func test_referenced_groups_and_tables_exist() -> void:
 	var groups := [
 		"vault_boss", "forest_bandits", "cellar_rats", "forest_wolves", "vault_guardians"
 	]
 	var tables := ["forest_paths", "cellar_halls", "cellar_sewers", "vault_crypt"]
-	for path in _map_files():
-		var m: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
-		for e in m.get("entities", []):
+	for path in _json_files("res://data/maps/"):
+		var m: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		for e in (m as Dictionary).get("entities", []):
 			var props: Dictionary = e.get("props", {})
 			if e.get("type", "") == "monster_spawn" and props.has("group"):
 				groups.append(str(props["group"]))
@@ -98,6 +100,10 @@ func test_referenced_groups_and_tables_exist() -> void:
 				tables.append(str(props["table"]))
 			if props.has("encounter"):
 				groups.append(str(props["encounter"]))
+	for dir in ["res://data/dialogs/", "res://data/idle/"]:
+		for path in _json_files(dir):
+			_collect(JSON.parse_string(FileAccess.get_file_as_string(path)), groups)
+	assert_gt(groups.size(), 10)
 	for gid in groups:
 		assert_false(CombatData.group(gid).is_empty(), "Gruppe fehlt: " + gid)
 	for tid in tables:
@@ -107,22 +113,40 @@ func test_referenced_groups_and_tables_exist() -> void:
 		)
 
 
+static func _collect(v: Variant, out: Array) -> void:
+	if v is Dictionary:
+		for k in v:
+			if k in ["encounter", "encounter_group"] and v[k] is String and v[k] != "":
+				out.append(str(v[k]))
+			else:
+				_collect(v[k], out)
+	elif v is Array:
+		for x in v:
+			_collect(x, out)
+
+
+func _json_files(dir_path: String) -> Array:
+	var out: Array = []
+	var dir := DirAccess.open(dir_path)
+	if dir == null:
+		return out
+	for f in dir.get_files():
+		if f.ends_with(".json"):
+			out.append(dir_path + f)
+	return out
+
+
+func test_monster_sprites_exist() -> void:
+	for mid in CombatData.monster_ids():
+		var path := str(CombatData.monster(mid)["sprite"])
+		assert_true(ResourceLoader.exists(path), "%s: Sprite fehlt (%s)" % [mid, path])
+
+
 func test_loot_items_exist_in_item_db() -> void:
 	for mid in CombatData.monster_ids():
 		for l in CombatData.monster(mid).get("loot", []):
 			if l.has("item"):
 				assert_true(ItemDB.has_item(str(l["item"])), "%s: Item %s" % [mid, l["item"]])
-
-
-func _map_files() -> Array:
-	var out: Array = []
-	var dir := DirAccess.open("res://data/maps/")
-	if dir == null:
-		return out
-	for f in dir.get_files():
-		if f.ends_with(".json"):
-			out.append("res://data/maps/" + f)
-	return out
 
 
 func test_build_enemies_creates_groups_and_scales() -> void:
