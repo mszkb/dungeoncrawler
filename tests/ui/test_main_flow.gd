@@ -78,7 +78,7 @@ func test_new_game_via_placeholder() -> void:
 		Dialog.end()
 	assert_eq(Game.mode, Game.Mode.EXPLORE)
 	assert_not_null(Game.map)
-	assert_eq(Game.map.id, "test_16")
+	assert_eq(Game.map.id, str(ProjectSettings.get_setting("game/start_map")))
 	assert_true(main.layout.visible)
 	assert_false(main.menus.any_open())
 	assert_eq(UiData.members().size(), 4)
@@ -117,7 +117,9 @@ func test_save_and_load_slots() -> void:
 	assert_eq(slots.mode, "save")
 	assert_true(slots.save_to(2))
 	assert_true(SaveSystem.has_save(2))
-	assert_string_contains(UiSaveSlots.describe(2), "test_16")
+	assert_string_contains(
+		UiSaveSlots.describe(2), str(ProjectSettings.get_setting("game/start_map"))
+	)
 	assert_eq(UiSaveSlots.describe(5), "– leer –")
 	# zurück ins Hauptmenü, dann laden
 	main.show_title()
