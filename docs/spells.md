@@ -108,3 +108,27 @@ Bei Misserfolg: `ok = false`, `reason` gesetzt, keine MP-Kosten.
 
 Provider `spells`: gelernte Zauber (pro Charakter-ID), laufende
 Erkundungseffekte (Licht, Schweben), Teleport-Anker.
+
+## Erkundungszauber (#43)
+
+Wirken außerhalb des Kampfes (`context = "explore"`), typischerweise mit `target: "none"`:
+
+| Zauber | Klasse | Wirkung |
+|---|---|---|
+| Licht / Irrlicht | Kleriker / Magier | `Game.set_light_bonus(1.5 / 2.5)` für 120 / 250 Schritte, stärkeres gewinnt |
+| Gefahr spüren | Kleriker | versteckte Fallen im Umkreis 4 |
+| Geheimnisse aufspüren | Magier | Geheimtüren (`Edge.SECRET` → `Edge.DOOR` via `Game.set_edge`) und Fallen, Umkreis 3 |
+| Schweben | Magier | 40 Schritte `Spells.is_levitating()` |
+| Heimkehr | Kleriker | zum Startpunkt der aktuellen Karte |
+| Markieren / Rückruf | Magier (Schriftrolle) | Anker setzen / dorthin teleportieren (auch kartenübergreifend) |
+
+- Schritte zählen über `Events.cell_entered` (nur echte Bewegung, Drehen zählt nicht).
+- Fallen: Entities vom Typ `trap` mit `props.hidden = true` (oder andere mit
+  `props.hidden`) bekommen `hidden = false`, `detected = true`, danach
+  `Events.entity_changed.emit(id)` – Levels entscheidet über Darstellung/Entschärfen.
+- Teleport läuft über `Events.map_change_requested` (Game lädt verzögert).
+- **Für Levels (Rätsel):** `Spells.is_levitating()` vor Gruben/Druckplatten abfragen;
+  auf `Events.spell_cast(caster, spell_id, targets)` hören, um Zauber-Rätsel
+  (z. B. „Licht im dunklen Raum“) auszulösen. Hinweis: Licht setzt
+  `Game.light_bonus` direkt; wenn Fackeln ebenfalls den Bonus setzen, gewinnt der
+  zuletzt gesetzte Wert (gemeinsame Verwaltung ggf. später in `Game`).
