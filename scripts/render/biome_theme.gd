@@ -45,6 +45,8 @@ extends Resource
 @export_group("Audio")
 @export_file("*.ogg", "*.wav", "*.mp3") var music: String = ""
 @export_file("*.ogg", "*.wav", "*.mp3") var ambient_sound: String = ""
+## Schrittgeräusch pro Feld (Bereich Grafik & Audio, z. B. res://assets/sfx/step_cellar.ogg).
+@export_file("*.ogg", "*.wav", "*.mp3") var step_sfx: String = ""
 
 
 ## Lädt res://data/biomes/<id>.tres; Fallback: "cellar".
