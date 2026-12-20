@@ -83,8 +83,11 @@ func _draw() -> void:
 		fs,
 		name_col
 	)
-	# Statusicons rechts oben
+	# Statusicons rechts oben, davor "+" bei freien Punkten (Level-Up)
 	var sx := size.x - 3.0
+	if UiCharacterScreen.unspent_points(character) > 0:
+		sx -= 6.0
+		draw_string(font, Vector2(sx, 8), "+", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiPalette.GOLD)
 	var effects: Dictionary = character.get("status") if character.get("status") else {}
 	for effect_id: String in effects:
 		var info := UiPalette.status_info(effect_id)

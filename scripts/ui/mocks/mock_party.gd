@@ -22,7 +22,7 @@ static func create_default() -> UiMockParty:
 	brann.equipment = {"hand_r": "short_sword", "body": "leather_armor"}
 	brann.hp = 27
 	brann.attribute_points = 3
-	brann.xp = 120
+	brann.xp = 80
 	var ilsa: UiMockCharacter = p.members[1]
 	ilsa.attributes = {"str": 10, "dex": 16, "con": 11, "int": 10, "wis": 9, "cha": 12}
 	ilsa.skills = {"dagger": 3, "locks": 2}
