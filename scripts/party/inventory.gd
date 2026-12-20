@@ -12,6 +12,7 @@ var items: Dictionary = {}
 func add_item(id: String, n: int = 1) -> void:
 	if n <= 0 or id == "":
 		return
+	id = ItemDB.canonical(id)
 	if not ItemDB.has_item(id):
 		push_warning("Inventory: unbekanntes Item %s" % id)
 	items[id] = int(items.get(id, 0)) + n
@@ -22,6 +23,7 @@ func add_item(id: String, n: int = 1) -> void:
 func remove_item(id: String, n: int = 1) -> bool:
 	if n <= 0:
 		return true
+	id = ItemDB.canonical(id)
 	var have := count(id)
 	if have < n:
 		return false
@@ -34,7 +36,7 @@ func remove_item(id: String, n: int = 1) -> bool:
 
 
 func count(id: String) -> int:
-	return int(items.get(id, 0))
+	return int(items.get(ItemDB.canonical(id), 0))
 
 
 func has(id: String, n: int = 1) -> bool:

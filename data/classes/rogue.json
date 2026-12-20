@@ -33,6 +33,7 @@
 	],
 	"spell_schools": ["nature"],
 	"spell_levels": {"8": 1, "12": 2, "16": 3},
+	"spell_progression": [8, 12, 16],
 	"biome_bonus": {"forest": {"hit": 5, "crit": 5, "evasion": 5}},
 	"titles": {"1": "Taschendieb", "5": "Späher", "10": "Waldläufer", "15": "Schattenläufer", "20": "Meisterdieb"}
 }

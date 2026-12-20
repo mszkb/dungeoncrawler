@@ -3,12 +3,15 @@ extends RefCounted
 ## Item-Datenbank (Vertrag: docs/interfaces.md, Abschnitt Item).
 ## Lädt alle `data/items/*.json` (Format `{"items": [ {...}, ... ]}`) beim ersten
 ## Zugriff. Laufzeit-Items sind Dictionaries – nie verändern, ggf. `duplicate()`.
+## Aliase: `{"id": "healing_potion", "alias_of": "potion_heal"}` – überall
+## gleichwertig, das Inventar speichert immer die kanonische ID.
 
 const DATA_DIR := "res://data/items/"
 const SLOTS := ["weapon", "offhand", "head", "body", "hands", "feet", "accessory"]
 const TYPES := ["weapon", "armor", "consumable", "key", "misc"]
 
 static var _items: Dictionary = {}
+static var _aliases: Dictionary = {}
 static var _loaded := false
 
 
@@ -22,6 +25,7 @@ static func _ensure_loaded() -> void:
 		return
 	_loaded = true
 	_items.clear()
+	_aliases.clear()
 	if not DirAccess.dir_exists_absolute(DATA_DIR):
 		return
 	for file in DirAccess.get_files_at(DATA_DIR):
@@ -29,6 +33,9 @@ static func _ensure_loaded() -> void:
 			continue
 		var d := ClassRegistry.load_json(DATA_DIR.path_join(file))
 		for item: Dictionary in d.get("items", []):
+			if item.has("alias_of"):
+				_aliases[item["id"]] = str(item["alias_of"])
+				continue
 			if _items.has(item.get("id", "")):
 				push_warning("ItemDB: doppelte Item-ID %s" % item["id"])
 			_items[item["id"]] = _normalize(item)
@@ -54,15 +61,19 @@ static func register(item: Dictionary) -> void:
 	_items[item["id"]] = _normalize(item)
 
 
+## Kanonische ID (löst Aliase auf; unbekannte IDs bleiben unverändert).
+static func canonical(id: String) -> String:
+	_ensure_loaded()
+	return _aliases.get(id, id)
+
+
 static func has_item(id: String) -> bool:
-	_ensure_loaded()
-	return _items.has(id)
+	return _items.has(canonical(id))
 
 
-## Item-Daten ({} wenn unbekannt).
+## Item-Daten ({} wenn unbekannt). Aliase liefern das Ziel-Item.
 static func get_item(id: String) -> Dictionary:
-	_ensure_loaded()
-	return _items.get(id, {})
+	return _items.get(canonical(id), {})
 
 
 static func all_ids() -> Array:

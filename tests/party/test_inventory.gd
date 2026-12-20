@@ -37,3 +37,32 @@ func test_runtime_item_registration() -> void:
 	assert_true(ItemDB.has_item("test_thing"))
 	assert_eq(ItemDB.get_item("test_thing")["stats"], {})
 	assert_null(ItemDB.get_icon("test_thing"))
+
+
+func test_aliases_resolve_to_canonical() -> void:
+	assert_true(ItemDB.has_item("healing_potion"))
+	assert_eq(ItemDB.get_item("healing_potion")["id"], "potion_heal")
+	assert_false(ItemDB.all_ids().has("rations"))
+	var inv := Inventory.new()
+	inv.add_item("rations", 2)
+	inv.add_item("ration", 1)
+	assert_eq(inv.count("ration"), 3)
+	assert_eq(inv.count("rations"), 3)
+	assert_true(inv.remove_item("rations", 3))
+	assert_true(inv.is_empty())
+
+
+func test_story_items_exist() -> void:
+	for id in [
+		"fog_herb",
+		"cage_key",
+		"ulf_ring",
+		"crowbar",
+		"vault_key",
+		"healing_potion",
+		"mana_potion",
+		"torch",
+		"rations",
+		"names_book"
+	]:
+		assert_true(ItemDB.has_item(id), id)

@@ -212,3 +212,13 @@ Der UI-Bereich instanziiert sie aus dem Hauptmenü und wechselt nach
   `regen_multiplier` (Idle-Upgrades). Lernen: `learn_spell(character, id) -> bool`.
 - Erkundung: `Spells.is_levitating()` (Levels: Gruben/Platten ignorieren),
   `has_party_effect(id)`, `party_effect_steps(id)`. Details: `docs/spells.md`.
+
+**Item-Aliase & Story-Items (Klassen & Party):** `data/items/*.json` darf Aliase
+enthalten: `{"id": "healing_potion", "alias_of": "potion_heal"}`. `ItemDB.get_item`,
+`has_item` und `Party.inventory` (`add_item`, `remove_item`, `count`) lösen Aliase auf;
+gespeichert wird immer die kanonische ID (`ItemDB.canonical(id)`). Aliase:
+`healing_potion`→`potion_heal`, `mana_potion`→`potion_mana`, `rations`→`ration`.
+Story-Items (docs/story.md): `fog_herb`, `cage_key`, `ulf_ring`, `crowbar`,
+`vault_key`, `names_book` (Questgegenstände tragen `"quest": true`), `torch` existiert.
+Zauberstufen: `spell_progression` (Format Bereich Zauber) und `spell_levels` stehen
+beide in `data/classes/<id>.json` und stimmen überein.
