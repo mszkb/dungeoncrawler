@@ -15,6 +15,9 @@ const SCHOOLS := {
 	"nature": "Natur",
 }
 
+## Gewähltes Auto-Kampf-Preset je Charakter-ID (Combat speichert nur die Regeln)
+static var auto_choice: Dictionary = {}
+
 var member_index := 0
 
 var _tabs: HBoxContainer
@@ -31,6 +34,8 @@ var _skills: Label
 var _status: RichTextLabel
 var _equip: Label
 var _btn_level: Button
+var _auto_box: HBoxContainer
+var _auto_pick: OptionButton
 
 
 func build() -> void:
@@ -98,6 +103,14 @@ func build() -> void:
 	c3.add_child(UiWidgets.label("Ausrüstung", UiPalette.accent()))
 	_equip = UiWidgets.label("")
 	c3.add_child(_equip)
+	# Auto-Kampf-Verhalten (#39): Combat.list_presets/set_auto_rules
+	_auto_box = HBoxContainer.new()
+	c3.add_child(_auto_box)
+	_auto_box.add_child(UiWidgets.label("Auto-Kampf:", UiPalette.accent()))
+	_auto_pick = OptionButton.new()
+	_auto_pick.name = "AutoPreset"
+	_auto_pick.item_selected.connect(_on_auto_selected)
+	_auto_box.add_child(_auto_pick)
 	Events.character_changed.connect(func(_c: Object) -> void: _refresh_if_open())
 	Events.party_changed.connect(_refresh_if_open)
 
@@ -163,8 +176,45 @@ func refresh() -> void:
 	_fill_grid(_res, resistance_rows(c))
 	_skills.text = skills_text(c)
 	_equip.text = equipment_text(c)
+	_refresh_auto(c)
 	_btn_level.visible = unspent_points(c) > 0
 	_btn_level.text = "Stufenaufstieg (%d)" % unspent_points(c)
+
+
+## Presets des Kampfsystems: [{id, name}], leer wenn Combat sie nicht anbietet.
+static func auto_presets() -> Array:
+	var combat := UiData.autoload("Combat")
+	if combat == null or not combat.has_method("list_presets"):
+		return []
+	var out := [{"id": "", "name": "Klassenstandard"}]
+	for p: Variant in combat.call("list_presets"):
+		if p is Dictionary and p.has("id"):
+			out.append({"id": str(p.id), "name": str(p.get("name", p.id))})
+	return out
+
+
+func _refresh_auto(c: Object) -> void:
+	var presets := auto_presets()
+	_auto_box.visible = not presets.is_empty() and UiData.has_real_party()
+	if not _auto_box.visible:
+		return
+	_auto_pick.clear()
+	var chosen := str(auto_choice.get(str(c.id), ""))
+	for i in presets.size():
+		_auto_pick.add_item(presets[i].name, i)
+		_auto_pick.set_item_metadata(i, presets[i].id)
+		if presets[i].id == chosen:
+			_auto_pick.select(i)
+
+
+func _on_auto_selected(idx: int) -> void:
+	var c := current_character()
+	var combat := UiData.autoload("Combat")
+	if c == null or combat == null:
+		return
+	var preset_id := str(_auto_pick.get_item_metadata(idx))
+	auto_choice[str(c.id)] = preset_id
+	combat.call("set_auto_rules", str(c.id), preset_id)
 
 
 func _fill_grid(g: GridContainer, rows: Array) -> void:

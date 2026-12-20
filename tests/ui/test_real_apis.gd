@@ -168,3 +168,43 @@ func test_layout_mounts_dialog_and_journal() -> void:
 	layout.open_journal()
 	assert_true(layout.journal.call("is_open"))
 	layout.journal.call("close")
+
+
+func test_combat_defeat_shows_game_over() -> void:
+	var main: Node = MAIN_SCENE.instantiate()
+	add_child_autofree(main)
+	await wait_process_frames(2)
+	var layout: GameLayout = main.get_node("GameLayout")
+	assert_not_null(layout.combat_ui, "Kampf-UI eingebunden")
+	assert_eq(layout.combat_ui.get_parent(), layout.full_overlay)
+	assert_eq(layout.combat_ui.get("view_rect"), Rect2(6, 6, 320, 200))
+	Events.combat_ended.emit({"result": "defeat"})
+	await wait_process_frames(1)
+	assert_true(layout.screens.is_open("game_over"))
+	layout.screens.close_all()
+
+
+func test_combat_bar_without_combat_is_harmless() -> void:
+	var main: Node = MAIN_SCENE.instantiate()
+	add_child_autofree(main)
+	await wait_process_frames(2)
+	var layout: GameLayout = main.get_node("GameLayout")
+	if Combat.in_combat():
+		Combat.finish()
+	if Combat.in_combat():
+		pass_test("Kampf läuft noch aus einem anderen Test")
+		return
+	layout.combat_action("attack")
+	assert_false(Combat.in_combat(), "ohne Kampf passiert nichts")
+
+
+func test_auto_preset_selection() -> void:
+	var presets := UiCharacterScreen.auto_presets()
+	assert_gt(presets.size(), 1)
+	var scr: UiCharacterScreen = host.open("character", 0)
+	assert_true(scr._auto_box.visible)
+	scr._on_auto_selected(1)
+	var c: Character = Party.members[0]
+	assert_eq(UiCharacterScreen.auto_choice[str(c.id)], presets[1].id)
+	assert_false(Combat.get_auto_rules(c).is_empty())
+	scr.close()

@@ -313,8 +313,8 @@ und nutzt Mocks (`scripts/ui/mocks/`) nur noch, wenn ein Vertrag nicht erfüllt 
 | Ausrüstungs-Slots | `head`, `amulet`, `body`, `hand_r`, `hand_l`, `legs`, `feet`, `ring_1`, `ring_2` (Item-`slot` auch `hand`/`ring`) | Paperdoll |
 | `Idle` | `get_upgrades() -> [{id, name, level, max_level, cost: {res: n}, description}]`, `buy_upgrade(id) -> bool`, `can_buy(id)`, `display_name(res_id)` | Basis-Screen (#22) |
 | `Idle` | Bericht für `Events.idle_report_ready`: `{"seconds", "gains": {res: n}, "events": [String]}` | „Willkommen zurück“ |
-| `Combat` | `request_action(action_id)` mit `attack`/`spell`/`item`/`flee` | Kampfleiste im HUD (Kampf-UI #38 darf eigene Buttons haben) |
-| Kampf-UI / Dialog-Box | Wurzel-Node; optional `open(encounter)` | wird beim Start in `GameLayout/OverlayHost` (320×200 über der Ego-Ansicht) instanziert, sichtbar bei `combat_started`/`dialog_started` |
+| Kampf-UI (#38) | `scenes/combat/combat_ui.tscn`, `view_rect`/`party_rect`/`log_rect` | liegt im `GameLayout/FullOverlay`, Rechtecke auf das UI-Layout gesetzt, blendet sich selbst ein; die HUD-Kampfleiste erscheint nur ohne Kampf-UI (Angriff/Abwehr/Auto/Fliehen über `Combat.submit_command`, `engine.auto_fill_commands()`, `resolve_round()`, `auto_mode`); Game-Over auch bei `combat_ended` `"defeat"` |
+| Auto-Kampf (#39) | `Combat.list_presets()`, `set_auto_rules(id, preset_id)`, `get_auto_rules(c)` | Auswahl „Auto-Kampf“ im Charakterbogen |
 | Charakter-Generator (#31) | Signal `finished`/`party_created`/`completed`/`confirmed`/`done` bzw. `cancelled`/`back` | Ablauf Titel → Spiel; Party muss danach in `Party` stehen |
 | Zauberbuch | `scenes/spells/spell_menu.tscn` (`SpellMenu.open()`, Signal `closed`) | Taste B / Aktionsleiste, gerahmt von `scenes/ui/spellbook_screen.tscn` |
 | Rasten | `Party.rest()` (→ `{ok, text}`), danach `Spells.rest()` | Taste R / Aktionsleiste |
