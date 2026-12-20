@@ -228,8 +228,10 @@ echte Party (Mock, Tests) schreibt `Combat.apply_rewards()` selbst gut.
   `party` (= eigene Seite), `self`). `chance` = Wahrscheinlichkeit pro Zug.
 - `phases` (Boss): `[{"hp_below": 0.5, "text": "…", "ai": "caster", "abilities": [...], "attack": 14}]`
   – ab dem Schwellwert überschreiben die Felder die Grundwerte.
-- `sprite`: `res://assets/gfx/monsters/<biom>/<id>.png` (Bereich Grafik). Fehlt
-  die Datei, nimmt der Kampf den Platzhalter und färbt ihn mit `tint`.
+- `sprite`: Pfad aus `assets/manifest.json` (`res://assets/gfx/monsters/<biom>/<id>.png`,
+  Bereich Grafik). Monster ohne eigenes Sprite leihen das nächstpassende und
+  setzen `tint` (Anführer → Wegelagerer, Tintenschemen → Grabschatten, Velmor →
+  `lich.png`). Fehlt eine Datei, nimmt der Kampf den Platzhalter (ebenfalls mit `tint`).
 
 Wirkungen (`effect`) – genutzt von Monster-Fähigkeiten, Fallback-Zaubern und Items:
 `{"damage": [min, max], "element": "fire", "heal": [min, max], "flat": true, "restore_mp": n,
@@ -367,6 +369,12 @@ bei `combat_ended` wieder ab. Die Rechtecke `view_rect`, `party_rect`,
 `log_rect` sind exportiert und an das Layout anpassbar. Ohne eingebundene UI
 kämpft `Combat` automatisch (Rückfall, Log über `Events.log_message`), damit
 das Spiel nie hängen bleibt.
+
+Sound: Die Kampf-UI spielt beim Abspielen `Audio.sfx(...)` aus docs/assets.md
+(`hit`, `hit_crit`, `miss`, `block`, `monster_die`, `party_die`, `monster_hurt`,
+`party_hurt`, `potion`, `spell_heal`); Zauber über `Spells.cast` bringen ihren
+eigenen Sound mit, Kampfmusik und `victory`/`defeat` spielt `Audio` selbst über
+`combat_started`/`combat_ended`.
 
 Bedienung: ↑/↓/←/→ Menü, Enter bestätigen, Esc zurück (Untermenü → Ziel →
 vorheriger Charakter), Enter während des Abspielens = schneller, `T` = Auto.

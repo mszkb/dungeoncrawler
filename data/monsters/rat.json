@@ -4,7 +4,6 @@
   "biome": "cellar",
   "level": 1,
   "sprite": "res://assets/gfx/monsters/cellar/rat.png",
-  "tint": "#8a6a5a",
   "hp": 7,
   "attack": 4,
   "defense": 0,

@@ -3,7 +3,7 @@
   "name": "Anführer der Wegelagerer",
   "biome": "forest",
   "level": 3,
-  "sprite": "res://assets/gfx/monsters/forest/bandit_leader.png",
+  "sprite": "res://assets/gfx/monsters/forest/bandit.png",
   "tint": "#c04a3a",
   "hp": 34,
   "attack": 9,

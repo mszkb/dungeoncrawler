@@ -63,7 +63,7 @@
       "x": 3,
       "y": 3,
       "props": {
-        "sprite": "res://assets/gfx/placeholder/barrel.png",
+        "sprite": "res://assets/gfx/deco/cellar/barrel.png",
         "blocks": true
       }
     },
@@ -95,8 +95,8 @@
       "x": 12,
       "y": 9,
       "props": {
-        "sprite": "res://assets/gfx/placeholder/monster.png",
-        "group": "skeletons_weak",
+        "sprite": "res://assets/gfx/monsters/cellar/skeleton.png",
+        "group": "cellar_rats",
         "blocks": true
       }
     }

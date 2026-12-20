@@ -310,7 +310,8 @@ func _add_enemy_node(e: CombatUnit, rect: Rect2) -> void:
 	spr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	spr.texture = load(str(e.data.get("sprite", CombatData.PLACEHOLDER_SPRITE))) as Texture2D
 	spr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var tint := str(e.data.get("tint", "")) if e.data.get("placeholder", true) else ""
+	# Farbton: für Platzhalter und für Monster, die ein ähnliches Sprite leihen.
+	var tint := str(e.data.get("tint", ""))
 	var base_col := Color(tint) if not tint.is_empty() else Color.WHITE
 	spr.modulate = base_col
 	root.add_child(spr)
@@ -649,6 +650,7 @@ func _play_event(ev: Dictionary) -> void:
 		_add_log(text)
 		if not ev.get("logged", false):
 			Events.log_message(text, "combat")
+	_play_sfx(ev)
 	for hit: Dictionary in ev.get("hits", []):
 		var tid := str(hit["target"])
 		_shown_hp[tid] = int(hit["hp"])
@@ -657,6 +659,38 @@ func _play_event(ev: Dictionary) -> void:
 			_flashes[tid] = FLASH_FRAMES
 		_update_enemy(tid)
 	_update_party()
+
+
+## Kampf-SFX laut docs/assets.md (Audio.sfx). Zauber über Spells spielen selbst.
+func _play_sfx(ev: Dictionary) -> void:
+	if not Audio.has_method("sfx") or ev.get("logged", false):
+		return
+	if ev.get("item", "") != "":
+		Audio.sfx("potion")
+		return
+	var id := ""
+	for hit: Dictionary in ev.get("hits", []):
+		var t := engine.get_unit(str(hit["target"])) if engine else null
+		var party_target := t != null and t.is_party()
+		match str(hit["kind"]):
+			"damage":
+				if hit.get("dead", false) or hit.get("down", false):
+					id = "party_die" if party_target else "monster_die"
+				elif id.is_empty():
+					id = "hit_crit" if hit.get("crit", false) else "hit"
+					if str(ev.get("type", "")) == "tick":
+						id = "party_hurt" if party_target else "monster_hurt"
+			"miss":
+				if id.is_empty():
+					id = "miss"
+			"block":
+				if id.is_empty():
+					id = "block"
+			"heal":
+				if id.is_empty():
+					id = "spell_heal"
+	if not id.is_empty():
+		Audio.sfx(id)
 
 
 func _after_playback() -> void:

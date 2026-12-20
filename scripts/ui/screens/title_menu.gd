@@ -1,0 +1,103 @@
+class_name UiTitleMenu
+extends UiScreen
+## Titelbildschirm (#21): Fortsetzen / Neues Spiel / Laden / Basis / Optionen /
+## Credits / Beenden. Die Aktionen meldet er per Signal an den Spielablauf (Main).
+
+signal continue_requested
+signal new_game_requested
+signal load_requested
+signal idle_requested
+signal options_requested
+signal credits_requested
+signal quit_requested
+
+var _continue: Button
+var _version: Label
+
+
+func _init() -> void:
+	super._init()
+	dim_alpha = 1.0
+	close_on_cancel = false
+
+
+func build() -> void:
+	var bg := ColorRect.new()
+	bg.color = UiPalette.INK
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg)
+	# Deko: Kerkerbögen aus Rechtecken
+	var deco := Control.new()
+	deco.set_anchors_preset(Control.PRESET_FULL_RECT)
+	deco.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	deco.draw.connect(_draw_deco.bind(deco))
+	add_child(deco)
+	var title := UiWidgets.label("DUNGEON CRAWLER", UiPalette.GOLD, 24)
+	title.position = Vector2(0, 30)
+	title.size = Vector2(480, 30)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_outline_color", UiPalette.DARK_RED)
+	title.add_theme_constant_override("outline_size", 2)
+	add_child(title)
+	var sub := UiWidgets.label("Wald · Keller · Gewölbe", UiPalette.PAPER)
+	sub.position = Vector2(0, 62)
+	sub.size = Vector2(480, 10)
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(sub)
+	var vb := VBoxContainer.new()
+	vb.name = "Buttons"
+	vb.position = Vector2(180, 92)
+	vb.custom_minimum_size = Vector2(120, 0)
+	vb.add_theme_constant_override("separation", 3)
+	add_child(vb)
+	_continue = _add(vb, "Fortsetzen", continue_requested)
+	_add(vb, "Neues Spiel", new_game_requested)
+	_add(vb, "Laden", load_requested)
+	_add(vb, "Basis", idle_requested)
+	_add(vb, "Optionen", options_requested)
+	_add(vb, "Credits", credits_requested)
+	_add(vb, "Beenden", quit_requested)
+	_version = UiWidgets.label("", UiPalette.MID)
+	_version.position = Vector2(4, 258)
+	add_child(_version)
+	var hint := UiWidgets.label("Pfeiltasten + Enter oder Maus", UiPalette.MID)
+	hint.position = Vector2(330, 258)
+	hint.size = Vector2(146, 10)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	add_child(hint)
+
+
+func _add(vb: VBoxContainer, text: String, sig: Signal) -> Button:
+	var b := UiWidgets.button(text, func() -> void: sig.emit())
+	b.name = text.replace(" ", "")
+	b.custom_minimum_size = Vector2(120, 16)
+	vb.add_child(b)
+	return b
+
+
+func refresh() -> void:
+	_continue.visible = latest_save_slot() >= 0
+	_version.text = "v%s" % ProjectSettings.get_setting("application/config/version", "0")
+
+
+## Neuester belegter Speicherplatz (-1 wenn keiner).
+static func latest_save_slot() -> int:
+	var best := -1
+	var best_ts := 0
+	for slot in range(0, UiSaveSlots.SLOT_COUNT):
+		var ts := SaveSystem.get_save_timestamp(slot)
+		if ts > best_ts:
+			best_ts = ts
+			best = slot
+	return best
+
+
+func _draw_deco(c: Control) -> void:
+	var col := UiPalette.DARK
+	for i in 5:
+		var w := 360.0 - i * 60.0
+		var h := 230.0 - i * 40.0
+		var r := Rect2((480.0 - w) / 2.0, 270.0 - h, w, h)
+		c.draw_rect(r, col.darkened(i * 0.12), false, 1.0)
+	c.draw_rect(Rect2(0, 250, 480, 20), UiPalette.DARK.darkened(0.3))

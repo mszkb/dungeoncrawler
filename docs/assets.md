@@ -1,0 +1,198 @@
+# Asset-Manifest (Bereich Grafik & Audio)
+
+Stabile Pfade/IDs für Grafik, Audio und Schrift. **Andere Bereiche verweisen nur
+auf diese Pfade** (in `data/*.json`, `.tres`, Code). Der Bereich Grafik & Audio
+garantiert, dass jede hier gelistete Datei existiert – anfangs als Platzhalter,
+später durch echte Assets ersetzt (**gleicher Pfad, gleiche Größe**).
+
+Status: **v1.1 – alle Pfade mit echten Assets belegt** (offene CC0/CC-BY-Pakete plus
+selbst erzeugte CC0-Pixelart für Lücken, siehe `CREDITS.md`). Neue Einträge nur
+additiv; Pfade werden nicht umbenannt. Fehlt etwas: Issue im Bereich (#9–#16)
+oder Eintrag im eigenen Abschnitt erbitten.
+
+![Biome mit echten Assets: Wald, Keller, Gewölbe](images/assets_biomes.png)
+
+Maschinenlesbar: `assets/manifest.json` (gleicher Inhalt, wird von
+`tests/graphics/` gegen die Dateien geprüft).
+
+## Konventionen
+
+| Art | Pfad-Schema | Größe | Hinweise |
+|---|---|---|---|
+| Biom-Flächen | `res://assets/gfx/biomes/<biom>/<fläche>.png` | 64×64, kachelbar | über `data/biomes/<biom>.tres` (BiomeTheme) – nicht direkt referenzieren |
+| Gegner | `res://assets/gfx/monsters/<biom>/<id>.png` | 64×64 (Boss 128×128) | Billboard, Fußpunkt unten mittig, Alpha 0/255 |
+| NPC (Billboard) | `res://assets/gfx/npc/<id>.png` | 64×64 | wie Gegner |
+| Portraits | `res://assets/gfx/portraits/<id>.png` | 32×32 | Party-Leiste, Dialog |
+| Deko/Objekte | `res://assets/gfx/deco/<biom\|common>/<id>.png` | 64×64 | Billboard bzw. Wand-Sprite |
+| Item-Icons | `res://assets/gfx/icons/items/<id>.png` | 16×16 | 1 px Outline |
+| Zauber-Icons | `res://assets/gfx/icons/spells/<id>.png` | 16×16 | |
+| Schulen | `res://assets/gfx/icons/schools/<school>.png` | 16×16 | `fire`, `ice`, `lightning`, `arcane`, `holy`, `nature` |
+| Status-Icons | `res://assets/gfx/icons/status/<id>.png` | 16×16 | IDs aus `docs/interfaces.md` |
+| UI-Icons | `res://assets/gfx/icons/ui/<id>.png` | 16×16 | |
+| Effekte (VFX) | `res://assets/gfx/vfx/<id>.png` | Streifen aus 64×64-Frames | **Frames = Breite / Höhe**, horizontal, ~10 fps |
+| SFX | `res://assets/sfx/<id>.ogg` | – | `Audio.play_sfx("res://assets/sfx/door_open.ogg")` |
+| Ambient-Loops | `res://assets/sfx/ambient/<biom>.ogg` | – | via `BiomeTheme.ambient_sound` |
+| Musik | `res://assets/music/<id>.ogg` | – | via `BiomeTheme.music` / `Audio.play_music()` |
+| Schrift | `res://assets/fonts/…` | – | s. Abschnitt Schrift |
+
+Biome: `forest`, `cellar`, `vault`.
+
+## Biom-Flächen (BiomeTheme)
+
+`wall.png`, `wall_2.png` (Variante), `floor.png`, `ceiling.png` (nicht Wald),
+`door.png`, `door_open.png` (Rahmen, Mitte transparent), `grate.png`,
+`stairs_down.png`, `stairs_up.png` (nicht Wald), `pit.png`.
+
+## Gegner
+
+| Biom | IDs |
+|---|---|
+| forest | `wolf`, `bandit`, `giant_spider`, `boar`, `bandit_archer`, `druid`, `treant`, `ogre` |
+| cellar | `rat`, `skeleton`, `slime`, `bat`, `cultist`, `ghoul`, `giant_rat`, `rat_king` (Boss, 128×128) |
+| vault | `zombie`, `golem`, `dark_mage`, `ghost`, `lich` (Boss, 128×128), `skeleton`, `skeleton_archer`, `rune_golem`, `wraith` |
+
+Die IDs decken `data/monsters/*.json` ab: Pfad = `res://assets/gfx/monsters/<biome>/<id>.png`.
+
+Beispiel: `res://assets/gfx/monsters/cellar/skeleton.png`.
+
+## NPCs & Portraits
+
+- NPC-Billboards: `merchant`, `innkeeper`, `hermit`, `guard`, `priest`, `signpost`, `ghost`,
+  `chronicler`, `velmor`, `prisoner`, `mayor`
+- Portraits Party: `warrior`, `mage`, `cleric`, `rogue` (je `_1`, `_2`, z. B. `portraits/warrior_1.png`)
+- Portraits NPC: `npc_<id>` für alle NPC-Billboards oben, dazu Aliase `forest_hermit`,
+  `cellar_innkeeper` (von Dialogen genutzt)
+
+## Deko & Objekte
+
+| Ordner | IDs |
+|---|---|
+| common | `chest`, `chest_open`, `sign`, `lever_up`, `lever_down`, `torch_wall`, `button`, `keyhole` |
+| forest | `bush`, `stump`, `mushrooms`, `campfire`, `signpost`, `rock` |
+| cellar | `barrel`, `crate`, `shelf`, `cobweb`, `bottles`, `bones` |
+| vault | `altar`, `statue`, `bones`, `crystal`, `portal`, `sarcophagus` |
+
+## Icons
+
+**Items** (`icons/items/`): `sword`, `dagger`, `axe`, `mace`, `staff`, `bow`,
+`shield`, `helmet`, `armor_leather`, `armor_chain`, `robe`, `boots`, `gloves`,
+`ring`, `amulet`, `potion_health`, `potion_mana`, `potion_antidote`, `key`,
+`key_gold`, `scroll`, `book`, `gold`, `food`, `torch`, `wood`, `stone`, `ore`,
+`herb`, `gem`, `bone`, `pelt`. Außerdem je ein Icon für jede Item-ID aus
+`data/items/*.json` (`res://assets/gfx/icons/items/<item_id>.png`, z. B. `long_sword`,
+`potion_heal`, `seal_moon`, `wine_key`; vollständige Liste in `assets/manifest.json`).
+
+**Zauber** (`icons/spells/`): `fireball`, `flame`, `ice_shard`, `frost`,
+`lightning`, `chain_lightning`, `magic_missile`, `heal`, `heal_all`, `cure`,
+`holy_light`, `shield`, `haste`, `bless`, `sleep`, `light`, `poison`,
+`entangle`, `regen`, `silence`.
+
+**Status** (`icons/status/`): `poison`, `sleep`, `paralyze`, `silence`, `blind`,
+`shield`, `haste`, `bless`, `regen`.
+
+**UI** (`icons/ui/`): `hp`, `mp`, `xp`, `gold`, `attack`, `defend`, `flee`,
+`spellbook`, `inventory`, `map`, `quest`, `settings`.
+
+## Effekte (VFX)
+
+`slash`, `hit`, `fire`, `ice`, `lightning`, `arcane`, `holy`, `nature`,
+`poison`, `heal`, `buff`, `debuff`, `death`.
+Beispiel: `res://assets/gfx/vfx/fire.png` (z. B. 384×64 = 6 Frames).
+
+## SFX (`res://assets/sfx/<id>.ogg`)
+
+| Gruppe | IDs |
+|---|---|
+| Bewegung | `step_forest`, `step_cellar`, `step_vault`, `bump`, `stairs`, `fall` |
+| Objekte | `door_open`, `door_close`, `door_locked`, `grate`, `lever`, `chest_open`, `trap`, `secret` |
+| Beute | `pickup_gold`, `pickup_item`, `potion` |
+| Kampf | `swing`, `hit`, `hit_crit`, `miss`, `block`, `monster_hurt`, `monster_die`, `party_hurt`, `party_die`, `victory`, `defeat` |
+| Zauber | `spell_fire`, `spell_ice`, `spell_lightning`, `spell_arcane`, `spell_holy`, `spell_nature`, `spell_heal`, `spell_buff`, `spell_fail` |
+| UI | `ui_click`, `ui_hover`, `ui_confirm`, `ui_cancel`, `ui_error`, `ui_open`, `ui_close`, `level_up`, `quest_update` |
+
+## Musik & Ambient
+
+- Musik: `res://assets/music/forest.ogg`, `cellar.ogg`, `vault.ogg`, `combat.ogg`,
+  `boss.ogg`, `title.ogg`, `town.ogg`
+- Ambient: `res://assets/sfx/ambient/forest.ogg`, `cellar.ogg`, `vault.ogg`
+
+## Schrift (für den UI-Bereich)
+
+| Datei | Zweck | Größe | Lizenz |
+|---|---|---|---|
+| `res://assets/fonts/Pixelzone.ttf` | **UI-Standard** (Fließtext, Log, Dialog, Inventar) | `font_size = 16` → Versalhöhe 8 px, Zeilenhöhe 12 px, schmal (~5 px/Zeichen) | CC0 (GGBotNet) |
+| `res://assets/fonts/PublicPixel.ttf` | Überschriften, Zahlen, Titel | `font_size = 8` (8×8-Raster, breit) | CC0 (GGBotNet) |
+
+Beide enthalten ä ö ü Ä Ö Ü ß (Test: `tests/graphics/test_asset_manifest.gd`).
+Import ist auf pixelgenau gestellt (Antialiasing aus, Hinting aus, kein
+Subpixel, kein System-Fallback). Nur ganzzahlige Vielfache der genannten Größe
+verwenden (16/32 bzw. 8/16/24). Das UI-Theme (`ui/`) baut der UI-Bereich, z. B.:
+
+```gdscript
+var theme := Theme.new()
+theme.default_font = load("res://assets/fonts/Pixelzone.ttf")
+theme.default_font_size = 16
+```
+
+## Audio-API (Autoload `Audio`, `scripts/core/audio.gd`)
+
+```gdscript
+Audio.sfx("door_open")                     # ID aus der SFX-Tabelle oben
+Audio.play_sfx(path_or_stream, volume_db := 0.0, pitch := 1.0, pitch_variation := 0.0)
+Audio.ui("ui_click")                       # UI-Bus, eigener Pool
+Audio.play_music("res://assets/music/boss.ogg", fade := 1.5)   # Crossfade, Loop
+Audio.play_ambient(path, fade := 1.5); Audio.stop_music(fade); Audio.stop_ambient(fade)
+Audio.apply_biome(theme)                   # Musik + Ambient aus BiomeTheme
+Audio.set_bus_volume(&"Music", 0.7)        # linear 0..1; get_bus_volume, set_bus_mute
+Audio.save_settings(); Audio.load_settings()   # user://audio.cfg (beim Start geladen)
+```
+
+Busse: `Master`, `Music`, `SFX`, `Ambient`, `UI`. SFX-Pool: 12 Stimmen
+(älteste wird ersetzt), gleicher Sound max. alle 40 ms. Musik/Ambient loopen.
+
+**Automatik** (je Flag abschaltbar): `auto_biome_audio` (bei `Events.map_loaded`
+Biom-Musik und -Ambient), `auto_footsteps` (Schritt `BiomeTheme.step_sfx` bei
+`Events.player_moved`, `bump` bei `Events.player_bumped`), `auto_combat_music`
+(`combat.ogg` bei `Events.combat_started`, bei `combat_ended` `victory`/`defeat`
+und zurück zur vorherigen Musik). Andere Bereiche spielen ihre Sounds selbst,
+z. B. Levels `Audio.sfx("door_open")`, Zauber `Audio.play_sfx(spell["sfx"])`.
+
+## Übersicht & Lücken
+
+![Sprites: Gegner, NPCs, Portraits, Deko](images/assets_sprites.png)
+![Icons und VFX](images/assets_icons.png)
+
+Bekannte Lücken / Kandidaten für Eigenproduktion (#9):
+
+- **Gegner-Animation (#14):** derzeit je ein Einzelbild; Idle-2-Frame, Treffer- und
+  Tod-Frame fehlen (Renderer kann bisher nur Einzelbilder). Vorschlag: zusätzliche
+  Dateien `<id>_hit.png`, `<id>_idle2.png` (additiv, gleiche Größe).
+- **Wald (#11):** Baumwände, Tor, Gitter sind prozedural (`selfmade.py`), Himmel ist
+  eine Farbe; Wasser/Sumpf-Boden fehlt.
+- **Portraits:** Kopfausschnitte aus Dungeon-Crawl-Sprites (32×32, grob); echte
+  Portrait-Grafiken wären schöner.
+- **VFX:** `slash`, `hit`, `lightning`, `arcane`, `holy`, `nature`, `buff` prozedural.
+- **Deko:** Fass, Regal, Hebel, Fackel, Schild, Spinnennetz, Knochen prozedural.
+- **Musik:** `title` und `vault` sind ruhige Ambient-Stücke; ein eigenes Titelthema fehlt.
+
+## Pipeline (Issue #10)
+
+```bash
+python3 -I tools/assets/fetch_packs.py      # Quellen -> build/asset_src/ (nicht im Repo)
+python3 -I tools/assets/pipeline.py build   # Grafiken bauen (optional Filter: monsters …)
+python3 -I tools/assets/audio_build.py      # SFX/Musik/Ambient bauen (ffmpeg)
+python3 -I tools/assets/pipeline.py sheet /tmp/sheet.png icons   # Kontaktbogen
+python3 -I tools/assets/pipeline.py quantize in.png out.png --size 64  # Einzeldatei angleichen
+python3 tools/assets/manifest.py            # assets/manifest.json neu schreiben
+```
+
+- **Rezepte** (`tools/assets/recipes.py`): Quelle + Ausschnitt/Sheet-Zelle +
+  Farbe (Hue/Sättigung/Helligkeit, Tint für Silhouetten) + Ebenen. Biom-Texturen
+  werden automatisch aufgehellt (der Renderer dunkelt ab), danach Alpha 0/255 und
+  Resurrect-64-Palette, Icons optional mit 1 px Outline.
+- **Lücken** füllt `tools/assets/selfmade.py` (prozedurale CC0-Pixelart).
+- **Eigene Grafiken ersetzen Fremd-Assets**: Datei mit gleichem Namen und gleicher
+  Größe unter dem Manifest-Pfad ablegen und das Rezept entfernen (sonst
+  überschreibt der nächste `build` sie). `tests/graphics/` prüft Größe, Palette und
+  Alpha.
+- Screenshots: `xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 res://tools/assets/biome_shots.tscn -- --out=docs/images`

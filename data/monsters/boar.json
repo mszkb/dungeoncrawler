@@ -4,7 +4,6 @@
   "biome": "forest",
   "level": 2,
   "sprite": "res://assets/gfx/monsters/forest/boar.png",
-  "tint": "#8a5a3a",
   "hp": 20,
   "attack": 7,
   "defense": 3,

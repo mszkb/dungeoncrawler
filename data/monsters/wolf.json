@@ -4,7 +4,6 @@
   "biome": "forest",
   "level": 1,
   "sprite": "res://assets/gfx/monsters/forest/wolf.png",
-  "tint": "#9a9a9a",
   "hp": 14,
   "attack": 6,
   "defense": 2,

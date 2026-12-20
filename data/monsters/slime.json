@@ -4,7 +4,6 @@
   "biome": "cellar",
   "level": 2,
   "sprite": "res://assets/gfx/monsters/cellar/slime.png",
-  "tint": "#5aa04a",
   "hp": 24,
   "attack": 5,
   "defense": 1,

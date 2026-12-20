@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Quelle der Wahrheit für stabile Asset-Pfade (docs/assets.md).
+
+Erzeugt assets/manifest.json:  python3 tools/assets/manifest.py
+Neue Einträge nur anhängen – Pfade nie umbenennen (andere Bereiche verweisen darauf).
+"""
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, "assets/manifest.json")
+
+BIOMES = ["forest", "cellar", "vault"]
+SURFACES = ["wall", "wall_2", "floor", "ceiling", "door", "door_open", "grate",
+            "stairs_down", "stairs_up", "pit"]
+NO_CEILING = {"forest": ["ceiling", "stairs_up"]}
+
+MONSTERS = {
+    "forest": ["wolf", "bandit", "giant_spider", "boar"],
+    "cellar": ["rat", "skeleton", "slime", "bat"],
+    "vault": ["zombie", "golem", "dark_mage", "ghost", "lich"],
+}
+# v1.1 (additiv): IDs aus data/monsters, Levels-Gegner, Dialog-NPCs, Item-IDs aus data/items
+MONSTERS["forest"] += ["bandit_archer", "druid", "treant", "ogre"]
+MONSTERS["cellar"] += ["cultist", "ghoul", "giant_rat", "rat_king"]
+MONSTERS["vault"] += ["skeleton", "skeleton_archer", "rune_golem", "wraith"]
+BOSSES = {"lich", "rat_king"}
+NPCS = ["merchant", "innkeeper", "hermit", "guard", "priest",
+        "signpost", "ghost", "chronicler", "velmor", "prisoner", "mayor"]
+PORTRAITS = ([f"{c}_{i}" for c in ["warrior", "mage", "cleric", "rogue"] for i in (1, 2)]
+             + [f"npc_{n}" for n in NPCS] + ["forest_hermit", "cellar_innkeeper"])
+DECO = {
+    "common": ["chest", "chest_open", "sign", "lever_up", "lever_down", "torch_wall",
+               "button", "keyhole"],
+    "forest": ["bush", "stump", "mushrooms", "campfire", "signpost", "rock"],
+    "cellar": ["barrel", "crate", "shelf", "cobweb", "bottles", "bones"],
+    "vault": ["altar", "statue", "bones", "crystal", "portal", "sarcophagus"],
+}
+ITEMS = ["sword", "dagger", "axe", "mace", "staff", "bow", "shield", "helmet",
+         "armor_leather", "armor_chain", "robe", "boots", "gloves", "ring", "amulet",
+         "potion_health", "potion_mana", "potion_antidote", "key", "key_gold", "scroll",
+         "book", "gold", "food", "torch", "wood", "stone", "ore", "herb", "gem", "bone",
+         "pelt",
+         "amulet_wisdom", "antidote", "battle_axe", "cage_key", "cellar_key", "chain_mail",
+         "crowbar", "fog_herb", "forest_key", "iron_helm", "iron_shield", "leather_armor",
+         "leather_boots", "leather_cap", "leather_gloves", "lockpick", "long_bow", "long_sword",
+         "names_book", "oak_staff", "plate_armor", "potion_heal", "potion_minor_heal", "ration",
+         "ring_vigor", "rusty_key", "scroll_revive", "seal_moon", "seal_star", "seal_sun",
+         "short_bow", "short_sword", "sling", "smelling_salts", "spear", "ulf_ring", "vault_key",
+         "war_hammer", "wine_key", "wooden_shield"]
+SPELLS = ["fireball", "flame", "ice_shard", "frost", "lightning", "chain_lightning",
+          "magic_missile", "heal", "heal_all", "cure", "holy_light", "shield", "haste",
+          "bless", "sleep", "light", "poison", "entangle", "regen", "silence"]
+SCHOOLS = ["fire", "ice", "lightning", "arcane", "holy", "nature"]
+STATUS = ["poison", "sleep", "paralyze", "silence", "blind", "shield", "haste", "bless",
+          "regen"]
+UI_ICONS = ["hp", "mp", "xp", "gold", "attack", "defend", "flee", "spellbook", "inventory",
+            "map", "quest", "settings"]
+VFX = ["slash", "hit", "fire", "ice", "lightning", "arcane", "holy", "nature", "poison",
+       "heal", "buff", "debuff", "death"]
+SFX = ["step_forest", "step_cellar", "step_vault", "bump", "stairs", "fall",
+       "door_open", "door_close", "door_locked", "grate", "lever", "chest_open", "trap",
+       "secret", "pickup_gold", "pickup_item", "potion",
+       "swing", "hit", "hit_crit", "miss", "block", "monster_hurt", "monster_die",
+       "party_hurt", "party_die", "victory", "defeat",
+       "spell_fire", "spell_ice", "spell_lightning", "spell_arcane", "spell_holy",
+       "spell_nature", "spell_heal", "spell_buff", "spell_fail",
+       "ui_click", "ui_hover", "ui_confirm", "ui_cancel", "ui_error", "ui_open", "ui_close",
+       "level_up", "quest_update"]
+MUSIC = ["forest", "cellar", "vault", "combat", "boss", "title", "town"]
+AMBIENT = BIOMES
+FONTS = ["Pixelzone", "PublicPixel"]
+
+
+def entries():
+    gfx = {}
+    for b in BIOMES:
+        for s in SURFACES:
+            if s not in NO_CEILING.get(b, []):
+                gfx[f"res://assets/gfx/biomes/{b}/{s}.png"] = [64, 64]
+    for b, ids in MONSTERS.items():
+        for m in ids:
+            n = 128 if m in BOSSES else 64
+            gfx[f"res://assets/gfx/monsters/{b}/{m}.png"] = [n, n]
+    for n in NPCS:
+        gfx[f"res://assets/gfx/npc/{n}.png"] = [64, 64]
+    for p in PORTRAITS:
+        gfx[f"res://assets/gfx/portraits/{p}.png"] = [32, 32]
+    for folder, ids in DECO.items():
+        for d in ids:
+            gfx[f"res://assets/gfx/deco/{folder}/{d}.png"] = [64, 64]
+    for folder, ids in [("items", ITEMS), ("spells", SPELLS), ("schools", SCHOOLS),
+                        ("status", STATUS), ("ui", UI_ICONS)]:
+        for i in ids:
+            gfx[f"res://assets/gfx/icons/{folder}/{i}.png"] = [16, 16]
+    # VFX: Höhe 64, Breite = Vielfaches von 64 (Frames = Breite / Höhe) -> nur Höhe fix.
+    for v in VFX:
+        gfx[f"res://assets/gfx/vfx/{v}.png"] = [0, 64]
+    audio = [f"res://assets/sfx/{s}.ogg" for s in SFX]
+    audio += [f"res://assets/sfx/ambient/{a}.ogg" for a in AMBIENT]
+    audio += [f"res://assets/music/{m}.ogg" for m in MUSIC]
+    return gfx, audio
+
+
+def main():
+    gfx, audio = entries()
+    data = {
+        "version": 1,
+        "comment": "Generiert von tools/assets/manifest.py - siehe docs/assets.md",
+        "gfx": gfx,
+        "audio": audio,
+        "fonts": [f"res://assets/fonts/{f}.ttf" for f in FONTS],
+    }
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    print(f"{len(gfx)} Grafiken, {len(audio)} Audio -> {OUT}")
+
+
+if __name__ == "__main__":
+    main()

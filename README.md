@@ -39,6 +39,7 @@ CI (GitHub Actions): Lint + Tests bei jedem Push, Exporte als Artefakte auf `mai
 - [Map-Format](docs/map-format.md)
 - [ADR 0001: Rendering](docs/adr/0001-rendering.md)
 - [Stil-Guide & Palette](docs/style-guide.md)
+- [Oberfläche (UI)](docs/ui.md)
 - [Credits & Lizenzen](CREDITS.md)
 
 ## Lizenz

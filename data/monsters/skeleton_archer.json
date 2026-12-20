@@ -4,7 +4,6 @@
   "biome": "vault",
   "level": 3,
   "sprite": "res://assets/gfx/monsters/vault/skeleton_archer.png",
-  "tint": "#c0b890",
   "hp": 18,
   "attack": 7,
   "defense": 3,

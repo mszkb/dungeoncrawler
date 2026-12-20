@@ -4,7 +4,6 @@
   "biome": "forest",
   "level": 2,
   "sprite": "res://assets/gfx/monsters/forest/bandit.png",
-  "tint": "#a0603a",
   "hp": 20,
   "attack": 7,
   "defense": 3,

@@ -1,0 +1,98 @@
+extends GutTest
+## Hauptlayout (#17): Aufbau, Party-Leiste, Bewegungs-Buttons, Log, Kompass, Kampfmodus.
+
+var main: Node
+var layout: GameLayout
+
+
+func before_all() -> void:
+	UiData.force_mocks = true
+
+
+func after_all() -> void:
+	UiData.force_mocks = false
+	UiData.reset_mocks()
+
+
+func before_each() -> void:
+	Game.reset()
+	UiData.reset_mocks()
+	main = load("res://scenes/main/main.tscn").instantiate()
+	add_child_autofree(main)
+	await wait_process_frames(2)
+	layout = main.get_node("GameLayout")
+
+
+func test_layout_structure() -> void:
+	assert_not_null(layout.dungeon_view)
+	assert_eq(layout.dungeon_view.size, Vector2(320, 200))
+	assert_eq(layout.move_pad.get_child_count(), 6)
+	assert_eq(layout.action_bar.get_child_count(), GameLayout.ACTION_BUTTONS.size())
+	assert_true(layout.dungeon_view.get_rect().end.x <= 480)
+
+
+func test_party_bar_shows_members() -> void:
+	var members := UiData.members()
+	assert_eq(members.size(), 4)
+	assert_eq(layout.party_bar.slots[0].character, members[0])
+	assert_null(layout.party_bar.slots[4].character)
+	assert_false(layout.party_bar.slots[4].visible)
+
+
+func test_move_buttons_move_party() -> void:
+	Game.mover.place(Vector2i(1, 1), Dir.E)
+	var fwd: Button = layout.move_pad.get_node("Move%d" % GridMover.Action.FORWARD)
+	fwd.pressed.emit()
+	assert_eq(Game.mover.pos, Vector2i(2, 1))
+	var turn: Button = layout.move_pad.get_node("Move%d" % GridMover.Action.TURN_RIGHT)
+	turn.pressed.emit()
+	assert_eq(Game.mover.facing, Dir.S)
+
+
+func test_move_blocked_by_open_screen_block() -> void:
+	Game.mover.place(Vector2i(1, 1), Dir.E)
+	Game.push_input_block("ui_test")
+	assert_false(layout.perform_move(GridMover.Action.FORWARD))
+	Game.pop_input_block("ui_test")
+
+
+func test_log_receives_messages() -> void:
+	layout.message_log.clear_log()
+	Events.log_message("Hallo [Welt]", "loot")
+	assert_eq(layout.message_log.lines.size(), 1)
+	assert_string_contains(layout.message_log.get_parsed_text(), "Hallo [Welt]")
+
+
+func test_log_history_is_capped() -> void:
+	for i in UiMessageLog.HISTORY + 10:
+		Events.log_message("Zeile %d" % i)
+	assert_eq(layout.message_log.lines.size(), UiMessageLog.HISTORY)
+
+
+func test_compass_follows_facing() -> void:
+	var compass: UiCompass = layout.get_node("%Compass")
+	Game.mover.turn(Dir.W)
+	assert_eq(compass.facing, Dir.W)
+
+
+func test_combat_mode_swaps_bars() -> void:
+	Game.mode = Game.Mode.COMBAT
+	assert_false(layout.move_pad.visible)
+	assert_true(layout.combat_bar.visible)
+	assert_true((layout.action_bar.get_child(0) as Button).disabled)
+	Game.mode = Game.Mode.EXPLORE
+	assert_true(layout.move_pad.visible)
+	assert_false((layout.action_bar.get_child(0) as Button).disabled)
+
+
+func test_rest_uses_party() -> void:
+	var c: Object = UiData.members()[0]
+	c.hp = 1
+	layout.rest()
+	assert_eq(c.hp, c.hp_max)
+
+
+func test_input_hints() -> void:
+	assert_eq(UiInputHints.key_for(&"open_inventory"), "I")
+	assert_eq(UiInputHints.hint(&"open_inventory", "Inventar"), "[I] Inventar")
+	assert_eq(UiInputHints.hint(&"does_not_exist", "X"), "X")

@@ -23,7 +23,11 @@ func test_every_style_draws_all_frames() -> void:
 		v.size = Vector2(320, 200)
 		add_child_autofree(v)
 		assert_eq(v.style, style)
-		assert_null(v.sprite, "ohne Assets prozedural")
+		var cfg := {"id": "t_" + style, "school": "fire", "vfx": style}
+		if ResourceLoader.exists(SpellVfx.sprite_path(cfg)):
+			assert_not_null(v.sprite, "Asset vorhanden -> Sprite-Streifen")
+		else:
+			assert_null(v.sprite, "ohne Assets prozedural")
 		for f in v.frame_count:
 			v.set_frame(f)
 			await wait_process_frames(1)

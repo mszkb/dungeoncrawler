@@ -4,7 +4,6 @@
   "biome": "forest",
   "level": 3,
   "sprite": "res://assets/gfx/monsters/forest/druid.png",
-  "tint": "#3a8a6a",
   "hp": 22,
   "attack": 5,
   "defense": 2,
