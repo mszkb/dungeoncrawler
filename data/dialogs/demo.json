@@ -1,0 +1,29 @@
+{
+  "id": "demo",
+  "start": "root",
+  "speaker": "innkeeper",
+  "speakers": {
+    "innkeeper": {"name": "Berta Krummkrug", "portrait": "res://assets/gfx/portraits/cellar_innkeeper.png"}
+  },
+  "keywords": {"name|wer": "who", "hund": "dog"},
+  "nodes": {
+    "root": {"branch": [
+      {"if": {"seen": "hello"}, "node": "again"},
+      {"node": "hello"}
+    ]},
+    "hello": {
+      "text": "Na, ihr seht aus, als hättet ihr Durst und keinen Namen. Willkommen im Krummen Krug! Das ist ein Testdialog für die Dialogbox.",
+      "choices": [
+        {"text": "Was gibt es zu kaufen?", "next": "shop"},
+        {"text": "Wer bist du?", "next": "who"},
+        {"text": "(Mit 999 Gold winken)", "if": {"gold": 999}, "show_disabled": true, "next": "rich"},
+        {"text": "Lebwohl.", "next": "end"}
+      ]
+    },
+    "again": {"text": "Ihr schon wieder. Fragt mich ruhig nach meinem Namen oder meinem Hund.", "next": "hello"},
+    "who": {"text": "Berta. Berta Krummkrug. Das weiß ich zum Glück noch.", "next": "hello"},
+    "dog": {"text": "Mein Hund! Er heißt … er heißt … verflixt nochmal!", "next": "hello"},
+    "rich": {"text": "Für so viel Gold verkauf ich euch das ganze Wirtshaus.", "next": "hello"},
+    "shop": {"shop": "innkeeper", "next": "hello"}
+  }
+}
