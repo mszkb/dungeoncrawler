@@ -58,7 +58,7 @@ jobs:
   export:
     needs: test
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || github.ref == 'refs/heads/claude/integration' || github.ref == 'refs/heads/claude/m0-fundament'
     strategy:
       fail-fast: false
       matrix:
@@ -97,3 +97,46 @@ jobs:
         with:
           name: dungeoncrawler-${{ matrix.preset }}
           path: export/
+
+  # Veröffentlicht den Web-Export als Orphan-Branch `web-build` (statische Dateien für Vercel).
+  # Export ist Single-Thread (variant/thread_support=false) -> keine COOP/COEP-Header nötig.
+  deploy-web:
+    needs: export
+    runs-on: ubuntu-latest
+    # Nur vom Integrationsstand (bzw. main/master) veröffentlichen, sonst überschreibt ein älterer Branch den Build.
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/claude/integration' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    permissions:
+      contents: write
+    concurrency:
+      group: web-build
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dungeoncrawler-Web
+          path: artifact
+      - name: Push nach Branch web-build
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SRC=artifact/web
+          test -f "$SRC/index.html"
+          mkdir site
+          cp "$SRC"/index.* site/
+          cat > site/vercel.json <<'JSON'
+          {
+            "headers": [
+              {"source": "/index.wasm", "headers": [{"key": "Cache-Control", "value": "public, max-age=3600"}]},
+              {"source": "/index.pck", "headers": [{"key": "Cache-Control", "value": "public, max-age=300"}]}
+            ]
+          }
+          JSON
+          printf 'Automatisch erzeugt aus %s (%s). Nicht von Hand bearbeiten.\n' "$GITHUB_REF_NAME" "$GITHUB_SHA" > site/README.md
+          cd site
+          git init -q --object-format=sha256 -b web-build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Web-Build aus ${GITHUB_REF_NAME} @ ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" web-build:web-build
