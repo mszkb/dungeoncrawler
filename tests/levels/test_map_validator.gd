@@ -1,0 +1,182 @@
+extends GutTest
+## Inhaltliche Kartenprüfung (#4, #50) – für alle ausgelieferten Karten und Negativfälle.
+
+const LEVEL_MAPS := ["forest_1", "cellar_1", "cellar_2", "vault_1"]
+const BIOMES := {
+	"forest_1": "forest", "cellar_1": "cellar", "cellar_2": "cellar", "vault_1": "vault"
+}
+
+## Kleine Karte: Start links, Ausgang rechts hinter verschlossener Tür.
+const LOCKED := {
+	"id": "locked",
+	"blocks": ["#######", "#..L.>#", "#c#####"],
+	"start": {"x": 1, "y": 1, "facing": "E"},
+	"legend":
+	{
+		"L": {"type": "door", "id": "d", "cell": "D", "props": {"locked": true, "key": "k1"}},
+		"c": {"type": "chest", "id": "c", "props": {"blocks": true, "loot": []}},
+	},
+	"entities":
+	[
+		{
+			"id": "exit",
+			"type": "stairs",
+			"x": 5,
+			"y": 1,
+			"props": {"target_map": "forest_1", "target_x": 3, "target_y": 20}
+		}
+	],
+}
+
+
+func _locked_map(loot: Array) -> DungeonMap:
+	var src := LOCKED.duplicate(true)
+	src["legend"]["c"]["props"]["loot"] = loot
+	return MapLoader.from_dict(BlockMap.convert_source(src))
+
+
+func test_level_maps_exist_and_load() -> void:
+	for id in LEVEL_MAPS:
+		var m := MapLoader.load_map(id)
+		assert_not_null(m, id)
+		assert_eq(MapLoader.last_errors.size(), 0, "%s: %s" % [id, MapLoader.last_errors])
+		assert_eq(m.biome, BIOMES[id], id)
+
+
+func test_level_maps_pass_validator() -> void:
+	for id in LEVEL_MAPS:
+		var r := MapValidator.check(MapLoader.load_map(id))
+		assert_eq(r["errors"].size(), 0, "%s: %s" % [id, r["errors"]])
+		assert_eq(r["warnings"].size(), 0, "%s: %s" % [id, r["warnings"]])
+
+
+func test_all_shipped_maps_pass_validator() -> void:
+	for f in DirAccess.get_files_at(MapLoader.MAP_DIR):
+		if f.ends_with(".json"):
+			var r := MapValidator.check(MapLoader.load_map(MapLoader.MAP_DIR + f))
+			assert_eq(r["errors"].size(), 0, "%s: %s" % [f, r["errors"]])
+
+
+func test_level_sizes_follow_design() -> void:
+	# docs/level-design.md: Hauptebenen 24x24 .. 32x32, Gewölbe am größten
+	for id in ["forest_1", "cellar_1", "vault_1"]:
+		var m := MapLoader.load_map(id)
+		assert_between(m.width, 24, 32, id)
+		assert_between(m.height, 24, 32, id)
+	assert_eq(MapLoader.load_map("vault_1").width, 32)
+
+
+func test_progression_chain() -> void:
+	# Wald -> Keller -> Kanäle -> Gewölbe und jeweils zurück
+	var chain := [["forest_1", "cellar_1"], ["cellar_1", "cellar_2"], ["cellar_2", "vault_1"]]
+	for pair in chain:
+		assert_true(_has_stairs_to(pair[0], pair[1]), "%s -> %s" % pair)
+		assert_true(_has_stairs_to(pair[1], pair[0]), "%s -> %s" % [pair[1], pair[0]])
+
+
+func _has_stairs_to(from_id: String, to_id: String) -> bool:
+	for e in MapLoader.load_map(from_id).get_entities_of_type("stairs"):
+		if e.get("props", {}).get("target_map", "") == to_id:
+			return true
+	return false
+
+
+func test_each_level_has_boss_npc_and_safe_zone() -> void:
+	for id in ["forest_1", "cellar_1", "vault_1"]:
+		var m := MapLoader.load_map(id)
+		var bosses := m.get_entities_of_type("monster_spawn").filter(
+			func(e: Dictionary) -> bool: return e.get("props", {}).get("boss", false)
+		)
+		assert_eq(bosses.size(), 1, "%s: genau ein Boss" % id)
+		assert_gt(m.get_entities_of_type("npc").size(), 0, id)
+		assert_gt(m.get_entities_of_type("safe_zone").size(), 0, id)
+		assert_true(LevelRules.is_safe(m, m.start_pos) or id != "forest_1", id)
+
+
+func test_group_ids_follow_schema() -> void:
+	for id in LEVEL_MAPS:
+		var m := MapLoader.load_map(id)
+		for e in m.get_entities_of_type("monster_spawn"):
+			var g := str(e["props"]["group"])
+			assert_true(g.begins_with(m.biome + "_"), "%s: Gruppe %s" % [id, g])
+
+
+func test_locked_exit_needs_key() -> void:
+	var r := MapValidator.check(_locked_map([]))
+	assert_gt(r["errors"].size(), 0, "Ausgang ohne Schlüssel unerreichbar")
+	var r2 := MapValidator.check(_locked_map(["k1"]))
+	assert_eq(r2["errors"].size(), 0, str(r2["errors"]))
+	assert_true(r2["items"].has("k1"))
+
+
+func test_assume_items_from_previous_level() -> void:
+	var m := _locked_map([])
+	m.meta["assume_items"] = ["k1"]
+	assert_eq(MapValidator.check(m)["errors"].size(), 0)
+
+
+func test_switch_opens_gate_in_simulation() -> void:
+	var src := {
+		"id": "gate",
+		"blocks": ["######", "#.G.>#", "######"],
+		"start": {"x": 1, "y": 1, "facing": "E"},
+		"legend": {"G": {"type": "gate", "id": "g", "cell": "G"}},
+		"entities":
+		[
+			{"id": "l", "type": "lever", "x": 1, "y": 1, "facing": "N", "props": {"targets": []}},
+			{
+				"id": "exit",
+				"type": "stairs",
+				"x": 4,
+				"y": 1,
+				"props": {"target_map": "forest_1", "target_x": 3, "target_y": 20}
+			},
+		],
+	}
+	assert_gt(
+		MapValidator.check(MapLoader.from_dict(BlockMap.convert_source(src)))["errors"].size(), 0
+	)
+	src["entities"][0]["props"]["targets"] = ["g"]
+	var r := MapValidator.check(MapLoader.from_dict(BlockMap.convert_source(src)))
+	assert_eq(r["errors"].size(), 0, str(r["errors"]))
+
+
+func test_missing_targets_reported() -> void:
+	var m := _locked_map(["k1"])
+	m.add_entity(
+		{
+			"id": "sw",
+			"type": "switch",
+			"x": 1,
+			"y": 1,
+			"facing": "N",
+			"props": {"targets": ["nope"]}
+		}
+	)
+	m.add_entity(
+		{"id": "st", "type": "stairs", "x": 2, "y": 1, "props": {"target_map": "gibt_es_nicht"}}
+	)
+	m.add_entity({"id": "np", "type": "npc", "x": 2, "y": 1, "props": {}})
+	var errs := "\n".join(MapValidator.check(m)["errors"])
+	assert_string_contains(errs, "'nope'")
+	assert_string_contains(errs, "gibt_es_nicht")
+	assert_string_contains(errs, "npc ohne props.dialog")
+
+
+func test_edge_entity_must_match_edge() -> void:
+	var m := _locked_map(["k1"])
+	m.add_entity({"id": "g2", "type": "door", "x": 1, "y": 1, "facing": "N"})
+	assert_string_contains("\n".join(MapValidator.check(m)["errors"]), "'g2'")
+
+
+func test_stairs_targets_walkable() -> void:
+	for id in LEVEL_MAPS:
+		var m := MapLoader.load_map(id)
+		for e in m.get_entities_of_type("stairs") + m.get_entities_of_type("teleporter"):
+			var p: Dictionary = e["props"]
+			var target := MapLoader.load_map(str(p.get("target_map", id)))
+			var cell := Vector2i(int(p["target_x"]), int(p["target_y"]))
+			assert_true(target.is_walkable(cell), "%s.%s -> %s" % [id, e["id"], cell])
+			# Ankunft nicht direkt auf einer Treppe (sonst Ping-Pong)
+			for te in target.get_entities_at(cell):
+				assert_ne(te.get("type"), "stairs", "%s.%s landet auf Treppe" % [id, e["id"]])
