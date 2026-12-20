@@ -14,7 +14,13 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # Repo nutzt SHA-256-Objekte -> actions/checkout funktioniert nicht, daher git clone.
+      - name: Checkout (SHA-256-Repo)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          git clone --depth 1 --branch "$BRANCH" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -27,7 +33,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # Repo nutzt SHA-256-Objekte -> actions/checkout funktioniert nicht, daher git clone.
+      - name: Checkout (SHA-256-Repo)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          git clone --depth 1 --branch "$BRANCH" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
       - name: Godot laden
         run: |
           curl -sSL -o godot.zip "https://github.com/godotengine/godot-builds/releases/download/${GODOT_RELEASE}/Godot_v${GODOT_RELEASE}_linux.x86_64.zip"
@@ -52,7 +64,13 @@ jobs:
       matrix:
         preset: [Linux, Windows, Web]
     steps:
-      - uses: actions/checkout@v4
+      # Repo nutzt SHA-256-Objekte -> actions/checkout funktioniert nicht, daher git clone.
+      - name: Checkout (SHA-256-Repo)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          git clone --depth 1 --branch "$BRANCH" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
       - name: Godot + Export-Templates laden (gecacht)
         uses: actions/cache@v4
         id: cache
