@@ -1,0 +1,15 @@
+{
+  "id": "cellar_rats",
+  "name": "Rattenrudel",
+  "biome": "cellar",
+  "level": 1,
+  "monsters": [
+    {
+      "id": "rat",
+      "count": [
+        3,
+        5
+      ]
+    }
+  ]
+}

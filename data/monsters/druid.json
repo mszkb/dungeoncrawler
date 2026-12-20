@@ -1,0 +1,73 @@
+{
+  "id": "druid",
+  "name": "Abtrünniger Druide",
+  "biome": "forest",
+  "level": 3,
+  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "tint": "#3a8a6a",
+  "hp": 22,
+  "attack": 5,
+  "defense": 2,
+  "speed": 8,
+  "magic": 8,
+  "xp": 24,
+  "gold": [
+    5,
+    15
+  ],
+  "row": 1,
+  "ai": "healer",
+  "attack_type": "physical",
+  "resist": {
+    "lightning": 0.5
+  },
+  "immune": [],
+  "tags": [
+    "humanoid"
+  ],
+  "loot": [
+    {
+      "item": "potion",
+      "chance": 0.4,
+      "count": 1,
+      "rarity": "common"
+    },
+    {
+      "material": "herbs",
+      "chance": 0.7,
+      "count": [
+        1,
+        3
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "id": "mend",
+      "name": "Heilende Ranken",
+      "chance": 0.0,
+      "kind": "effect",
+      "target": "ally",
+      "effect": {
+        "heal": [
+          6,
+          10
+        ]
+      }
+    },
+    {
+      "id": "thorns",
+      "name": "Dornenhagel",
+      "chance": 0.35,
+      "kind": "effect",
+      "target": "all_enemies",
+      "effect": {
+        "damage": [
+          2,
+          4
+        ],
+        "element": "physical"
+      }
+    }
+  ]
+}

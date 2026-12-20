@@ -1,0 +1,22 @@
+{
+  "id": "cellar_ghouls",
+  "name": "Ghule",
+  "biome": "cellar",
+  "level": 3,
+  "monsters": [
+    {
+      "id": "ghoul",
+      "count": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "giant_rat",
+      "count": [
+        0,
+        2
+      ]
+    }
+  ]
+}

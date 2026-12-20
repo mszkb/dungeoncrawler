@@ -1,0 +1,22 @@
+{
+  "id": "forest_random",
+  "name": "Wald (Zufall)",
+  "table": [
+    {
+      "group": "forest_wolves",
+      "weight": 4
+    },
+    {
+      "group": "forest_spiders",
+      "weight": 3
+    },
+    {
+      "group": "forest_bandits",
+      "weight": 2
+    },
+    {
+      "group": "forest_druids",
+      "weight": 1
+    }
+  ]
+}

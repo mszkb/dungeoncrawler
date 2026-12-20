@@ -1,0 +1,59 @@
+{
+  "id": "ghoul",
+  "name": "Ghul",
+  "biome": "cellar",
+  "level": 3,
+  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "tint": "#7a8a7a",
+  "hp": 26,
+  "attack": 8,
+  "defense": 3,
+  "speed": 7,
+  "magic": 0,
+  "xp": 22,
+  "gold": [
+    2,
+    8
+  ],
+  "row": 0,
+  "ai": "aggressive",
+  "attack_type": "physical",
+  "resist": {
+    "fire": 1.5
+  },
+  "immune": [],
+  "tags": [
+    "undead"
+  ],
+  "loot": [
+    {
+      "material": "bone",
+      "chance": 0.6,
+      "count": [
+        1,
+        2
+      ]
+    },
+    {
+      "item": "smelling_salts",
+      "chance": 0.1,
+      "count": 1,
+      "rarity": "uncommon"
+    }
+  ],
+  "abilities": [
+    {
+      "id": "paralyzing_claw",
+      "name": "Lähmende Klaue",
+      "chance": 0.3,
+      "kind": "attack",
+      "range": "melee",
+      "damage_mult": 0.8,
+      "status": {
+        "id": "paralyze",
+        "turns": 2,
+        "chance": 0.45
+      }
+    }
+  ]
+}

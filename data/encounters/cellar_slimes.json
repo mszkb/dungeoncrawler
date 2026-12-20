@@ -1,0 +1,15 @@
+{
+  "id": "cellar_slimes",
+  "name": "Schleimgrube",
+  "biome": "cellar",
+  "level": 2,
+  "monsters": [
+    {
+      "id": "slime",
+      "count": [
+        2,
+        3
+      ]
+    }
+  ]
+}

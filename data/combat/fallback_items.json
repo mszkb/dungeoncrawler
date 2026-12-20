@@ -1,0 +1,9 @@
+{
+  "_comment": "Fallback-Verbrauchsgüter für den Kampf, solange data/items/<id>.json fehlt. Schema wie Item-Vertrag (docs/interfaces.md); use.effect im Format aus docs/combat.md, use.target wie Zauberziele.",
+  "items": [
+    {"id": "potion", "name": "Heiltrank", "type": "consumable", "value": 10, "use": {"effect": {"heal": [15, 20]}, "target": "ally"}},
+    {"id": "antidote", "name": "Gegengift", "type": "consumable", "value": 8, "use": {"effect": {"cure": ["poison"]}, "target": "ally"}},
+    {"id": "smelling_salts", "name": "Riechsalz", "type": "consumable", "value": 15, "use": {"effect": {"cure": ["sleep", "paralyze", "stun", "fear"]}, "target": "ally"}},
+    {"id": "fire_flask", "name": "Feuerflasche", "type": "consumable", "value": 20, "use": {"effect": {"damage": [6, 10], "element": "fire", "status": {"id": "burn", "turns": 2, "chance": 0.5}}, "target": "enemy_group"}}
+  ]
+}

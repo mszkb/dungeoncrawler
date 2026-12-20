@@ -1,0 +1,69 @@
+{
+  "id": "ghost",
+  "name": "Gespenst",
+  "biome": "vault",
+  "level": 4,
+  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "tint": "#a0c0e0",
+  "hp": 22,
+  "attack": 7,
+  "defense": 2,
+  "speed": 12,
+  "magic": 6,
+  "xp": 30,
+  "gold": [
+    0,
+    4
+  ],
+  "row": 0,
+  "ai": "caster",
+  "attack_type": "dark",
+  "resist": {
+    "physical": 0.5,
+    "holy": 2.0,
+    "dark": 0.0
+  },
+  "immune": [],
+  "tags": [
+    "undead",
+    "spirit"
+  ],
+  "loot": [
+    {
+      "material": "ectoplasm",
+      "chance": 0.7,
+      "count": 1
+    }
+  ],
+  "abilities": [
+    {
+      "id": "chill_touch",
+      "name": "Kalte Berührung",
+      "chance": 0.3,
+      "kind": "effect",
+      "target": "enemy",
+      "effect": {
+        "damage": [
+          3,
+          6
+        ],
+        "element": "ice",
+        "drain": 0.5
+      }
+    },
+    {
+      "id": "wail",
+      "name": "Klagen",
+      "chance": 0.15,
+      "kind": "effect",
+      "target": "all_enemies",
+      "effect": {
+        "status": {
+          "id": "fear",
+          "turns": 2,
+          "chance": 0.4
+        }
+      }
+    }
+  ]
+}

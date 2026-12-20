@@ -1,0 +1,22 @@
+{
+  "id": "forest_bandits",
+  "name": "Wegelagerer",
+  "biome": "forest",
+  "level": 2,
+  "monsters": [
+    {
+      "id": "bandit",
+      "count": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "bandit_archer",
+      "count": [
+        1,
+        2
+      ]
+    }
+  ]
+}
