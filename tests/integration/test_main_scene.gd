@@ -1,0 +1,48 @@
+extends GutTest
+## Smoke-Test: Hauptszene startet, Karte wird geladen, Bewegung + Tür funktionieren.
+
+var main: Node
+
+
+func before_each() -> void:
+	Game.reset()
+	main = load("res://scenes/main/main.tscn").instantiate()
+	add_child_autofree(main)
+	await wait_process_frames(2)
+
+
+func test_main_loads_start_map() -> void:
+	assert_not_null(Game.map)
+	assert_eq(Game.map.id, "test_16")
+	assert_eq(Game.mode, Game.Mode.EXPLORE)
+	assert_eq(Game.mover.pos, Game.map.start_pos)
+
+
+func test_controller_moves_and_opens_door() -> void:
+	var ctrl: PlayerController = main.get_node("PlayerController")
+	Game.mover.place(Vector2i(1, 1), Dir.E)
+	assert_true(ctrl.perform(GridMover.Action.FORWARD))
+	assert_true(ctrl.perform(GridMover.Action.FORWARD))
+	assert_eq(Game.mover.pos, Vector2i(3, 1))
+	# Tür zwischen (3,1) und (4,1)
+	assert_false(ctrl.perform(GridMover.Action.FORWARD))
+	ctrl.interact()
+	assert_eq(Game.map.get_edge(Vector2i(3, 1), Dir.E), DungeonMap.Edge.DOOR_OPEN)
+	assert_true(ctrl.perform(GridMover.Action.FORWARD))
+	assert_eq(Game.mover.pos, Vector2i(4, 1))
+
+
+func test_input_block_stops_movement() -> void:
+	var ctrl: PlayerController = main.get_node("PlayerController")
+	Game.push_input_block("test")
+	assert_false(ctrl.perform(GridMover.Action.TURN_LEFT))
+	Game.pop_input_block("test")
+	assert_true(ctrl.perform(GridMover.Action.TURN_LEFT))
+
+
+func test_dungeon_view_follows_player() -> void:
+	var view: DungeonView = main.get_node("GameLayout/DungeonView")
+	Game.mover.place(Vector2i(1, 5), Dir.S)
+	Game.mover.perform(GridMover.Action.TURN_LEFT)
+	assert_eq(view.view_facing, Dir.E)
+	assert_eq(view.map, Game.map)
