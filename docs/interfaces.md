@@ -217,7 +217,11 @@ Der UI-Bereich instanziiert sie aus dem Hauptmenü und wechselt nach
 enthalten: `{"id": "healing_potion", "alias_of": "potion_heal"}`. `ItemDB.get_item`,
 `has_item` und `Party.inventory` (`add_item`, `remove_item`, `count`) lösen Aliase auf;
 gespeichert wird immer die kanonische ID (`ItemDB.canonical(id)`). Aliase:
-`healing_potion`→`potion_heal`, `mana_potion`→`potion_mana`, `rations`→`ration`.
+`healing_potion`/`potion_health`→`potion_heal`, `mana_potion`→`potion_mana`,
+`rations`→`ration`, `potion_antidote`→`antidote`, `shield`→`wooden_shield`,
+`amulet`→`amulet_wisdom`. Levels-Items: `forest_key`, `cellar_key`, `wine_key`,
+`seal_sun`, `seal_moon`, `seal_star` (quest), `herb` (Heilkraut, 10 HP),
+`scroll` (Schriftrolle der Klarheit, 10 MP).
 Story-Items (docs/story.md): `fog_herb`, `cage_key`, `ulf_ring`, `crowbar`,
 `vault_key`, `names_book` (Questgegenstände tragen `"quest": true`), `torch` existiert.
 Zauberstufen: `spell_progression` (Format Bereich Zauber) und `spell_levels` stehen
