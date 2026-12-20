@@ -43,6 +43,10 @@ func build() -> void:
 		[UiAutomapView.COL_GRATE, "Gitter"],
 		[UiAutomapView.COL_STAIRS, "Treppe"],
 		[UiAutomapView.MARKERS.chest, "Truhe"],
+		[UiAutomapView.MARKERS.lever, "Hebel"],
+		[UiAutomapView.MARKERS.sign, "Schild"],
+		[UiAutomapView.MARKERS.npc, "Person"],
+		[UiAutomapView.MARKERS.teleporter, "Teleporter"],
 		[UiAutomapView.COL_NOTE, "Notiz"],
 	]:
 		side.add_child(_legend_row(entry[0], entry[1]))

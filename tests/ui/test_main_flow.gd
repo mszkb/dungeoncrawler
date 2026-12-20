@@ -149,3 +149,21 @@ func test_embedded_main_skips_title() -> void:
 	add_child_autofree(m2)
 	await wait_process_frames(1)
 	assert_eq(Game.mode, Game.Mode.EXPLORE)
+
+
+func test_pause_menu_debug_entries() -> void:
+	main.start_game()
+	var pause: UiPauseMenu = main.layout.screens.open("pause")
+	assert_not_null(pause.find_child("Steuerung", true, false))
+	assert_not_null(pause.find_child("Bug melden", true, false))
+	var overlay := get_tree().get_first_node_in_group(&"debug_overlay")
+	if overlay == null or not overlay.has_method("show_controls"):
+		pause.close()
+		pass_test("kein Debug-Overlay")
+		return
+	pause._debug_popup("show_controls")
+	assert_false(pause.is_open, "Pause schließt fürs Popup")
+	assert_false(get_tree().paused)
+	if overlay.has_method("_close_popup"):
+		overlay.call("_close_popup")
+	Game.pop_input_block("debug_popup")
