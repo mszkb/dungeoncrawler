@@ -1,0 +1,113 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Theme" path="res://scenes/dialog/dialog_theme.tres" id="9_theme"]
+[ext_resource type="Script" path="res://scripts/dialog/dialog_box.gd" id="1_box"]
+
+[sub_resource type="StyleBoxFlat" id="box_style"]
+bg_color = Color(0.180392, 0.133333, 0.184314, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.592157, 0.486275, 0.372549, 1)
+
+[sub_resource type="StyleBoxFlat" id="frame_style"]
+bg_color = Color(0.243137, 0.207843, 0.27451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.780392, 0.690196, 0.545098, 1)
+
+[node name="DialogBox" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("9_theme")
+script = ExtResource("1_box")
+
+[node name="Box" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -126.0
+offset_right = -8.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("box_style")
+
+[node name="PortraitFrame" type="Panel" parent="Box"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 58.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("frame_style")
+
+[node name="Portrait" type="TextureRect" parent="Box/PortraitFrame"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 50.0
+offset_bottom = 50.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="NameLabel" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 64.0
+offset_top = 3.0
+offset_right = 290.0
+offset_bottom = 15.0
+theme_override_colors/font_color = Color(0.984314, 0.72549, 0.329412, 1)
+text = "Name"
+vertical_alignment = 1
+
+[node name="AskEdit" type="LineEdit" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 300.0
+offset_top = 4.0
+offset_right = 458.0
+offset_bottom = 17.0
+theme_override_font_sizes/font_size = 8
+placeholder_text = "Stichwort fragen …"
+
+[node name="TextLabel" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 64.0
+offset_top = 17.0
+offset_right = 458.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.909804, 0.870588, 0.811765, 1)
+text = "Text"
+autowrap_mode = 3
+clip_text = true
+
+[node name="ChoicesScroll" type="ScrollContainer" parent="Box"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 61.0
+offset_right = 458.0
+offset_bottom = 116.0
+horizontal_scroll_mode = 0
+
+[node name="Choices" type="VBoxContainer" parent="Box/ChoicesScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
