@@ -132,3 +132,36 @@ Wirken außerhalb des Kampfes (`context = "explore"`), typischerweise mit `targe
   (z. B. „Licht im dunklen Raum“) auszulösen. Hinweis: Licht setzt
   `Game.light_bonus` direkt; wenn Fackeln ebenfalls den Bonus setzen, gewinnt der
   zuletzt gesetzte Wert (gemeinsame Verwaltung ggf. später in `Game`).
+
+## Effekte & Audio (#44)
+
+- **VFX:** `SpellVfx` (`scripts/spells/spell_vfx.gd`) – Overlay in einer eigenen
+  `CanvasLayer` (Layer 5) des Spells-Autoloads, deckungsgleich mit
+  `DungeonView.find_in(get_tree())` (sonst ganzes Bild). Frame-Animation in festen
+  Schritten (12 fps), keine Tweens, Pixel in Basisauflösung.
+  Liegt ein Sprite-Streifen vor (`vfx_sprite` oder Standard
+  `res://assets/gfx/vfx/<schule|heal|buff>.png`, 64×64-Frames, 10 fps), wird er
+  benutzt; sonst prozedurale Stile `bolt`, `burst`, `beam`, `mist`, `flash`,
+  `sparkle`, `shield`, `light` mit Farbpalette je Schule.
+- **SFX:** `SpellSfx` – `sfx`-Pfad oder `res://assets/sfx/spell_<schule>.ogg`
+  (`spell_heal`, `spell_buff`, Fehlschlag `spell_fail`), abgespielt über
+  `Audio.play_sfx(stream)`. Fehlt die Datei, wird ein deterministischer
+  Platzhalter-Ton erzeugt (AudioStreamWAV), damit jede Schule hörbar ist.
+- `Spells.feedback_enabled = false` schaltet beides ab (Tests); im Headless-Betrieb
+  entstehen keine VFX-Nodes (außer `Spells.force_vfx = true`).
+- Vorschau/Screenshots: `xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 res://scenes/spells/spell_preview.tscn -- --out=docs/images`
+  → `docs/images/spells_vfx_sheet.png` (je Zeile ein Zauber, drei Frames),
+  `docs/images/spells_menu.png`.
+
+![VFX](images/spells_vfx_sheet.png)
+
+## Zauberauswahl (Szene für UI/Kampf)
+
+`scenes/spells/spell_menu.tscn` (`SpellMenu`): Spalten Zaubernde | Zauber (MP) | Ziel,
+Beschreibung, Status. `open()`/`close()`, Esc oder `open_spellbook` schließt.
+
+- Erkundung (Standard): `context = "explore"`, `cast_directly = true` → wirkt sofort,
+  Signal `spell_cast(result)`; Ziel „ally“ wird in der dritten Spalte gewählt.
+- Kampf: `context = "combat"`, `cast_directly = false` → Signal
+  `spell_selected(caster, spell_id)`, der Kampf wählt Ziele und ruft `Spells.cast`.
+- `casters` leer → `Party.members`. Das Styling (Theme, Schrift) übernimmt der Bereich UI.

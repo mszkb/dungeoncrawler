@@ -26,6 +26,8 @@ const FULL_REGEN_SECONDS := 900.0
 const REST_MULTIPLIER := 12.0
 ## Standard-Rastdauer in Sekunden (Spielzeit-Äquivalent).
 const REST_SECONDS := 60.0
+## CanvasLayer der Zauber-Effekte (über dem Spiel, unter Menüs mit höherem Layer).
+const VFX_LAYER := 5
 
 ## Alle Zauber: id -> normalisiertes Dictionary.
 var spells: Dictionary = {}
@@ -37,6 +39,8 @@ var passive_regen: bool = true
 var regen_multiplier: float = 1.0
 ## VFX/SFX abspielen (Tests schalten das ab).
 var feedback_enabled: bool = true
+## VFX auch im Headless-Betrieb erzeugen (Tests).
+var force_vfx: bool = false
 
 ## Gelernte Zauber (Schriftrollen/Lehrer): character_key -> Array[String]
 var _learned: Dictionary = {}
@@ -45,6 +49,7 @@ var _mp_fraction: Dictionary = {}
 ## Erkundungszustand: {"effects": {...}, "mark": {...}} – siehe SpellUtility.
 var _state: Dictionary = {"effects": {}, "mark": {}}
 var _progression_cache: Dictionary = {}
+var _vfx_layer: CanvasLayer = null
 
 
 func _ready() -> void:
@@ -572,12 +577,34 @@ static func _char_key(character: Variant) -> String:
 # --- Effekte (VFX/SFX) ------------------------------------------------------------------
 
 
-func _feedback(_spell: Dictionary, _targets: Array) -> void:
-	pass
+## Spielt SFX und VFX eines Zaubers (abschaltbar über feedback_enabled).
+func _feedback(spell: Dictionary, _targets: Array) -> void:
+	if not feedback_enabled:
+		return
+	Audio.play_sfx(SpellSfx.stream_for(spell))
+	play_vfx(spell)
 
 
 func _feedback_fail() -> void:
-	pass
+	if feedback_enabled:
+		Audio.play_sfx(SpellSfx.stream_for_key("spell_fail"))
+
+
+## Effekt-Overlay über der DungeonView (bzw. über dem ganzen Bild, falls keine da ist).
+## Liegt in einer eigenen CanvasLayer dieses Autoloads – keine Nodes in fremden Szenen.
+func play_vfx(spell: Dictionary) -> SpellVfx:
+	if DisplayServer.get_name() == "headless" and not force_vfx:
+		return null
+	if _vfx_layer == null:
+		_vfx_layer = CanvasLayer.new()
+		_vfx_layer.name = "SpellVfxLayer"
+		_vfx_layer.layer = VFX_LAYER
+		add_child(_vfx_layer)
+	var rect := get_viewport().get_visible_rect()
+	var view := DungeonView.find_in(get_tree())
+	if view != null and view.is_visible_in_tree():
+		rect = view.get_global_rect()
+	return SpellVfx.spawn(_vfx_layer, spell, rect)
 
 
 # --- Savegame ---------------------------------------------------------------------------
