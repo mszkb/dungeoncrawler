@@ -8,7 +8,7 @@
 	"attribute_min": {"wis": 11},
 	"primary_attributes": ["wis", "con"],
 	"hp_base": 11,
-	"hp_per_level": 5,
+	"hp_per_level": 4,
 	"mp_base": 8,
 	"mp_per_level": 3,
 	"magic_attribute": "wis",
