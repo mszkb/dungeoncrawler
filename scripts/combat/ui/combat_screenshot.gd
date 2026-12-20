@@ -70,10 +70,9 @@ func _run() -> void:
 	await _wait_playback(ui, 3)
 	await _shot("combat_playback")
 	Combat.auto_mode = true
-	var guard := 0
-	while ui.phase != CombatUI.Phase.DONE and guard < 3000:
+	var t0 := Time.get_ticks_msec()
+	while ui.phase != CombatUI.Phase.DONE and Time.get_ticks_msec() - t0 < 120000:
 		await get_tree().process_frame
-		guard += 1
 	await _frames(5)
 	await _shot("combat_result")
 	ui._finish()
