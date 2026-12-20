@@ -178,6 +178,11 @@ func test_combat_defeat_shows_game_over() -> void:
 	assert_not_null(layout.combat_ui, "Kampf-UI eingebunden")
 	assert_eq(layout.combat_ui.get_parent(), layout.full_overlay)
 	assert_eq(layout.combat_ui.get("view_rect"), Rect2(6, 6, 320, 200))
+	Game.mode = Game.Mode.COMBAT
+	assert_false(layout.party_bar.visible, "keine doppelte Party-Anzeige im Kampf")
+	assert_false(layout.message_log.visible, "kein doppeltes Log im Kampf")
+	Game.mode = Game.Mode.EXPLORE
+	assert_true(layout.party_bar.visible)
 	Events.combat_ended.emit({"result": "defeat"})
 	await wait_process_frames(1)
 	assert_true(layout.screens.is_open("game_over"))

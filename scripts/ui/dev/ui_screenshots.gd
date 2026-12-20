@@ -88,8 +88,17 @@ func _run() -> void:
 		await _shot("contrast")
 		UiSettings.set_value("high_contrast", false, true)
 	if _wanted("combat"):
-		Game.mode = Game.Mode.COMBAT
+		# Echter Kampf, falls Kampf + Kampf-UI vorhanden, sonst nur der HUD-Modus
+		if layout.combat_ui and UiData.autoload("Combat").has_method("start_encounter"):
+			Events.encounter_triggered.emit({"group": "forest_wolves", "source": "map"})
+			for i in 30:
+				await get_tree().process_frame
+		else:
+			Game.mode = Game.Mode.COMBAT
 		await _shot("combat")
+		var combat := UiData.autoload("Combat")
+		if combat and combat.has_method("in_combat") and combat.call("in_combat"):
+			combat.call("finish")
 		Game.mode = Game.Mode.EXPLORE
 	if _wanted("title") and main.has_method("show_title"):
 		main.call("show_title")
