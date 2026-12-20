@@ -1,0 +1,39 @@
+{
+  "_comment": "Auto-Kampf-Presets (#39). Regeln von oben nach unten, erste ausführbare gewinnt. Format: docs/combat.md.",
+  "presets": [
+    {"id": "balanced", "name": "Ausgewogen", "rules": [
+      {"when": "self_hp_below", "value": 25, "do": "item", "item": "potion", "target": "self"},
+      {"when": "always", "do": "attack", "target": "weakest_enemy"}
+    ]},
+    {"id": "warrior", "name": "Kämpfer", "rules": [
+      {"when": "self_hp_below", "value": 20, "do": "item", "item": "potion", "target": "self"},
+      {"when": "always", "do": "attack", "target": "weakest_enemy"},
+      {"when": "always", "do": "defend"}
+    ]},
+    {"id": "rogue", "name": "Schurke", "rules": [
+      {"when": "self_hp_below", "value": 30, "do": "item", "item": "potion", "target": "self"},
+      {"when": "always", "do": "attack", "target": "weakest_enemy"}
+    ]},
+    {"id": "mage", "name": "Magier", "rules": [
+      {"when": "enemy_count_at_least", "value": 3, "do": "spell", "spell": "sleep", "target": "largest_group"},
+      {"when": "enemy_count_at_least", "value": 3, "do": "spell", "spell": "frost_wave", "target": "largest_group"},
+      {"when": "always", "do": "spell", "spell": "fire_bolt", "target": "strongest_enemy"},
+      {"when": "always", "do": "attack", "target": "weakest_enemy"},
+      {"when": "always", "do": "defend"}
+    ]},
+    {"id": "cleric", "name": "Heiler", "rules": [
+      {"when": "ally_has_status", "status": "dead", "do": "spell", "spell": "revive", "target": "status_ally"},
+      {"when": "ally_hp_below", "value": 45, "do": "spell", "spell": "heal", "target": "weakest_ally"},
+      {"when": "ally_has_status", "status": "poison", "do": "spell", "spell": "cure", "target": "status_ally"},
+      {"when": "ally_hp_below", "value": 30, "do": "item", "item": "potion", "target": "weakest_ally"},
+      {"when": "self_mp_above", "value": 50, "unless_status": "bless", "do": "spell", "spell": "bless"},
+      {"when": "always", "do": "attack", "target": "weakest_enemy"},
+      {"when": "always", "do": "defend"}
+    ]},
+    {"id": "defensive", "name": "Vorsichtig", "rules": [
+      {"when": "self_hp_below", "value": 50, "do": "item", "item": "potion", "target": "self"},
+      {"when": "self_hp_below", "value": 35, "do": "defend"},
+      {"when": "always", "do": "attack", "target": "weakest_enemy"}
+    ]}
+  ]
+}
