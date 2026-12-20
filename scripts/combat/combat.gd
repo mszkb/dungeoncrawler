@@ -51,6 +51,7 @@ func _ready() -> void:
 	Events.cell_entered.connect(_on_cell_entered)
 	Events.player_bumped.connect(_on_player_bumped)
 	Events.interact_requested.connect(_on_interact_requested)
+	get_tree().node_added.connect(_on_node_added)
 
 
 func in_combat() -> bool:
@@ -320,9 +321,15 @@ func _on_map_loaded(map: DungeonMap) -> void:
 
 func _sync_map(map: DungeonMap, entering: bool) -> void:
 	var changed := director.setup_map(map, entering)
-	_refresh_actors()
 	for eid in changed:
 		Events.entity_changed.emit(str(eid))
+	# DungeonView.set_map() leert die Actors nach uns → verzögert setzen.
+	_refresh_actors.call_deferred()
+
+
+func _on_node_added(node: Node) -> void:
+	if node is DungeonView:
+		_refresh_actors.call_deferred()
 
 
 ## Sichtbare Gegner als Actors in der DungeonView (nur eigene IDs anfassen).
@@ -333,6 +340,8 @@ func _refresh_actors() -> void:
 	for aid in _actor_ids:
 		view.remove_actor(str(aid))
 	_actor_ids.clear()
+	if view.map != director.map:
+		return
 	for e in director.roamers():
 		var tex := load(EncounterDirector.sprite_of(e)) as Texture2D
 		if tex == null:

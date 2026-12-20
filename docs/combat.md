@@ -234,10 +234,13 @@ Tabelle: `{"id": "cellar_random", "table": [{"group": "cellar_rats", "weight": 3
 - `move`: `static` (Standard, Wächter), `wander` (zufällig), `chase` (verfolgt die
   Party in Reichweite `aggro`, Standard 4 Tiles). Bewegung **ohne Tween**: nach
   jedem Schritt der Party springt der Gegner ein Tile weiter.
-- Darstellung über `DungeonView.set_actor(...)`, Blockieren über
-  `Game.mover.blocker_check` (vorhandener Check wird verkettet). `props.sprite`
-  wird zur Laufzeit nach `props.actor_sprite` verschoben, damit der Renderer
-  ihn nicht doppelt zeichnet.
+- Darstellung über `DungeonView.set_actor(...)`. `props.sprite` wird zur
+  Laufzeit nach `props.actor_sprite` verschoben, damit der Renderer ihn nicht
+  doppelt als statisches Billboard zeichnet. Blockieren: die Entity bekommt
+  `props.blocks = true`; da sich ihre `x`/`y` beim Bewegen ändern, blockiert
+  `GridMover` automatisch das aktuelle Feld (kein eigener `blocker_check`
+  nötig, der Callable bleibt für andere Bereiche frei). Positionen werden so
+  auch im Savegame von `Game` (Entities pro Karte) mitgespeichert.
 - Kampf beginnt, wenn Gegner und Party benachbart sind (ohne Wand dazwischen),
   die Party gegen den Gegner läuft oder mit ihm interagiert.
 - Sieg: Entity wird aus der Karte entfernt (`Events.entity_changed`), außer
@@ -312,4 +315,24 @@ Gegner-Sprites über dem Dungeon-Viewport (`view_rect`, Standard 8,8 320×200)
 mit Namen/HP-Balken, Treffer-Flash und aufsteigenden Schadenszahlen (ohne
 Tweens, ganzzahlige Pixelschritte), Befehlsmenü pro Charakter, Zielauswahl per
 Pfeiltasten/Enter oder Klick, Rundenanzeige, Kampf-Log und Auto-Kampf-Toggle
-(Taste `T` / Schaltfläche).
+(Taste `T` / Klick auf „Auto“).
+
+Einbindung (Bereich UI): Szene einmal als Kind über das Spiel-Layout legen
+(`scenes/ui/game_layout.tscn`, 480×270). Sie ist unsichtbar, blendet sich bei
+`Events.combat_started` selbst ein, meldet sich als `Combat.presenter` an und
+bei `combat_ended` wieder ab. Die Rechtecke `view_rect`, `party_rect`,
+`log_rect` sind exportiert und an das Layout anpassbar. Ohne eingebundene UI
+kämpft `Combat` automatisch (Rückfall, Log über `Events.log_message`), damit
+das Spiel nie hängen bleibt.
+
+Bedienung: ↑/↓/←/→ Menü, Enter bestätigen, Esc zurück (Untermenü → Ziel →
+vorheriger Charakter), Enter während des Abspielens = schneller, `T` = Auto.
+Eigenständig starten: `godot res://scenes/combat/combat_ui.tscn` (Demo mit
+Mock-Party, nach Kampfende zufällige neue Gruppe). Screenshots:
+`xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 res://scenes/combat/combat_screenshot.tscn -- --out=docs/images`.
+
+| Befehlsmenü | Zielauswahl |
+|---|---|
+| ![Befehlsmenü](images/combat_menu.png) | ![Zielauswahl](images/combat_target.png) |
+| **Abspielen (Log, Schadenszahlen)** | **Ergebnis (Auto-Kampf)** |
+| ![Abspielen](images/combat_playback.png) | ![Ergebnis](images/combat_result.png) |
