@@ -14,6 +14,8 @@ const COLORS := {
 }
 
 var lines: Array[String] = []
+var _last_bump := ""
+var _last_bump_ms := 0
 
 
 func _init() -> void:
@@ -51,12 +53,56 @@ func clear_log() -> void:
 	text = ""
 
 
-func _on_bumped(_p: Vector2i, _d: int, reason: String) -> void:
+func _on_bumped(p: Vector2i, d: int, reason: String) -> void:
+	var msg := bump_text(p, d, reason)
+	if msg.is_empty():
+		return
+	# Tasten-Repeat beim Halten: dieselbe Meldung nicht im Sekundentakt wiederholen.
+	var now := Time.get_ticks_msec()
+	if msg == _last_bump and now - _last_bump_ms < 1500:
+		return
+	_last_bump = msg
+	_last_bump_ms = now
+	add_message(msg, "info")
+
+
+## Hinweistext beim Anrempeln (Issue #71): was blockiert und welche Taste hilft.
+static func bump_text(p: Vector2i, d: int, reason: String) -> String:
+	var use := UiInputHints.key_for(&"interact")
+	var key := (" [%s]" % use) if not use.is_empty() else ""
+	var map: DungeonMap = Game.map
 	match reason:
 		"door":
-			add_message("Eine geschlossene Tür.", "info")
+			if map != null and _door_locked(map, p, d):
+				return "Eine verschlossene Tür.%s Benutzen (Schlüssel/Dietrich)." % key
+			return "Eine geschlossene Tür.%s Öffnen." % key
 		"grate":
-			add_message("Ein Gitter versperrt den Weg.", "info")
+			return "Ein Gitter versperrt den Weg – irgendwo muss ein Mechanismus sein."
+		"blocker":
+			if map == null:
+				return ""
+			for e in map.get_entities_at(p + Dir.vec(d)):
+				match str(e.get("type", "")):
+					"chest":
+						return "Eine Truhe.%s Öffnen." % key
+					"npc":
+						return "Jemand steht im Weg.%s Ansprechen." % key
+					"monster_spawn":
+						return "Ein Gegner versperrt den Weg!"
+			return "Etwas versperrt den Weg.%s Untersuchen." % key
+	return ""
+
+
+static func _door_locked(map: DungeonMap, p: Vector2i, d: int) -> bool:
+	var other := p + Dir.vec(d)
+	for e in map.get_entities_of_type("door"):
+		var c := Vector2i(int(e.get("x", -1)), int(e.get("y", -1)))
+		var f := int(e.get("facing", -1))
+		var here := c == p and f == d
+		var there := c == other and f == Dir.opposite(d)
+		if (here or there) and e.get("props", {}).get("locked", false):
+			return true
+	return false
 
 
 static func _escape(s: String) -> String:

@@ -17,7 +17,9 @@
         "blocks": true,
         "loot": [
           "gold:25"
-        ]
+        ],
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png"
       }
     }
   },
@@ -74,7 +76,8 @@
       "y": 13,
       "facing": "N",
       "props": {
-        "text": "Willkommen im Testkeller."
+        "text": "Willkommen im Testkeller.",
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
       }
     },
     {

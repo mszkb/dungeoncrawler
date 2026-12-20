@@ -21,6 +21,21 @@ const EYE_BACK := 0.3
 const FOV := 60.0
 const SPRITE_SIZE := 0.8
 const GROUP := &"dungeon_view"
+## Standard-Optik pro Entity-Typ, falls die Karte kein `sprite`/`wall_sprite` angibt.
+## Verhindert unsichtbare, aber blockierende/benutzbare Objekte (Issue #71).
+const DEFAULT_BILLBOARDS := {
+	"chest": "res://assets/gfx/deco/common/chest.png",
+	"deco": "res://assets/gfx/deco/cellar/barrel.png",
+}
+const DEFAULT_WALL_SPRITES := {
+	"sign": "res://assets/gfx/deco/common/sign.png",
+	"lever": "res://assets/gfx/deco/common/lever_up.png",
+	"switch": "res://assets/gfx/deco/common/button.png",
+}
+const DEFAULT_FLOOR_SPRITES := {
+	"plate": "res://assets/gfx/deco/common/button.png",
+}
+const FLOOR_SPRITE_SIZE := 0.6
 
 @export var follow_game: bool = true
 @export var palette_enabled: bool = false:
@@ -31,6 +46,10 @@ var map: DungeonMap
 var theme_res: BiomeTheme
 var view_pos: Vector2i = Vector2i.ZERO
 var view_facing: int = Dir.N
+## Entity-ID -> gezeichneter Node (Billboard, Wand- oder Boden-Sprite). Für Tests/Debug.
+var entity_nodes: Dictionary = {}
+## Entity-IDs, deren Sprite nicht geladen werden konnte (Sichtbarkeitscheck, #71).
+var missing_sprites: PackedStringArray = PackedStringArray()
 
 var _viewport: SubViewport
 var _world: Node3D
@@ -357,35 +376,98 @@ func _make_billboard(texture: Texture2D, size: float) -> MeshInstance3D:
 	return mi
 
 
-## Statische Entities aus der Karte: props.sprite (Billboard auf dem Boden) oder
-## props.wall_sprite (flach vor der Wand auf Seite "facing" der Zelle).
+## Welche Optik bekommt eine Entity? Rückgabe {"kind": "billboard"|"wall"|"floor"|"", "path"}.
+## Reihenfolge: props.sprite > props.wall_sprite > props.floor_sprite > Typ-Standard.
+## Versteckte Entities (props.hidden) und reine Logik-Entities bekommen keine Optik.
+static func visual_for(e: Dictionary) -> Dictionary:
+	var props: Dictionary = e.get("props", {})
+	# hidden: unentdeckt; actor_sprite: wird als dynamischer Actor gezeichnet (Kampf).
+	if props.get("hidden", false) or props.has("actor_sprite"):
+		return {"kind": "", "path": ""}
+	if props.has("sprite"):
+		return {"kind": "billboard", "path": str(props["sprite"])}
+	if props.has("wall_sprite"):
+		return {"kind": "wall", "path": str(props["wall_sprite"])}
+	if props.has("floor_sprite"):
+		return {"kind": "floor", "path": str(props["floor_sprite"])}
+	var t := str(e.get("type", ""))
+	if DEFAULT_BILLBOARDS.has(t):
+		var path: String = DEFAULT_BILLBOARDS[t]
+		if t == "chest" and props.get("opened", false):
+			path = "res://assets/gfx/deco/common/chest_open.png"
+		return {"kind": "billboard", "path": path}
+	if DEFAULT_WALL_SPRITES.has(t) and e.has("facing"):
+		return {"kind": "wall", "path": DEFAULT_WALL_SPRITES[t]}
+	if DEFAULT_FLOOR_SPRITES.has(t):
+		return {"kind": "floor", "path": DEFAULT_FLOOR_SPRITES[t]}
+	if props.get("blocks", false):
+		# Blockiert, aber ohne Optik: sichtbarer Platzhalter statt unsichtbarer Wand.
+		return {"kind": "billboard", "path": "res://assets/gfx/placeholder/barrel.png"}
+	return {"kind": "", "path": ""}
+
+
+## Statische Entities aus der Karte als Billboard (Boden), Wand-Sprite (vor der Wand an
+## Seite "facing") oder Boden-Sprite (flach, z. B. Druckplatte). Siehe visual_for().
 func _rebuild_entities() -> void:
 	if _entities == null:
 		return
 	for c in _entities.get_children() + _wall_deco.get_children():
 		c.queue_free()
+	entity_nodes.clear()
+	missing_sprites.clear()
 	if map == null:
 		return
 	for e in map.entities:
+		var vis := visual_for(e)
+		if vis["kind"] == "":
+			continue
+		var eid := str(e.get("id", ""))
+		var tex: Texture2D = null
+		if ResourceLoader.exists(vis["path"]):
+			tex = load(vis["path"]) as Texture2D
+		if tex == null:
+			missing_sprites.append(eid)
+			push_warning("DungeonView: Sprite fehlt für Entity '%s': %s" % [eid, vis["path"]])
+			continue
 		var props: Dictionary = e.get("props", {})
 		var cell := Vector2i(int(e.get("x", 0)), int(e.get("y", 0)))
-		if props.has("sprite"):
-			var tex := load(str(props["sprite"])) as Texture2D
-			if tex == null:
-				continue
-			var size := float(props.get("sprite_size", SPRITE_SIZE))
-			var mi := _make_billboard(tex, size)
-			mi.position = Vector3(cell.x + 0.5, size * 0.5, cell.y + 0.5) * CELL
-			mi.rotation.y = _camera.rotation.y
-			_entities.add_child(mi)
-		elif props.has("wall_sprite"):
-			var wtex := load(str(props["wall_sprite"])) as Texture2D
-			if wtex == null:
-				continue
-			var st := SurfaceTool.new()
-			st.begin(Mesh.PRIMITIVE_TRIANGLES)
-			_add_wall(st, cell, int(e.get("facing", Dir.N)), 0.01)
-			var wmi := MeshInstance3D.new()
-			wmi.mesh = st.commit()
-			wmi.material_override = _material_for(wtex)
-			_wall_deco.add_child(wmi)
+		var node: Node3D
+		match vis["kind"]:
+			"billboard":
+				var size := float(props.get("sprite_size", SPRITE_SIZE))
+				node = _make_billboard(tex, size)
+				node.position = Vector3(cell.x + 0.5, size * 0.5, cell.y + 0.5) * CELL
+				node.rotation.y = _camera.rotation.y
+				_entities.add_child(node)
+			"wall":
+				node = _make_flat(tex, cell, int(e.get("facing", Dir.N)), false)
+				_wall_deco.add_child(node)
+			"floor":
+				node = _make_flat(tex, cell, Dir.N, true)
+				_wall_deco.add_child(node)
+		node.name = "E_" + eid.validate_node_name()
+		entity_nodes[eid] = node
+
+
+func _make_flat(tex: Texture2D, cell: Vector2i, dir: int, on_floor: bool) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	if on_floor:
+		var h := FLOOR_SPRITE_SIZE * 0.5
+		var cx := (cell.x + 0.5) * CELL
+		var cz := (cell.y + 0.5) * CELL
+		var y := 0.01
+		_quad(
+			st,
+			Vector3(cx - h, y, cz - h),
+			Vector3(cx + h, y, cz - h),
+			Vector3(cx + h, y, cz + h),
+			Vector3(cx - h, y, cz + h)
+		)
+	else:
+		_add_wall(st, cell, dir, 0.01)
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = _material_for(tex)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
