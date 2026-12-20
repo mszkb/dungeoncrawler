@@ -31,8 +31,34 @@ Datei/Ordner · Autor · Quelle · Lizenz · Änderungen.
 
 ## Audio
 
-_noch keine_
+Alle Dateien mit `tools/assets/audio_build.py` verarbeitet (Stille am Anfang entfernt,
+Pegel normalisiert, ggf. gekürzt/gefiltert, nach Ogg Vorbis konvertiert). Zuordnung
+Datei ↔ Quelle: siehe `SFX`/`AMBIENT`/`MUSIC` in `tools/assets/audio_build.py`.
+
+| Datei | Autor | Quelle | Lizenz | Änderungen |
+|---|---|---|---|---|
+| `assets/sfx/{step_*,stairs,door_open,door_close,lever,chest_open,pickup_gold}.ogg` | Kenney | https://opengameart.org/content/50-rpg-sound-effects | CC0 | Schritte gefiltert (Wald: Tiefpass, Gewölbe: Echo) |
+| `assets/sfx/{ui_*,spell_fail,quest_update}.ogg` | Kenney | https://opengameart.org/content/interface-sounds | CC0 | Pegel |
+| `assets/sfx/{pickup_item,potion,swing,miss,spell_arcane}.ogg` | artisticdude | https://opengameart.org/content/rpg-sound-pack | CC0 | Pegel |
+| `assets/sfx/{bump,door_locked,secret,hit,hit_crit,monster_die,spell_fire}.ogg` | rubberduck | https://opengameart.org/content/80-cc0-rpg-sfx | CC0 | gekürzt, Filter |
+| `assets/sfx/{fall,grate,trap,block}.ogg` | rubberduck | https://opengameart.org/content/100-cc0-metal-and-wood-sfx | CC0 | gekürzt |
+| `assets/sfx/{monster_hurt,party_hurt,party_die}.ogg` | rubberduck | https://opengameart.org/content/80-cc0-creature-sfx | CC0 | `party_die` verlangsamt |
+| `assets/sfx/{spell_ice,spell_lightning,spell_holy,spell_nature,spell_heal,spell_buff}.ogg` | JaggedStone | https://opengameart.org/content/magic-spell-sfx | CC0 | Hoch-/Tiefpass |
+| `assets/sfx/{victory,defeat,level_up}.ogg` | wobbleboxx | https://opengameart.org/content/level-up-power-up-coin-get-13-sounds | CC0 | gekürzt, ausgeblendet |
+| `assets/sfx/ambient/forest.ogg` | TinyWorlds | https://opengameart.org/content/forest-ambience | CC0 | mono |
+| `assets/sfx/ambient/cellar.ogg` | qubodup | https://opengameart.org/content/dripping-water-loop | CC0 | mono |
+| `assets/sfx/ambient/vault.ogg` | JaggedStone | https://opengameart.org/content/loopable-dungeon-ambience | CC0 | mono |
+| `assets/music/forest.ogg` („Dark Forest Theme“) | cynicmusic | https://opengameart.org/content/dark-forest-theme | CC0 | – |
+| `assets/music/cellar.ogg` („Spooky Dungeon“) | You're Perfect Studio (Memoraphile) | https://opengameart.org/content/spooky-dungeon | CC0 (gewählt aus CC0/CC-BY/OGA-BY) | – |
+| `assets/music/vault.ogg` („Dungeon Ambience“) | yd | https://opengameart.org/content/dungeon-ambience | CC0 | – |
+| `assets/music/combat.ogg` („Battle Theme A“) | cynicmusic | https://opengameart.org/content/battle-theme-a | CC0 | – |
+| `assets/music/boss.ogg` („Epic Boss Battle“) | Juhani Junkala (SubspaceAudio) | https://opengameart.org/content/boss-battle-music | CC0 | – |
+| `assets/music/title.ogg` („Mysterious Ambience“, song21) | cynicmusic | https://opengameart.org/content/mysterious-ambience-song21 | CC0 (gewählt aus Mehrfachlizenz) | – |
+| `assets/music/town.ogg` („Town Theme RPG“) | cynicmusic | https://opengameart.org/content/town-theme-rpg | CC0 | – |
 
 ## Schriften
 
-_noch keine_ (Godot-Standardfont)
+| Datei | Autor | Quelle | Lizenz | Änderungen |
+|---|---|---|---|---|
+| `assets/fonts/Pixelzone.ttf` | GGBotNet | https://opengameart.org/content/ggbotnet-fonts-cc0-all-in-1 | CC0 (`assets/third_party/ggbotnet_fonts/LICENSE.txt`) | – |
+| `assets/fonts/PublicPixel.ttf` | GGBotNet | https://opengameart.org/content/public-pixel-font | CC0 | – |

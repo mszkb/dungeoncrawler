@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Audio-Pipeline (#16): Quellen (build/asset_src) -> .ogg an Manifest-Pfaden.
+
+Je Datei: Stille am Anfang abschneiden, optional kürzen/ausblenden/filtern,
+Spitzenpegel normalisieren (-1 dBFS) plus Gain je Gruppe, Ogg Vorbis
+(SFX mono q4, Ambient mono q2, Musik stereo q3). Braucht ffmpeg.
+
+Aufruf:  python3 -I tools/assets/audio_build.py [filter ...]
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+SRC = os.path.join(ROOT, "build", "asset_src")
+
+KR = "kenney_rpg:OGG/"
+KI = "kenney_iface:Audio/"
+RP = "rpg_sound_pack:"
+RR = "rd_rpg:"
+RW = "rd_wood:"
+RC = "rd_creature:"
+MG = "jaggedstone_magic:"
+WB = "wobbleboxx:"
+
+# id -> (Quelle, Optionen). Optionen: gain (dB), af (zusätzliche ffmpeg-Filter),
+# max (Sekunden), fade (Ausblenden am Ende, s), speed (Tonhöhe/Tempo-Faktor)
+SFX = {
+    "step_forest": (KR + "footstep03.ogg", {"af": "lowpass=f=1600", "gain": -6}),
+    "step_cellar": (KR + "footstep00.ogg", {"gain": -6}),
+    "step_vault": (KR + "footstep05.ogg", {"af": "aecho=0.8:0.6:60|120:0.35|0.2", "gain": -6}),
+    "bump": (RR + "stones_01.ogg", {"gain": -6, "max": 0.6, "fade": 0.2}),
+    "stairs": (KR + "creak1.ogg", {"gain": -3}),
+    "fall": (RW + "wood_falling_01.ogg", {"max": 1.5, "fade": 0.4}),
+    "door_open": (KR + "doorOpen_1.ogg", {}),
+    "door_close": (KR + "doorClose_1.ogg", {}),
+    "door_locked": (RR + "lock_01.ogg", {}),
+    "grate": (RW + "metal_open_01.ogg", {"max": 2.0, "fade": 0.5}),
+    "lever": (KR + "metalLatch.ogg", {}),
+    "chest_open": (KR + "creak2.ogg", {}),
+    "trap": (RW + "metal_spring_01.ogg", {}),
+    "secret": (RR + "stones_03.ogg", {"af": "lowpass=f=2500", "max": 2.0, "fade": 0.5}),
+    "pickup_gold": (KR + "handleCoins.ogg", {}),
+    "pickup_item": (RP + "inventory/cloth.wav", {}),
+    "potion": (RP + "inventory/bubble.wav", {}),
+    "swing": (RP + "battle/swing.wav", {}),
+    "hit": (RR + "blade_01.ogg", {}),
+    "hit_crit": (RR + "blade_03.ogg", {"af": "bass=g=4"}),
+    "miss": (RP + "battle/swing2.wav", {"gain": -5}),
+    "block": (RW + "metal_hit_01.ogg", {"max": 1.0, "fade": 0.3}),
+    "monster_hurt": (RC + "hurt_02.ogg", {}),
+    "monster_die": (RR + "creature_die_01.ogg", {}),
+    "party_hurt": (RC + "grunt_02.ogg", {}),
+    "party_die": (RC + "grunt_05.ogg", {"speed": 0.8}),
+    "victory": (WB + "Rise03.aif", {"max": 2.5, "fade": 0.6}),
+    "defeat": (WB + "Downer01.aif", {"max": 3.0, "fade": 0.8}),
+    "spell_fire": (RR + "spell_fire_01.ogg", {}),
+    "spell_ice": (MG + "magical_2.ogg", {"af": "highpass=f=500"}),
+    "spell_lightning": (MG + "magical_4.ogg", {"af": "highpass=f=800"}),
+    "spell_arcane": (RP + "battle/magic1.wav", {}),
+    "spell_holy": (MG + "magical_1_0.ogg", {}),
+    "spell_nature": (MG + "magical_5.ogg", {"af": "lowpass=f=4000"}),
+    "spell_heal": (MG + "magical_3.ogg", {}),
+    "spell_buff": (MG + "magical_6_0.ogg", {}),
+    "spell_fail": (KI + "error_004.ogg", {"gain": -4}),
+    "ui_click": (KI + "click_001.ogg", {"gain": -6}),
+    "ui_hover": (KI + "tick_001.ogg", {"gain": -10}),
+    "ui_confirm": (KI + "confirmation_001.ogg", {"gain": -6}),
+    "ui_cancel": (KI + "back_001.ogg", {"gain": -6}),
+    "ui_error": (KI + "error_001.ogg", {"gain": -6}),
+    "ui_open": (KI + "open_001.ogg", {"gain": -6}),
+    "ui_close": (KI + "close_001.ogg", {"gain": -6}),
+    "level_up": (WB + "Rise01.aif", {"max": 2.5, "fade": 0.6}),
+    "quest_update": (KI + "confirmation_002.ogg", {"gain": -4}),
+}
+AMBIENT = {
+    "forest": ("ambient:Forest_Ambience.mp3", {"gain": -4}),
+    "cellar": ("ambient:atmosbasement.mp3_.flac", {"gain": -4}),
+    "vault": ("ambient:dungeon_ambient_1_0.ogg", {"gain": -4}),
+}
+MUSIC = {
+    "forest": ("music:GameMusic_ForestTheme_24_0.mp3", {"gain": -2}),
+    "cellar": ("music:Memoraphile - Spooky Dungeon_0.ogg", {"gain": -2}),
+    "vault": ("music:dungeon002_0.ogg", {"gain": -2}),
+    "combat": ("music:battleThemeA.mp3", {"gain": -2}),
+    "boss": ("music:Juhani Junkala - Epic Boss Battle [Seamlessly Looping].wav", {"gain": -2}),
+    "title": ("music:song21_0.mp3", {"gain": -2}),
+    "town": ("music:TownTheme.mp3", {"gain": -2}),
+}
+
+
+def _src(spec):
+    pack, rel = spec.split(":", 1)
+    return os.path.join(SRC, pack, "files", rel)
+
+
+def _peak_db(path, af):
+    cmd = ["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af",
+           ",".join(af + ["volumedetect"]), "-f", "null", "-"]
+    out = subprocess.run(cmd, capture_output=True, text=True, check=True).stderr
+    m = re.search(r"max_volume: (-?[\d.]+) dB", out)
+    return float(m.group(1)) if m else 0.0
+
+
+def build_one(out_res, spec, opts, kind):
+    src = _src(spec)
+    out = os.path.join(ROOT, out_res.replace("res://", ""))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    af = []
+    if kind == "sfx":
+        af.append("silenceremove=start_periods=1:start_threshold=-50dB")
+    if "speed" in opts:
+        af.append(f"asetrate=44100*{opts['speed']},aresample=44100")
+    if "af" in opts:
+        af.append(opts["af"])
+    if "max" in opts:
+        af.append(f"atrim=0:{opts['max']}")
+    if "fade" in opts and "max" in opts:
+        af.append(f"afade=t=out:st={opts['max'] - opts['fade']}:d={opts['fade']}")
+    peak = _peak_db(src, af)
+    gain = -1.0 - peak + opts.get("gain", 0.0)
+    af.append(f"volume={gain:.2f}dB")
+    channels, quality = {"sfx": ("1", "4"), "ambient": ("1", "2"), "music": ("2", "3")}[kind]
+    cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", src, "-vn",
+           "-map_metadata", "-1", "-af", ",".join(af), "-ac", channels, "-ar", "44100",
+           "-c:a", "libvorbis", "-q:a", quality, out]
+    subprocess.run(cmd, check=True)
+
+
+def main(filters):
+    jobs = [(f"res://assets/sfx/{k}.ogg", s, o, "sfx") for k, (s, o) in SFX.items()]
+    jobs += [(f"res://assets/sfx/ambient/{k}.ogg", s, o, "ambient") for k, (s, o) in AMBIENT.items()]
+    jobs += [(f"res://assets/music/{k}.ogg", s, o, "music") for k, (s, o) in MUSIC.items()]
+    with open(os.path.join(ROOT, "assets", "manifest.json"), encoding="utf-8") as f:
+        wanted = set(json.load(f)["audio"])
+    missing = wanted - {j[0] for j in jobs}
+    errors = 0
+    for out_res, spec, opts, kind in jobs:
+        if filters and not any(x in out_res for x in filters):
+            continue
+        try:
+            build_one(out_res, spec, opts, kind)
+            print("ok ", out_res)
+        except (subprocess.CalledProcessError, FileNotFoundError) as e:
+            errors += 1
+            print("FEHLER", out_res, e)
+    for m in sorted(missing):
+        print("ohne Rezept:", m)
+    return 1 if errors or missing else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -5,9 +5,12 @@ auf diese Pfade** (in `data/*.json`, `.tres`, Code). Der Bereich Grafik & Audio
 garantiert, dass jede hier gelistete Datei existiert – anfangs als Platzhalter,
 später durch echte Assets ersetzt (**gleicher Pfad, gleiche Größe**).
 
-Status: **v0 – Pfade festgelegt, Inhalte teils Platzhalter.** Neue Einträge nur
+Status: **v1 – alle Pfade mit echten Assets belegt** (offene CC0/CC-BY-Pakete plus
+selbst erzeugte CC0-Pixelart für Lücken, siehe `CREDITS.md`). Neue Einträge nur
 additiv; Pfade werden nicht umbenannt. Fehlt etwas: Issue im Bereich (#9–#16)
 oder Eintrag im eigenen Abschnitt erbitten.
+
+![Biome mit echten Assets: Wald, Keller, Gewölbe](images/assets_biomes.png)
 
 Maschinenlesbar: `assets/manifest.json` (gleicher Inhalt, wird von
 `tests/graphics/` gegen die Dateien geprüft).
@@ -107,11 +110,65 @@ Beispiel: `res://assets/gfx/vfx/fire.png` (z. B. 384×64 = 6 Frames).
   `boss.ogg`, `title.ogg`, `town.ogg`
 - Ambient: `res://assets/sfx/ambient/forest.ogg`, `cellar.ogg`, `vault.ogg`
 
-## Schrift
+## Schrift (für den UI-Bereich)
 
-Folgt (Auswahl Issue #9): Pfad und Größen werden hier eingetragen.
+| Datei | Zweck | Größe | Lizenz |
+|---|---|---|---|
+| `res://assets/fonts/Pixelzone.ttf` | **UI-Standard** (Fließtext, Log, Dialog, Inventar) | `font_size = 16` → Versalhöhe 8 px, Zeilenhöhe 12 px, schmal (~5 px/Zeichen) | CC0 (GGBotNet) |
+| `res://assets/fonts/PublicPixel.ttf` | Überschriften, Zahlen, Titel | `font_size = 8` (8×8-Raster, breit) | CC0 (GGBotNet) |
 
-## Audio-API (Autoload `Audio`)
+Beide enthalten ä ö ü Ä Ö Ü ß (Test: `tests/graphics/test_asset_manifest.gd`).
+Import ist auf pixelgenau gestellt (Antialiasing aus, Hinting aus, kein
+Subpixel, kein System-Fallback). Nur ganzzahlige Vielfache der genannten Größe
+verwenden (16/32 bzw. 8/16/24). Das UI-Theme (`ui/`) baut der UI-Bereich, z. B.:
 
-Siehe `scripts/core/audio.gd` – `play_sfx(path)`, `play_ui(path)`,
-`play_music(path, fade)`, `play_ambient(path, fade)`, `set_bus_volume(bus, linear)`.
+```gdscript
+var theme := Theme.new()
+theme.default_font = load("res://assets/fonts/Pixelzone.ttf")
+theme.default_font_size = 16
+```
+
+## Audio-API (Autoload `Audio`, `scripts/core/audio.gd`)
+
+```gdscript
+Audio.sfx("door_open")                     # ID aus der SFX-Tabelle oben
+Audio.play_sfx(path_or_stream, volume_db := 0.0, pitch := 1.0, pitch_variation := 0.0)
+Audio.ui("ui_click")                       # UI-Bus, eigener Pool
+Audio.play_music("res://assets/music/boss.ogg", fade := 1.5)   # Crossfade, Loop
+Audio.play_ambient(path, fade := 1.5); Audio.stop_music(fade); Audio.stop_ambient(fade)
+Audio.apply_biome(theme)                   # Musik + Ambient aus BiomeTheme
+Audio.set_bus_volume(&"Music", 0.7)        # linear 0..1; get_bus_volume, set_bus_mute
+Audio.save_settings(); Audio.load_settings()   # user://audio.cfg (beim Start geladen)
+```
+
+Busse: `Master`, `Music`, `SFX`, `Ambient`, `UI`. SFX-Pool: 12 Stimmen
+(älteste wird ersetzt), gleicher Sound max. alle 40 ms. Musik/Ambient loopen.
+
+**Automatik** (je Flag abschaltbar): `auto_biome_audio` (bei `Events.map_loaded`
+Biom-Musik und -Ambient), `auto_footsteps` (Schritt `BiomeTheme.step_sfx` bei
+`Events.player_moved`, `bump` bei `Events.player_bumped`), `auto_combat_music`
+(`combat.ogg` bei `Events.combat_started`, bei `combat_ended` `victory`/`defeat`
+und zurück zur vorherigen Musik). Andere Bereiche spielen ihre Sounds selbst,
+z. B. Levels `Audio.sfx("door_open")`, Zauber `Audio.play_sfx(spell["sfx"])`.
+
+## Pipeline (Issue #10)
+
+```bash
+python3 -I tools/assets/fetch_packs.py      # Quellen -> build/asset_src/ (nicht im Repo)
+python3 -I tools/assets/pipeline.py build   # Grafiken bauen (optional Filter: monsters …)
+python3 -I tools/assets/audio_build.py      # SFX/Musik/Ambient bauen (ffmpeg)
+python3 -I tools/assets/pipeline.py sheet /tmp/sheet.png icons   # Kontaktbogen
+python3 -I tools/assets/pipeline.py quantize in.png out.png --size 64  # Einzeldatei angleichen
+python3 tools/assets/manifest.py            # assets/manifest.json neu schreiben
+```
+
+- **Rezepte** (`tools/assets/recipes.py`): Quelle + Ausschnitt/Sheet-Zelle +
+  Farbe (Hue/Sättigung/Helligkeit, Tint für Silhouetten) + Ebenen. Biom-Texturen
+  werden automatisch aufgehellt (der Renderer dunkelt ab), danach Alpha 0/255 und
+  Resurrect-64-Palette, Icons optional mit 1 px Outline.
+- **Lücken** füllt `tools/assets/selfmade.py` (prozedurale CC0-Pixelart).
+- **Eigene Grafiken ersetzen Fremd-Assets**: Datei mit gleichem Namen und gleicher
+  Größe unter dem Manifest-Pfad ablegen und das Rezept entfernen (sonst
+  überschreibt der nächste `build` sie). `tests/graphics/` prüft Größe, Palette und
+  Alpha.
+- Screenshots: `xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 res://tools/assets/biome_shots.tscn -- --out=docs/images`

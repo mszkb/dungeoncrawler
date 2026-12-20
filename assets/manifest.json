@@ -768,5 +768,9 @@
   "res://assets/music/boss.ogg",
   "res://assets/music/title.ogg",
   "res://assets/music/town.ogg"
+ ],
+ "fonts": [
+  "res://assets/fonts/Pixelzone.ttf",
+  "res://assets/fonts/PublicPixel.ttf"
  ]
 }

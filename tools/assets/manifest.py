@@ -57,6 +57,7 @@ SFX = ["step_forest", "step_cellar", "step_vault", "bump", "stairs", "fall",
        "level_up", "quest_update"]
 MUSIC = ["forest", "cellar", "vault", "combat", "boss", "title", "town"]
 AMBIENT = BIOMES
+FONTS = ["Pixelzone", "PublicPixel"]
 
 
 def entries():
@@ -96,6 +97,7 @@ def main():
         "comment": "Generiert von tools/assets/manifest.py - siehe docs/assets.md",
         "gfx": gfx,
         "audio": audio,
+        "fonts": [f"res://assets/fonts/{f}.ttf" for f in FONTS],
     }
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
