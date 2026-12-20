@@ -90,6 +90,29 @@ und ruft `Dialog.choose(index)`.
 `Idle.compute_offline(seconds) -> Dictionary` (Bericht),
 Bericht an UI via `Events.idle_report_ready(report)`.
 
+**Erweiterung (Idle, additiv):** Design in `docs/idle-design.md`.
+
+| Methode / Feld | Bedeutung |
+|---|---|
+| `Idle.compute_offline(seconds, apply := true, emit_report := true)` | `apply=false` = Vorschau |
+| `Idle.last_report` | letzter Bericht (für später geöffnete UI) |
+| `Idle.engine` | `IdleEngine` (Definitionen: `resource_defs/order`, `source_defs/order`, `upgrade_defs/order`, `upgrade_level(id)`, `is_source_unlocked(id)`, `mastery`) |
+| `Idle.upgrade_cost(id) -> Dictionary`, `can_buy_upgrade(id)`, `buy_upgrade(id) -> bool` | Lager-Upgrades |
+| `Idle.get_bonus(key) -> float` | Dungeon-Boni aus dem Lager: `attack`, `defense`, `magic`, `hp_max`, `light` – Party/Kampf/Engine addieren sie selbst |
+| `Idle.unlock_source(id)`, `Idle.check_unlocks()` | Quellen; automatisch per Flag `area_cleared_<map_id>` oder Erkundungsgrad |
+| `Idle.format_number(v) -> String` | `1.23K`, `4.50M`, `7.89B`, `1.00T`, `1.00aa` … |
+| `Idle.start_auto_explore(source := "") -> bool`, `stop_auto_explore(reason)`, `is_auto_exploring()`, `can_auto_explore() -> String` | Auto-Erkundung (#59), setzt `Game.mode = IDLE` |
+| Signale `Idle.resources_changed(res)`, `rates_changed(rates)`, `source_unlocked(id)`, `upgrade_bought(id, level)` | für die Idle-UI |
+| Signale `Idle.auto_run.run_started(source)`, `run_step(pos, facing)`, `run_finished(summary)` | Auto-Erkundung |
+
+Bericht (`idle_report_ready`, Beispiel `data/idle/example_report.json`):
+`{"seconds_raw", "seconds_counted", "cap_seconds", "capped", "efficiency",
+"gains": {res: float}, "runs": {source: int}, "clock_warning": ""|"negative"|"too_large",
+"applied", "resources_after", "lines": [deutsche Textzeilen]}`.
+`IdleReportPanel` (`scripts/idle/idle_report_panel.gd`) ist ein einbindbares Referenz-Panel.
+Auto-Kampf ruft `Combat.simulate(encounter, party)` mit
+`encounter = {"group", "source": "idle", "entity_id"?}`; solange es fehlt: `IdleCombatMock`.
+
 ## UI-Einstiegspunkte (Besitz: UI)
 
 Hauptlayout `scenes/ui/game_layout.tscn` enthält die `DungeonView`-Instanz.
