@@ -1,0 +1,315 @@
+# Kampfsystem (Bereich Kampf, #32–#39)
+
+Status: **entschieden** (ADR-artig, Issue #32). Besitz: Bereich Kampf
+(`scripts/combat/`, `scenes/combat/`, `data/monsters/`, `data/encounters/`,
+`data/combat/`, `tests/combat/`).
+
+## Entscheidung (#32)
+
+**Rundenbasiert nach Wizardry 7**: Zu Beginn jeder Runde gibt der Spieler für
+**jeden** handlungsfähigen Charakter einen Befehl ein (Angriff, Verteidigen,
+Zauber, Item, Fliehen). Danach wird die Runde **komplett** aufgelöst – alle
+Teilnehmer (Party und Gegner) handeln in der Reihenfolge ihrer **Initiative**.
+
+Verworfen:
+
+| Option | Warum nicht |
+|---|---|
+| Echtzeit mit Cooldowns (Dungeon Master/Grimrock) | verträgt sich schlecht mit Idle/Auto-Kampf und Offline-Simulation; schwer deterministisch testbar; erfordert Echtzeit-Gegnerbewegung im Kampf |
+| Echtzeit mit Pause | doppelte Komplexität (Timing + Pausenlogik), kein Mehrwert für den Wizardry-Stil |
+| Ein Zug pro Charakter (FF-ATB) | weicht vom Vorbild ab; Befehlseingabe „für alle, dann auflösen“ ist schneller und lässt sich 1:1 automatisieren |
+
+Konsequenzen:
+
+- Die Kampflogik ist **reine Logik ohne Nodes** (`RefCounted`-Klassen) und
+  deterministisch, sobald ein `RandomNumberGenerator` mit Seed übergeben wird.
+- Der **Idle-Modus** (#39) nutzt dieselbe Engine: statt der UI liefert eine
+  Prioritätsliste pro Charakter die Befehle (`Combat.simulate(...)`).
+- Die UI (#38) ist nur Abspieler: `resolve_round()` liefert eine Liste von
+  Ereignissen, die UI zeigt sie nacheinander an (Log, Schadenszahlen, Flash).
+- Sichtbare Gegner bewegen sich **außerhalb** des Kampfes Tile für Tile auf dem
+  Grid (Dungeon-Master-Gefühl), der Kampf selbst ist rundenbasiert.
+
+## Zustandsautomat (#33)
+
+```
+            Events.encounter_triggered
+EXPLORE ───────────────────────────────► START (Gegner aufbauen, Game.mode = COMBAT,
+   ▲                                       │    combat_started)
+   │                                       ▼
+   │                          ┌──────► COMMAND  (Befehle für alle Party-Mitglieder;
+   │                          │           │      UI oder Auto-Regeln)
+   │                          │           ▼ resolve_round()
+   │                          │        RESOLVE  (Gegner-KI wählt, Initiative sortieren,
+   │                          │           │      Aktionen ausführen, Status-Ticks)
+   │                          └─ weiter ──┤
+   │                                      ├──► VICTORY ─► Loot/XP ─┐
+   │                                      ├──► DEFEAT  ────────────┤
+   │                                      └──► FLED    ────────────┤
+   │                                                               ▼
+   └──────────────── combat_ended(result) ◄──────────────────── ENDED
+```
+
+`CombatEngine.State`: `IDLE, START, COMMAND, RESOLVE, VICTORY, DEFEAT, FLED, ENDED`.
+Signale der Engine (lokal, UI-entkoppelt): `state_changed(old, new)`,
+`round_started(round)`, `event_emitted(event)`, `finished(result)`.
+
+### Rundenablauf
+
+1. `COMMAND`: `engine.units_needing_commands()` → UI/Regeln setzen per
+   `engine.set_command(unit_id, cmd)`; schlafende/gelähmte/betäubte/bewusstlose
+   Charaktere brauchen keinen Befehl.
+2. `resolve_round()`: Gegner-KI wählt Befehle, Initiative wird gewürfelt, jede
+   Aktion wird ausgeführt (tote/unfähige Akteure verfallen, tote Ziele werden auf
+   ein lebendes Ziel derselben Gruppe umgelenkt).
+3. Rundenende: Statuseffekte ticken (Gift/Brennen/Regeneration), Dauer −1,
+   Verteidigung endet.
+4. Prüfung: alle Gegner tot → `VICTORY`; keine Party-Figur mehr bei Bewusstsein →
+   `DEFEAT`; erfolgreiche Flucht → `FLED`; sonst nächste Runde.
+
+### Befehle
+
+```gdscript
+{"action": "attack", "target": "<unit_id>"}
+{"action": "defend"}
+{"action": "spell", "spell": "<spell_id>", "target": "<unit_id>"}   # target je nach Zauberziel
+{"action": "item", "item": "<item_id>", "target": "<unit_id>"}
+{"action": "flee"}
+{"action": "wait"}
+```
+
+### Reihen & Gruppen
+
+- Party: `row` 0 = vorne, 1 = hinten (Vertrag Character). Nur die vordere Reihe
+  kann Nahkampf führen (Ausnahme: `get_stat("range") > 0`, z. B. Bogen). Gegner
+  im Nahkampf treffen nur die vordere Reihe, solange dort jemand steht.
+- Gegner: pro Monster-Typ eine **Gruppe** (Wizardry). `row` aus den Monsterdaten
+  (0 vorne, 1 hinten = Fernkämpfer/Zauberer). Hintere Gegner sind erst im
+  Nahkampf erreichbar, wenn die vordere Reihe gefallen ist.
+- Zielauswahl: einzelne Einheit; Gruppenzauber (`enemy_group`) treffen alle
+  lebenden Mitglieder der Gruppe des gewählten Ziels.
+
+## Formeln (#33, #34)
+
+Alle Zufallswerte über den RNG der Engine (`rng.randi_range`, `rng.randf`).
+
+| Größe | Formel |
+|---|---|
+| Initiative | `speed + randi(1..10)`; Verteidigen +100 (handelt zuerst); Gleichstand: Party vor Gegnern |
+| Tempo | `speed × 1.5` (Eile), `× 0.5` (Verlangsamung) |
+| Trefferchance (physisch) | `75 + 2 × (speed_A − speed_V)` + Segen 10 − Blind 30 − Furcht 15, begrenzt 5–95 %; wehrlose Ziele (Schlaf/Lähmung/Betäubung) werden immer getroffen |
+| Grundschaden | `randi(ceil(attack × 0.8) .. ceil(attack × 1.2))` |
+| Schaden | `Grundschaden − defense / 2`, mindestens 1; Segen +10 % |
+| Kritisch | Chance 5 % (+20 % gegen wehrlose Ziele): `Grundschaden × 1.5`, ignoriert Verteidigung |
+| Verteidigen | Schaden × 0.5, zusätzlich 20 % Chance auf vollständigen Block |
+| Resistenz | `Schaden × resist[typ]` (0 = immun, 0.5 = resistent, 2 = verwundbar), gerundet |
+| Zauberschaden | `randi(min..max) + magic / 2`, × Resistenz, keine Verteidigung |
+| Heilung | `randi(min..max) + magic / 2` |
+| Flucht | `50 + 3 × (Ø speed Party − Ø speed Gegner)`, begrenzt 10–90 %; Bosse (`no_flee`) 0 % |
+| Level-Skalierung | `scale = max(0.5, 1 + 0.15 × (Begegnungslevel − Monsterlevel))` auf HP, Angriff, Verteidigung, XP |
+
+Abgeleitete Werte holt der Kampf über `character.get_stat("attack" | "defense" |
+"speed" | "magic" | "range")`. Fehlt die Methode (Mock/alte Daten), gilt:
+`attack = str + level`, `defense = con / 2`, `speed = dex`, `magic = max(int, wis)`.
+
+### Schadensarten & Resistenzen (#34)
+
+`physical`, `fire`, `ice`, `lightning`, `poison`, `holy`, `dark`.
+Monster: `"resist": {"fire": 0.5, "holy": 2.0}`; Party: optional
+`get_stat("resist_<typ>")` in Prozent (50 = halber Schaden).
+Tag **`undead`** (`"tags": ["undead"]`): Heilig ×2, immun gegen Gift, Schlaf und
+Furcht. Tag `boss`: immun gegen Schlaf, Lähmung, Betäubung.
+
+## Statuseffekte (#35)
+
+Vertrag (`docs/interfaces.md`): `character.status[effect_id] = {"turns", "power", "source"}`.
+Definitionen datengetrieben in `data/combat/status_effects.json`.
+
+| ID | Name | Wirkung | Stapeln |
+|---|---|---|---|
+| `poison` | Gift | Schaden `power` (Typ poison) am Rundenende; **bleibt nach dem Kampf** | Intensität (power addiert, max. 10) |
+| `burn` | Brennen | Feuerschaden `power` am Rundenende | auffrischen |
+| `sleep` | Schlaf | setzt aus, wehrlos; wacht bei Schaden auf | auffrischen |
+| `paralyze` | Lähmung | setzt aus, wehrlos | auffrischen |
+| `stun` | Betäubung | setzt aus, wehrlos (meist 1 Runde) | keins |
+| `slow` | Verlangsamung | Tempo × 0.5; hebt `haste` auf | auffrischen |
+| `haste` | Eile | Tempo × 1.5; hebt `slow` auf | auffrischen |
+| `fear` | Furcht | Treffer −15, 30 % Chance auszusetzen | auffrischen |
+| `blind` | Blind | Treffer −30 | auffrischen |
+| `silence` | Stille | keine Zauber | auffrischen |
+| `bless` | Segen | Treffer +10, Schaden +10 % | auffrischen |
+| `shield` | Schutz | Verteidigung + `power` | auffrischen (max power) |
+| `regen` | Regeneration | Heilung `power` am Rundenende | auffrischen |
+| `unconscious` | Bewusstlos | HP 0, handlungsunfähig | – |
+| `dead` | Tot | handlungsunfähig, nicht heilbar (nur Wiederbelebung) | – |
+
+„Auffrischen“: `turns = max(alt, neu)`, `power = max(alt, neu)`. `turns = -1`
+bedeutet dauerhaft. Heilung/Entfernung: `CombatStatus.remove(unit, id)` bzw.
+Effekt `cure` (Gegenmittel, Zauber). Nach dem Kampf werden alle Effekte außer
+`poison` und `dead` entfernt. Icons/Namen für das Party-UI:
+`CombatStatus.display_name(id)`, `CombatStatus.icon_char(id)` (Kurzzeichen bis
+Icons im Asset-Bereich existieren).
+
+## Tod & Wiederbelebung (#37)
+
+- HP fallen auf 0 → **Bewusstlos**. Ist der Überschussschaden ≥ halbe Max-HP
+  oder ist die Figur bereits bewusstlos → **Tot**.
+- Gegner gelten bei 0 HP immer als tot.
+- Nach einem Sieg wachen Bewusstlose mit 1 HP auf; Tote bleiben tot.
+- Wiederbelebung: `Combat.revive(character, hp)` (Kleriker-Zauber, Tempel;
+  Effekt `{"revive": 1}` in Zaubern/Items).
+- **Niederlage / Game Over**: Ist niemand mehr bei Bewusstsein, endet der Kampf
+  mit `result = "defeat"`. Combat setzt `Game.mode = MENU`; die UI zeigt den
+  Game-Over-Bildschirm (Bereich UI).
+
+## Loot & Erfahrung (#37)
+
+- XP: Summe der (skalierten) Monster-XP, gleichmäßig auf alle **lebenden**
+  Party-Mitglieder verteilt (`character.add_xp(n)` falls vorhanden, sonst
+  `character.xp += n`; Level-Up liegt beim Bereich Klassen & Party).
+- Gold: pro Monster `randi(gold[0]..gold[1])` → `Party.gold`.
+- Loot-Tabelle pro Monster, jeder Eintrag einzeln gewürfelt:
+  `{"item": "<id>", "chance": 0.3, "count": [1, 2], "rarity": "common"|"uncommon"|"rare"|"epic"}`
+  → `Party.inventory.add_item(id, n)`.
+- Materialien (Idle-Ressourcen): `{"material": "bone", "chance": 0.5, "count": [1, 3]}`
+  → `Idle.add_resource(id, n)` falls vorhanden.
+- Ergebnis (`Events.combat_ended`):
+  `{"result", "xp", "loot": [{"item", "count", "rarity"}], "gold", "materials": {id: n},
+  "entity_id", "group", "source", "rounds"}`.
+
+## Gegner & Begegnungen (#36)
+
+### Monster (`data/monsters/<id>.json`)
+
+```json
+{
+  "id": "wolf", "name": "Wolf", "biome": "forest", "level": 1,
+  "sprite": "res://assets/gfx/placeholder/monster.png", "tint": "#8a8a8a",
+  "hp": 14, "attack": 6, "defense": 2, "speed": 9, "magic": 0,
+  "xp": 8, "gold": [0, 2], "row": 0, "ai": "aggressive",
+  "attack_type": "physical", "resist": {"fire": 1.5}, "immune": [], "tags": ["beast"],
+  "loot": [{"material": "pelt", "chance": 0.6, "count": [1, 1]}],
+  "abilities": [{"id": "howl", "name": "Heulen", "chance": 0.15, "kind": "effect",
+                 "target": "all_enemies", "effect": {"status": {"id": "fear", "turns": 2, "chance": 0.4}}}],
+  "phases": []
+}
+```
+
+- `ai`: `aggressive` (Standard; greift bevorzugt angeschlagene Ziele an),
+  `ranged` (Fernkampf, trifft jede Reihe), `healer` (heilt Verbündete < 50 %),
+  `caster` (nutzt bevorzugt Fähigkeiten), `boss` (Phasen).
+- `abilities`: `kind` = `attack` (physischer Angriff mit `damage_mult`,
+  `damage_type`, `range`, optional `status`) oder `effect` (Wirkung `effect` auf
+  `target` aus Sicht des Monsters: `enemy`, `enemy_group`, `all_enemies`, `ally`,
+  `party` (= eigene Seite), `self`). `chance` = Wahrscheinlichkeit pro Zug.
+- `phases` (Boss): `[{"hp_below": 0.5, "text": "…", "ai": "caster", "abilities": [...], "attack": 14}]`
+  – ab dem Schwellwert überschreiben die Felder die Grundwerte.
+- `tint`: Farbton für den Platzhalter-Sprite (bis eigene Sprites aus
+  `docs/assets.md` existieren).
+
+Wirkungen (`effect`) – genutzt von Monster-Fähigkeiten, Fallback-Zaubern und Items:
+`{"damage": [min, max], "element": "fire", "heal": [min, max], "status": {"id", "turns",
+"power", "chance"}, "cure": ["poison"], "revive": 1, "drain": 0.5}`.
+
+### Gruppen & Zufallstabellen (`data/encounters/<id>.json`)
+
+Gruppe: `{"id": "cellar_rats", "name": "Rattenrudel", "biome": "cellar", "level": 1,
+"monsters": [{"id": "rat", "count": 3}], "no_flee": false, "sprite": "…"}` –
+`count` darf `[min, max]` sein.
+Tabelle: `{"id": "cellar_random", "table": [{"group": "cellar_rats", "weight": 3}, …]}`.
+
+| Biom | Gruppen-IDs | Zufallstabelle |
+|---|---|---|
+| Wald | `forest_wolves`, `forest_spiders`, `forest_bandits`, `forest_treant`, `forest_druids` | `forest_random` |
+| Keller | `cellar_rats`, `cellar_bats`, `cellar_slimes`, `cellar_ghouls`, `cellar_cultists` | `cellar_random` |
+| Gewölbe | `vault_skeletons`, `vault_ghosts`, `vault_golem`, `vault_guard`, **`vault_boss_lich`** (Endboss) | `vault_random` |
+
+### Sichtbare Gegner (`monster_spawn`)
+
+```json
+{"id": "rats_1", "type": "monster_spawn", "x": 5, "y": 3,
+ "props": {"group": "cellar_rats", "sprite": "res://…png", "move": "chase", "aggro": 4, "respawn": false}}
+```
+
+- `move`: `static` (Standard, Wächter), `wander` (zufällig), `chase` (verfolgt die
+  Party in Reichweite `aggro`, Standard 4 Tiles). Bewegung **ohne Tween**: nach
+  jedem Schritt der Party springt der Gegner ein Tile weiter.
+- Darstellung über `DungeonView.set_actor(...)`, Blockieren über
+  `Game.mover.blocker_check` (vorhandener Check wird verkettet). `props.sprite`
+  wird zur Laufzeit nach `props.actor_sprite` verschoben, damit der Renderer
+  ihn nicht doppelt zeichnet.
+- Kampf beginnt, wenn Gegner und Party benachbart sind (ohne Wand dazwischen),
+  die Party gegen den Gegner läuft oder mit ihm interagiert.
+- Sieg: Entity wird aus der Karte entfernt (`Events.entity_changed`), außer
+  `respawn: true`. Flucht: Gegner pausiert 3 Schritte.
+
+### Zufallsbegegnungen (`encounter_zone`)
+
+```json
+{"id": "zone_1", "type": "encounter_zone", "x": 2, "y": 2,
+ "props": {"table": "cellar_random", "chance": 8, "w": 6, "h": 4, "level": 2}}
+```
+
+Pro betretenem Feld im Rechteck (`x..x+w-1`, `y..y+h-1`, Standard 1×1)
+`chance` % Chance; nach jedem Kampf mindestens 4 Schritte Ruhe. `table` darf
+auch direkt eine Gruppen-ID sein. Optional `level` für Skalierung (sonst
+`map.meta.level`, sonst 1).
+
+## Auto-Kampf / Idle (#39)
+
+Prioritätsliste pro Charakter, erste passende Regel gewinnt:
+
+```json
+{"id": "cleric", "name": "Heiler", "rules": [
+  {"when": "ally_hp_below", "value": 40, "do": "spell", "spell": "heal", "target": "weakest_ally"},
+  {"when": "self_hp_below", "value": 30, "do": "item", "item": "potion", "target": "self"},
+  {"when": "always", "do": "attack", "target": "weakest_enemy"}
+]}
+```
+
+- Bedingungen: `always`, `self_hp_below`, `ally_hp_below`, `self_mp_above`,
+  `enemy_count_at_least`, `ally_has_status` (`status`), `round_at_least`.
+- Aktionen: `attack`, `defend`, `spell`, `item`, `flee`.
+- Ziele: `weakest_enemy`, `strongest_enemy`, `random_enemy`, `largest_group`,
+  `weakest_ally`, `self`, `status_ally` (Verbündeter mit `status`).
+- Nicht ausführbare Regeln (kein MP, Stille, Item fehlt, kein Ziel) werden
+  übersprungen; Rückfall: Angriff bzw. Verteidigen.
+- Presets: `data/combat/auto_presets.json` (`balanced`, `warrior`, `mage`,
+  `cleric`, `rogue`, `defensive`). API für den Editor im UI:
+  `Combat.list_presets()`, `Combat.get_auto_rules(character)`,
+  `Combat.set_auto_rules(character_id, rules_or_preset_id)` (gespeichert).
+- `Combat.simulate(encounter, party, options := {}) -> Dictionary`: schnelle
+  Simulation ohne UI/Rendering, gleiches Ergebnisformat wie `combat_ended`.
+  `party` = Array von Charakteren oder `null` (→ `Party.members`).
+  Optionen: `seed`, `max_rounds` (100), `apply_rewards` (false). HP/Status der
+  Charaktere werden verändert (Abnutzung im Idle-Modus).
+
+## Öffentliche API (Autoload `Combat`)
+
+| Methode / Feld | Zweck |
+|---|---|
+| `start_encounter(encounter) -> bool` | Kampf starten (auch über `Events.encounter_triggered`) |
+| `engine: CombatEngine` | laufender Kampf (für die UI), sonst `null` |
+| `in_combat() -> bool` | |
+| `submit_command(unit_id, cmd) -> bool` | Befehl setzen |
+| `resolve_round() -> Array` | Runde auflösen; Ereignisse für die UI |
+| `auto_mode: bool` | Auto-Kampf-Toggle (Party-Befehle aus Regeln) |
+| `finish()` | nach Ende: Belohnung anwenden, `combat_ended`, Modus zurück |
+| `simulate(encounter, party, options) -> Dictionary` | Idle (#39) |
+| `revive(character, hp) -> bool` | Wiederbelebung |
+| `list_presets()`, `get_auto_rules(c)`, `set_auto_rules(id, r)` | Auto-Regeln |
+| `presenter: Object` | gesetzt von der Kampf-UI; dann loggt die UI beim Abspielen |
+
+Signale (lokal am Autoload): `round_ready(round)` (Befehlseingabe erwartet),
+`round_resolved(events)`, `combat_finished(result)`.
+
+## Kampf-UI (#38)
+
+`scenes/combat/combat_ui.tscn` (480×270, transparent) – wird vom UI-Bereich bei
+`Events.combat_started` eingeblendet, kann aber auch eigenständig gestartet
+werden (startet dann eine Demo-Begegnung mit Mock-Party). Bestandteile:
+Gegner-Sprites über dem Dungeon-Viewport (`view_rect`, Standard 8,8 320×200)
+mit Namen/HP-Balken, Treffer-Flash und aufsteigenden Schadenszahlen (ohne
+Tweens, ganzzahlige Pixelschritte), Befehlsmenü pro Charakter, Zielauswahl per
+Pfeiltasten/Enter oder Klick, Rundenanzeige, Kampf-Log und Auto-Kampf-Toggle
+(Taste `T` / Schaltfläche).
