@@ -1,6 +1,6 @@
 # Projektstand (Integration, 2026-12-20)
 
-Stand von Branch `claude/integration`: alle acht Bereiche gemergt, **541 GUT-Tests grün**,
+Stand von Branch `main` (vormals `claude/integration`): alle acht Bereiche gemergt, **541 GUT-Tests grün**,
 gdlint/gdformat sauber, CI grün inkl. Exporte Linux/Windows/Web; der Web-Build wird
 automatisch nach Branch `web-build` veröffentlicht. Startkarte: `forest_1`.
 

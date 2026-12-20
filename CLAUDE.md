@@ -47,6 +47,14 @@ xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 res://to
 Skripte immer **tatsächlich headless laden/testen**, nicht nur linten: Parse-Fehler
 zeigen sich erst bei `--import`/Testlauf („SCRIPT ERROR“, „Parse Error“ greppen).
 
+## Branches
+
+- **`main`** ist der Standard- und Integrations-Branch: neue Arbeit zweigt von `main` ab
+  und wird dorthin integriert. `claude/integration` und `claude/m0-fundament` sind
+  historisch und werden nicht mehr gepflegt.
+- Push auf `main` → CI: Lint, Tests, Exporte (Linux/Windows/Web) und Veröffentlichung
+  des Web-Builds nach Branch `web-build` (Vercel). Nur von `main` wird deployt.
+
 ## Arbeitsweise bei paralleler Entwicklung
 
 - Nur **eigene Verzeichnisse** ändern (Tabelle in `docs/architecture.md`).

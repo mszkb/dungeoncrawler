@@ -58,7 +58,7 @@ jobs:
   export:
     needs: test
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || github.ref == 'refs/heads/claude/integration' || github.ref == 'refs/heads/claude/m0-fundament'
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
     strategy:
       fail-fast: false
       matrix:
@@ -104,8 +104,8 @@ jobs:
   deploy-web:
     needs: export
     runs-on: ubuntu-latest
-    # Nur vom Integrationsstand (bzw. main/master) veröffentlichen, sonst überschreibt ein älterer Branch den Build.
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/claude/integration' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    # Nur von main veröffentlichen, sonst überschreibt ein anderer Branch den Build.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       contents: write
     concurrency:

@@ -128,7 +128,7 @@ Godot-Installation (URL, Version, Befehle): siehe `CLAUDE.md`, Abschnitt „Godo
 
 | Bereich | Branch | Eigene Verzeichnisse | Issues |
 |---|---|---|---|
-| Engine / Integration | `claude/m0-fundament`, `claude/integration` | `scripts/{core,dungeon,render,debug,main}`, `scenes/{main,dungeon}`, `tests/{unit,integration}` | #1–#7, #60–#61 |
+| Engine / Integration | `main` (früher `claude/m0-fundament`, `claude/integration`) | `scripts/{core,dungeon,render,debug,main}`, `scenes/{main,dungeon}`, `tests/{unit,integration}` | #1–#7, #60–#61 |
 | Grafik & Audio | `claude/grafik-audio` | `assets/`, `data/biomes/`, `tools/assets/`, `CREDITS.md`, `docs/style-guide.md`, `docs/assets.md`, `tests/graphics/` | #9–#16 |
 | UI | `claude/ui` | `scripts/ui/`, `scenes/ui/`, `ui/`, `scripts/main/`, `scenes/main/` (Spielablauf/Menüs), `tests/ui/` | #17–#23 |
 | Klassen & Party | `claude/klassen-party` | `scripts/party/`, `scenes/party/` (Charakter-Generator #31), `data/classes/`, `data/items/`, `tests/party/` | #24–#31 |
