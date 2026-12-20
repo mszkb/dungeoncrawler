@@ -326,7 +326,7 @@ func _keywords() -> Dictionary:
 func _format(text: String) -> String:
 	if not "{" in text:
 		return text
-	return text.format({"gold": PartyAccess.get_gold(PartyAccess.resolve(party))})
+	return text.format({"gold": DialogPartyAccess.get_gold(DialogPartyAccess.resolve(party))})
 
 
 # --- Handel (Shop als Dialog-Knoten) -------------------------------------------------------
@@ -347,8 +347,8 @@ func shop_price(shop: Dictionary, entry: Dictionary) -> int:
 
 func _build_shop_choices() -> void:
 	var shop := _shop()
-	var p := PartyAccess.resolve(party)
-	var gold := PartyAccess.get_gold(p)
+	var p := DialogPartyAccess.resolve(party)
+	var gold := DialogPartyAccess.get_gold(p)
 	for entry: Dictionary in shop.get("items", []):
 		if entry.has("if") and not evaluate(entry["if"]):
 			continue
@@ -407,7 +407,7 @@ func evaluate(cond: Variant) -> bool:
 
 
 func _evaluate_dict(d: Dictionary) -> bool:
-	var p := PartyAccess.resolve(party)
+	var p := DialogPartyAccess.resolve(party)
 	var result := false
 	match DialogData._primary_key(d, DialogData.CONDITION_KEYS):
 		"flag":
@@ -435,11 +435,11 @@ func _evaluate_dict(d: Dictionary) -> bool:
 			if d.has("stage_min"):
 				result = result and Quests.get_stage(qid) >= int(d["stage_min"])
 		"item":
-			result = PartyAccess.count_item(p, str(d["item"])) >= int(d.get("count", 1))
+			result = DialogPartyAccess.count_item(p, str(d["item"])) >= int(d.get("count", 1))
 		"gold":
-			result = PartyAccess.get_gold(p) >= int(d["gold"])
+			result = DialogPartyAccess.get_gold(p) >= int(d["gold"])
 		"class":
-			result = PartyAccess.has_class(p, str(d["class"]))
+			result = DialogPartyAccess.has_class(p, str(d["class"]))
 		"seen":
 			var key := str(d["seen"])
 			if not ":" in key:
@@ -473,7 +473,7 @@ func apply_effects(effects: Array) -> void:
 
 ## Führt einen Effekt aus. Format: data/dialogs/README.md.
 func apply_effect(e: Dictionary) -> void:
-	var p := PartyAccess.resolve(party)
+	var p := DialogPartyAccess.resolve(party)
 	var key := DialogData._primary_key(e, DialogData.EFFECT_KEYS)
 	match key:
 		"set_flag":
@@ -495,19 +495,19 @@ func apply_effect(e: Dictionary) -> void:
 			Quests.fail(str(e[key]))
 		"give_item":
 			var n := int(e.get("count", 1))
-			if PartyAccess.add_item(p, str(e[key]), n):
+			if DialogPartyAccess.add_item(p, str(e[key]), n):
 				Events.log_message("Erhalten: %s ×%d" % [_item_name(str(e[key])), n], "loot")
 		"take_item":
-			PartyAccess.remove_item(p, str(e[key]), int(e.get("count", 1)))
+			DialogPartyAccess.remove_item(p, str(e[key]), int(e.get("count", 1)))
 		"give_gold":
-			if PartyAccess.add_gold(p, int(e[key])):
+			if DialogPartyAccess.add_gold(p, int(e[key])):
 				Events.log_message("Ihr erhaltet %d Gold." % int(e[key]), "loot")
 		"take_gold":
-			PartyAccess.add_gold(p, -int(e[key]))
+			DialogPartyAccess.add_gold(p, -int(e[key]))
 		"give_xp":
-			PartyAccess.give_xp(p, int(e[key]))
+			DialogPartyAccess.give_xp(p, int(e[key]))
 		"heal_party":
-			PartyAccess.heal_all(p, true)
+			DialogPartyAccess.heal_all(p, true)
 			Events.log_message("Die Party ist wieder bei Kräften.", "info")
 		"log":
 			Events.log_message(DialogData.localize(e[key]), str(e.get("category", "dialog")))

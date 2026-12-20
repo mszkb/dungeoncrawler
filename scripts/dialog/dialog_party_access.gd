@@ -1,4 +1,4 @@
-class_name PartyAccess
+class_name DialogPartyAccess
 extends RefCounted
 ## Zugriff von Dialog/Quests auf die Party, nur über den Vertrag „Charakter“/„Item“
 ## (docs/interfaces.md) und per Duck-Typing, weil der Party-Bereich parallel entsteht.
@@ -24,7 +24,7 @@ static func get_gold(party: Object) -> int:
 
 static func add_gold(party: Object, amount: int) -> bool:
 	if party == null or not "gold" in party:
-		push_warning("PartyAccess: Party hat kein 'gold'")
+		push_warning("DialogPartyAccess: Party hat kein 'gold'")
 		return false
 	party.set("gold", maxi(0, int(party.get("gold")) + amount))
 	Events.party_changed.emit()
@@ -53,7 +53,7 @@ static func count_item(party: Object, item_id: String) -> int:
 static func add_item(party: Object, item_id: String, amount: int = 1) -> bool:
 	var inv := _inventory(party)
 	if inv == null:
-		push_warning("PartyAccess: kein Inventar – Item '%s' nicht vergeben" % item_id)
+		push_warning("DialogPartyAccess: kein Inventar – Item '%s' nicht vergeben" % item_id)
 		return false
 	inv.call("add_item", item_id, amount)
 	Events.item_picked_up.emit(item_id, amount)

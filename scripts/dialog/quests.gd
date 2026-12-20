@@ -157,18 +157,18 @@ func fail(quest_id: String) -> bool:
 
 
 func _grant_rewards(rewards: Dictionary) -> void:
-	var p := PartyAccess.resolve(party)
+	var p := DialogPartyAccess.resolve(party)
 	var gold := int(rewards.get("gold", 0))
-	if gold > 0 and PartyAccess.add_gold(p, gold):
+	if gold > 0 and DialogPartyAccess.add_gold(p, gold):
 		Events.log_message("Ihr erhaltet %d Gold." % gold, "loot")
 	for it: Variant in rewards.get("items", []):
 		var item_id := str(it.get("id", "")) if it is Dictionary else str(it)
 		var n := int(it.get("count", 1)) if it is Dictionary else 1
-		if PartyAccess.add_item(p, item_id, n):
+		if DialogPartyAccess.add_item(p, item_id, n):
 			Events.log_message("Ihr erhaltet: %s ×%d" % [item_id, n], "loot")
 	var xp := int(rewards.get("xp", 0))
 	if xp > 0:
-		PartyAccess.give_xp(p, xp)
+		DialogPartyAccess.give_xp(p, xp)
 		Events.log_message("Die Party erhält %d Erfahrung." % xp, "loot")
 	var flags: Dictionary = rewards.get("flags", {})
 	for f: String in flags:
