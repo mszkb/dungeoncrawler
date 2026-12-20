@@ -25,6 +25,8 @@ func build() -> void:
 		["Laden", func() -> void: _open_sub("save_slots", "load")],
 		["Journal", _journal],
 		["Optionen", func() -> void: _open_sub("options", null)],
+		["Steuerung", func() -> void: _debug_popup("show_controls")],
+		["Bug melden", func() -> void: _debug_popup("show_bug_report")],
 		["Hauptmenü", _ask_main_menu],
 		["Beenden", _ask_quit],
 	]:
@@ -46,6 +48,17 @@ func close() -> void:
 	super.close()
 	get_tree().paused = false
 	Events.game_paused.emit(false)
+
+
+## Debug-Werkzeuge (Bereich Engine, #71): Overlay in Gruppe "debug_overlay" zeigt
+## Steuerungsübersicht bzw. Bug-Bericht (setzt selbst eine Input-Sperre).
+func _debug_popup(method: String) -> void:
+	var overlay := get_tree().get_first_node_in_group(&"debug_overlay")
+	if overlay == null or not overlay.has_method(method):
+		Events.log_message("Nicht verfügbar.", "system")
+		return
+	close()  # Pause schließen, damit das Popup sichtbar und bedienbar ist
+	overlay.call(method)
 
 
 func _journal() -> void:
