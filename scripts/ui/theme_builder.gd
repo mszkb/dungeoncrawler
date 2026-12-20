@@ -1,0 +1,121 @@
+class_name UiThemeBuilder
+extends RefCounted
+## Baut das Projekt-Theme (ui/theme.tres) aus UiPalette.
+## Neu erzeugen: godot --headless -s res://scripts/ui/theme_builder_cli.gd
+## Zur Laufzeit für die Kontrast-Option: UiThemeBuilder.apply(theme, high_contrast).
+
+const THEME_PATH := "res://ui/theme.tres"
+const FONT_SIZE := 8
+
+
+static func build(high_contrast := false) -> Theme:
+	var t := Theme.new()
+	apply(t, high_contrast)
+	return t
+
+
+## Schreibt alle Styles in ein bestehendes Theme (so bleiben Referenzen gültig).
+static func apply(t: Theme, high_contrast := false) -> void:
+	UiPalette.high_contrast = high_contrast
+	var txt := UiPalette.text()
+	var acc := UiPalette.accent()
+	var bg := UiPalette.panel()
+	var border := UiPalette.border()
+	t.default_font_size = FONT_SIZE
+
+	# Panels: dunkler Grund, 1 px Rahmen (Pixel-Look, keine Rundungen)
+	t.set_stylebox("panel", "Panel", box(bg, border))
+	t.set_stylebox("panel", "PanelContainer", box(bg, border, 3))
+	t.set_stylebox("panel", "PopupPanel", box(bg, acc, 3))
+	t.set_stylebox("panel", "TooltipPanel", box(UiPalette.bg(), acc, 2))
+	t.set_color("font_color", "TooltipLabel", txt)
+	t.set_font_size("font_size", "TooltipLabel", FONT_SIZE)
+
+	# Buttons
+	var normal := box(UiPalette.INK if not high_contrast else Color.BLACK, border, 2)
+	var hover := box(UiPalette.MID if not high_contrast else Color(0.2, 0.2, 0.2), acc, 2)
+	var pressed := box(UiPalette.LIGHT if not high_contrast else Color(0.35, 0.35, 0.35), acc, 2)
+	var disabled := box(UiPalette.INK, UiPalette.DARK, 2)
+	var focus := StyleBoxFlat.new()
+	focus.draw_center = false
+	focus.border_color = acc
+	focus.set_border_width_all(1)
+	for type in ["Button", "OptionButton", "CheckBox", "CheckButton"]:
+		t.set_stylebox("normal", type, normal)
+		t.set_stylebox("hover", type, hover)
+		t.set_stylebox("pressed", type, pressed)
+		t.set_stylebox("hover_pressed", type, pressed)
+		t.set_stylebox("disabled", type, disabled)
+		t.set_stylebox("focus", type, focus)
+		t.set_color("font_color", type, txt)
+		t.set_color("font_hover_color", type, acc)
+		t.set_color("font_pressed_color", type, UiPalette.WHITE)
+		t.set_color("font_hover_pressed_color", type, UiPalette.WHITE)
+		t.set_color("font_focus_color", type, acc)
+		t.set_color("font_disabled_color", type, UiPalette.GREY)
+		t.set_font_size("font_size", type, FONT_SIZE)
+	for type in ["CheckBox", "CheckButton"]:
+		var flat := StyleBoxEmpty.new()
+		t.set_stylebox("normal", type, flat)
+		t.set_stylebox("pressed", type, flat)
+		t.set_stylebox("hover", type, flat)
+		t.set_stylebox("hover_pressed", type, flat)
+	t.set_constant("h_separation", "Button", 2)
+
+	# Text
+	for type in ["Label", "RichTextLabel", "LineEdit", "ItemList", "PopupMenu"]:
+		t.set_color("font_color", type, txt)
+		t.set_font_size("font_size", type, FONT_SIZE)
+	t.set_color("default_color", "RichTextLabel", txt)
+	for prop in ["normal_font_size", "bold_font_size", "italics_font_size", "mono_font_size"]:
+		t.set_font_size(prop, "RichTextLabel", FONT_SIZE)
+	t.set_constant("line_spacing", "Label", 0)
+	t.set_constant("line_separation", "RichTextLabel", 0)
+	t.set_stylebox("normal", "LineEdit", box(UiPalette.bg(), border, 2))
+	t.set_stylebox("focus", "LineEdit", box(UiPalette.bg(), acc, 2))
+	t.set_stylebox("panel", "ItemList", box(UiPalette.bg(), border, 2))
+	t.set_stylebox("panel", "PopupMenu", box(bg, acc, 2))
+	t.set_color("font_hover_color", "PopupMenu", acc)
+
+	# Balken (HP/MP/Fortschritt)
+	t.set_stylebox("background", "ProgressBar", box(UiPalette.INK, UiPalette.INK, 0))
+	t.set_stylebox("fill", "ProgressBar", box(UiPalette.GREEN, UiPalette.GREEN, 0))
+	t.set_font_size("font_size", "ProgressBar", FONT_SIZE)
+	t.set_color("font_color", "ProgressBar", txt)
+
+	# Slider (Lautstärke)
+	t.set_stylebox("slider", "HSlider", box(UiPalette.INK, border, 0, 1))
+	t.set_stylebox("grabber_area", "HSlider", box(acc, acc, 0, 1))
+	t.set_stylebox("grabber_area_highlight", "HSlider", box(UiPalette.WHITE, UiPalette.WHITE, 0, 1))
+
+	# Scrollbars schmal
+	for type in ["VScrollBar", "HScrollBar"]:
+		t.set_stylebox("scroll", type, box(UiPalette.INK, UiPalette.INK, 0, 0))
+		t.set_stylebox("grabber", type, box(border, border, 0, 0))
+		t.set_stylebox("grabber_highlight", type, box(acc, acc, 0, 0))
+		t.set_stylebox("grabber_pressed", type, box(acc, acc, 0, 0))
+
+	# Tabs
+	t.set_stylebox("tab_selected", "TabBar", box(UiPalette.MID, acc, 2))
+	t.set_stylebox("tab_unselected", "TabBar", box(UiPalette.INK, border, 2))
+	t.set_stylebox("tab_hovered", "TabBar", box(UiPalette.DARK, acc, 2))
+	t.set_color("font_selected_color", "TabBar", acc)
+	t.set_color("font_unselected_color", "TabBar", txt)
+	t.set_font_size("font_size", "TabBar", FONT_SIZE)
+
+	# Separatoren
+	t.set_constant("separation", "VBoxContainer", 2)
+	t.set_constant("separation", "HBoxContainer", 2)
+	t.set_constant("h_separation", "GridContainer", 2)
+	t.set_constant("v_separation", "GridContainer", 2)
+
+
+## 1-px-Rahmen-Stylebox. `margin` = Innenabstand des Inhalts.
+static func box(fill: Color, border: Color, margin := 2, border_width := 1) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = fill
+	s.border_color = border
+	s.set_border_width_all(border_width)
+	s.set_content_margin_all(margin)
+	s.anti_aliasing = false
+	return s

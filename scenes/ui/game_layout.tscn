@@ -1,7 +1,12 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/game_layout.gd" id="1_layout"]
 [ext_resource type="PackedScene" path="res://scenes/dungeon/dungeon_view.tscn" id="2_view"]
+[ext_resource type="Script" path="res://scripts/ui/hud/party_bar.gd" id="3_party"]
+[ext_resource type="Script" path="res://scripts/ui/hud/message_log.gd" id="4_log"]
+[ext_resource type="Script" path="res://scripts/ui/hud/automap_view.gd" id="5_map"]
+[ext_resource type="Script" path="res://scripts/ui/hud/compass.gd" id="6_compass"]
+[ext_resource type="Script" path="res://scripts/ui/screens/screen_host.gd" id="7_host"]
 
 [node name="GameLayout" type="Control"]
 layout_mode = 3
@@ -17,37 +22,114 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+mouse_filter = 2
 color = Color(0.18, 0.133, 0.184, 1)
 
-[node name="DungeonView" parent="." instance=ExtResource("2_view")]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 328.0
-offset_bottom = 208.0
-
-[node name="PartyPanel" type="Panel" parent="."]
-layout_mode = 0
-offset_left = 336.0
-offset_top = 8.0
-offset_right = 472.0
-offset_bottom = 208.0
-
-[node name="PartyLabel" type="Label" parent="PartyPanel"]
+[node name="ViewFrame" type="Panel" parent="."]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
-offset_right = 132.0
-offset_bottom = 20.0
-theme_override_font_sizes/font_size = 8
-text = "Party (UI #17)"
+offset_right = 328.0
+offset_bottom = 208.0
+mouse_filter = 2
+
+[node name="DungeonView" parent="." instance=ExtResource("2_view")]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 326.0
+offset_bottom = 206.0
+
+[node name="OverlayHost" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 326.0
+offset_bottom = 206.0
+mouse_filter = 2
+
+[node name="LogFrame" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 210.0
+offset_right = 328.0
+offset_bottom = 266.0
+mouse_filter = 2
 
 [node name="Log" type="RichTextLabel" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 8.0
-offset_top = 214.0
-offset_right = 472.0
-offset_bottom = 262.0
-theme_override_font_sizes/normal_font_size = 8
-scroll_active = false
+offset_left = 7.0
+offset_top = 212.0
+offset_right = 326.0
+offset_bottom = 264.0
+script = ExtResource("4_log")
+
+[node name="PartyBar" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 332.0
+offset_top = 4.0
+offset_right = 476.0
+offset_bottom = 154.0
+script = ExtResource("3_party")
+
+[node name="MiniMap" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 332.0
+offset_top = 158.0
+offset_right = 396.0
+offset_bottom = 222.0
+tooltip_text = "Karte [M]"
+script = ExtResource("5_map")
+cell_px = 5
+follow_party = true
+show_notes = false
+
+[node name="MovePad" type="GridContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 400.0
+offset_top = 158.0
+offset_right = 476.0
+offset_bottom = 198.0
+columns = 3
+
+[node name="CombatBar" type="GridContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 400.0
+offset_top = 158.0
+offset_right = 476.0
+offset_bottom = 198.0
+columns = 2
+
+[node name="Compass" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 400.0
+offset_top = 200.0
+offset_right = 476.0
+offset_bottom = 222.0
+script = ExtResource("6_compass")
+
+[node name="ActionBar" type="GridContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 332.0
+offset_top = 226.0
+offset_right = 476.0
+offset_bottom = 266.0
+columns = 3
+
+[node name="Screens" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("7_host")

@@ -1,0 +1,98 @@
+extends Node
+## UI-Screenshots für Doku/Review (Bereich UI). Braucht echtes Rendering:
+##   xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 \
+##       res://scenes/ui/dev/ui_screenshots.tscn -- --out=docs/images
+## Optional: --only=layout,inventory
+
+const SCALE := 2
+
+var out_dir := "user://screenshots"
+var only: PackedStringArray = []
+var main: Node
+var layout: GameLayout
+
+
+func _ready() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--out="):
+			out_dir = arg.substr(6)
+		elif arg.begins_with("--only="):
+			only = arg.substr(7).split(",")
+	if (
+		out_dir.is_relative_path()
+		and not out_dir.begins_with("res://")
+		and not out_dir.begins_with("user://")
+	):
+		out_dir = ProjectSettings.globalize_path("res://").path_join(out_dir)
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	UiData.force_mocks = true
+	UiData.reset_mocks()
+	await _run()
+	get_tree().quit()
+
+
+func _run() -> void:
+	main = load("res://scenes/main/main.tscn").instantiate()
+	add_child(main)
+	await _settle()
+	layout = main.get_node("GameLayout")
+	var dbg := main.get_node_or_null("DebugOverlay") as CanvasLayer
+	if dbg:
+		dbg.visible = false
+	Game.mover.place(Vector2i(1, 5), Dir.S)
+	Game.mover.perform(GridMover.Action.FORWARD)
+	Game.mover.perform(GridMover.Action.FORWARD)
+	Events.log_message("Willkommen im Keller unter der alten Mühle.", "system")
+	Events.log_message("Ihr findet 12 Gold.", "loot")
+	Events.log_message("Eine Ratte greift an! Brann trifft für 4 Schaden.", "combat")
+	Events.log_message("Ilsa ist vergiftet.", "warning")
+	await _shot("layout")
+	for spec: Array in [
+		["inventory", 0],
+		["character", 0],
+		["level_up", 0],
+		["automap", null],
+		["idle", null],
+		["pause", null],
+		["options", null],
+		["save_slots", null],
+		["credits", null],
+	]:
+		if not _wanted(spec[0]):
+			continue
+		if layout.screens.get_screen(spec[0]) == null:
+			continue
+		layout.screens.open(spec[0], spec[1])
+		await _shot(spec[0])
+		layout.screens.close_all()
+	if _wanted("offline_report"):
+		layout.show_offline_report(UiData.idle().compute_offline(3 * 3600 + 25 * 60))
+		await _shot("offline_report")
+		layout.screens.close_all()
+	if _wanted("combat"):
+		Game.mode = Game.Mode.COMBAT
+		await _shot("combat")
+		Game.mode = Game.Mode.EXPLORE
+	if _wanted("title") and main.has_method("show_title"):
+		main.call("show_title")
+		await _shot("title")
+
+
+func _wanted(shot: String) -> bool:
+	return only.is_empty() or only.has(shot)
+
+
+func _settle() -> void:
+	for i in 4:
+		await RenderingServer.frame_post_draw
+
+
+func _shot(shot: String) -> void:
+	if not _wanted(shot):
+		return
+	await _settle()
+	var img := get_viewport().get_texture().get_image()
+	img.resize(img.get_width() * SCALE, img.get_height() * SCALE, Image.INTERPOLATE_NEAREST)
+	var path := out_dir.path_join("ui_%s.png" % shot)
+	img.save_png(path)
+	print("saved ", path)
