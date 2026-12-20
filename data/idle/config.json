@@ -10,5 +10,6 @@
     "step_interval": 0.35,
     "retreat_hp_ratio": 0.3,
     "max_steps": 2000
-  }
+  },
+  "report_min_seconds": 60
 }

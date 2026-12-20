@@ -27,7 +27,12 @@ var rates: Dictionary:
 	get:
 		return engine.rates
 
+## Letzter Willkommen-zurück-Bericht ({} wenn keiner) – für später geöffnete UI.
+var last_report: Dictionary = {}
+
 var _accum: float = 0.0
+## "saved_at" aus dem zuletzt geladenen Spielstand (Uhr-Schutz).
+var _loaded_saved_at: int = 0
 
 
 func _init() -> void:
@@ -39,6 +44,7 @@ func _ready() -> void:
 	Events.flag_changed.connect(_on_flag_changed)
 	Events.tile_visited.connect(_on_tile_visited)
 	Events.map_loaded.connect(func(_m: DungeonMap) -> void: check_unlocks())
+	Events.game_loaded.connect(_on_game_loaded)
 
 
 func _process(delta: float) -> void:
@@ -74,7 +80,34 @@ func compute_offline(seconds: float, apply: bool = true, emit_report: bool = tru
 	var report := engine.compute_offline(seconds, apply)
 	if apply:
 		resources_changed.emit(engine.resources)
+	last_report = report
 	if emit_report:
+		Events.idle_report_ready.emit(report)
+	return report
+
+
+## Offline-Sekunden aus Zeitstempeln (Unix). Kann NEGATIV sein (Uhr zurückgestellt) –
+## compute_offline() wertet das als Hinweis. Basis ist der jüngere der beiden Stempel.
+static func offline_seconds(save_timestamp: int, last_seen: int, now: int) -> int:
+	var base := maxi(save_timestamp, last_seen)
+	if base <= 0:
+		return 0
+	return now - base
+
+
+## Offline-Fortschritt für einen geladenen Slot (wird bei Events.game_loaded aufgerufen).
+## Gibt den Bericht zurück ({} wenn kein Zeitstempel vorhanden).
+func process_offline_for_slot(slot: int, now: int = -1) -> Dictionary:
+	if now < 0:
+		now = int(Time.get_unix_time_from_system())
+	var ts := SaveSystem.get_save_timestamp(slot)
+	if ts <= 0 and _loaded_saved_at <= 0:
+		return {}
+	var seconds := offline_seconds(ts, _loaded_saved_at, now)
+	# Erst ab einer Mindestdauer (oder bei Uhr-Hinweis) einen Bericht anzeigen.
+	var min_s := int(engine.cfg("report_min_seconds", 60))
+	var report := compute_offline(seconds, true, false)
+	if seconds >= min_s or not str(report["clock_warning"]).is_empty():
 		Events.idle_report_ready.emit(report)
 	return report
 
@@ -148,11 +181,17 @@ func format_number(value: float) -> String:
 func reset() -> void:
 	engine.reset()
 	_accum = 0.0
+	_loaded_saved_at = 0
+	last_report = {}
 	resources_changed.emit(engine.resources)
 	rates_changed.emit(engine.rates)
 
 
 # --- Events ------------------------------------------------------------------------------
+
+
+func _on_game_loaded(slot: int) -> void:
+	process_offline_for_slot(slot)
 
 
 func _on_flag_changed(_flag: String, _value: Variant) -> void:
@@ -174,6 +213,7 @@ func save_data() -> Dictionary:
 
 func load_data(data: Dictionary) -> void:
 	engine.from_dict(data)
+	_loaded_saved_at = int(data.get("saved_at", 0))
 	_accum = 0.0
 	resources_changed.emit(engine.resources)
 	rates_changed.emit(engine.rates)
