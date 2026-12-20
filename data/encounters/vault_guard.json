@@ -1,0 +1,19 @@
+{
+  "id": "vault_guard",
+  "name": "Gruftwächter",
+  "biome": "vault",
+  "level": 5,
+  "monsters": [
+    {
+      "id": "skeleton",
+      "count": 2
+    },
+    {
+      "id": "wraith",
+      "count": [
+        1,
+        2
+      ]
+    }
+  ]
+}

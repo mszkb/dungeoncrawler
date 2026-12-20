@@ -1,0 +1,77 @@
+{
+  "id": "giant_spider",
+  "name": "Riesenspinne",
+  "biome": "forest",
+  "level": 2,
+  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "tint": "#4a3a5a",
+  "hp": 18,
+  "attack": 6,
+  "defense": 3,
+  "speed": 9,
+  "magic": 0,
+  "xp": 12,
+  "gold": [
+    0,
+    2
+  ],
+  "row": 0,
+  "ai": "aggressive",
+  "attack_type": "physical",
+  "resist": {
+    "poison": 0.0,
+    "fire": 1.5
+  },
+  "immune": [
+    "poison"
+  ],
+  "tags": [
+    "beast"
+  ],
+  "loot": [
+    {
+      "material": "silk",
+      "chance": 0.5,
+      "count": [
+        1,
+        2
+      ]
+    },
+    {
+      "item": "antidote",
+      "chance": 0.15,
+      "count": 1,
+      "rarity": "common"
+    }
+  ],
+  "abilities": [
+    {
+      "id": "poison_bite",
+      "name": "Giftbiss",
+      "chance": 0.35,
+      "kind": "attack",
+      "range": "melee",
+      "damage_mult": 0.8,
+      "status": {
+        "id": "poison",
+        "turns": 4,
+        "chance": 0.6,
+        "power": 2
+      }
+    },
+    {
+      "id": "web",
+      "name": "Netz",
+      "chance": 0.15,
+      "kind": "effect",
+      "target": "enemy",
+      "effect": {
+        "status": {
+          "id": "slow",
+          "turns": 2,
+          "chance": 0.7
+        }
+      }
+    }
+  ]
+}

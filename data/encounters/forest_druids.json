@@ -1,0 +1,19 @@
+{
+  "id": "forest_druids",
+  "name": "Druidenzirkel",
+  "biome": "forest",
+  "level": 3,
+  "monsters": [
+    {
+      "id": "wolf",
+      "count": 2
+    },
+    {
+      "id": "druid",
+      "count": [
+        1,
+        2
+      ]
+    }
+  ]
+}

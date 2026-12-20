@@ -1,0 +1,67 @@
+{
+  "id": "slime",
+  "name": "Grünschleim",
+  "biome": "cellar",
+  "level": 2,
+  "sprite": "res://assets/gfx/placeholder/monster.png",
+  "tint": "#5aa04a",
+  "hp": 24,
+  "attack": 5,
+  "defense": 1,
+  "speed": 4,
+  "magic": 0,
+  "xp": 12,
+  "gold": [
+    0,
+    3
+  ],
+  "row": 0,
+  "ai": "aggressive",
+  "attack_type": "physical",
+  "resist": {
+    "physical": 0.6,
+    "fire": 1.5,
+    "ice": 1.5,
+    "poison": 0.0
+  },
+  "immune": [
+    "sleep",
+    "fear",
+    "poison",
+    "blind"
+  ],
+  "tags": [
+    "ooze"
+  ],
+  "loot": [
+    {
+      "material": "slime_gel",
+      "chance": 0.8,
+      "count": [
+        1,
+        2
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "id": "acid",
+      "name": "Säurespritzer",
+      "chance": 0.3,
+      "kind": "effect",
+      "target": "enemy",
+      "effect": {
+        "damage": [
+          3,
+          6
+        ],
+        "element": "poison",
+        "status": {
+          "id": "blind",
+          "turns": 2,
+          "chance": 0.3
+        }
+      }
+    }
+  ]
+}

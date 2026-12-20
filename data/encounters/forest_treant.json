@@ -1,0 +1,19 @@
+{
+  "id": "forest_treant",
+  "name": "Borkenhüter",
+  "biome": "forest",
+  "level": 3,
+  "monsters": [
+    {
+      "id": "treant",
+      "count": 1
+    },
+    {
+      "id": "wolf",
+      "count": [
+        0,
+        2
+      ]
+    }
+  ]
+}

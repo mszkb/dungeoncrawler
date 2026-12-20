@@ -1,0 +1,11 @@
+{
+  "id": "innkeeper",
+  "greeting": "Was darf's sein? Bezahlt wird vorher.",
+  "leave": "Nichts, danke.",
+  "items": [
+    {"item": "healing_potion", "price": 25, "name": "Heiltrank"},
+    {"item": "mana_potion", "price": 30, "name": "Manatrank"},
+    {"item": "rations", "price": 4, "count": 3, "name": "Proviant (3)"},
+    {"item": "torch", "price": 5, "name": "Fackel"}
+  ]
+}

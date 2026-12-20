@@ -1,0 +1,589 @@
+{
+  "format": 1,
+  "id": "vault_1",
+  "name": "Das Gewölbe der Siegel",
+  "biome": "vault",
+  "width": 32,
+  "height": 32,
+  "start": {
+    "x": 2,
+    "y": 2,
+    "facing": "E"
+  },
+  "layout": [
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # < . . . . # # # # # # # . . . . . # # # # # . . . . . . . . # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # . . . . . # # # # # # # . . . . . # # # # # . . . . . . . . # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # . . . . . . . . # # # # # # . # # # # # # # . . . . . . . . # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # . . . . . # # . # # # # # # . # # # # # # # . . . . . . . . # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # . . . . . # # . # # # # # # . # # # # # # # . . . . . . . . # ",
+    "+ + + +S+ + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # # # . # # # # . # # # # # # . # # # # # # # . . . . . . . . # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # # . . . # # # . # # # # # # . # # # # # # # . . . . . . . . # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # # . . . # # # . # # # # # # . # # # # # # # . . . . . . . . # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # # . . . # # # . # # # # # # . # # # # # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # # # # # # # # . # # # # # # . # # # # # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + +D+ + + + + + + + + + + + + + + + +",
+    " # # # # # # # # . # # # # # # . # # # # # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # # # # # # # # . # # # . . . . . . . . # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # # # # # # # # . # # # . . . . . . . . # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # # # # # # # # . # # # . . . . . . . . # # # # . . . # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # # # # # # # # . . . . . . . . . . . . . . . . . . . # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # . . . . . # # # # # # . . . . . . . . # # # # . . . # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # . . . . . # # # # # # . . . . . . . . # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # . . . . . . . . . . . . . . . . . . . # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # . . . . . # # # # # # . . . . . . . . # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # . . . . . # # # # # # # # # . # # # # # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # . . . . . # # # # # # # # # . # # # # # # # # # # # # # # # # ",
+    "+ + + +G+ + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # # # . # # # # # # . . . . . . . . . . . # # # . . . . . . . # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # . . . . . # # # # . . . . . . . . . . . # # # . . . . . . . # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # . . . . . # # # # . . . . . . . . . . . # # # . . . . . . . # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # . . . . . # # # # . . . . . . . . . . . # # # . . . . . . . # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # . . . . . # # # # . . . . . . . . . . . # # # . . . . . . . # ",
+    "+ + + + + + + + + + + + + + + +S+ + + + + + + + + + + + + + + + +",
+    " # # # # # # # # # # # # # # # . # # # # # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # # # # # # # # # # # # . . . . . . . # # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # # # # # # # # # # # # . . . . . . . # # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # # # # # # # # # # # # . . . . . . . # # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
+    " # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +"
+  ],
+  "entities": [
+    {
+      "id": "altar",
+      "type": "deco",
+      "x": 15,
+      "y": 1,
+      "props": {
+        "sprite": "res://assets/gfx/deco/vault/altar.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "trigger_outro",
+      "type": "trigger",
+      "x": 15,
+      "y": 2,
+      "props": {
+        "text": "Das Namensbuch liegt auf dem Altar. Die Gewölbe sind befreit.",
+        "set_flag": "area_cleared_vault_1"
+      }
+    },
+    {
+      "id": "monster_spawn_25_2",
+      "type": "monster_spawn",
+      "x": 25,
+      "y": 2,
+      "props": {
+        "group": "vault_golems",
+        "sprite": "res://assets/gfx/monsters/vault/golem.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "npc_vault_boss",
+      "type": "npc",
+      "x": 15,
+      "y": 3,
+      "props": {
+        "dialog": "vault_boss",
+        "sprite": "res://assets/gfx/monsters/vault/dark_mage.png",
+        "blocks": true,
+        "hidden_flag": "velmor_defeated",
+        "sprite_size": 1
+      }
+    },
+    {
+      "id": "item_28_4",
+      "type": "item",
+      "x": 28,
+      "y": 4,
+      "props": {
+        "item": "potion_heal",
+        "name": "Heiltrank",
+        "sprite": "res://assets/gfx/icons/items/potion_health.png",
+        "sprite_size": 0.4
+      }
+    },
+    {
+      "id": "trigger_lich",
+      "type": "trigger",
+      "x": 15,
+      "y": 5,
+      "props": {
+        "text": "Kerzenwachs und Tintengeruch. Am Ende des Gangs wartet jemand ..."
+      }
+    },
+    {
+      "id": "secret_entry",
+      "type": "secret",
+      "x": 3,
+      "y": 6,
+      "facing": "N",
+      "props": {
+        "text": "Ein Stein gibt nach – eine verborgene Kammer!"
+      }
+    },
+    {
+      "id": "chest_golems",
+      "type": "chest",
+      "x": 29,
+      "y": 7,
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "potion_heal:3",
+          "gold:80"
+        ]
+      }
+    },
+    {
+      "id": "chest_vault_secret",
+      "type": "chest",
+      "x": 3,
+      "y": 8,
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "amulet_wisdom",
+          "gem:3",
+          "gold:120"
+        ]
+      }
+    },
+    {
+      "id": "teleporter_30_8",
+      "type": "teleporter",
+      "x": 30,
+      "y": 8,
+      "props": {
+        "target_x": 20,
+        "target_y": 15,
+        "target_facing": "W",
+        "sprite": "res://assets/gfx/deco/vault/portal.png"
+      }
+    },
+    {
+      "id": "monster_spawn_8_10",
+      "type": "monster_spawn",
+      "x": 8,
+      "y": 10,
+      "props": {
+        "group": "vault_zombies",
+        "sprite": "res://assets/gfx/monsters/vault/zombie.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "door_seals",
+      "type": "door",
+      "x": 15,
+      "y": 11,
+      "facing": "N",
+      "props": {
+        "locked": true,
+        "key": [
+          "seal_sun",
+          "seal_moon",
+          "seal_star"
+        ],
+        "consume_key": true,
+        "locked_text": "Drei Vertiefungen – Sonne, Mond und Stern – zieren das Tor.",
+        "unlock_text": "Ihr setzt die drei Siegel ein. Das Tor schwingt lautlos auf."
+      }
+    },
+    {
+      "id": "npc_vault_chronicler",
+      "type": "npc",
+      "x": 17,
+      "y": 12,
+      "props": {
+        "dialog": "vault_chronicler",
+        "sprite": "res://assets/gfx/monsters/vault/ghost.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "deco_13_13",
+      "type": "deco",
+      "x": 13,
+      "y": 13,
+      "props": {
+        "sprite": "res://assets/gfx/deco/vault/statue.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "deco_18_13",
+      "type": "deco",
+      "x": 18,
+      "y": 13,
+      "props": {
+        "sprite": "res://assets/gfx/deco/vault/statue.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "tele_high",
+      "type": "teleporter",
+      "x": 26,
+      "y": 14,
+      "props": {
+        "target_x": 24,
+        "target_y": 1,
+        "target_facing": "E",
+        "sprite": "res://assets/gfx/deco/vault/portal.png"
+      }
+    },
+    {
+      "id": "tele_mid",
+      "type": "teleporter",
+      "x": 26,
+      "y": 15,
+      "props": {
+        "target_x": 20,
+        "target_y": 15,
+        "target_facing": "E",
+        "sprite": "res://assets/gfx/deco/vault/portal.png",
+        "text": "Ihr steht wieder am Eingang des Ostflügels."
+      }
+    },
+    {
+      "id": "tele_low",
+      "type": "teleporter",
+      "x": 26,
+      "y": 16,
+      "props": {
+        "target_x": 25,
+        "target_y": 23,
+        "target_facing": "E",
+        "sprite": "res://assets/gfx/deco/vault/portal.png",
+        "text": "Silbernes Licht umfängt euch – die Kammer des Mondes."
+      }
+    },
+    {
+      "id": "deco_13_18",
+      "type": "deco",
+      "x": 13,
+      "y": 18,
+      "props": {
+        "sprite": "res://assets/gfx/deco/vault/statue.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "deco_18_18",
+      "type": "deco",
+      "x": 18,
+      "y": 18,
+      "props": {
+        "sprite": "res://assets/gfx/deco/vault/statue.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "monster_spawn_4_19",
+      "type": "monster_spawn",
+      "x": 4,
+      "y": 19,
+      "props": {
+        "group": "vault_ghosts",
+        "sprite": "res://assets/gfx/monsters/vault/ghost.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "gate_sun",
+      "type": "gate",
+      "x": 3,
+      "y": 22,
+      "facing": "N",
+      "props": {
+        "text": "Ein Gitter aus goldenem Metall. Drei Runen leuchten schwach an der Westwand."
+      }
+    },
+    {
+      "id": "monster_spawn_18_23",
+      "type": "monster_spawn",
+      "x": 18,
+      "y": 23,
+      "props": {
+        "group": "vault_golems",
+        "sprite": "res://assets/gfx/monsters/vault/golem.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "trap_fire_star",
+      "type": "trap",
+      "x": 15,
+      "y": 24,
+      "props": {
+        "kind": "fire",
+        "damage": 12,
+        "hidden": true,
+        "difficulty": 3
+      }
+    },
+    {
+      "id": "monster_spawn_28_24",
+      "type": "monster_spawn",
+      "x": 28,
+      "y": 24,
+      "props": {
+        "group": "vault_ghosts",
+        "sprite": "res://assets/gfx/monsters/vault/ghost.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "item_3_25",
+      "type": "item",
+      "x": 3,
+      "y": 25,
+      "props": {
+        "item": "seal_sun",
+        "name": "Sonnensiegel",
+        "sprite": "res://assets/gfx/icons/items/gem.png",
+        "sprite_size": 0.4
+      }
+    },
+    {
+      "id": "trap_spikes_star",
+      "type": "trap",
+      "x": 12,
+      "y": 25,
+      "props": {
+        "kind": "spikes",
+        "damage": 10,
+        "hidden": true,
+        "difficulty": 3
+      }
+    },
+    {
+      "id": "teleporter_24_26",
+      "type": "teleporter",
+      "x": 24,
+      "y": 26,
+      "props": {
+        "target_x": 20,
+        "target_y": 15,
+        "target_facing": "W",
+        "sprite": "res://assets/gfx/deco/vault/portal.png"
+      }
+    },
+    {
+      "id": "chest_moon",
+      "type": "chest",
+      "x": 30,
+      "y": 26,
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "seal_moon",
+          "potion_mana:2"
+        ]
+      }
+    },
+    {
+      "id": "illusion_star",
+      "type": "illusion",
+      "x": 15,
+      "y": 27,
+      "facing": "N"
+    },
+    {
+      "id": "chest_star",
+      "type": "chest",
+      "x": 15,
+      "y": 30,
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "seal_star",
+          "gold:100"
+        ]
+      }
+    },
+    {
+      "id": "stairs_up_sewers",
+      "type": "stairs",
+      "x": 1,
+      "y": 1,
+      "props": {
+        "target_map": "cellar_2",
+        "target_x": 11,
+        "target_y": 18,
+        "target_facing": "W",
+        "text": "Ihr steigt zurück in die Kanäle."
+      }
+    },
+    {
+      "id": "rune_high",
+      "type": "switch",
+      "x": 1,
+      "y": 17,
+      "facing": "W",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/common/button.png",
+        "sequence": "seq_sun",
+        "text": "Die obere Rune glimmt auf."
+      }
+    },
+    {
+      "id": "rune_mid",
+      "type": "switch",
+      "x": 1,
+      "y": 19,
+      "facing": "W",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/common/button.png",
+        "sequence": "seq_sun",
+        "text": "Die mittlere Rune glimmt auf."
+      }
+    },
+    {
+      "id": "rune_low",
+      "type": "switch",
+      "x": 1,
+      "y": 21,
+      "facing": "W",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/common/button.png",
+        "sequence": "seq_sun",
+        "text": "Die untere Rune glimmt auf."
+      }
+    },
+    {
+      "id": "seq_sun",
+      "type": "sequence",
+      "x": 3,
+      "y": 19,
+      "props": {
+        "order": [
+          "rune_mid",
+          "rune_low",
+          "rune_high"
+        ],
+        "targets": [
+          "gate_sun"
+        ],
+        "text": "Alle drei Runen erstrahlen – das goldene Gitter gleitet zur Seite!"
+      }
+    },
+    {
+      "id": "sign_sun",
+      "type": "sign",
+      "x": 3,
+      "y": 16,
+      "facing": "N",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png",
+        "text": "In den Stein gemeißelt: \"Die Sonne steht im Mittag, sinkt in die Tiefe und steigt zum Himmel.\""
+      }
+    },
+    {
+      "id": "sign_moon",
+      "type": "sign",
+      "x": 24,
+      "y": 14,
+      "facing": "N",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png",
+        "text": "Eine Inschrift: \"Wer den Mond sucht, folge ihm, wenn er tief steht.\""
+      }
+    },
+    {
+      "id": "safe_entry",
+      "type": "safe_zone",
+      "x": 1,
+      "y": 1,
+      "props": {
+        "w": 5,
+        "h": 5
+      }
+    },
+    {
+      "id": "zone_vault_hub",
+      "type": "encounter_zone",
+      "x": 12,
+      "y": 12,
+      "props": {
+        "w": 8,
+        "h": 8,
+        "table": "vault_crypt",
+        "chance": 0.1
+      }
+    },
+    {
+      "id": "zone_vault_corridor",
+      "type": "encounter_zone",
+      "x": 8,
+      "y": 3,
+      "props": {
+        "w": 1,
+        "h": 13,
+        "table": "vault_crypt",
+        "chance": 0.1
+      }
+    },
+    {
+      "id": "trigger_star_room",
+      "type": "trigger",
+      "x": 15,
+      "y": 22,
+      "props": {
+        "text": "Der Boden dieser Halle ist mit seltsamen Platten ausgelegt. Vorsicht!"
+      }
+    }
+  ],
+  "meta": {
+    "author": "levels",
+    "level": 3,
+    "recommended_party_level": [
+      6,
+      9
+    ],
+    "enter_text": "Das Gewölbe der Siegel. Runen glimmen in der Dunkelheit, die Luft schmeckt nach Staub und Magie.",
+    "music_boss": "res://assets/music/boss.ogg",
+    "notes": "Level 3 (#53): Rastplatz am Eingang, Archivarin Selene in der Halle vor dem Siegeltor, drei Flügel mit je einem Siegel (Runen-Reihenfolge, Teleporter-Rätsel, Illusionswand+Fallen), Siegeltor, Endboss Magister Velmor (NPC, Dialog vault_boss startet Begegnung vault_boss), Altar.",
+    "clear_on_flag": "velmor_defeated"
+  }
+}

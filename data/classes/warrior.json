@@ -1,0 +1,36 @@
+{
+	"id": "warrior",
+	"name": "Krieger",
+	"description": "Tank und Nahkämpfer. Hohe HP und Verteidigung, schwere Rüstung und Waffen.",
+	"role": "front",
+	"preferred_row": 0,
+	"attribute_bonus": {"str": 2, "con": 2, "int": -1},
+	"attribute_min": {"str": 11, "con": 10},
+	"primary_attributes": ["str", "con"],
+	"hp_base": 16,
+	"hp_per_level": 8,
+	"mp_base": 0,
+	"mp_per_level": 0,
+	"magic_attribute": "",
+	"stat_bonus": {"attack": 2, "defense": 2},
+	"stat_per_level": {"attack": 0.5, "defense": 0.25},
+	"equipment": {
+		"weapon": ["dagger", "sword", "axe", "mace", "spear"],
+		"offhand": ["shield"],
+		"armor": ["robe", "light", "medium", "heavy"]
+	},
+	"start_equipment": {"weapon": "short_sword", "offhand": "wooden_shield", "body": "leather_armor"},
+	"start_items": {"potion_minor_heal": 1},
+	"start_skills": {"shield_block": 1},
+	"skill_tree": [
+		{"skill": "shield_block", "level": 1},
+		{"skill": "power_strike", "level": 2},
+		{"skill": "taunt", "level": 3, "requires": ["shield_block"]},
+		{"skill": "toughness", "level": 4},
+		{"skill": "berserk", "level": 6, "requires": ["power_strike"]},
+		{"skill": "weapon_mastery", "level": 8, "requires": ["power_strike"]}
+	],
+	"spell_schools": [],
+	"spell_levels": {},
+	"titles": {"1": "Rekrut", "5": "Kämpe", "10": "Veteran", "15": "Klingenmeister", "20": "Kriegsherr"}
+}

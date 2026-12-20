@@ -116,6 +116,8 @@ bevor die eigentliche Implementierung fertig ist.
 
 ## Tests & CI
 
+Godot-Installation (URL, Version, Befehle): siehe `CLAUDE.md`, Abschnitt „Godot installieren“.
+
 - `tools/run_tests.sh` – Import + alle GUT-Tests headless (`.gutconfig.json`).
 - Lint: `gdlint scripts tests tools`, `gdformat --check scripts tests tools`.
 - GitHub Actions: `.github/workflows/ci.yml` (Lint, Tests, Exporte Linux/Windows/Web
@@ -130,7 +132,7 @@ bevor die eigentliche Implementierung fertig ist.
 | Grafik & Audio | `claude/grafik-audio` | `assets/`, `data/biomes/`, `tools/assets/`, `CREDITS.md`, `docs/style-guide.md`, `docs/assets.md`, `tests/graphics/` | #9–#16 |
 | UI | `claude/ui` | `scripts/ui/`, `scenes/ui/`, `ui/`, `scripts/main/`, `scenes/main/` (Spielablauf/Menüs), `tests/ui/` | #17–#23 |
 | Klassen & Party | `claude/klassen-party` | `scripts/party/`, `scenes/party/` (Charakter-Generator #31), `data/classes/`, `data/items/`, `tests/party/` | #24–#31 |
-| Kampf | `claude/kampf` | `scripts/combat/`, `scenes/combat/`, `data/monsters/`, `data/encounters/`, `tests/combat/` | #32–#39 |
+| Kampf | `claude/kampf` | `scripts/combat/`, `scenes/combat/`, `data/monsters/`, `data/encounters/`, `data/combat/`, `docs/combat.md`, `tests/combat/` | #32–#39 |
 | Zauber | `claude/zauber` | `scripts/spells/`, `scenes/spells/`, `data/spells/`, `tests/spells/` | #40–#44 |
 | Dialoge & Story | `claude/dialoge` | `scripts/dialog/`, `scenes/dialog/`, `data/dialogs/`, `data/quests/`, `docs/story.md`, `tests/dialog/` | #45–#49 |
 | Levels & Objekte | `claude/levels` | `scripts/levels/`, `scenes/levels/`, `data/maps/` (außer `test_16.json`), `docs/level-design.md`, `tools/maps/`, `tests/levels/` | #4, #50–#55 |

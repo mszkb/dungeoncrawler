@@ -1,0 +1,322 @@
+{
+  "format": 1,
+  "id": "forest_1",
+  "name": "Der Düsterwald",
+  "biome": "forest",
+  "start": {
+    "x": 3,
+    "y": 20,
+    "facing": "N"
+  },
+  "legend": {
+    "h": {
+      "type": "npc",
+      "id": "npc_forest_signpost",
+      "props": {
+        "dialog": "forest_signpost",
+        "sprite": "res://assets/gfx/deco/forest/signpost.png",
+        "blocks": true
+      }
+    },
+    "f": {
+      "type": "deco",
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
+      }
+    },
+    "b": {
+      "type": "monster_spawn",
+      "props": {
+        "group": "forest_bandits",
+        "sprite": "res://assets/gfx/monsters/forest/bandit.png",
+        "blocks": true
+      }
+    },
+    "w": {
+      "type": "monster_spawn",
+      "props": {
+        "group": "forest_wolves",
+        "sprite": "res://assets/gfx/monsters/forest/wolf.png",
+        "blocks": true
+      }
+    },
+    "r": {
+      "type": "monster_spawn",
+      "props": {
+        "group": "forest_boars",
+        "sprite": "res://assets/gfx/monsters/forest/boar.png",
+        "blocks": true
+      }
+    },
+    "s": {
+      "type": "monster_spawn",
+      "props": {
+        "group": "forest_spiders",
+        "sprite": "res://assets/gfx/monsters/forest/giant_spider.png",
+        "blocks": true
+      }
+    },
+    "g": {
+      "type": "monster_spawn",
+      "props": {
+        "group": "forest_ogre",
+        "sprite": "res://assets/gfx/monsters/forest/boar.png",
+        "blocks": true,
+        "boss": true,
+        "sprite_size": 1.0
+      },
+      "id": "boss_forest_ogre"
+    },
+    "1": {
+      "type": "chest",
+      "id": "chest_bandits",
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "forest_key",
+          "gold:30"
+        ]
+      }
+    },
+    "2": {
+      "type": "chest",
+      "id": "chest_spiders",
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "antidote",
+          "gold:40"
+        ]
+      }
+    },
+    "3": {
+      "type": "chest",
+      "id": "chest_forest_secret_1",
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "gem",
+          "scroll_revive"
+        ]
+      }
+    },
+    "4": {
+      "type": "chest",
+      "id": "chest_ruin",
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "potion_heal:2",
+          "gold:50"
+        ]
+      }
+    },
+    "5": {
+      "type": "chest",
+      "id": "chest_forest_secret_2",
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "potion_heal",
+          "gold:25"
+        ]
+      }
+    },
+    "k": {
+      "type": "item",
+      "props": {
+        "item": "fog_herb",
+        "name": "Nebelkraut",
+        "sprite": "res://assets/gfx/deco/forest/mushrooms.png",
+        "sprite_size": 0.5
+      }
+    },
+    "?": {
+      "type": "sign",
+      "props": {
+        "text": "Nordost: Alte Ruine. Südwest: Lager. Osten: Wiese.",
+        "sprite": "res://assets/gfx/deco/forest/signpost.png",
+        "blocks": true
+      }
+    },
+    "L": {
+      "type": "door",
+      "id": "door_ruin",
+      "cell": "D",
+      "props": {
+        "locked": true,
+        "key": "forest_key",
+        "locked_text": "Ein rostiges Schloss sichert das Tor der Ruine. Die Banditen haben sicher den Schlüssel.",
+        "unlock_text": "Der Waldschlüssel passt – knirschend dreht sich das Schloss."
+      }
+    },
+    "=": {
+      "type": "gate",
+      "id": "gate_meadow",
+      "cell": "G",
+      "props": {
+        "text": "Ein Holzgatter, mit einer Kette verriegelt. Die Kette läuft zu einem Hebel an der Wiese."
+      }
+    },
+    "H": {
+      "type": "npc",
+      "id": "npc_forest_hermit",
+      "props": {
+        "dialog": "forest_hermit",
+        "sprite": "res://assets/gfx/npc/hermit.png",
+        "blocks": true
+      }
+    },
+    "C": {
+      "type": "npc",
+      "id": "npc_forest_prisoner",
+      "props": {
+        "dialog": "forest_prisoner",
+        "sprite": "res://assets/gfx/npc/merchant.png",
+        "blocks": true,
+        "hidden_flag": "prisoner_freed"
+      }
+    }
+  },
+  "blocks": [
+    "########################",
+    "#C...k1#k########....>.#",
+    "#..b...#.########......#",
+    "#....b.#.########..g...#",
+    "#......#........L......#",
+    "#D##########.####......#",
+    "#.##########.####.....4#",
+    "#.##########.###########",
+    "#.##########.###########",
+    "#.#######?.....###.....#",
+    "#.#######......###..r..#",
+    "#.#######...w..........#",
+    "#..............###.....#",
+    "###.#####......###.....#",
+    "###.#...#.....H#####=###",
+    "###.S...###.#####......#",
+    "###.#..5###.#####......#",
+    "###.#######.#####......#",
+    "#.....##.....####..s...#",
+    "#.h...##..w..#..#......#",
+    "#............#3.S......#",
+    "#.....##....k#..#......#",
+    "#f....##.....####.....2#",
+    "########################"
+  ],
+  "entities": [
+    {
+      "id": "stairs_well",
+      "type": "stairs",
+      "x": 21,
+      "y": 1,
+      "props": {
+        "target_map": "cellar_1",
+        "target_x": 2,
+        "target_y": 2,
+        "target_facing": "E",
+        "text": "Ihr klettert den alten Brunnenschacht hinab ...",
+        "clears_area": true
+      }
+    },
+    {
+      "id": "lever_meadow",
+      "type": "lever",
+      "x": 22,
+      "y": 9,
+      "facing": "E",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/common/lever_up.png",
+        "sprite_on": "res://assets/gfx/deco/common/lever_down.png",
+        "targets": [
+          "gate_meadow"
+        ],
+        "text": "Ihr zieht am Hebel. Im Süden rasselt eine Kette.",
+        "once": true
+      }
+    },
+    {
+      "id": "safe_camp",
+      "type": "safe_zone",
+      "x": 1,
+      "y": 18,
+      "props": {
+        "w": 5,
+        "h": 5
+      }
+    },
+    {
+      "id": "zone_forest_clearing",
+      "type": "encounter_zone",
+      "x": 9,
+      "y": 9,
+      "props": {
+        "w": 6,
+        "h": 6,
+        "table": "forest_paths",
+        "chance": 0.08
+      }
+    },
+    {
+      "id": "zone_forest_meadow",
+      "type": "encounter_zone",
+      "x": 18,
+      "y": 9,
+      "props": {
+        "w": 5,
+        "h": 5,
+        "table": "forest_paths",
+        "chance": 0.06
+      }
+    },
+    {
+      "id": "trigger_clearing",
+      "type": "trigger",
+      "x": 9,
+      "y": 12,
+      "props": {
+        "text": "Eine stille Lichtung. Wolfsgeheul hallt zwischen den Bäumen."
+      }
+    },
+    {
+      "id": "trigger_ruin_tracks",
+      "type": "trigger",
+      "x": 15,
+      "y": 4,
+      "props": {
+        "text": "Riesige Fußspuren führen zur Ruine. Etwas Großes haust dort."
+      }
+    },
+    {
+      "id": "trigger_ruin_inside",
+      "type": "trigger",
+      "x": 17,
+      "y": 4,
+      "props": {
+        "text": "Ein Oger bewacht den alten Brunnen der Ruine!",
+        "category": "warning"
+      }
+    }
+  ],
+  "meta": {
+    "author": "levels",
+    "level": 1,
+    "recommended_party_level": [
+      1,
+      3
+    ],
+    "enter_text": "Der Düsterwald. Irgendwo hier soll der Eingang zum alten Keller liegen.",
+    "notes": "Level 1 (#51): Lager mit Wegweiser Pfahl (Weggabelung), Einsiedler Bruder Moos an der Lichtung, Banditenlager mit Gefangenem (Käfigschlüssel droppen die forest_bandits) und Waldschlüssel, Hebel-Gatter, 2 Geheimpfade, Mini-Boss Oger, Brunnen -> cellar_1."
+  }
+}

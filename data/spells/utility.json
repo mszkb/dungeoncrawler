@@ -1,0 +1,172 @@
+{
+	"spells": [
+		{
+			"id": "light",
+			"name": "Licht",
+			"description": "Ein heiliges Licht erhellt die Umgebung (Sicht bleibt höchstens 5 Felder).",
+			"category": "utility",
+			"level": 1,
+			"mp_cost": 2,
+			"target": "none",
+			"context": "explore",
+			"classes": [
+				"cleric"
+			],
+			"effect": {
+				"type": "light",
+				"tiles": 1.5,
+				"steps": 120
+			},
+			"vfx": "light",
+			"icon": "res://assets/gfx/icons/spells/light.png",
+			"school": "holy"
+		},
+		{
+			"id": "sense_danger",
+			"name": "Gefahr spüren",
+			"description": "Spürt versteckte Fallen in der Nähe auf.",
+			"category": "utility",
+			"level": 1,
+			"mp_cost": 3,
+			"target": "none",
+			"context": "explore",
+			"classes": [
+				"cleric"
+			],
+			"effect": {
+				"type": "detect",
+				"radius": 4,
+				"secrets": false,
+				"traps": true
+			},
+			"vfx": "flash",
+			"icon": "res://assets/gfx/icons/spells/light.png",
+			"school": "holy"
+		},
+		{
+			"id": "homecoming",
+			"name": "Heimkehr",
+			"description": "Bringt die Gruppe zum Eingang der Ebene zurück.",
+			"category": "utility",
+			"level": 4,
+			"mp_cost": 12,
+			"target": "none",
+			"context": "explore",
+			"classes": [
+				"cleric"
+			],
+			"effect": {
+				"type": "teleport",
+				"mode": "entrance"
+			},
+			"vfx": "flash",
+			"icon": "res://assets/gfx/icons/spells/light.png",
+			"school": "holy"
+		},
+		{
+			"id": "wisp_light",
+			"name": "Irrlicht",
+			"description": "Ein schwebendes Irrlicht leuchtet lange und hell.",
+			"category": "utility",
+			"level": 2,
+			"mp_cost": 4,
+			"target": "none",
+			"context": "explore",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "light",
+				"tiles": 2.5,
+				"steps": 250
+			},
+			"vfx": "light",
+			"icon": "res://assets/gfx/icons/spells/light.png",
+			"school": "arcane"
+		},
+		{
+			"id": "detect_secrets",
+			"name": "Geheimnisse aufspüren",
+			"description": "Enthüllt Geheimtüren und versteckte Fallen in der Nähe.",
+			"category": "utility",
+			"level": 2,
+			"mp_cost": 4,
+			"target": "none",
+			"context": "explore",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "detect",
+				"radius": 3,
+				"secrets": true,
+				"traps": true
+			},
+			"vfx": "flash",
+			"icon": "res://assets/gfx/icons/spells/light.png",
+			"school": "arcane"
+		},
+		{
+			"id": "levitate",
+			"name": "Schweben",
+			"description": "Die Gruppe schwebt über Gruben und Druckplatten.",
+			"category": "utility",
+			"level": 3,
+			"mp_cost": 6,
+			"target": "none",
+			"context": "explore",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "levitate",
+				"steps": 40
+			},
+			"vfx": "sparkle",
+			"icon": "res://assets/gfx/icons/spells/haste.png",
+			"school": "arcane"
+		},
+		{
+			"id": "mark",
+			"name": "Markieren",
+			"description": "Merkt sich den aktuellen Ort für den Rückruf.",
+			"category": "utility",
+			"level": 3,
+			"mp_cost": 5,
+			"target": "none",
+			"context": "explore",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "teleport",
+				"mode": "mark"
+			},
+			"vfx": "flash",
+			"icon": "res://assets/gfx/icons/spells/magic_missile.png",
+			"school": "arcane",
+			"learn": "scroll"
+		},
+		{
+			"id": "recall",
+			"name": "Rückruf",
+			"description": "Teleportiert die Gruppe zum markierten Ort.",
+			"category": "utility",
+			"level": 4,
+			"mp_cost": 12,
+			"target": "none",
+			"context": "explore",
+			"classes": [
+				"mage"
+			],
+			"effect": {
+				"type": "teleport",
+				"mode": "recall"
+			},
+			"vfx": "flash",
+			"icon": "res://assets/gfx/icons/spells/magic_missile.png",
+			"school": "arcane",
+			"learn": "scroll"
+		}
+	]
+}

@@ -65,3 +65,11 @@ func test_game_state_roundtrip() -> void:
 	assert_eq(Game.map.get_edge(Vector2i(3, 1), Dir.E), DungeonMap.Edge.DOOR_OPEN)
 	assert_eq(int(Game.get_flag("test_flag")), 3)
 	Game.reset()
+
+
+func test_freed_provider_is_skipped() -> void:
+	var n := Node.new()
+	n.free()
+	SaveSystem._providers["freed"] = n
+	assert_eq(SaveSystem.save_game(7), OK)
+	assert_false(SaveSystem._providers.has("freed"))

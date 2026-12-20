@@ -1,0 +1,244 @@
+{
+  "format": 1,
+  "id": "cellar_2",
+  "name": "Die Kanäle",
+  "biome": "cellar",
+  "start": {
+    "x": 2,
+    "y": 2,
+    "facing": "E"
+  },
+  "legend": {
+    "x": {
+      "type": "deco",
+      "props": {
+        "sprite": "res://assets/gfx/deco/cellar/barrel.png",
+        "blocks": true
+      }
+    },
+    "s": {
+      "type": "monster_spawn",
+      "props": {
+        "group": "cellar_skeletons",
+        "sprite": "res://assets/gfx/monsters/cellar/skeleton.png",
+        "blocks": true
+      }
+    },
+    "b": {
+      "type": "monster_spawn",
+      "props": {
+        "group": "cellar_bats",
+        "sprite": "res://assets/gfx/monsters/cellar/bat.png",
+        "blocks": true
+      }
+    },
+    "c": {
+      "type": "monster_spawn",
+      "props": {
+        "group": "cellar_cultists",
+        "sprite": "res://assets/gfx/monsters/cellar/skeleton.png",
+        "blocks": true
+      }
+    },
+    "t": {
+      "type": "trap",
+      "id": "trap_gas_sewer",
+      "props": {
+        "kind": "gas",
+        "damage": 6,
+        "hidden": true,
+        "difficulty": 2
+      }
+    },
+    "p": {
+      "type": "plate",
+      "id": "plate_secret",
+      "props": {
+        "targets": [
+          "secret_sewer"
+        ],
+        "once": true,
+        "text": "Klick. Irgendwo im Osten schabt Stein über Stein."
+      }
+    },
+    "W": {
+      "type": "door",
+      "id": "door_wine_cellar",
+      "cell": "D",
+      "props": {
+        "locked": true,
+        "key": "wine_key",
+        "locked_text": "Die Tür zum Weinkeller ist verschlossen."
+      }
+    },
+    "L": {
+      "type": "door",
+      "id": "door_crypt",
+      "cell": "D",
+      "props": {
+        "locked": true,
+        "key": "vault_key",
+        "consume_key": false,
+        "locked_text": "Das Tor zum Gewölbe. Hauptmann Rigo oben im Keller trägt den Schlüssel."
+      }
+    },
+    "S": {
+      "type": "secret",
+      "id": "secret_sewer",
+      "cell": "S",
+      "props": {
+        "reveal": "switch"
+      }
+    },
+    "1": {
+      "type": "chest",
+      "id": "chest_hall",
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "wine_key",
+          "gold:35"
+        ]
+      }
+    },
+    "2": {
+      "type": "chest",
+      "id": "chest_cultists",
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "potion_mana",
+          "potion_heal",
+          "gold:60"
+        ]
+      }
+    },
+    "3": {
+      "type": "chest",
+      "id": "chest_sewer_secret",
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "gem:2",
+          "potion_heal:2"
+        ]
+      }
+    },
+    "k": {
+      "type": "item",
+      "props": {
+        "item": "potion_heal",
+        "name": "Heiltrank",
+        "sprite": "res://assets/gfx/icons/items/potion_health.png",
+        "sprite_size": 0.4
+      }
+    }
+  },
+  "blocks": [
+    "####################",
+    "#<...#####....x...1#",
+    "#....#####..s......#",
+    "#..................#",
+    "#....#####......s..#",
+    "##########x........#",
+    "##############.#####",
+    "##############.#####",
+    "##############.#####",
+    "##############.#####",
+    "##p................#",
+    "###W#####.###....k.#",
+    "#.....k##.###......#",
+    "#......##.###...b..#",
+    "#...c..##t###......#",
+    "#......##.###......#",
+    "#2.....##.######S###",
+    "#########L#####....#",
+    "#######.....>##...3#",
+    "####################"
+  ],
+  "entities": [
+    {
+      "id": "stairs_up_cellar",
+      "type": "stairs",
+      "x": 1,
+      "y": 1,
+      "props": {
+        "target_map": "cellar_1",
+        "target_x": 21,
+        "target_y": 22,
+        "target_facing": "W",
+        "text": "Ihr steigt zurück in den Keller."
+      }
+    },
+    {
+      "id": "stairs_down_vault",
+      "type": "stairs",
+      "x": 12,
+      "y": 18,
+      "props": {
+        "target_map": "vault_1",
+        "target_x": 2,
+        "target_y": 2,
+        "target_facing": "E",
+        "text": "Uralte Stufen führen hinab in die Gewölbe ...",
+        "clears_area": true
+      }
+    },
+    {
+      "id": "zone_sewers",
+      "type": "encounter_zone",
+      "x": 2,
+      "y": 10,
+      "props": {
+        "w": 17,
+        "h": 1,
+        "table": "cellar_sewers",
+        "chance": 0.12
+      }
+    },
+    {
+      "id": "trigger_dark",
+      "type": "trigger",
+      "x": 5,
+      "y": 3,
+      "props": {
+        "text": "Hier unten ist es stockfinster. Ein Lichtzauber oder eine Fackel wäre hilfreich."
+      }
+    },
+    {
+      "id": "trigger_cultists",
+      "type": "trigger",
+      "x": 3,
+      "y": 12,
+      "props": {
+        "text": "Vermummte Gestalten murmeln vor einem Altar aus Fässern!",
+        "category": "warning"
+      }
+    }
+  ],
+  "meta": {
+    "author": "levels",
+    "level": 2,
+    "recommended_party_level": [
+      4,
+      6
+    ],
+    "enter_text": "Die Kanäle unter dem Keller. Wasser tropft, die Dunkelheit verschluckt jedes Licht.",
+    "ambience": {
+      "light_full": 0.3,
+      "ambient": 0.0,
+      "light_curve": 2.2,
+      "fog_color": "#05070a"
+    },
+    "notes": "Level 2b (#52): dunkle Ebene (Licht nützlich), Weinkeller mit Kultisten, Druckplatte öffnet Geheimtür, Giftgasfalle, Tor zum Gewölbe braucht vault_key (Dialog Hauptmann Rigo, cellar_1). Ziel der Fallgrube aus cellar_1.",
+    "assume_items": [
+      "vault_key"
+    ]
+  }
+}

@@ -40,6 +40,8 @@ signal game_loaded(slot: int)
 # --- Party / Klassen ---------------------------------------------------------
 signal party_changed
 signal character_changed(character: Object)
+## Alle Party-Mitglieder sind tot (Game-Over; UI/Hauptablauf reagiert).
+signal party_wiped
 
 # --- Kampf -------------------------------------------------------------------
 ## Levels/Idle -> Kampf: Begegnung starten. encounter: {"monsters": [...], ...}

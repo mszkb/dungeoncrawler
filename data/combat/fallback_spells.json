@@ -1,0 +1,12 @@
+{
+  "_comment": "Fallback-Zauber des Kampfbereichs, solange Spells.get_spell() die ID nicht kennt (Mock-Party, Tests). Schema wie data/spells (docs/interfaces.md), effect-Format siehe docs/combat.md.",
+  "spells": [
+    {"id": "fire_bolt", "name": "Feuerpfeil", "school": "fire", "level": 1, "mp_cost": 2, "target": "enemy", "context": "combat", "effect": {"damage": [4, 8], "element": "fire"}, "classes": ["mage"]},
+    {"id": "frost_wave", "name": "Frostwelle", "school": "ice", "level": 2, "mp_cost": 4, "target": "enemy_group", "context": "combat", "effect": {"damage": [3, 6], "element": "ice", "status": {"id": "slow", "turns": 2, "chance": 0.3}}, "classes": ["mage"]},
+    {"id": "sleep", "name": "Schlaf", "school": "arcane", "level": 1, "mp_cost": 3, "target": "enemy_group", "context": "combat", "effect": {"status": {"id": "sleep", "turns": 3, "chance": 0.6}}, "classes": ["mage"]},
+    {"id": "heal", "name": "Heilung", "school": "holy", "level": 1, "mp_cost": 3, "target": "ally", "context": "both", "effect": {"heal": [8, 12]}, "classes": ["cleric"]},
+    {"id": "bless", "name": "Segen", "school": "holy", "level": 1, "mp_cost": 3, "target": "party", "context": "combat", "effect": {"status": {"id": "bless", "turns": 4}}, "classes": ["cleric"]},
+    {"id": "cure", "name": "Läuterung", "school": "holy", "level": 1, "mp_cost": 2, "target": "ally", "context": "both", "effect": {"cure": ["poison", "paralyze", "sleep", "blind", "silence", "fear", "burn"]}, "classes": ["cleric"]},
+    {"id": "revive", "name": "Wiederbelebung", "school": "holy", "level": 3, "mp_cost": 8, "target": "ally", "context": "both", "effect": {"revive": 1}, "classes": ["cleric"]}
+  ]
+}

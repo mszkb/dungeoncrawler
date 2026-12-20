@@ -1,0 +1,22 @@
+{
+  "id": "cellar_bats",
+  "name": "Fledermausschwarm",
+  "biome": "cellar",
+  "level": 1,
+  "monsters": [
+    {
+      "id": "giant_rat",
+      "count": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "bat",
+      "count": [
+        3,
+        4
+      ]
+    }
+  ]
+}

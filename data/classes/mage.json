@@ -1,0 +1,35 @@
+{
+	"id": "mage",
+	"name": "Magier",
+	"description": "Zauberwirker für Schaden. Wenig HP, viel Mana. Feuer, Eis, Blitz, Arkan.",
+	"role": "back",
+	"preferred_row": 1,
+	"attribute_bonus": {"int": 3, "str": -1, "con": -1},
+	"attribute_min": {"int": 11},
+	"primary_attributes": ["int", "dex"],
+	"hp_base": 8,
+	"hp_per_level": 4,
+	"mp_base": 10,
+	"mp_per_level": 4,
+	"magic_attribute": "int",
+	"stat_bonus": {"magic": 2},
+	"stat_per_level": {"magic": 0.5},
+	"equipment": {
+		"weapon": ["dagger", "staff"],
+		"offhand": [],
+		"armor": ["robe"]
+	},
+	"start_equipment": {"weapon": "staff", "body": "robe"},
+	"start_items": {"potion_mana": 1},
+	"start_skills": {"arcane_lore": 1},
+	"skill_tree": [
+		{"skill": "arcane_lore", "level": 1},
+		{"skill": "meditation", "level": 3},
+		{"skill": "spell_focus", "level": 5, "requires": ["arcane_lore"]},
+		{"skill": "mana_shield", "level": 8, "requires": ["meditation"]}
+	],
+	"spell_schools": ["fire", "ice", "lightning", "arcane"],
+	"spell_levels": {"1": 1, "3": 2, "5": 3, "7": 4, "9": 5, "11": 6, "13": 7},
+	"spell_progression": [1, 3, 5, 7, 9, 11, 13],
+	"titles": {"1": "Lehrling", "5": "Adept", "10": "Hexer", "15": "Erzmagier", "20": "Meister der Elemente"}
+}
