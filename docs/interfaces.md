@@ -222,3 +222,26 @@ Story-Items (docs/story.md): `fog_herb`, `cage_key`, `ulf_ring`, `crowbar`,
 `vault_key`, `names_book` (Questgegenstände tragen `"quest": true`), `torch` existiert.
 Zauberstufen: `spell_progression` (Format Bereich Zauber) und `spell_levels` stehen
 beide in `data/classes/<id>.json` und stimmen überein.
+
+## Dialog & Quests – Ergänzungen (Besitz: Dialoge, additiv)
+
+- `Dialog.current_node()` → `{"id", "dialog", "speaker", "speaker_id", "portrait", "text",
+  "choices": [{"text", "enabled", "auto"}], "can_ask", "shop"}`. Ohne eigene
+  Antworten enthält `choices` genau eine `auto`-Antwort („Weiter“/„Ende“), die UI
+  ruft also immer `choose(index)` auf.
+- `Dialog.node_changed(node)` (Signal am Autoload) meldet jeden neuen Knoten.
+  `Dialog.ask(keyword)` stellt eine Stichwort-Frage, `Dialog.end()` bricht ab,
+  `Dialog.is_active()` fragt den Zustand ab.
+- `Dialog.show_text(text, speaker_name = "", portrait = "")` zeigt einen Mini-Dialog
+  (z. B. für Schilder, Inschriften und Schriftrollen des Levels-Bereichs).
+- Kampf aus einem Dialog: `Events.encounter_triggered` mit `{"group", "source": "dialog",
+  "entity_id": <NPC-ID>}`. Dialog wertet `Events.combat_ended` mit derselben
+  `entity_id` aus (z. B. Boss besiegt → Outro).
+- NPC-Entities: `props.dialog` oder `props.text`, optional `props.requires_flag` /
+  `props.hidden_flag` (Dialog fügt NPCs hinzu oder entfernt sie selbst).
+- `Quests`: `start(id)`, `set_stage(id, n)`, `advance(id)`, `complete(id)`, `fail(id)`,
+  `get_state(id)` (`inactive`/`active`/`done`/`failed`), `get_stage(id)`,
+  `journal_entries()`, Signal `journal_changed`, global `Events.quest_updated(id)`.
+- UI-Szenen: `scenes/dialog/dialog_box.tscn` (blendet sich selbst ein und aus),
+  `scenes/dialog/journal.tscn` (Taste `open_journal` = J, oder `open()`/`close()`).
+- Formate: `data/dialogs/README.md`, `data/quests/README.md`.

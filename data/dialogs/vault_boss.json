@@ -1,0 +1,50 @@
+{
+  "id": "vault_boss",
+  "start": "hello",
+  "speaker": "velmor",
+  "speakers": {
+    "velmor": {"name": "Magister Velmor", "portrait": "res://assets/gfx/portraits/npc_velmor.png"}
+  },
+  "keywords": {
+    "wendelin|krötenfuß|wendelin krötenfuß": "true_name",
+    "name|wer|velmor": "who",
+    "buch|namensbuch|register": "why"
+  },
+  "nodes": {
+    "hello": {
+      "text": "Ah. Besuch. Ungebeten, ungewaschen und, wie ich sehe, ungenannt. Ich bin Magister Velmor, Hüter des Registers. Ihr steht auf meinem Teppich.",
+      "next": "menu"
+    },
+    "menu": {
+      "text": "Nun? Ich habe noch dreitausend Namen abzuschreiben.",
+      "choices": [
+        {"text": "Gib die Namen zurück!", "next": "refuse"},
+        {"text": "Warum tust du das?", "next": "why"},
+        {"text": "Wendelin.", "if": {"flag": "knows_true_name"}, "next": "true_name"},
+        {"text": "(Angreifen)", "next": "fight"}
+      ]
+    },
+    "refuse": {"text": "„Gebt die Namen zurück, bitte, Magister.“ So heißt das korrekt. Und nein.", "next": "menu"},
+    "why": {"text": "Weil man sich an mich erinnern soll! Nur an mich. Hundert Jahre habe ich katalogisiert, und wer kennt meinen Namen? Niemand! Bald kennen alle nur noch einen einzigen Namen, nämlich meinen.", "next": "menu"},
+    "who": {"text": "Magister Velmor! Archivar, Kalligraph, Kerzenloser. Merkt es euch. Ihr werdet es ohnehin bald als Einziges wissen.", "next": "menu"},
+    "true_name": {
+      "text": "W-wie habt ihr mich genannt? Diesen Namen habe ich gestrichen! Durchgestrichen, ausradiert, mit Löschsand bestreut! Das ist … das ist grammatikalisch unzulässig!",
+      "effects": [{"set_flag": "velmor_weakened"}],
+      "next": "fight_weak"
+    },
+    "fight_weak": {
+      "text": "Genug! Tintenschemen, zu mir! Wir werden ja sehen, wer hier wen aus dem Register streicht!",
+      "effects": [{
+        "encounter": "vault_boss",
+        "on_victory": [{"set_flag": "velmor_defeated"}, {"give_item": "names_book"}, {"start_dialog": "outro"}]
+      }]
+    },
+    "fight": {
+      "text": "Gewalt. Wie banal. Nun gut: Ich notiere eure Niederlage in Schönschrift.",
+      "effects": [{
+        "encounter": "vault_boss",
+        "on_victory": [{"set_flag": "velmor_defeated"}, {"give_item": "names_book"}, {"start_dialog": "outro"}]
+      }]
+    }
+  }
+}

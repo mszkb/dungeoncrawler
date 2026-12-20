@@ -1,0 +1,21 @@
+{
+  "id": "outro",
+  "start": "p1",
+  "speaker": "narrator",
+  "speakers": {
+    "narrator": {"name": ""},
+    "berta": {"name": "Berta Krummkrug", "portrait": "res://assets/gfx/portraits/npc_innkeeper.png"},
+    "anselm": {"name": "Dorfvorsteher Anselm", "portrait": "res://assets/gfx/portraits/npc_mayor.png"}
+  },
+  "nodes": {
+    "p1": {"text": "Mit einem letzten, beleidigten Seufzer zerfällt Magister Velmor zu Staub und Tintenklecksen. Die Seiten des Namensbuchs flattern, und Name um Name kehrt zurück: geflüstert, gerufen, gelacht.", "next": "p2"},
+    "p2": {"speaker": "berta", "text": "Knurrhahn! Der Hund heißt Knurrhahn!", "next": "p3"},
+    "p3": {
+      "speaker": "anselm",
+      "text": "Meine Helden! Hier sind die versprochenen 300 Gold. Habt Dank, Gunther, Hilde, und … ihr anderen beiden.",
+      "effects": [{"quest_complete": "main_names"}, {"set_flag": "game_won"}],
+      "next": "p4"
+    },
+    "p4": {"text": "Manche Dinge vergisst man eben trotzdem.", "choices": [{"text": "Ende", "next": "end"}]}
+  }
+}
