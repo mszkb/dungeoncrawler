@@ -104,6 +104,19 @@ Waldpilze auf 55 %, weil sie auf Distanz 1 wie Büsche wirkten.
 
 Test: `tests/graphics/test_clutter.gd` (Größe, harter Alpha, Anker, Varianten verschieden).
 
+## Keller/Gewölbe im W7-Stil, Spike (`biomes/<biom>/w7/`, v1.5, additiv)
+
+Erster Test für Innenräume im W7-Stil, vom Renderer **noch nicht genutzt**. Je Biom:
+
+| Datei | Größe | Art |
+|---|---|---|
+| `wall.png` | 128×128 | deckend, nahtlos (Wandfläche) |
+| `arch.png` | 128×192 | Alpha hart, Anker unten mittig; Bogen quer zum Gang, Durchgang frei |
+| `torch.png` (Keller) / `runelight.png` (Gewölbe) | 64×64 | Alpha hart, Wandleuchte, ein Frame |
+
+Test: `tests/graphics/test_interior_w7_spike.gd` (Nähte, Alpha, Anker, freier Durchgang).
+Die Serie (Boden, Decke, Säulen, Türen, Deko) folgt erst nach Rückmeldung zum Spike.
+
 ## Deko & Objekte
 
 | Ordner | IDs |

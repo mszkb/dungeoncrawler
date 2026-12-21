@@ -126,6 +126,24 @@ pixel edges. Isolated on a fully transparent background, no ground plane, no sha
 | `vault/clutter/candles_{1..3}.png` | short melted candle stub with flame · three burnt-down candles in wax · toppled unlit candle |
 | `vault/clutter/crystals_{1..3}.png` | tiny glowing turquoise crystal splinters · cluster of violet crystal shards · broken crystal point on its side |
 
+
+### KI-generierte Grafik: Keller/Gewölbe im W7-Stil, Spike (ElevenLabs)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**
+(`gpt-image-2.5-sunburst`, Qualität „medium“), **2026-12-21**. Prompt-Rahmen wie beim
+Boden-Clutter (*„Early 1990s VGA painted pixel art, 256-color, semi-realistic hand-painted
+look of classic first-person fantasy RPGs …“*). Wände über Box-Filter, Nahtangleich und
+Resurrect 64, Sprites über `ai_sprite` (Alpha hart, Anker unten mittig).
+
+| Datei | Format | Inhalt |
+|---|---|---|
+| `assets/gfx/biomes/cellar/w7/wall.png` | 1:1 deckend → 128×128 | Ziegel mit groben Steinblöcken, feucht |
+| `assets/gfx/biomes/cellar/w7/arch.png` | 2:3 transparent → 128×192 | Ziegel-Rundbogen mit Schlussstein |
+| `assets/gfx/biomes/cellar/w7/torch.png` | 1:1 transparent → 64×64 | Wandfackel im Eisenhalter |
+| `assets/gfx/biomes/vault/w7/wall.png` | 1:1 deckend → 128×128 | blau-violette Quader, schwache Runen |
+| `assets/gfx/biomes/vault/w7/arch.png` | 2:3 transparent → 128×192 | gotischer Spitzbogen, Runen-Schlussstein |
+| `assets/gfx/biomes/vault/w7/runelight.png` | 1:1 transparent → 64×64 | Kristall-Runenleuchte |
+
 ## Audio
 
 Alle Dateien mit `tools/assets/audio_build.py` verarbeitet (Stille am Anfang entfernt,

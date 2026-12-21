@@ -113,6 +113,16 @@ r(W7 + "backdrop.png", src=FW + "backdrop.png", crop=[0, 200, 1440, 144], box=[8
 for _d in ["bush", "fern", "mushrooms", "log", "rock", "grass"]:
     r(W7 + f"deco_{_d}.png", ai_sprite=FW + f"deco_{_d}.png")
 
+# ------------------------------------------------------------------ Keller/Gewölbe W7-Spike (KI)
+# Spike für Innenräume im W7-Stil: je Biom Wand 128×128 (deckend, nahtlos), Bogen 128×192
+# (Alpha, Anker unten mittig, fester Quad quer zum Gang) und Wandleuchte 64×64 (Alpha).
+# Master unter build/asset_src/elevenlabs/files/interior_spike/. Renderer nutzt sie noch nicht.
+IS = "elevenlabs:interior_spike/"
+for _b, _light in [("cellar", "torch"), ("vault", "runelight")]:
+    r(B + f"{_b}/w7/wall.png", src=IS + f"{_b}_wall.png", box=128, seam=4)
+    r(B + f"{_b}/w7/arch.png", ai_sprite=IS + f"{_b}_arch.png")
+    r(B + f"{_b}/w7/{_light}.png", ai_sprite=IS + f"{_b}_{_light}.png")
+
 # ------------------------------------------------------------------ Boden-Clutter (KI)
 # Je Motiv ein 3:1-Master mit drei freigestellten Varianten nebeneinander
 # (build/asset_src/elevenlabs/files/clutter/<biom>_<motiv>.png); ai_sprite schneidet sie an
