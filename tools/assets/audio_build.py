@@ -100,6 +100,7 @@ AMBIENT_RANDOM = {k: (EA + k + ".mp3", {"lufs": -24, "fade_end": 0.3}) for k in 
 EW = "elevenlabs:weather/"
 WEATHER_LOOPS = {k: (EW + k + ".mp3", {"lufs": -18, "loop_xfade": 0.05}) for k in [
     "rain_light", "rain_heavy", "wind", "snow", "night_forest"]}
+EWA = "elevenlabs:water/"  # Wasser (#81): leiser See-Loop, zwei Platscher
 AMBIENT = {
     "forest": ("ambient:Forest_Ambience.mp3", {"gain": -4}),
     "cellar": ("ambient:atmosbasement.mp3_.flac", {"gain": -4}),
@@ -200,6 +201,10 @@ def main(filters):
     jobs += [(f"res://assets/sfx/ambient/{k}.ogg", s, o, "ambient") for k, (s, o) in AMBIENT.items()]
     jobs += [(f"res://assets/sfx/ambient/weather/{k}.ogg", s, o, "ambient")
              for k, (s, o) in WEATHER_LOOPS.items()]
+    jobs += [("res://assets/sfx/ambient/water_lake.ogg", EWA + "water_lake.mp3",
+              {"lufs": -20, "loop_xfade": 0.05}, "ambient")]
+    jobs += [(f"res://assets/sfx/splash_{i}.ogg", EWA + f"splash_{i}.mp3", {"gain": -6}, "sfx")
+             for i in (1, 2)]
     jobs += [(f"res://assets/sfx/random/{k}.ogg", s, o, "sfx")
              for k, (s, o) in AMBIENT_RANDOM.items()]
     jobs += [(f"res://assets/music/{k}.ogg", s, o, "music") for k, (s, o) in MUSIC.items()]
