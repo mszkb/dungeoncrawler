@@ -12,7 +12,7 @@ signal party_created(members: Array[Character])
 ## Abbrechen gedrückt.
 signal cancelled
 
-const PORTRAITS_PER_CLASS := 3
+const PORTRAITS_PER_CLASS := 4
 const CLASS_COLORS := {
 	"warrior": Color("#a93b3b"),
 	"mage": Color("#4d65b4"),
@@ -348,17 +348,17 @@ func _build_editor() -> Control:
 	var top := HBoxContainer.new()
 	var portrait_box := VBoxContainer.new()
 	var frame := Control.new()
-	frame.custom_minimum_size = Vector2(32, 32)
+	frame.custom_minimum_size = Vector2(64, 64)
 	_portrait_rect = ColorRect.new()
-	_portrait_rect.size = Vector2(32, 32)
+	_portrait_rect.size = Vector2(64, 64)
 	frame.add_child(_portrait_rect)
 	_portrait_tex = TextureRect.new()
-	_portrait_tex.size = Vector2(32, 32)
+	_portrait_tex.size = Vector2(64, 64)
 	_portrait_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_portrait_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	frame.add_child(_portrait_tex)
 	_portrait_label = Label.new()
-	_portrait_label.size = Vector2(32, 32)
+	_portrait_label.size = Vector2(64, 64)
 	_portrait_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_portrait_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	frame.add_child(_portrait_label)

@@ -95,3 +95,10 @@ func test_cancel_signal() -> void:
 	watch_signals(scene)
 	scene.cancel()
 	assert_signal_emitted(scene, "cancelled")
+
+
+func test_every_portrait_choice_has_a_file() -> void:
+	for class_id: String in ["warrior", "rogue", "cleric", "mage"]:
+		for i in range(1, int(scene.PORTRAITS_PER_CLASS) + 1):
+			var path := "res://assets/gfx/portraits/%s_%d.png" % [class_id, i]
+			assert_true(ResourceLoader.exists(path), path)

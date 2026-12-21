@@ -27,8 +27,8 @@ MONSTERS["vault"] += ["skeleton", "skeleton_archer", "rune_golem", "wraith"]
 BOSSES = {"lich", "rat_king"}
 NPCS = ["merchant", "innkeeper", "hermit", "guard", "priest",
         "signpost", "ghost", "chronicler", "velmor", "prisoner", "mayor"]
-PORTRAITS = ([f"{c}_{i}" for c in ["warrior", "mage", "cleric", "rogue"] for i in (1, 2)]
-             + [f"npc_{n}" for n in NPCS] + ["forest_hermit", "cellar_innkeeper"])
+PORTRAITS = ([f"{c}_{i}" for c in ["warrior", "mage", "cleric", "rogue"] for i in range(1, 5)]
+             + [f"npc_{n}" for n in NPCS] + ["npc_ferryman", "forest_hermit", "cellar_innkeeper"])
 DECO = {
     "common": ["chest", "chest_open", "sign", "lever_up", "lever_down", "torch_wall",
                "button", "keyhole"],
@@ -138,7 +138,7 @@ def entries():
     for n in NPCS:
         gfx[f"res://assets/gfx/npc/{n}.png"] = [64, 64]
     for p in PORTRAITS:
-        gfx[f"res://assets/gfx/portraits/{p}.png"] = [32, 32]
+        gfx[f"res://assets/gfx/portraits/{p}.png"] = [64, 64]  # Party-Slot skaliert auf 32
     for folder, ids in DECO.items():
         for d in ids:
             gfx[f"res://assets/gfx/deco/{folder}/{d}.png"] = [64, 64]

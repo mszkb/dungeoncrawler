@@ -11,7 +11,7 @@ Regeln stehen in `CLAUDE.md`, Verträge in `docs/assets.md`, `docs/ui-skins.md` 
 | Wald W7, Clutter, Himmel, Wetter, Umgebungsgeräusche | auf `main` |
 | 1 UI (#80) | Serie fertig, Stil vom User abgenommen; noch nicht auf `main` |
 | 4 Wasser (#81) | Serie fertig, Stil abgenommen; noch nicht auf `main` |
-| 2 Porträts (#80) | nicht begonnen, zuerst Testbild (eine Klasse, vier Rassen als 2×2) |
+| 2 Porträts (#80) | Serie fertig (16 Party, 12 NPC), Stil vom User gewählt; noch nicht auf `main` |
 | 3 Icons, Monster, NPCs, Deko (#80) | nicht begonnen, nach Phase 2 |
 | Innenraum-Serie Keller/Gewölbe | nur Spike, Serie wartet auf Freigabe des Users |
 
@@ -20,14 +20,13 @@ Regeln stehen in `CLAUDE.md`, Verträge in `docs/assets.md`, `docs/ui-skins.md` 
 | Branch | Commit | Inhalt |
 |---|---|---|
 | `claude/assets-water` | `3cac907` | Wasser-Assets, von `main`, CI grün |
-| `claude/assets-ui` | dieser Branch | UI-Texturen, Titelbild, dieses Protokoll; auf `claude/ui-skin` + Wasser |
-| `claude/assets-ui-wired` | auf `claude/assets-ui` | `skin.tres` und Theme gefüllt, Screenshots; CI rot (s. u.) |
+| `claude/assets-ui-active` | `d566562` | UI-Texturen, Skin und Theme eingebunden, Wasser; CI grün, enthält die älteren `assets-ui`-Branches |
+| `claude/assets-portraits` | dieser Branch | Porträts und dieses Protokoll, auf `assets-ui-active` |
 | `claude/assets-interior-w7-spike` | `03384d0` | Wand, Bogen, Leuchte je Biom, Mock-Ansicht |
 
-`assets-ui-wired` braucht Anpassungen im UI-Code (Integrations-Session ist informiert):
-zwei Tests setzen einen leeren Skin voraus (`test_ui_skin`, `test_widgets`), das
-Automap-Fenster wird 10 px zu hoch (Innenabstand = 9-Slice-Rand), der Goldrahmen des
-aktiven Charakters im Kampf entfällt, `title_bg.png` ist nicht eingebunden.
+Offen im Code (Integrations-Session): `PORTRAITS_PER_CLASS` in
+`scripts/party/character_creation.gd` steht auf 3 und muss auf 4, sonst ist das vierte
+Porträt je Klasse nicht wählbar. `npc_ferryman` hat noch keinen Dialog.
 
 ## Erzeugen mit ElevenLabs
 
@@ -50,6 +49,9 @@ Prompt-Rahmen, die funktionieren (vollständige Beispiele in `CREDITS.md`):
   lighting, no vignette … tileable left-right and top-bottom“*
 - UI/Icons: *„… each element drawn on a 32x32 pixel grid upscaled with big hard square pixels,
   few colors, simple bold shapes … borders plain and uniform, ornaments only in the corners“*
+- Porträts: *„Genuine low-resolution pixel art, early 1990s DOS … only 32 by 32 pixels, enlarged
+  with nearest neighbor … 12 to 16 flat colors … crude, characterful, a bit grotesque“*. „Painted“
+  oder „semi-realistic“ wurde als zu realistisch und zu filmisch abgelehnt.
 - Ton: *„distant, ominous, realistic, not cartoonish, no music“*
 
 ## Pipeline (`tools/assets/`)
@@ -58,7 +60,7 @@ Prompt-Rahmen, die funktionieren (vollständige Beispiele in `CREDITS.md`):
 `pipeline.py build <Filter>` → `godot --headless --import`. Ton: `audio_build.py <Filter>`.
 Selbst Gezeichnetes: `selfmade.py`. Rezept-Schlüssel: `ai_sprite` (`part`, `fill`, `bright`),
 `alpha_tile`, `panorama`, `clouds`, `shore`, `nine` (`margin`, `gain`, `grey`, `fill`,
-`without`), sonst `src` mit `box`, `seam`, `levels`.
+`without`), `sheet` (`quadrant` 0–3, `bright`, `without`), sonst `src` mit `box`, `seam`, `levels`.
 
 UI ändern: bauen, importieren, `godot --headless -s res://scripts/ui/theme_builder_cli.gd`,
 Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
@@ -82,14 +84,11 @@ Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
 
 ## Credits
 
-Kontostand 14 246 von 203 115. Phase 1 + 4 zusammen 1 165. Zweimal lag der Kontostand
+Kontostand 15 030 von 203 115. Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon eins verworfen). Zweimal lag der Kontostand
 ~190 über der Summe der Einzelpreise (ungeklärt), bei der letzten Serie stimmte er genau.
-Schätzung offen: Porträts ~690, Phase 3 ~1 820, Innenraum ~3 000–3 500.
+Schätzung offen: Phase 3 ~1 820, Innenraum ~3 000–3 500.
 
 ## Nächste Schritte
 
-1. UI-Code anpassen lassen, dann `assets-ui-wired` grün bekommen; `main` nur mit
-   ausdrücklicher Freigabe des Users.
-2. Porträts: 64×64-Master, bisherige Dateinamen `assets/gfx/portraits/<id>.png`, der
-   Party-Slot skaliert auf 32. Testbild zeigen, dann Serie (16 Party, 12 NPC).
-3. Phase 3 mit einem Icon-Testbild beginnen (Lesbarkeit bei 16 px).
+1. UI, Wasser und Porträts nach `main`, nur mit ausdrücklicher Freigabe des Users.
+2. Phase 3 mit einem Icon-Testbild beginnen (Lesbarkeit bei 16 px).

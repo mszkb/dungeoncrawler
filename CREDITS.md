@@ -22,7 +22,7 @@ Datei/Ordner · Autor · Quelle · Lizenz · Änderungen.
 | Datei | Autor | Quelle | Lizenz | Änderungen |
 |---|---|---|---|---|
 | `assets/gfx/placeholder/*` | Projekt (generiert) | `tools/gen_placeholders.py` | CC0 | Platzhalter (nur noch von Testkarten genutzt) |
-| `assets/gfx/biomes/*/{ceiling,door,door_open,stairs_down}.png` (Keller, Gewölbe; Wald: `stairs_down`), `assets/gfx/monsters/**`, `assets/gfx/npc/*`, `assets/gfx/portraits/*` (Kopfausschnitte), `assets/gfx/deco/common/chest*.png`, `deco/forest/{bush,rock}.png`, `deco/cellar/crate.png`, `deco/vault/{altar,statue,portal,sarcophagus,crystal}.png`, `assets/gfx/vfx/{fire,ice,poison,debuff,death,heal}.png` | Dungeon-Crawl-Stone-Soup-Tile-Künstler, gesammelt von MedicineStorm | https://opengameart.org/content/dungeon-crawl-32x32-tiles | CC0 | 32→64 px skaliert (Nearest), Farbton/Sättigung/Helligkeit angepasst, auf Resurrect 64 reduziert, Portraits ausgeschnitten, Grube/Runen/Leiter überlagert (Rezepte: `tools/assets/recipes.py`) |
+| `assets/gfx/biomes/*/{ceiling,door,door_open,stairs_down}.png` (Keller, Gewölbe; Wald: `stairs_down`), `assets/gfx/monsters/**`, `assets/gfx/npc/*`, `assets/gfx/deco/common/chest*.png`, `deco/forest/{bush,rock}.png`, `deco/cellar/crate.png`, `deco/vault/{altar,statue,portal,sarcophagus,crystal}.png`, `assets/gfx/vfx/{fire,ice,poison,debuff,death,heal}.png` | Dungeon-Crawl-Stone-Soup-Tile-Künstler, gesammelt von MedicineStorm | https://opengameart.org/content/dungeon-crawl-32x32-tiles | CC0 | 32→64 px skaliert (Nearest), Farbton/Sättigung/Helligkeit angepasst, auf Resurrect 64 reduziert, Grube/Runen/Leiter überlagert (Rezepte: `tools/assets/recipes.py`) |
 | `assets/gfx/icons/items/{staff,bow,shield,helmet,ring,amulet,potion_health,potion_mana,potion_antidote,key,key_gold,scroll,book,gold,food,ore,gem,amulet_wisdom,antidote,cage_key,cellar_key,forest_key,iron_helm,iron_shield,leather_cap,long_bow,names_book,oak_staff,potion_heal,potion_minor_heal,ration,ring_vigor,rusty_key,scroll_revive,seal_moon,seal_star,seal_sun,short_bow,smelling_salts,ulf_ring,vault_key,wine_key,wooden_shield}.png`, `assets/gfx/icons/ui/{gold,spellbook}.png` | Kyrise | https://opengameart.org/content/kyrises-free-16x16-rpg-icon-pack | **CC-BY 4.0** | aus Spritesheet ausgeschnitten, teils Farbton geändert, auf Resurrect 64 reduziert |
 | `assets/gfx/icons/items/{sword,dagger,axe,mace,armor_leather,armor_chain,robe,plate_armor,long_sword,short_sword,spear,war_hammer,battle_axe,chain_mail,leather_armor}.png` | Shade | https://opengameart.org/content/16x16-weapon-rpg-icons, https://opengameart.org/content/16x16-assorted-rpg-icons | CC0 | ausgeschnitten, Palette |
 | `assets/gfx/icons/spells/*`, `icons/schools/*`, `icons/status/*`, `icons/ui/{hp,attack,defend,flee,inventory,map,quest,settings}.png`, `icons/items/{boots,gloves,leather_boots,leather_gloves,crowbar,lockpick}.png` | OwlishMedia | https://opengameart.org/content/rpg-ui-icons | CC0 | 32→16 px verkleinert, Silhouetten eingefärbt, Palette |
@@ -180,6 +180,28 @@ Fläche auf den Median gesetzt, Resurrect 64 ohne Rot-, Orange- und Olivtöne (B
 | `button_{normal,hover,pressed}.png` | ein 3:1-Bild; `button_disabled.png` ist der entsättigte gedrückte Zustand |
 | `view_frame.png` | 1:1, Steinrahmen mit Bronze-Ecken |
 | `title_bg.png` | 16:9, Waldpfad mit Kerkertor in der Dämmerung, 640×360, aufgehellt |
+
+### KI-generierte Grafik: Porträts (ElevenLabs, #80)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, 1:1, **2026-12-21**,
+je Bild vier Köpfe als 2×2. Prompt-Rahmen: *„Genuine low-resolution pixel art, early 1990s
+DOS dungeon crawler character portraits. Each portrait is only 32 by 32 pixels, enlarged with
+nearest neighbor … Only 12 to 16 flat colors per portrait, no gradients, no smooth shading,
+no realism … stiff head and shoulders, face straight to the viewer … harsh light from the
+left with the right half of the face in deep shadow, solid flat very dark background … crude,
+characterful, a bit grotesque, dry humor … Original designs, not from any film or existing
+game, … no noble or heroic look, no text, no frame.“* `pipeline.py` `portrait_tile`: Median
+auf 64×64, Resurrect 64 ohne Grün- und Gelbstiche, höchstens 16 Farben je Porträt.
+
+| Bild | Dateien (`assets/gfx/portraits/`), oben links, oben rechts, unten links, unten rechts |
+|---|---|
+| Krieger | `warrior_2` (Mensch), `warrior_1` (Zwerg), `warrior_3` (Elf), `warrior_4` (Halbling) |
+| Schurke | `rogue_1` (Halbling), `rogue_2` (Mensch), `rogue_3` (Elfe), `rogue_4` (Zwergin) |
+| Kleriker | `cleric_1` (Mensch), `cleric_2` (Zwergin), `cleric_3` (Elf), `cleric_4` (Halblingfrau) |
+| Magier | `mage_1` (Elfe), `mage_2` (Mensch), `mage_3` (Zwerg), `mage_4` (Halbling) |
+| NPC 1 | `npc_innkeeper` (auch `cellar_innkeeper`), `npc_merchant`, `npc_guard`, `npc_mayor` |
+| NPC 2 | `npc_velmor`, `npc_ghost`, `npc_chronicler`, `npc_hermit` (auch `forest_hermit`) |
+| NPC 3 | `npc_priest`, `npc_prisoner`, `npc_signpost`, `npc_ferryman` |
 
 ## Audio
 
