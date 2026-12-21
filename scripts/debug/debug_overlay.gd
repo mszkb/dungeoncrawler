@@ -55,7 +55,7 @@ func _ready() -> void:
 	var bg := ColorRect.new()
 	bg.color = Color(0, 0, 0, 0.55)
 	bg.position = Vector2(0, 0)
-	bg.size = Vector2(262, 270)
+	bg.size = Vector2(262, 360)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(bg)
 	_info = _label(Vector2(2, 2))

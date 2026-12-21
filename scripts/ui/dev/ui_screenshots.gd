@@ -77,12 +77,17 @@ func _run() -> void:
 		layout.screens.get_screen("offline_report").get("_text").skip()
 		await _shot("offline_report")
 		layout.screens.close_all()
-	if _wanted("textbox"):
-		var box := layout.screens.open("textbox") as UiTextbox
-		box.show_message("Hier ruht Alrik, der Müller.\nEr grub zu tief.", "Grabstein")
-		box.get("_text").skip()
-		await _shot("textbox")
-		box.close()
+	# Text-Modus des unteren Rands (#72): Dialog mit Antworten und Flavor-Text
+	if _wanted("dialog") and layout.dialog_box:
+		Dialog.start("demo", "")
+		layout.dialog_box.call("_finish_typing")
+		await _shot("dialog")
+		Dialog.end()
+	if _wanted("flavor") and layout.dialog_box:
+		layout.bottom.show_flavor("Hier ruht Alrik, der Müller.\nEr grub zu tief.", "Grabstein")
+		layout.dialog_box.call("_finish_typing")
+		await _shot("flavor")
+		Dialog.end()
 	if _wanted("contrast"):
 		UiSettings.set_value("high_contrast", true, true)
 		await _shot("contrast")

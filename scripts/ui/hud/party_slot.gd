@@ -5,17 +5,19 @@ extends Control
 
 signal selected(index: int)
 
-const PORTRAIT := 22
-const BAR_H := 3
+const PORTRAIT := 32
+const BAR_H := 4
+const PAD := 4.0
+const SIZE := Vector2(112, 80)
 
-var index := 0
+var index := -1
 var character: Object = null
 var highlighted := false
 
 
 func _init() -> void:
 	add_to_group(&"ui_redraw")
-	custom_minimum_size = Vector2(144, 24)
+	custom_minimum_size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_ALL
 
@@ -32,10 +34,10 @@ func _make_custom_tooltip(for_text: String) -> Object:
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
-		if event.button_index == MOUSE_BUTTON_LEFT:
+		if event.button_index == MOUSE_BUTTON_LEFT and index >= 0:
 			selected.emit(index)
 			accept_event()
-	elif event.is_action_pressed(&"ui_accept"):
+	elif event.is_action_pressed(&"ui_accept") and index >= 0:
 		selected.emit(index)
 		accept_event()
 
@@ -51,14 +53,23 @@ func _draw() -> void:
 	var frame := UiPalette.accent() if has_focus() or highlighted else UiPalette.border()
 	draw_rect(Rect2(Vector2.ZERO, size), UiPalette.panel())
 	draw_rect(Rect2(Vector2(0.5, 0.5), size - Vector2.ONE), frame, false, 1.0)
+	if highlighted:
+		draw_rect(Rect2(Vector2(1.5, 1.5), size - Vector2(3, 3)), frame, false, 1.0)
 	if character == null:
 		draw_string(
-			font, Vector2(4, 15), "– leer –", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiPalette.GREY
+			font,
+			Vector2(0, size.y / 2.0 + 4),
+			"– frei –",
+			HORIZONTAL_ALIGNMENT_CENTER,
+			size.x,
+			fs,
+			UiPalette.GREY
 		)
 		return
 	var alive: bool = character.is_alive()
 	# Portrait
-	var pr := Rect2(1, 1, PORTRAIT, PORTRAIT)
+	var pr := Rect2(PAD, PAD, PORTRAIT, PORTRAIT)
+	draw_rect(pr.grow(1), UiPalette.INK)
 	var tex: Texture2D = (
 		character.get_portrait()
 		if character.has_method("get_portrait")
@@ -72,47 +83,71 @@ func _draw() -> void:
 		var initial := str(character.display_name).left(1).to_upper()
 		draw_string(
 			UiThemeBuilder.heading_font(),
-			Vector2(4, 19),
+			Vector2(pr.position.x, pr.position.y + 24),
 			initial,
 			HORIZONTAL_ALIGNMENT_CENTER,
-			16,
+			PORTRAIT,
 			16,
 			UiPalette.TEXT
 		)
 	if not alive:
 		draw_line(pr.position, pr.end, UiPalette.RED, 1.0)
 		draw_line(Vector2(pr.end.x, pr.position.y), Vector2(pr.position.x, pr.end.y), UiPalette.RED)
-	# Name + Reihe
-	var x0 := PORTRAIT + 4.0
+	# Name, Klasse/Stufe, Status rechts neben dem Portrait
+	var x0 := PAD + PORTRAIT + 4.0
+	var tw := size.x - x0 - PAD
 	var name_col := UiPalette.text() if alive else UiPalette.GREY
 	draw_string(
 		font,
-		Vector2(x0, 8),
+		Vector2(x0, 12),
 		str(character.display_name),
 		HORIZONTAL_ALIGNMENT_LEFT,
-		60,
+		tw,
 		fs,
 		name_col
 	)
-	# Statusicons rechts oben, davor "+" bei freien Punkten (Level-Up)
-	var sx := size.x - 3.0
-	if UiCharacterScreen.unspent_points(character) > 0:
-		sx -= 6.0
-		draw_string(font, Vector2(sx, 8), "+", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiPalette.GOLD)
+	var info := "%s %d" % [UiData.class_name_of(character), int(character.level)]
+	draw_string(font, Vector2(x0, 24), info, HORIZONTAL_ALIGNMENT_LEFT, tw, fs, UiPalette.GREY)
+	var sx := x0
 	var effects: Dictionary = character.get("status") if character.get("status") else {}
 	for effect_id: String in effects:
-		var info := UiPalette.status_info(effect_id)
-		sx -= 6.0
-		draw_rect(Rect2(sx, 2, 5, 5), info[0])
+		var st := UiPalette.status_info(effect_id)
+		draw_rect(Rect2(sx, 29, 6, 6), st[0])
+		sx += 8.0
 	if not alive:
+		draw_string(font, Vector2(sx, 36), "tot", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiPalette.RED)
+	if UiCharacterScreen.unspent_points(character) > 0:
 		draw_string(
-			font, Vector2(sx - 22, 8), "tot", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiPalette.RED
+			font,
+			Vector2(size.x - PAD - 8, 36),
+			"+",
+			HORIZONTAL_ALIGNMENT_LEFT,
+			-1,
+			fs,
+			UiPalette.GOLD
 		)
-	# Balken
-	var bw := size.x - x0 - 3.0
-	_bar(Vector2(x0, 11), bw, int(character.hp), int(character.hp_max), UiPalette.RED)
+	# TP/MP: Zahl über dem Balken
+	var bw := size.x - 2.0 * PAD
+	_value_line(48, "TP", int(character.hp), int(character.hp_max))
+	_bar(Vector2(PAD, 51), bw, int(character.hp), int(character.hp_max), UiPalette.RED)
 	if int(character.mp_max) > 0:
-		_bar(Vector2(x0, 17), bw, int(character.mp), int(character.mp_max), UiPalette.BLUE)
+		_value_line(66, "MP", int(character.mp), int(character.mp_max))
+		_bar(Vector2(PAD, 69), bw, int(character.mp), int(character.mp_max), UiPalette.BLUE)
+
+
+func _value_line(y: float, label: String, v: int, vmax: int) -> void:
+	var font := get_theme_default_font()
+	var fs := UiThemeBuilder.base_size()
+	draw_string(font, Vector2(PAD, y), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiPalette.GREY)
+	draw_string(
+		font,
+		Vector2(PAD, y),
+		"%d/%d" % [v, vmax],
+		HORIZONTAL_ALIGNMENT_RIGHT,
+		size.x - 2.0 * PAD,
+		fs,
+		UiPalette.text()
+	)
 
 
 func _bar(pos: Vector2, w: float, v: int, vmax: int, col: Color) -> void:

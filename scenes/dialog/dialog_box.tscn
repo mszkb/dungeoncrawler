@@ -35,10 +35,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = -126.0
-offset_right = -8.0
-offset_bottom = -6.0
+offset_left = 0.0
+offset_top = -98.0
+offset_right = 0.0
+offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("box_style")
@@ -66,10 +66,10 @@ stretch_mode = 0
 [node name="NameLabel" type="Label" parent="Box"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 64.0
+offset_left = 66.0
 offset_top = 3.0
-offset_right = 290.0
-offset_bottom = 15.0
+offset_right = 300.0
+offset_bottom = 17.0
 theme_override_colors/font_color = Color(0.984314, 0.72549, 0.329412, 1)
 text = "Name"
 vertical_alignment = 1
@@ -77,19 +77,19 @@ vertical_alignment = 1
 [node name="AskEdit" type="LineEdit" parent="Box"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 300.0
-offset_top = 2.0
-offset_right = 458.0
-offset_bottom = 19.0
+offset_left = 426.0
+offset_top = 75.0
+offset_right = 626.0
+offset_bottom = 93.0
 placeholder_text = "Stichwort fragen …"
 
 [node name="TextLabel" type="Label" parent="Box"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 64.0
-offset_top = 21.0
-offset_right = 458.0
-offset_bottom = 60.0
+offset_left = 66.0
+offset_top = 20.0
+offset_right = 420.0
+offset_bottom = 94.0
 theme_override_colors/font_color = Color(0.909804, 0.870588, 0.811765, 1)
 text = "Text"
 autowrap_mode = 3
@@ -97,10 +97,10 @@ clip_text = true
 
 [node name="ChoicesScroll" type="ScrollContainer" parent="Box"]
 layout_mode = 0
-offset_left = 64.0
-offset_top = 61.0
-offset_right = 458.0
-offset_bottom = 116.0
+offset_left = 426.0
+offset_top = 4.0
+offset_right = 626.0
+offset_bottom = 73.0
 horizontal_scroll_mode = 0
 
 [node name="Choices" type="VBoxContainer" parent="Box/ChoicesScroll"]

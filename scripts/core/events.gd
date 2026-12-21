@@ -65,6 +65,11 @@ signal item_picked_up(item_id: String, amount: int)
 # --- Idle --------------------------------------------------------------------------
 signal idle_report_ready(report: Dictionary)
 
+# --- UI-Layout (#72) ---------------------------------------------------------------
+## Text für den Text-Modus des unteren Rands (Schild, Truhe, Tür beim Benutzen …).
+## Die UI zeigt ihn über Dialog.show_text an; im Log steht er ohnehin schon.
+signal flavor_text(text: String, speaker: String)
+
 
 func log_message(text: String, category: String = "info") -> void:
 	message_logged.emit(text, category)

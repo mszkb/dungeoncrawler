@@ -25,18 +25,32 @@ func before_each() -> void:
 
 func test_layout_structure() -> void:
 	assert_not_null(layout.dungeon_view)
-	assert_eq(layout.dungeon_view.size, Vector2(320, 200))
+	assert_eq(layout.dungeon_view.size, Vector2(400, 250))
+	assert_eq(layout.dungeon_view.position, Vector2(120, 4))
 	assert_eq(layout.move_pad.get_child_count(), 6)
 	assert_eq(layout.action_bar.get_child_count(), GameLayout.ACTION_BUTTONS.size())
-	assert_true(layout.dungeon_view.get_rect().end.x <= 480)
+	assert_true(layout.dungeon_view.get_rect().end.x <= 640)
+	assert_eq(layout.bottom.get_rect(), Rect2(4, 258, 632, 98), "unterer Rand")
 
 
 func test_party_bar_shows_members() -> void:
 	var members := UiData.members()
 	assert_eq(members.size(), 4)
-	assert_eq(layout.party_bar.slots[0].character, members[0])
-	assert_null(layout.party_bar.slots[4].character)
-	assert_false(layout.party_bar.slots[4].visible)
+	var cols := UiPartyBar.split_members(members)
+	var shown: Array = []
+	for s: UiPartySlot in layout.party_bar.slots:
+		if s.character:
+			shown.append(s.character)
+			assert_eq(s.index, members.find(s.character), "Slot-Index = Party-Index")
+	assert_eq(shown.size(), 4, "alle Mitglieder sichtbar")
+	# Vorderreihe links (Slots 0–2), Hinterreihe rechts (Slots 3–5)
+	for c: Object in cols[0]:
+		assert_true(layout.party_bar.slots.find(layout.party_bar.slot_for(c)) < 3)
+	for c: Object in cols[1]:
+		assert_true(layout.party_bar.slots.find(layout.party_bar.slot_for(c)) >= 3)
+	assert_null(layout.party_bar.slots[5].character)
+	assert_eq(layout.party_bar.left_column.get_rect().end.x, 116.0)
+	assert_eq(layout.party_bar.right_column.position.x, 524.0)
 
 
 func test_move_buttons_move_party() -> void:

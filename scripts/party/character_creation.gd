@@ -5,7 +5,7 @@ extends Control
 ## `party_created(members)` bzw. `cancelled`. Mit `commit_to_party = true`
 ## (Standard) wird die Party vor dem Signal per `Party.start_new_party()`
 ## übernommen (inkl. Start-Items und Startgold).
-## Layout für 480×270, alles im Code aufgebaut; das Theme kommt vom UI-Bereich.
+## Layout für 640×360, alles im Code aufgebaut; das Theme kommt vom UI-Bereich.
 
 ## Party fertig – Charaktere in Marschordnung.
 signal party_created(members: Array[Character])
@@ -255,7 +255,7 @@ func _draft_label(d: Dictionary) -> String:
 
 func _build_ui() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	custom_minimum_size = Vector2(480, 270)
+	custom_minimum_size = Vector2(640, 360)
 	# Schrift/Styles kommen aus dem Projekt-Theme (ui/theme.tres, UiThemeBuilder):
 	# Pixelzone 16 px. Kein eigenes Theme setzen – es würde das Projekt-Theme verdecken.
 	var bg := ColorRect.new()

@@ -1,11 +1,10 @@
 class_name GameLayout
 extends Control
-## Hauptlayout im Spiel (#17), Wizardry-7-artig (480×270):
-## links Ego-Ansicht (DungeonView 320×200) mit Rahmen, darunter Nachrichten-Log;
-## rechts Party-Leiste, Mini-Map, Bewegungs-Pfeilkreuz bzw. Kampfleiste, Kompass,
-## Aktionsleiste. Fenster (Inventar, Charakter, Karte, Basis, Pause) liegen im
-## `Screens`-Host. Kampf-/Dialog-UI anderer Bereiche werden im `OverlayHost`
-## eingehängt, sobald ihre Szenen existieren.
+## Hauptlayout im Spiel (#17, #72), Wizardry-7-artig (640×360, docs/ui-layout.md):
+## Mitte Ego-Ansicht (DungeonView 400×250), links/rechts Party-Panels (vorne/hinten),
+## unten ein gemeinsamer Rand (`UiBottomBar`) mit Controls-Modus (Mini-Map, Log,
+## Pfeilkreuz/Kampfleiste, Kompass, Aktionsleiste) oder Text-Modus (Dialog-Box).
+## Fenster (Inventar, Charakter, Karte, Basis, Pause) liegen im `Screens`-Host.
 
 signal main_menu_requested
 signal quit_requested
@@ -26,11 +25,13 @@ const MOVE_BUTTONS := [
 ]
 ## [Beschriftung, Methode, Input-Action, Tooltip]
 const ACTION_BUTTONS := [
+	["Benutzen", "interact", &"interact", "Benutzen / Sprechen"],
 	["Inventar", "open_inventory", &"open_inventory", "Inventar & Ausrüstung"],
 	["Charakter", "open_character", &"open_character", "Charakterbogen"],
 	["Zauber", "open_spellbook", &"open_spellbook", "Zauberbuch"],
 	["Karte", "toggle_automap", &"toggle_automap", "Automap"],
 	["Rasten", "rest", &"rest", "Rasten"],
+	["Journal", "open_journal", &"open_journal", "Journal & Quests"],
 	["Basis", "open_idle", &"", "Basis & Idle-Fortschritt"],
 ]
 ## Rückfall-Kampfleiste (nur ohne Kampf-UI): Befehle für alle wartenden Charaktere
@@ -58,6 +59,8 @@ var pending_level_ups: Array = []
 @onready var overlay_host: Control = %OverlayHost
 @onready var full_overlay: Control = %FullOverlay
 @onready var screens: UiScreenHost = %Screens
+@onready var bottom: UiBottomBar = %Bottom
+@onready var text_host: Control = %TextHost
 
 
 func _ready() -> void:
@@ -88,7 +91,7 @@ func _build_buttons() -> void:
 		b.icon = UiIcons.get_icon(spec[0])
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.tooltip_text = UiInputHints.tip(spec[2], spec[3])
-		b.custom_minimum_size = Vector2(24, 19)
+		b.custom_minimum_size = Vector2(26, 21)
 		b.focus_mode = Control.FOCUS_NONE
 		b.name = "Move%d" % spec[1]
 		move_pad.add_child(b)
@@ -97,12 +100,12 @@ func _build_buttons() -> void:
 	for spec: Array in ACTION_BUTTONS:
 		var b := UiWidgets.button(spec[0], Callable(self, spec[1]))
 		b.tooltip_text = UiInputHints.tip(spec[2], spec[3])
-		b.custom_minimum_size = Vector2(46, 19)
+		b.custom_minimum_size = Vector2(60, 20)
 		b.focus_mode = Control.FOCUS_NONE
 		b.name = str(spec[1]).to_pascal_case()
 		action_bar.add_child(b)
-	action_bar.add_theme_constant_override("h_separation", 3)
-	action_bar.add_theme_constant_override("v_separation", 2)
+	action_bar.add_theme_constant_override("h_separation", 5)
+	action_bar.add_theme_constant_override("v_separation", 3)
 	for spec: Array in COMBAT_BUTTONS:
 		var b := UiWidgets.button(spec[0], combat_action.bind(spec[1]))
 		b.icon = UiIcons.asset_icon(spec[1])
@@ -110,7 +113,7 @@ func _build_buttons() -> void:
 			b.text = ""
 			b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.tooltip_text = spec[0]
-		b.custom_minimum_size = Vector2(37, 19)
+		b.custom_minimum_size = Vector2(40, 21)
 		b.focus_mode = Control.FOCUS_NONE
 		b.name = str(spec[1]).to_pascal_case()
 		combat_bar.add_child(b)
@@ -346,20 +349,20 @@ func _on_mode_changed(_old: int, new_mode: int) -> void:
 
 
 func _mount_overlays() -> void:
-	# Kampf-UI (#38, 480×270) blendet sich selbst ein; Rechtecke an dieses Layout anpassen
+	# Kampf-UI (#38) blendet sich selbst ein; Rechtecke an dieses Layout anpassen
 	combat_ui = UiData.instantiate_if_exists(COMBAT_UI)
 	if combat_ui:
 		combat_ui.name = "CombatUI"
 		if "view_rect" in combat_ui:
 			combat_ui.set("view_rect", Rect2(dungeon_view.position, dungeon_view.size))
-			combat_ui.set("party_rect", Rect2(party_bar.position, Vector2(144, 150)))
-			combat_ui.set("log_rect", Rect2(4, 210, 324, 56))
+			combat_ui.set("party_rect", Rect2(party_bar.right_rect))
+			combat_ui.set("log_rect", Rect2(bottom.position, bottom.size))
 		full_overlay.add_child(combat_ui)
-	# Dialog-Box (480×270-Overlay) blendet sich selbst ein/aus (auto_bind)
+	# Dialog-Box im Text-Modus des unteren Rands; blendet sich selbst ein/aus (auto_bind)
 	dialog_box = UiData.instantiate_if_exists(DIALOG_BOX)
 	if dialog_box:
 		dialog_box.name = "DialogBox"
-		full_overlay.add_child(dialog_box)
+		text_host.add_child(dialog_box)
 	journal = UiData.instantiate_if_exists(JOURNAL)
 	if journal:
 		journal.name = "Journal"

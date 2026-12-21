@@ -11,7 +11,7 @@ const DEFAULTS := {
 	"vol_ambient": 0.8,
 	"vol_ui": 0.8,
 	"palette": false,
-	"window_scale": 3,
+	"window_scale": 2,
 	"fullscreen": false,
 	"high_contrast": false,
 	"large_text": false,
@@ -146,10 +146,10 @@ static func _apply_window() -> void:
 		return
 	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-	var s := clampi(int(values.get("window_scale", 3)), 1, 8)
+	var s := clampi(int(values.get("window_scale", 2)), 1, 8)
 	var base := Vector2i(
-		ProjectSettings.get_setting("display/window/size/viewport_width", 480),
-		ProjectSettings.get_setting("display/window/size/viewport_height", 270)
+		ProjectSettings.get_setting("display/window/size/viewport_width", 640),
+		ProjectSettings.get_setting("display/window/size/viewport_height", 360)
 	)
 	DisplayServer.window_set_size(base * s)
 

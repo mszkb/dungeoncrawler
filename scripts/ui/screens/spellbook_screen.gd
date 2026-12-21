@@ -17,13 +17,15 @@ func build() -> void:
 		return
 	menu.name = "SpellMenu"
 	add_child(menu)
-	menu.position = ((Vector2(480, 270) - menu.custom_minimum_size) / 2.0).floor()
+	menu.position = ((size - menu.custom_minimum_size) / 2.0).floor()
 	if menu.has_signal("closed"):
 		menu.connect("closed", close)
 
 
 func open() -> void:
 	super.open()
+	if menu:
+		menu.position = ((size - menu.custom_minimum_size) / 2.0).floor().max(Vector2.ZERO)
 	if menu and menu.has_method("open"):
 		menu.call("open")
 

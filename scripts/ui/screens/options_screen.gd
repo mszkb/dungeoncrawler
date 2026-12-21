@@ -77,8 +77,8 @@ func _build_display() -> void:
 	_check(page, "palette", "Paletten-Filter", "Gleicht Fremd-Assets an die Palette an")
 	var hb := _row(page, "Fenstergröße")
 	var ob := OptionButton.new()
-	for f in [1, 2, 3, 4]:
-		ob.add_item("%d× (%d×%d)" % [f, 480 * f, 270 * f], f)
+	for f in [1, 2, 3]:
+		ob.add_item("%d× (%d×%d)" % [f, 640 * f, 360 * f], f)
 	ob.item_selected.connect(
 		func(idx: int) -> void: UiSettings.set_value("window_scale", ob.get_item_id(idx))
 	)

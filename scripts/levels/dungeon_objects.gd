@@ -35,6 +35,8 @@ var party := PartyAccess.new()
 var last_messages: PackedStringArray = PackedStringArray()
 var ambience: LevelAmbience
 
+## Sammelt beim Benutzen die gesagten Texte (null = nicht sammeln).
+var _collect: Variant = null
 var _last_cell := Vector2i(-999, -999)
 var _last_map_id := ""
 
@@ -60,7 +62,10 @@ func _map() -> DungeonMap:
 	return Game.map
 
 
-func _say(text: String, category := "info") -> void:
+## `show_text` = false: nur ins Log, nicht in den Text-Modus (Routine wie „Tür öffnet sich“).
+func _say(text: String, category := "info", show_text := true) -> void:
+	if _collect != null and show_text:
+		_collect.append(text)
 	last_messages.append(text)
 	if last_messages.size() > 20:
 		last_messages.remove_at(0)
@@ -78,7 +83,18 @@ func _changed(e: Dictionary) -> void:
 # --- Interaktion ------------------------------------------------------------------------
 
 
+## Benutzen (Leertaste/F): alles, was dabei gesagt wird, geht zusätzlich als ein Text an
+## den Text-Modus des unteren Rands (Events.flavor_text, #72) – nicht bei Anlaufen/Fallen.
 func _on_interact(cell: Vector2i, dir: int) -> void:
+	_collect = []
+	_interact_at(cell, dir)
+	var lines: Array = _collect
+	_collect = null
+	if not lines.is_empty():
+		Events.flavor_text.emit("\n".join(PackedStringArray(lines)), "")
+
+
+func _interact_at(cell: Vector2i, dir: int) -> void:
 	var map := _map()
 	if map == null:
 		return
@@ -129,7 +145,7 @@ func _use_edge(here: Vector2i, dir: int) -> bool:
 				return true
 			Game.set_edge(here, dir, DungeonMap.Edge.DOOR)
 			_sfx("door_close")
-			_say("Die Tür schließt sich.")
+			_say("Die Tür schließt sich.", "info", false)
 			return true
 		DungeonMap.Edge.SECRET:
 			var sec := LevelRules.edge_entity_at(map, here, dir, ["secret", "illusion"])
@@ -163,7 +179,7 @@ func _try_open_door(here: Vector2i, dir: int) -> void:
 			return
 	Game.set_edge(here, dir, DungeonMap.Edge.DOOR_OPEN)
 	_sfx("door_open")
-	_say("Die Tür öffnet sich.")
+	_say("Die Tür öffnet sich.", "info", false)
 
 
 ## Versucht eine verschlossene Tür/Truhe aufzuschließen (Schlüssel, Flags).
@@ -261,7 +277,7 @@ func activate_switch(e: Dictionary) -> void:
 	elif e.get("type") == "lever":
 		_say("Ihr legt den Hebel um. Irgendwo rumpelt es.")
 	else:
-		_say("Klick.")
+		_say("Klick.", "info", false)
 	if p.has("sequence"):
 		_sequence_input(str(p["sequence"]), str(e.get("id", "")))
 	else:

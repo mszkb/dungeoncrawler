@@ -1,6 +1,7 @@
 extends Control
 ## Dialogfenster (#46): Portrait, Name, Schreibmaschinen-Text, Antwortauswahl.
-## Szene: scenes/dialog/dialog_box.tscn (480×270-Overlay, Box am unteren Rand).
+## Szene: scenes/dialog/dialog_box.tscn (Box 98 px hoch am unteren Rand; im Spiel hängt
+## sie im Text-Modus des unteren Rands, 632×98, siehe docs/ui-layout.md).
 ##
 ## Einbinden (Bereich UI): Szene instanziieren und über das Spiel legen. Mit
 ## `auto_bind = true` (Standard) blendet sie sich bei Dialog.node_changed selbst ein

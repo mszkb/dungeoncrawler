@@ -24,7 +24,7 @@ func _run() -> void:
 	Combat.director.rng.seed = 4
 	var bg := ColorRect.new()
 	bg.color = CombatUI.C_DARK
-	bg.size = Vector2(480, 270)
+	bg.size = Vector2(640, 360)
 	add_child(bg)
 	var view: Control = (
 		(load("res://scenes/dungeon/dungeon_view.tscn") as PackedScene).instantiate()

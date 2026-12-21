@@ -164,7 +164,7 @@ func test_layout_mounts_dialog_and_journal() -> void:
 	var layout: GameLayout = main.get_node("GameLayout")
 	assert_not_null(layout.dialog_box)
 	assert_not_null(layout.journal)
-	assert_eq(layout.dialog_box.get_parent(), layout.full_overlay)
+	assert_eq(layout.dialog_box.get_parent(), layout.text_host, "Dialog im unteren Rand")
 	layout.open_journal()
 	assert_true(layout.journal.call("is_open"))
 	layout.journal.call("close")
@@ -177,7 +177,7 @@ func test_combat_defeat_shows_game_over() -> void:
 	var layout: GameLayout = main.get_node("GameLayout")
 	assert_not_null(layout.combat_ui, "Kampf-UI eingebunden")
 	assert_eq(layout.combat_ui.get_parent(), layout.full_overlay)
-	assert_eq(layout.combat_ui.get("view_rect"), Rect2(6, 6, 320, 200))
+	assert_eq(layout.combat_ui.get("view_rect"), Rect2(120, 4, 400, 250))
 	Game.mode = Game.Mode.COMBAT
 	assert_false(layout.party_bar.visible, "keine doppelte Party-Anzeige im Kampf")
 	assert_false(layout.message_log.visible, "kein doppeltes Log im Kampf")

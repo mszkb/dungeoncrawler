@@ -34,21 +34,21 @@ func build() -> void:
 	deco.draw.connect(_draw_deco.bind(deco))
 	add_child(deco)
 	var title := UiWidgets.heading("DUNGEON CRAWLER", UiPalette.GOLD, 24)
-	title.position = Vector2(0, 30)
-	title.size = Vector2(480, 30)
+	title.position = Vector2(0, 50)
+	title.size = Vector2(640, 30)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_outline_color", UiPalette.DARK_RED)
 	title.add_theme_constant_override("outline_size", 2)
 	add_child(title)
 	var sub := UiWidgets.label("Wald · Keller · Gewölbe", UiPalette.PAPER)
-	sub.position = Vector2(0, 62)
-	sub.size = Vector2(480, 10)
+	sub.position = Vector2(0, 84)
+	sub.size = Vector2(640, 16)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(sub)
 	var vb := VBoxContainer.new()
 	vb.name = "Buttons"
-	vb.position = Vector2(180, 92)
-	vb.custom_minimum_size = Vector2(120, 0)
+	vb.position = Vector2(250, 120)
+	vb.custom_minimum_size = Vector2(140, 0)
 	vb.add_theme_constant_override("separation", 3)
 	add_child(vb)
 	_continue = _add(vb, "Fortsetzen", continue_requested)
@@ -59,19 +59,19 @@ func build() -> void:
 	_add(vb, "Credits", credits_requested)
 	_add(vb, "Beenden", quit_requested)
 	var hint := UiWidgets.label("Pfeiltasten + Enter oder Maus", UiPalette.MID)
-	hint.position = Vector2(4, 258)
+	hint.position = Vector2(6, 342)
 	add_child(hint)
 	# Hinweiszeile fürs Spiel (Tasten aus der InputMap, damit sie bei Umbelegung stimmen)
 	var tip := UiWidgets.label(tip_text(), UiPalette.MID)
 	tip.name = "Tip"
-	tip.position = Vector2(0, 244)
-	tip.size = Vector2(480, 10)
+	tip.position = Vector2(0, 322)
+	tip.size = Vector2(640, 16)
 	tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(tip)
 	# Version unten rechts (Quelle: Git-Tag via build_info.json, siehe docs/releases.md)
 	_version = UiWidgets.label("", UiPalette.MID)
 	_version.name = "Version"
-	_version.position = Vector2(276, 258)
+	_version.position = Vector2(434, 342)
 	_version.size = Vector2(200, 10)
 	_version.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(_version)
@@ -80,7 +80,7 @@ func build() -> void:
 func _add(vb: VBoxContainer, text: String, sig: Signal) -> Button:
 	var b := UiWidgets.button(text, func() -> void: sig.emit())
 	b.name = text.replace(" ", "")
-	b.custom_minimum_size = Vector2(120, 16)
+	b.custom_minimum_size = Vector2(140, 18)
 	vb.add_child(b)
 	return b
 
@@ -128,8 +128,8 @@ static func latest_save_slot() -> int:
 func _draw_deco(c: Control) -> void:
 	var col := UiPalette.DARK
 	for i in 5:
-		var w := 360.0 - i * 60.0
-		var h := 230.0 - i * 40.0
-		var r := Rect2((480.0 - w) / 2.0, 270.0 - h, w, h)
+		var w := 480.0 - i * 80.0
+		var h := 310.0 - i * 54.0
+		var r := Rect2((640.0 - w) / 2.0, 360.0 - h, w, h)
 		c.draw_rect(r, col.darkened(i * 0.12), false, 1.0)
-	c.draw_rect(Rect2(0, 250, 480, 20), UiPalette.DARK.darkened(0.3))
+	c.draw_rect(Rect2(0, 336, 640, 24), UiPalette.DARK.darkened(0.3))

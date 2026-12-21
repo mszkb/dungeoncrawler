@@ -1,0 +1,78 @@
+# UI-Layout im Wizardry-7-Stil (Issue #72)
+
+Fester Bildschirmrahmen statt schwebender Fenster. Grundauflösung **640×360**
+(Stretch `viewport`, Integer-Skalierung: 1280×720 = ×2, 1920×1080 = ×3 – beides
+ganzzahlig, also scharf; die alte Basis 480×270 ließ sich nicht ganzzahlig auf 720p
+skalieren).
+
+```
+ 0   4        116 120                         520 524       636 640
+ +---+---------+---+---------------------------+---+---------+---+  0
+     | Party   |   |                           |   | Party   |      4
+     | VORNE   |   |   Mitte: DungeonView      |   | HINTEN  |
+     | Slot 1  |   |   400×250                 |   | Slot 4  |
+     | Slot 2  |   |   bzw. Vollbild-Ansicht   |   | Slot 5  |
+     | Slot 3  |   |   (Inventar, Karte …)     |   | Slot 6  |
+     +---------+   +---------------------------+   +---------+    254
+     +-----------------------------------------------------------+ 258
+     | Unterer Rand 632×98: Controls-Modus ODER Text-Modus       |
+     +-----------------------------------------------------------+ 356
+```
+
+## Bereiche (Basis-Pixel)
+
+| Bereich | Rechteck (x, y, w, h) | Inhalt |
+|---|---|---|
+| Party links | 4, 4, 112, 250 | Vorderreihe (row 0), bis 3 Slots à 112×80 |
+| Mitte | 120, 4, 400, 250 | `DungeonView` (Ego-Ansicht, 400×250 echte Pixel) bzw. Vollbild-Ansicht |
+| Party rechts | 524, 4, 112, 250 | Hinterreihe (row 1), bis 3 Slots à 112×80 |
+| Unterer Rand | 4, 258, 632, 98 | Controls- oder Text-Modus |
+
+Party-Aufteilung: **links = Vorderreihe, rechts = Hinterreihe** (Party max. 6,
+vorne max. 3). So ist die Formation direkt sichtbar. Slot: Portrait 32×32, Name,
+TP/MP-Balken, Status-Kürzel; aktiver Charakter im Kampf mit Akzent-Rahmen
+(`GameLayout.set_active_member(character)`).
+
+## Unterer Rand: zwei Modi
+
+`UiBottomBar` (`scripts/ui/hud/bottom_bar.gd`) zeigt genau einen Modus:
+
+- **Controls** (Standard): Mini-Map 90×90 · Kurz-Log · Pfeilkreuz + Kompass ·
+  Aktionsleiste (Benutzen, Inventar, Charakter, Zauber, Karte, Rasten, Journal, Basis).
+- **Text**: Portrait + Name + Text (Schreibmaschine) + Antwortauswahl rechts.
+  Quellen: Dialoge (`Dialog`), Flavor-Text/Schilder (`Dialog.show_text`),
+  Meldungen beim Benutzen (verschlossene Tür, Truhe …), Bestätigungen.
+  Während Text angezeigt wird, ist die Bewegung gesperrt (wie bisher bei Dialogen);
+  weiter mit Leertaste/F/Enter/Klick, Antworten per Pfeiltasten/Ziffern/Maus.
+
+Moduswechsel: `UiBottomBar.push_text(owner)` / `pop_text(owner)` – der Text-Modus bleibt,
+solange irgendein Besitzer ihn hält (robust gegen verschachtelte Texte). Signal
+`mode_changed(mode)`. Der Dialog-Bereich hängt sich über `Events.dialog_started` /
+`dialog_ended` ein; Hinweise beim **Anlaufen** (Wand, Tür) bleiben im Kurz-Log,
+damit Laufen nicht ständig unterbrochen wird.
+
+## Mitte: Vollbild-Ansichten
+
+Inventar, Charakterbogen, Zauberbuch, Automap, Journal, Optionen, Basis/Idle,
+Level-Up ersetzen die DungeonView in der Mitte (400×250); Party-Panels und
+unterer Rand bleiben sichtbar. Schließen mit Esc oder derselben Taste.
+Pause-, Speicher- und Game-Over-Menü ebenfalls in der Mitte.
+
+## Kampf
+
+Gegner in der Mitte (über der DungeonView), Befehlsmenü im unteren Rand,
+Party bleibt in den Seiten-Panels mit Hervorhebung des Charakters, der gerade
+seinen Befehl bekommt.
+
+## Vollbild außerhalb des Rahmens
+
+Hauptmenü und Charaktererstellung bleiben bildschirmfüllend (640×360), im
+selben Stil (Palette, Rahmen, Pixelzone/PublicPixel).
+
+## Umsetzung
+
+| Schritt | Inhalt |
+|---|---|
+| A | 640×360, Rahmen, Party-Panels links/rechts, unterer Rand mit Controls/Text, Dialog im Text-Modus |
+| B | Vollbild-Ansichten in der Mitte; Kampf-UI im Layout |
+| C | Screenshots, Doku, Tastenübersicht, Release 0.3.0 |
