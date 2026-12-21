@@ -86,9 +86,15 @@ MONSTER = {m: (EL + m + ".mp3", {"gain": -2}) for m in [
 # entfernt), Master nur lokal unter build/asset_src/elevenlabs/files/ambient/.
 EA = "elevenlabs:ambient/"
 AMBIENT_RANDOM = {k: (EA + k + ".mp3", {"lufs": -24, "fade_end": 0.3}) for k in [
-    "forest_owl", "forest_wolf", "forest_branch",
-    "cellar_drips", "cellar_chains", "cellar_scratch",
-    "vault_scream", "vault_stone", "vault_whispers"]}
+    "forest_owl", "forest_wolf", "forest_branch", "forest_crows", "forest_scream",
+    "forest_wind", "forest_bell", "forest_rustle", "forest_footsteps", "forest_growl",
+    "forest_treecreak", "forest_wings", "forest_nightbird",
+    "cellar_drips", "cellar_chains", "cellar_scratch", "cellar_footsteps", "cellar_thud",
+    "cellar_whisper", "cellar_rats", "cellar_beam", "cellar_door", "cellar_groan",
+    "cellar_metal", "cellar_pebbles", "cellar_knock",
+    "vault_scream", "vault_stone", "vault_whispers", "vault_murmur", "vault_breath",
+    "vault_crystal", "vault_rumble", "vault_bones", "vault_toll", "vault_sigh",
+    "vault_footsteps", "vault_draft", "vault_stonedrop"]}
 AMBIENT = {
     "forest": ("ambient:Forest_Ambience.mp3", {"gain": -4}),
     "cellar": ("ambient:atmosbasement.mp3_.flac", {"gain": -4}),
@@ -140,6 +146,7 @@ def build_one(out_res, spec, opts, kind):
         af.append(f"afade=t=out:st={max(0.0, dur - opts['fade_end']):.2f}:d={opts['fade_end']}")
     if "lufs" in opts:  # Lautheit statt Spitzenpegel angleichen (Einzelgeräusche)
         af.append(f"loudnorm=I={opts['lufs']}:TP=-2:LRA=11")
+        af.append("alimiter=limit=0.6:level=false")  # Spitzen unter ~-3 dBTP (nach Vorbis)
     else:
         peak = _peak_db(src, af)
         gain = -1.0 - peak + opts.get("gain", 0.0)
