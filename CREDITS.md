@@ -56,6 +56,44 @@ Datei ↔ Quelle: siehe `SFX`/`AMBIENT`/`MUSIC` in `tools/assets/audio_build.py`
 | `assets/music/title.ogg` („Mysterious Ambience“, song21) | cynicmusic | https://opengameart.org/content/mysterious-ambience-song21 | CC0 (gewählt aus Mehrfachlizenz) | – |
 | `assets/music/town.ogg` („Town Theme RPG“) | cynicmusic | https://opengameart.org/content/town-theme-rpg | CC0 | – |
 
+### KI-generiert (ElevenLabs)
+
+**Ausnahme von der CC0/CC-BY-Regel, vom Projektinhaber beauftragt.** Erzeugt mit dem
+ElevenLabs-Connector im bezahlten Creator-Plan des Projektinhabers, Modell
+**ElevenLabs Sound Effects v3** (`eleven_text_to_sound_v3`), am **2026-12-21**,
+`prompt_influence` 0.5, eine Variante je Laut. Lizenz: keine CC-Lizenz, sondern die
+Nutzungsbedingungen von ElevenLabs (https://elevenlabs.io/terms-of-use): Bei bezahlten
+Plänen liegen die Nutzungsrechte an den Ausgaben beim Kontoinhaber, kommerzielle Nutzung
+ist erlaubt. Verarbeitung mit `tools/assets/audio_build.py` (`MONSTER`): Stille am Anfang
+entfernt, Spitze auf −3 dBFS, mono, Ogg Vorbis. Die MP3-Master liegen nicht im Repo.
+
+| Datei | Prompt | Länge (s) |
+|---|---|---|
+| `assets/sfx/monster/bandit.ogg` | Rough male thug aggressive battle grunt, short wordless shout, outdoors forest, close | 1.2 |
+| `assets/sfx/monster/bandit_archer.ogg` | Wooden bow creak drawn taut then arrow release twang and whoosh, short, outdoors | 1.3 |
+| `assets/sfx/monster/bandit_leader.ogg` | Deep commanding male war cry, wordless roar with sword drawn from scabbard metal scrape, outdoors, close | 1.8 |
+| `assets/sfx/monster/bat.ogg` | Bat high-pitched screech with fast leathery wing flaps, short, stone cellar | 1.0 |
+| `assets/sfx/monster/boar.ogg` | Wild boar angry snort and aggressive squealing grunt, short, outdoors forest | 1.3 |
+| `assets/sfx/monster/cultist.ogg` | Hooded cultist low menacing wordless chant hum rising to a hiss, short, reverberant stone cellar | 1.8 |
+| `assets/sfx/monster/druid.ogg` | Rustling leaves and creaking branches with a low wordless male growl, nature magic swell, short, forest | 1.6 |
+| `assets/sfx/monster/ghost.ogg` | Ghost eerie breathy wail fading in and out, airy whoosh, reverberant crypt | 1.8 |
+| `assets/sfx/monster/ghoul.ogg` | Ghoul wet gurgling snarl and hungry raspy growl, short, close, stone cellar | 1.4 |
+| `assets/sfx/monster/giant_rat.ogg` | Large rat aggressive hissing squeal with teeth chatter, deeper than a normal rat, short, stone cellar | 1.2 |
+| `assets/sfx/monster/giant_spider.ogg` | Giant spider clicking mandibles and chittering hiss with skittering legs, short, close | 1.3 |
+| `assets/sfx/monster/ink_shade.ogg` | Shadow creature dark liquid bubbling whisper and low hollow moan, sinister, reverberant vault | 1.6 |
+| `assets/sfx/monster/ogre.ogg` | Huge ogre deep booming bellow roar with heavy chest rumble, short, outdoors forest | 1.8 |
+| `assets/sfx/monster/rat.ogg` | Small rat quick high squeaks and scurrying claws on stone, short | 0.9 |
+| `assets/sfx/monster/rat_king.ogg` | Swarm of many rats shrieking together with a deep monstrous chittering screech, chaotic, reverberant cellar | 2.0 |
+| `assets/sfx/monster/rune_golem.ogg` | Stone golem grinding rock joints with a low magical resonant hum and heavy thud, short, reverberant vault | 1.8 |
+| `assets/sfx/monster/skeleton.ogg` | Skeleton warrior rattling bones, dry clattering bone clicks and a hollow raspy hiss, short, close, dry dungeon room | 1.5 |
+| `assets/sfx/monster/skeleton_archer.ogg` | Bone clatter followed by old bow creak and arrow release twang, dry, short, crypt | 1.4 |
+| `assets/sfx/monster/slime.ogg` | Slime blob wet squelching gloop and bubbling ooze, short, close | 1.2 |
+| `assets/sfx/monster/treant.ogg` | Ancient tree creature deep creaking wood groan and cracking bark, slow low rumble, outdoors forest | 2.0 |
+| `assets/sfx/monster/velmor.ogg` | Undead sorcerer boss deep distorted wordless laugh with dark magical energy swell, reverberant vault | 2.5 |
+| `assets/sfx/monster/wolf.ogg` | Wolf aggressive snarl and short bark growl, close, outdoors forest | 1.3 |
+| `assets/sfx/monster/wraith.ogg` | Wraith chilling high shriek with cold wind rush, ghostly, short, reverberant crypt | 1.6 |
+| `assets/sfx/monster/zombie.ogg` | Zombie slow low guttural moan and groan, rotten wet breath, close, crypt | 1.6 |
+
 ## Schriften
 
 | Datei | Autor | Quelle | Lizenz | Änderungen |

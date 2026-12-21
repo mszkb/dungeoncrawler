@@ -67,3 +67,25 @@ func test_fonts_have_german_glyphs_and_no_antialiasing() -> void:
 		for ch in "äöüÄÖÜß":
 			assert_true(font.has_char(ch.unicode_at(0)), "%s: '%s'" % [path, ch])
 		assert_eq(font.antialiasing, TextServer.FONT_ANTIALIASING_NONE, path)
+
+
+func test_every_monster_has_own_sfx() -> void:
+	var missing: Array[String] = []
+	for file in DirAccess.get_files_at("res://data/monsters"):
+		if not file.ends_with(".json"):
+			continue
+		var id := file.get_basename()
+		var path := "res://assets/sfx/monster/%s.ogg" % id
+		if not path in _manifest["audio"] or not ResourceLoader.exists(path):
+			missing.append(id)
+	assert_eq(missing, [] as Array[String], "Gegnerlaut fehlt (assets/sfx/monster/<id>.ogg)")
+
+
+func test_monster_sfx_are_short_and_not_looping() -> void:
+	for path: String in _manifest["audio"]:
+		if path.begins_with("res://assets/sfx/monster/"):
+			var s := load(path) as AudioStreamOggVorbis
+			assert_not_null(s, path)
+			if s:
+				assert_false(s.loop, "%s soll nicht loopen" % path)
+				assert_lt(s.get_length(), 3.0, path)

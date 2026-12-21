@@ -67,6 +67,11 @@ SFX = ["step_forest", "step_cellar", "step_vault", "bump", "stairs", "fall",
        "spell_nature", "spell_heal", "spell_buff", "spell_fail",
        "ui_click", "ui_hover", "ui_confirm", "ui_cancel", "ui_error", "ui_open", "ui_close",
        "level_up", "quest_update"]
+# v1.2 (additiv): gegnerspezifische Laute je ID aus data/monsters (KI-generiert, ElevenLabs)
+MONSTER_SFX = ["bandit", "bandit_archer", "bandit_leader", "bat", "boar", "cultist", "druid",
+               "ghost", "ghoul", "giant_rat", "giant_spider", "ink_shade", "ogre", "rat",
+               "rat_king", "rune_golem", "skeleton", "skeleton_archer", "slime", "treant",
+               "velmor", "wolf", "wraith", "zombie"]
 MUSIC = ["forest", "cellar", "vault", "combat", "boss", "title", "town"]
 AMBIENT = BIOMES
 FONTS = ["Pixelzone", "PublicPixel"]
@@ -99,6 +104,7 @@ def entries():
     audio = [f"res://assets/sfx/{s}.ogg" for s in SFX]
     audio += [f"res://assets/sfx/ambient/{a}.ogg" for a in AMBIENT]
     audio += [f"res://assets/music/{m}.ogg" for m in MUSIC]
+    audio += [f"res://assets/sfx/monster/{m}.ogg" for m in MONSTER_SFX]
     return gfx, audio
 
 

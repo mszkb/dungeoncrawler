@@ -76,6 +76,15 @@ SFX = {
     "level_up": (WB + "Rise01.aif", {"max": 2.5, "fade": 0.6}),
     "quest_update": (KI + "confirmation_002.ogg", {"gain": -4}),
 }
+# Gegnerlaute (KI-generiert mit ElevenLabs Sound Effects v3, Prompts in CREDITS.md).
+# Die MP3-Master liegen nur lokal unter build/asset_src/elevenlabs/files/monster/ und sind
+# nicht per fetch_packs.py abrufbar; fehlt ein Master, bleibt die .ogg im Repo unverändert.
+EL = "elevenlabs:monster/"
+MONSTER = {m: (EL + m + ".mp3", {"gain": -2}) for m in [
+    "bandit", "bandit_archer", "bandit_leader", "bat", "boar", "cultist", "druid", "ghost",
+    "ghoul", "giant_rat", "giant_spider", "ink_shade", "ogre", "rat", "rat_king",
+    "rune_golem", "skeleton", "skeleton_archer", "slime", "treant", "velmor", "wolf",
+    "wraith", "zombie"]}
 AMBIENT = {
     "forest": ("ambient:Forest_Ambience.mp3", {"gain": -4}),
     "cellar": ("ambient:atmosbasement.mp3_.flac", {"gain": -4}),
@@ -132,6 +141,7 @@ def build_one(out_res, spec, opts, kind):
 
 def main(filters):
     jobs = [(f"res://assets/sfx/{k}.ogg", s, o, "sfx") for k, (s, o) in SFX.items()]
+    jobs += [(f"res://assets/sfx/monster/{k}.ogg", s, o, "sfx") for k, (s, o) in MONSTER.items()]
     jobs += [(f"res://assets/sfx/ambient/{k}.ogg", s, o, "ambient") for k, (s, o) in AMBIENT.items()]
     jobs += [(f"res://assets/music/{k}.ogg", s, o, "music") for k, (s, o) in MUSIC.items()]
     with open(os.path.join(ROOT, "assets", "manifest.json"), encoding="utf-8") as f:
@@ -140,6 +150,9 @@ def main(filters):
     errors = 0
     for out_res, spec, opts, kind in jobs:
         if filters and not any(x in out_res for x in filters):
+            continue
+        if spec.startswith("elevenlabs:") and not os.path.exists(_src(spec)):
+            print("übersprungen (KI-Master fehlt, Datei im Repo bleibt):", out_res)
             continue
         try:
             build_one(out_res, spec, opts, kind)
