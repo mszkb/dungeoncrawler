@@ -167,8 +167,11 @@ Bekannte Lücken / Kandidaten für Eigenproduktion (#9):
 - **Gegner-Animation (#14):** derzeit je ein Einzelbild; Idle-2-Frame, Treffer- und
   Tod-Frame fehlen (Renderer kann bisher nur Einzelbilder). Vorschlag: zusätzliche
   Dateien `<id>_hit.png`, `<id>_idle2.png` (additiv, gleiche Größe).
-- **Wald (#11):** Baumwände, Tor, Gitter sind prozedural (`selfmade.py`), Himmel ist
-  eine Farbe; Wasser/Sumpf-Boden fehlt.
+- **Wald (#11):** Baumwand, Tor, Gitter sind prozedural (`selfmade.py`), Himmel ist
+  eine Farbe; Wasser/Sumpf-Boden fehlt. `wall_2` (Dickicht) und `floor` sind KI-generiert.
+- **KI-Texturen (ElevenLabs):** Wand, Wand 2 und Boden für Keller/Gewölbe sowie Wald-Dickicht
+  und -Boden (Rezepte `EL` in `recipes.py`, Credits in `CREDITS.md`). Decken und die
+  Wald-Baumwand blieben CC0 (KI-Fassung nach Palettenreduktion zu rot/verrauscht).
 - **Portraits:** Kopfausschnitte aus Dungeon-Crawl-Sprites (32×32, grob); echte
   Portrait-Grafiken wären schöner.
 - **VFX:** `slash`, `hit`, `lightning`, `arcane`, `holy`, `nature`, `buff` prozedural.
@@ -191,6 +194,10 @@ python3 tools/assets/manifest.py            # assets/manifest.json neu schreiben
   werden automatisch aufgehellt (der Renderer dunkelt ab), danach Alpha 0/255 und
   Resurrect-64-Palette, Icons optional mit 1 px Outline.
 - **Lücken** füllt `tools/assets/selfmade.py` (prozedurale CC0-Pixelart).
+- **KI-Bilder** (Paket `elevenlabs:`): 1024²-Master unter `build/asset_src/elevenlabs/files/`
+  (nicht per `fetch_packs.py` abrufbar). Rezept-Optionen `box` (Box-Filter auf n×n),
+  `median` (Rauschfilter), `seam` (Kachelnähte an beiden Achsen angleichen). Fehlt ein
+  Master, überspringt `build` die Datei und lässt die Version im Repo stehen.
 - **Eigene Grafiken ersetzen Fremd-Assets**: Datei mit gleichem Namen und gleicher
   Größe unter dem Manifest-Pfad ablegen und das Rezept entfernen (sonst
   überschreibt der nächste `build` sie). `tests/graphics/` prüft Größe, Palette und

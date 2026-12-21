@@ -3,7 +3,7 @@
 
 Schritte je Rezept (tools/assets/recipes.py):
   laden (Paket-Datei, optional Sheet-Zelle/Ausschnitt) -> Ebenen kombinieren ->
-  skalieren (ganzzahlig Nearest hoch, Mehrheits-Filter runter) -> Farbe (Hue/Tint) ->
+  skalieren (ganzzahlig Nearest hoch, Mehrheits-Filter runter, KI-Bilder: Box-Filter) -> Farbe (Hue/Tint) ->
   Alpha hart (0/255) -> Palette Resurrect 64 -> Outline -> PNG an Manifest-Pfad.
 
 Fehlende Manifest-Einträge werden durch selbst erzeugte Grafiken (selfmade.py, CC0)
@@ -22,7 +22,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -151,6 +151,27 @@ def tint(img, light, dark=OUTLINE):
     return Image.fromarray(a.astype(np.uint8), "RGBA")
 
 
+def seam_blend(img, band):
+    """Gleicht linken und rechten Rand an: in einem Band der Breite `band` je Seite wird
+    jede Spalte mit der Spalte vom gegenüberliegenden Rand gemischt (am Rand 50/50,
+    zur Mitte hin auslaufend), damit die Kachel horizontal ohne harte Naht anschließt."""
+    a = np.array(img).astype(np.float32)
+    w = a.shape[1]
+    out = a.copy()
+    for i in range(band):
+        t = 0.5 * (1.0 - i / band)  # Anteil der Gegenseite
+        left, right = a[:, i], a[:, w - 1 - i]
+        out[:, i] = left * (1 - t) + right * t
+        out[:, w - 1 - i] = right * (1 - t) + left * t
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
+
+
+def seam_error(img):
+    """Mittlerer Farbabstand zwischen letzter und erster Spalte bzw. Zeile (Kachelnaht)."""
+    a = np.array(img.convert("RGB")).astype(np.int32)
+    return (float(np.abs(a[:, 0] - a[:, -1]).mean()), float(np.abs(a[0] - a[-1]).mean()))
+
+
 def auto_levels(img, target=0.5, max_gain=2.2):
     """Dunkle Texturen aufhellen (Renderer dunkelt ab): Helligkeit multiplikativ so
     anheben, dass der Mittelwert ~target erreicht (Farbton bleibt, kein Spreizen)."""
@@ -210,6 +231,14 @@ def load_src(spec):
     if "crop" in spec:
         x, y, w, h = spec["crop"]
         img = img.crop((x, y, x + w, y + h))
+    if "box" in spec:  # große Quelle (z. B. KI-Bild 1024²) gemittelt auf n×n verkleinern
+        n = spec["box"]
+        img = img.resize((n, n), Image.BOX)
+    if "median" in spec:  # Pixelrauschen (z. B. nach Box-Verkleinerung) glätten
+        img = img.filter(ImageFilter.MedianFilter(spec["median"]))
+    if "seam" in spec:  # Kachelnähte links/rechts und oben/unten weich angleichen
+        img = seam_blend(img, spec["seam"])
+        img = seam_blend(img.transpose(Image.TRANSPOSE), spec["seam"]).transpose(Image.TRANSPOSE)
     if "edgefix" in spec:  # helle Rahmenpixel durch innere Pixel ersetzen (Kachelnähte)
         n = spec["edgefix"]
         a = np.array(img)
@@ -288,6 +317,9 @@ def build(filters):
         r = recipes.RECIPES.get(path)
         if r is None and selfmade.has(path):
             r = {"src": "self:" + path}
+        if r is not None and _missing_ai_master(r):
+            print("  übersprungen (KI-Master fehlt, Datei im Repo bleibt):", path)
+            continue
         try:
             if r is None:
                 gaps.append(path)
@@ -303,6 +335,16 @@ def build(filters):
     for e in errors:
         print("  FEHLER:", e)
     return 1 if errors else 0
+
+
+def _missing_ai_master(r):
+    """KI-generierte Quellen (Paket "elevenlabs") sind nicht per fetch_packs.py abrufbar."""
+    for layer in r.get("layers", [r]):
+        spec = str(layer.get("src", ""))
+        if spec.startswith("elevenlabs:"):
+            if not os.path.exists(os.path.join(SRC, "elevenlabs", "files", spec.split(":", 1)[1])):
+                return True
+    return False
 
 
 def _mk(path):
