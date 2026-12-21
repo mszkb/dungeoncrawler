@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="UiSkin" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="UiSkin" load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/ui_skin.gd" id="1_skin"]
 [ext_resource type="Texture2D" path="res://assets/gfx/ui/panel.png" id="2_panel"]
@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" path="res://assets/gfx/ui/button_pressed.png" id="12_button_pressed"]
 [ext_resource type="Texture2D" path="res://assets/gfx/ui/button_disabled.png" id="13_button_disabled"]
 [ext_resource type="Texture2D" path="res://assets/gfx/ui/line_edit.png" id="14_line_edit"]
+[ext_resource type="Texture2D" path="res://assets/gfx/ui/combat_panel_active.png" id="99_active"]
 
 [resource]
 script = ExtResource("1_skin")
@@ -30,3 +31,4 @@ button_hover = ExtResource("11_button_hover")
 button_pressed = ExtResource("12_button_pressed")
 button_disabled = ExtResource("13_button_disabled")
 line_edit = ExtResource("14_line_edit")
+combat_panel_active = ExtResource("99_active")

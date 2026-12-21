@@ -163,6 +163,9 @@ for _n, _src, _part, _mg in [
       gain={"dialog_box": 1.9, "combat_panel": 1.5, "view_frame": 1.3}.get(_n, 1.0),
       without=NO_RED if _n == "button_hover" else NO_TINT, grey=_n == "button_disabled",
       **({"fill": 0} if _n in ("dialog_box", "combat_panel") else {}))
+r(UG + "combat_panel_active.png", nine=UI + "slots.png", part=2, margin=6, gain=1.6,
+  fill=0,
+  without=[i for i in range(64) if i not in (0, 17, 18, 24, 28)])  # nur Goldtöne
 r(UG + "title_bg.png", src=UI + "title_bg.png", box=[640, 360], levels=True, bright=0.24)
 
 # ------------------------------------------------------------------ Boden-Clutter (KI)

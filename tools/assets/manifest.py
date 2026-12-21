@@ -110,6 +110,7 @@ WATER_SFX = ["ambient/water_lake", "splash_1", "splash_2"]
 # v1.8 (additiv): UI-Skin (#80), 9-Slice-Texturen für data/ui/skin.tres und Titelbild
 UI_SKIN = {"panel": [32, 32], "window": [32, 32], "dialog_box": [32, 32],
            "slot_frame": [32, 32], "portrait_frame": [32, 32], "combat_panel": [32, 32],
+           "combat_panel_active": [32, 32],
            "title_bar": [36, 16], "line_edit": [32, 14], "button_normal": [36, 18],
            "button_hover": [36, 18], "button_pressed": [36, 18], "button_disabled": [36, 18],
            "view_frame": [48, 48], "title_bg": [640, 360]}
