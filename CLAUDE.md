@@ -14,7 +14,7 @@ Bezeichner Englisch.
 - Bewegung **ohne Animation/Tween** – Position/Blick wechseln in einem Frame.
 - Sichtweite **max. 5 Tiles** + Seitensicht; Renderer = Low-Res-3D + Billboards.
 - Assets nur **CC0/CC-BY**, jede Datei in `CREDITS.md`. Einzige Ausnahme: vom
-  Projektinhaber beauftragte ElevenLabs-Assets (Abschnitt „Ausnahme“ in `CREDITS.md`).
+  Projektinhaber beauftragte ElevenLabs-Assets (Abschnitte „KI-generiert“ in `CREDITS.md`).
 - Datengetrieben: Inhalte unter `data/` (JSON/.tres), nicht hart codiert.
 
 ## Godot installieren (Linux, headless nutzbar)
