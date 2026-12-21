@@ -149,6 +149,9 @@ r("res://assets/gfx/icons/items/boat.png", ai_sprite=WA + "boat.png", part=0, pa
 # Ränder = <feld>_margin in data/ui/skin.tres (UiSkin); Ecken müssen in den Rand passen.
 UI = "elevenlabs:ui/"
 UG = "res://assets/gfx/ui/"
+# Palettentöne, in die Bronze sonst kippt: Rot/Orange bzw. zusätzlich Gelb und Oliv
+NO_RED = [*range(10, 17), *range(19, 23), *range(54, 64)]
+NO_TINT = NO_RED + [17, 18, 23, *range(25, 34), *range(35, 44)]
 for _n, _src, _part, _mg in [
         ("panel", "panels", 0, 8), ("window", "panels", 1, 8), ("dialog_box", "panels", 2, 8),
         ("slot_frame", "slots", 0, 6), ("portrait_frame", "slots", 1, 4),
@@ -158,9 +161,10 @@ for _n, _src, _part, _mg in [
         ("button_pressed", "test_buttons", 2, 6), ("view_frame", "test_frame", None, 12)]:
     r(UG + _n + ".png", nine=UI + _src + ".png", part=_part, margin=_mg,
       gain={"dialog_box": 1.9, "combat_panel": 1.5, "view_frame": 1.3}.get(_n, 1.0),
-      grey=_n == "button_disabled", **({"fill": 0} if _n in ("dialog_box", "combat_panel") else {}))
+      without=NO_RED if _n == "button_hover" else NO_TINT, grey=_n == "button_disabled",
+      **({"fill": 0} if _n in ("dialog_box", "combat_panel") else {}))
 r(UG + "combat_panel_active.png", nine=UI + "slots.png", part=2, margin=6, gain=1.6,
-  tint_rgb=(400, 300, 70), fill=0,
+  fill=0,
   without=[i for i in range(64) if i not in (0, 17, 18, 24, 28)])  # nur Goldtöne
 r(UG + "title_bg.png", src=UI + "title_bg.png", box=[640, 360], levels=True, bright=0.24)
 
