@@ -33,6 +33,17 @@ vorne max. 3). So ist die Formation direkt sichtbar. Slot: Portrait 32×32, Name
 TP/MP-Balken, Status-Kürzel; Hervorhebung per `UiPartyBar.set_active_member(character)`
 (Akzent-Rahmen), im Kampf über das Kampf-Feld (goldener Rahmen).
 
+## Gemeinsamer Rahmen (Entwurf, Branch `claude/ui-frame`)
+
+`UiGameFrame` (`scripts/ui/hud/game_frame.gd`) zeichnet ein durchgehendes Gitter aus
+Stegen (Stein mit Bronzelippe) und Knoten über alle Bereiche. Die Rechtecke der Tabelle
+oben bleiben gleich; der Rahmen füllt die Fugen und überdeckt die Ränder um 2 px, damit
+entfallen Einzelrahmen von Ansicht, Slots und Log. Die Teilung unten hängt am Modus:
+
+- Controls: Karte unter der linken Party-Spalte, Log und Bewegung/Kompass unter der
+  Ansicht, Aktionen unter der rechten Spalte. Die senkrechten Hauptstege laufen durch.
+- Text: ein Feld über die ganze Breite. Kampf: Befehle | Kampf-Log.
+
 ## Unterer Rand: zwei Modi
 
 `UiBottomBar` (`scripts/ui/hud/bottom_bar.gd`) zeigt genau einen Modus:

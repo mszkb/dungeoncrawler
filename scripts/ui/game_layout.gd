@@ -14,7 +14,7 @@ const DIALOG_BOX := "res://scenes/dialog/dialog_box.tscn"
 const JOURNAL := "res://scenes/dialog/journal.tscn"
 const QUICK_SLOT := 1
 ## Breite des Kampf-Befehlsmenüs im unteren Rand (Rest: Kampf-Log).
-const COMBAT_MENU_W := 380
+const COMBAT_MENU_W := UiGameFrame.COMBAT_X - 4
 
 ## [Icon, GridMover.Action, Input-Action, Tooltip]
 const MOVE_BUTTONS := [
@@ -65,6 +65,7 @@ var pending_level_ups: Array = []
 @onready var screens: UiScreenHost = %Screens
 @onready var bottom: UiBottomBar = %Bottom
 @onready var text_host: Control = %TextHost
+@onready var game_frame: UiGameFrame = %GameFrame
 
 
 func _ready() -> void:
@@ -72,6 +73,8 @@ func _ready() -> void:
 	# Fenster (Inventar, Charakter, Karte …) ersetzen die Ego-Ansicht in der Mitte;
 	# Party-Panels und unterer Rand bleiben sichtbar (#72)
 	screens.content_rect = Rect2(dungeon_view.position, dungeon_view.size)
+	bottom.mode_changed.connect(func(m: int) -> void: game_frame.mode = m)
+	game_frame.mode = bottom.mode
 	_build_buttons()
 	party_bar.member_selected.connect(func(i: int) -> void: open_character(i))
 	mini_map.cell_clicked.connect(func(_c: Vector2i, _b: int) -> void: toggle_automap())
@@ -98,7 +101,7 @@ func _build_buttons() -> void:
 		b.icon = UiIcons.get_icon(spec[0])
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.tooltip_text = UiInputHints.tip(spec[2], spec[3])
-		b.custom_minimum_size = Vector2(26, 21)
+		b.custom_minimum_size = Vector2(25, 20)
 		b.focus_mode = Control.FOCUS_NONE
 		b.name = "Move%d" % spec[1]
 		move_pad.add_child(b)
@@ -107,12 +110,12 @@ func _build_buttons() -> void:
 	for spec: Array in ACTION_BUTTONS:
 		var b := UiWidgets.button(spec[0], Callable(self, spec[1]))
 		b.tooltip_text = UiInputHints.tip(spec[2], spec[3])
-		b.custom_minimum_size = Vector2(60, 20)
+		b.custom_minimum_size = Vector2(53, 22)
 		b.focus_mode = Control.FOCUS_NONE
 		b.name = str(spec[1]).to_pascal_case()
 		action_bar.add_child(b)
-	action_bar.add_theme_constant_override("h_separation", 5)
-	action_bar.add_theme_constant_override("v_separation", 3)
+	action_bar.add_theme_constant_override("h_separation", 2)
+	action_bar.add_theme_constant_override("v_separation", 2)
 	for spec: Array in COMBAT_BUTTONS:
 		var b := UiWidgets.button(spec[0], combat_action.bind(spec[1]))
 		b.icon = UiIcons.asset_icon(spec[1])
@@ -120,7 +123,7 @@ func _build_buttons() -> void:
 			b.text = ""
 			b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.tooltip_text = spec[0]
-		b.custom_minimum_size = Vector2(40, 21)
+		b.custom_minimum_size = Vector2(39, 20)
 		b.focus_mode = Control.FOCUS_NONE
 		b.name = str(spec[1]).to_pascal_case()
 		combat_bar.add_child(b)

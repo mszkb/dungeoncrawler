@@ -216,6 +216,9 @@ static func _apply_variations(t: Theme, high_contrast: bool) -> void:
 		if skin and spec[0] == "CombatPanelActive":
 			tex_box = _active_combat_box(skin, cm)
 		t.set_stylebox(spec[2], spec[0], tex_box if tex_box else fallback)
+	# Durchgehender Grund hinter dem Spielrahmen (UiGameFrame), ohne eigenen Rand
+	t.set_type_variation("FrameGround", "Panel")
+	t.set_stylebox("panel", "FrameGround", box(UiPalette.bg(), UiPalette.bg(), 0, 0))
 	# Buttons und Grund-Panels mit Skin-Texturen (sonst bleiben die Flat-Boxen von oben)
 	if skin:
 		var map := {

@@ -51,12 +51,12 @@ func _draw() -> void:
 	var font := get_theme_default_font()
 	var fs := UiThemeBuilder.base_size()
 	var frame := UiPalette.accent() if has_focus() or highlighted else UiPalette.border()
-	# Rahmen aus dem Theme (Variante SlotFrame, mit UI-Skin als 9-Slice, #80)
-	draw_style_box(get_theme_stylebox("panel", &"SlotFrame"), Rect2(Vector2.ZERO, size))
+	# Kein eigener Rahmen: der Slot ist ein Feld im gemeinsamen Rahmen (UiGameFrame)
+	draw_rect(Rect2(Vector2.ZERO, size), UiPalette.bg())
 	if has_focus() or highlighted:
-		draw_rect(Rect2(Vector2(0.5, 0.5), size - Vector2.ONE), frame, false, 1.0)
+		draw_rect(Rect2(Vector2(2.5, 2.5), size - Vector2(5, 5)), frame, false, 1.0)
 	if highlighted:
-		draw_rect(Rect2(Vector2(1.5, 1.5), size - Vector2(3, 3)), frame, false, 1.0)
+		draw_rect(Rect2(Vector2(3.5, 3.5), size - Vector2(7, 7)), frame, false, 1.0)
 	if character == null:
 		draw_string(
 			font,

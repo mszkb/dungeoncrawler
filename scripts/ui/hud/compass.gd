@@ -60,7 +60,6 @@ func _on_turned(f: int) -> void:
 func _draw() -> void:
 	var font := get_theme_default_font()
 	draw_rect(Rect2(Vector2.ZERO, size), UiPalette.bg())
-	draw_rect(Rect2(Vector2(0.5, 0.5), size - Vector2.ONE), UiPalette.border(), false, 1.0)
 	var cx := size.x / 2.0
 	var left := NAMES_DE[Dir.turn_left(facing)]
 	var right := NAMES_DE[Dir.turn_right(facing)]
@@ -94,7 +93,7 @@ func _draw() -> void:
 	if size.y >= 18:
 		draw_string(
 			font,
-			Vector2(2, 21),
+			Vector2(2, 24),
 			map_name,
 			HORIZONTAL_ALIGNMENT_CENTER,
 			size.x - 4,
@@ -103,12 +102,12 @@ func _draw() -> void:
 		)
 	if size.y >= 30 and not time_text.is_empty():
 		if time_icon:
-			draw_texture(time_icon, Vector2(2, size.y - 18))
+			draw_texture(time_icon, Vector2(3, size.y - 19))
 		if weather_icon:
-			draw_texture(weather_icon, Vector2(size.x - 18, size.y - 18))
+			draw_texture(weather_icon, Vector2(size.x - 19, size.y - 19))
 		draw_string(
 			font,
-			Vector2(18, 33),
+			Vector2(18, size.y - 7),
 			time_text,
 			HORIZONTAL_ALIGNMENT_CENTER,
 			size.x - 36,
