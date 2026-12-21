@@ -282,11 +282,12 @@ def split_parts(img, n):
     return [img.crop((edges[i], 0, edges[i + 1], img.height)) for i in range(n)]
 
 
-def ai_sprite(src_path, w, h, threshold=160, part=None, parts=3):
+def ai_sprite(src_path, w, h, threshold=160, part=None, parts=3, fill=1.0):
     """Freigestelltes KI-Bild (RGBA, weicher Rand) -> Sprite w×h: Alpha hart bei `threshold`,
     ggf. Teil `part` von `parts` nebeneinander liegenden Objekten, auf den Inhalt zuschneiden,
     premultipliziert per Box-Filter verkleinern (kein heller Lichthof), unten mittig
-    einpassen, Alpha erneut hart."""
+    einpassen, Alpha erneut hart. `fill` < 1 verkleinert den Inhalt auf diesen Anteil des
+    Rahmens (Anker bleibt unten mittig)."""
     img = Image.open(src_path).convert("RGBA")
     a = np.array(img)
     a[..., 3] = np.where(a[..., 3] >= threshold, 255, 0)
@@ -299,7 +300,7 @@ def ai_sprite(src_path, w, h, threshold=160, part=None, parts=3):
         img = pieces[part]
     img = img.crop(img.getbbox())
     rw, rh = ref if ref else (img.width, img.height)
-    f = min(w / rw, h / rh)
+    f = min(w / rw, h / rh) * fill
     sw, sh = max(1, round(img.width * f)), max(1, round(img.height * f))
     arr = np.array(img).astype(np.float32)
     al = arr[..., 3:4] / 255.0
@@ -320,7 +321,8 @@ def run_recipe(path, r, size):
     if "ai_sprite" in r:  # freigestelltes KI-Bild, Anker unten mittig
         pack, rel = r["ai_sprite"].split(":", 1)
         img = quantize(ai_sprite(os.path.join(SRC, pack, "files", rel), size[0], size[1],
-                                 part=r.get("part"), parts=r.get("parts", 3)))
+                                 part=r.get("part"), parts=r.get("parts", 3),
+                                 fill=r.get("fill", 1.0)))
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)

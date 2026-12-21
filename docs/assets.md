@@ -99,6 +99,9 @@ wie `deco_*` (ca. 0,5 Zelle), mehrere pro Zelle, zufällig versetzt (Seed aus Ko
 | cellar | `rubble`, `bones`, `shards`, `puddles`, `straw`, `containers` | auf Vorrat (Innenraum-Renderer) |
 | vault | `bonepiles`, `urns`, `dust`, `candles`, `crystals` | auf Vorrat (Innenraum-Renderer) |
 
+Einzelne Motive füllen den Rahmen nur teilweise (`CLUTTER_FILL` in `tools/assets/recipes.py`):
+Waldpilze auf 55 %, weil sie auf Distanz 1 wie Büsche wirkten.
+
 Test: `tests/graphics/test_clutter.gd` (Größe, harter Alpha, Anker, Varianten verschieden).
 
 ## Deko & Objekte
