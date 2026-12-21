@@ -100,7 +100,7 @@ func _build_music() -> void:
 	hb.add_child(
 		UiWidgets.button("Leeren", func() -> void: _call_playlist("clear"), "Liste leeren")
 	)
-	var info := UiWidgets.label("", UiPalette.GREY)
+	var info := UiWidgets.label("", UiPalette.MUTED)
 	info.name = "PlaylistInfo"
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	page.add_child(info)
@@ -111,7 +111,7 @@ func _build_music() -> void:
 			if OS.has_feature("web")
 			else "Formate: OGG, MP3, WAV. Die Auswahl wird gespeichert."
 		),
-		UiPalette.GREY
+		UiPalette.MUTED
 	)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	page.add_child(note)

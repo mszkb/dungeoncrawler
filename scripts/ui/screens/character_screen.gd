@@ -222,7 +222,7 @@ func _fill_grid(g: GridContainer, rows: Array) -> void:
 		child.queue_free()
 	for row: Array in rows:
 		for i in row.size():
-			var l := UiWidgets.label(str(row[i]), UiPalette.GREY if i == 0 else UiPalette.text())
+			var l := UiWidgets.label(str(row[i]), UiPalette.MUTED if i == 0 else UiPalette.text())
 			if i > 0:
 				l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			g.add_child(l)

@@ -60,7 +60,7 @@ func build() -> void:
 		UiWidgets.button("+", func() -> void: set_zoom(map_view.cell_px + 1), "Vergrößern")
 	)
 	zoom.add_child(UiWidgets.button("Fit", fit_zoom, "Ganze Karte"))
-	var hint := UiWidgets.label("Klick auf Feld:\nNotiz setzen", UiPalette.GREY)
+	var hint := UiWidgets.label("Klick auf Feld:\nNotiz setzen", UiPalette.MUTED)
 	side.add_child(hint)
 	_note_box = HBoxContainer.new()
 	_note_box.visible = false
