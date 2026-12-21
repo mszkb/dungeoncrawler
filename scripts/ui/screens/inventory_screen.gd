@@ -239,7 +239,7 @@ func _update_info() -> void:
 	if not has:
 		_info.text = (
 			"[color=#%s]Item wählen oder ziehen. Rechtsklick = benutzen/ausrüsten.[/color]"
-			% (UiPalette.GREY.to_html(false))
+			% (UiPalette.MUTED.to_html(false))
 		)
 		return
 	var text := tooltip_for(selected_slot)

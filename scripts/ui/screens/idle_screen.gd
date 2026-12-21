@@ -33,7 +33,7 @@ func build() -> void:
 	_auto_btn.name = "AutoExplore"
 	left.add_child(_auto_btn)
 	left.add_child(
-		UiWidgets.label("Die Basis arbeitet weiter,\nauch wenn ihr fort seid.", UiPalette.GREY)
+		UiWidgets.label("Die Basis arbeitet weiter,\nauch wenn ihr fort seid.", UiPalette.MUTED)
 	)
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -154,7 +154,7 @@ func _rebuild_resources() -> void:
 		child.queue_free()
 	_res_labels.clear()
 	for r: String in resource_order(UiData.idle()):
-		_res_grid.add_child(UiWidgets.label(UiData.resource_name(r), UiPalette.GREY))
+		_res_grid.add_child(UiWidgets.label(UiData.resource_name(r), UiPalette.MUTED))
 		var amount := UiWidgets.label("", UiPalette.text())
 		amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		amount.custom_minimum_size = Vector2(36, 0)
@@ -172,7 +172,7 @@ func _rebuild_upgrades() -> void:
 	var idle := UiData.idle()
 	var upgrades := upgrades_of(idle)
 	if upgrades.is_empty():
-		_upg_list.add_child(UiWidgets.label("Noch keine Ausbauten verfügbar.", UiPalette.GREY))
+		_upg_list.add_child(UiWidgets.label("Noch keine Ausbauten verfügbar.", UiPalette.MUTED))
 		return
 	for u: Dictionary in upgrades:
 		var panel := PanelContainer.new()
@@ -188,7 +188,7 @@ func _rebuild_upgrades() -> void:
 		var buy := UiWidgets.button("Kaufen", buy.bind(str(u.get("id", ""))))
 		buy.name = "Buy_%s" % u.get("id", "")
 		head.add_child(buy)
-		var desc := UiWidgets.label(str(u.get("description", "")), UiPalette.GREY)
+		var desc := UiWidgets.label(str(u.get("description", "")), UiPalette.MUTED)
 		vb.add_child(desc)
 		var bar := UiWidgets.bar(UiPalette.TEAL, 3)
 		vb.add_child(bar)

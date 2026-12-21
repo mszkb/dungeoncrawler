@@ -142,7 +142,7 @@ func _fill(
 		child.queue_free()
 	for key: String in names:
 		var plus := int(alloc.get(key, 0))
-		var l := UiWidgets.label(names[key], UiPalette.GREY)
+		var l := UiWidgets.label(names[key], UiPalette.MUTED)
 		l.custom_minimum_size = Vector2(90, 0)
 		g.add_child(l)
 		var minus := UiWidgets.button("-", fn.bind(key, -1))

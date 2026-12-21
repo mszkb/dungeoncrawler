@@ -31,7 +31,7 @@ static func load_credits() -> String:
 static func markdown_to_bbcode(md: String) -> String:
 	var out: PackedStringArray = []
 	var gold := UiPalette.GOLD.to_html(false)
-	var grey := UiPalette.GREY.to_html(false)
+	var grey := UiPalette.MUTED.to_html(false)
 	var bold := RegEx.create_from_string("\\*\\*(.+?)\\*\\*")
 	var code := RegEx.create_from_string("`([^`]+)`")
 	var link := RegEx.create_from_string("\\[([^\\]]+)\\]\\(([^)]+)\\)")

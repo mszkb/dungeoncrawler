@@ -79,7 +79,7 @@ func _draw() -> void:
 		HORIZONTAL_ALIGNMENT_LEFT,
 		-1,
 		UiThemeBuilder.base_size(),
-		UiPalette.GREY
+		UiPalette.MUTED
 	)
 	draw_string(
 		font,
@@ -88,7 +88,7 @@ func _draw() -> void:
 		HORIZONTAL_ALIGNMENT_RIGHT,
 		10,
 		UiThemeBuilder.base_size(),
-		UiPalette.GREY
+		UiPalette.MUTED
 	)
 	if size.y >= 18:
 		draw_string(
@@ -112,5 +112,5 @@ func _draw() -> void:
 			HORIZONTAL_ALIGNMENT_CENTER,
 			size.x - 36,
 			UiThemeBuilder.base_size(),
-			UiPalette.GREY
+			UiPalette.MUTED
 		)

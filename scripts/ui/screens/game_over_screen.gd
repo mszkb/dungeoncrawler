@@ -27,7 +27,7 @@ func build() -> void:
 	var title := UiWidgets.heading("Die Gruppe ist gefallen", UiPalette.RED, 8)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(title)
-	var sub := UiWidgets.label("Eure Geschichte endet hier … vorerst.", UiPalette.GREY)
+	var sub := UiWidgets.label("Eure Geschichte endet hier … vorerst.", UiPalette.MUTED)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(sub)
 	_load_btn = UiWidgets.button("Letzten Spielstand laden", load_latest)

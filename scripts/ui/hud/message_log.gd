@@ -9,7 +9,7 @@ const COLORS := {
 	"combat": UiPalette.RED,
 	"loot": UiPalette.GOLD,
 	"dialog": UiPalette.BLUE,
-	"system": UiPalette.GREY,
+	"system": UiPalette.MUTED,
 	"warning": UiPalette.ORANGE,
 }
 

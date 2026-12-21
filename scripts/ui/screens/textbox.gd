@@ -35,7 +35,7 @@ func build() -> void:
 	_text.custom_minimum_size = Vector2(300, 30)
 	_text.fit_content = true
 	vb.add_child(_text)
-	_more = UiWidgets.label(UiInputHints.hint(&"interact", "weiter"), UiPalette.GREY)
+	_more = UiWidgets.label(UiInputHints.hint(&"interact", "weiter"), UiPalette.MUTED)
 	_more.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	vb.add_child(_more)
 	_text.typing_finished.connect(func() -> void: _more.visible = true)

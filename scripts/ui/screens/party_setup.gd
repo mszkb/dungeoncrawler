@@ -18,7 +18,7 @@ func build() -> void:
 	var root := make_window("Neue Gruppe", Rect2(90, 30, 300, 210))
 	root.add_child(
 		UiWidgets.label(
-			"Der Charakter-Generator folgt.\nVorerst zieht diese Gruppe los:", UiPalette.GREY
+			"Der Charakter-Generator folgt.\nVorerst zieht diese Gruppe los:", UiPalette.MUTED
 		)
 	)
 	_list = VBoxContainer.new()
