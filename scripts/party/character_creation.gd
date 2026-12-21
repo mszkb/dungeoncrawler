@@ -256,10 +256,8 @@ func _draft_label(d: Dictionary) -> String:
 func _build_ui() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	custom_minimum_size = Vector2(480, 270)
-	if theme == null:
-		# Fallback, bis der UI-Bereich ein Theme liefert: 8-px-Schrift (Stil-Guide).
-		theme = Theme.new()
-		theme.default_font_size = 8
+	# Schrift/Styles kommen aus dem Projekt-Theme (ui/theme.tres, UiThemeBuilder):
+	# Pixelzone 16 px. Kein eigenes Theme setzen – es würde das Projekt-Theme verdecken.
 	var bg := ColorRect.new()
 	bg.color = Color("#2e222f")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)

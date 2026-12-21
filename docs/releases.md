@@ -60,5 +60,6 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.2.2 | 2026-12-21 | Fix: Schrift im Dialogfenster, Journal und in der Charaktererstellung war unlesbar (eigene Themes mit 8 px verdeckten das Pixelzone-Theme); Stichwort-Feld im Dialog verschoben; Test `tests/ui/test_pixel_fonts.gd` prüft alle Haupt-Szenen; Releases automatisch aus `project.godot` |
 | v0.2.1 | 2026-12-20 | Titelmenü: Hinweiszeile „Im Spiel: Leer/F = Benutzen · F1 = Hilfe“ (Tasten aus der InputMap), Test `tests/ui/test_title_tip.gd` |
 | v0.2.0 | 2026-12-20 | Erste getaggte Version: alle acht Bereiche integriert (M0–Phase 2), Debug-Werkzeuge (#71), Web-Deploy |
