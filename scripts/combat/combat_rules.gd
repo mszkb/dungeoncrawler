@@ -15,7 +15,7 @@ const DAMAGE_TYPES := ["physical", "fire", "ice", "lightning", "poison", "holy",
 
 
 static func initiative(unit: CombatUnit, rng: RandomNumberGenerator, defending: bool) -> int:
-	var ini := unit.get_stat("speed") + rng.randi_range(1, 10)
+	var ini := unit.get_stat("speed") + rng.randi_range(1, 10) + CombatModifiers.initiative_add()
 	if defending:
 		ini += DEFEND_INITIATIVE
 	return ini
@@ -34,6 +34,8 @@ static func hit_chance(attacker: CombatUnit, target: CombatUnit, hit_mod: int = 
 		chance += CombatStatus.hit_bonus(attacker)
 		if target.is_real_character():
 			chance -= maxi(0, target.evasion() - 5)
+	# Wetter/Tageszeit (#78), für beide Seiten gleich
+	chance += CombatModifiers.hit_add(attacker.reach())
 	return clampi(chance + hit_mod, 5, 95)
 
 
@@ -68,6 +70,7 @@ static func physical_attack(
 	if not attacker.is_real_character():
 		dmg *= CombatStatus.damage_mult(attacker)
 	dmg *= float(opts.get("damage_mult", 1.0))
+	dmg *= CombatModifiers.damage_mult(damage_type, attacker.reach())
 	var dealt := target.take_damage(maxi(1, roundi(dmg)), damage_type)
 	var hit := make_hit(target, "damage", maxi(dealt, target.last_damage))
 	hit["crit"] = crit
@@ -129,8 +132,9 @@ static func apply_effect(
 		if not t.is_alive():
 			continue
 		if effect.has("damage"):
-			var amount := magic_amount(user, effect["damage"], rng)
 			var element := str(effect.get("element", "physical"))
+			var amount := magic_amount(user, effect["damage"], rng)
+			amount = maxi(1, roundi(amount * CombatModifiers.damage_mult(element, "spell")))
 			var dealt := t.take_damage(amount, element)
 			var kind := "immune" if dealt == 0 and t.resist_mult(element) == 0.0 else "damage"
 			hits.append(make_hit(t, kind, maxi(dealt, t.last_damage)))

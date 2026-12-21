@@ -244,6 +244,8 @@ func _on_combat_started(_encounter: Dictionary) -> void:
 	_build_enemies()
 	_build_party()
 	_add_log("Kampf! %s" % _enemy_summary())
+	for line in CombatModifiers.summary_lines():
+		_add_log(line)
 	_on_round_ready(engine.round_number)
 
 
@@ -449,7 +451,8 @@ func _command_text(cmd: Dictionary) -> String:
 func _on_round_ready(round_number: int) -> void:
 	if engine == null or engine != Combat.engine:
 		return
-	_round_label.text = "Runde %d" % round_number
+	var cond := CombatModifiers.conditions_text()
+	_round_label.text = "Runde %d%s" % [round_number, (" · " + cond) if not cond.is_empty() else ""]
 	_refresh_auto_label()
 	# Während des Abspielens übernimmt _after_playback die nächste Eingabe.
 	if phase == Phase.PLAYBACK:

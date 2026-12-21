@@ -8,6 +8,9 @@ const SCALE := 2
 
 var out_dir := "user://screenshots"
 var only: PackedStringArray = []
+## Optional Wetter/Uhrzeit für die Aufnahmen (#76/#77/#78)
+var weather := ""
+var hour := -1.0
 var main: Node
 var layout: GameLayout
 
@@ -18,6 +21,10 @@ func _ready() -> void:
 			out_dir = arg.substr(6)
 		elif arg.begins_with("--only="):
 			only = arg.substr(7).split(",")
+		elif arg.begins_with("--weather="):
+			weather = arg.substr(10)
+		elif arg.begins_with("--hour="):
+			hour = float(arg.substr(7))
 	if (
 		out_dir.is_relative_path()
 		and not out_dir.begins_with("res://")
@@ -35,6 +42,10 @@ func _run() -> void:
 	add_child(main)
 	await _settle()
 	layout = main.get_node("GameLayout")
+	if hour >= 0.0:
+		World.set_time_of_day(hour)
+	if not weather.is_empty():
+		World.set_weather(weather, 10000)
 	var dbg := main.get_node_or_null("DebugOverlay") as CanvasLayer
 	if dbg:
 		dbg.visible = false

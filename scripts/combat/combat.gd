@@ -138,6 +138,9 @@ func start_encounter(enc: Dictionary) -> bool:
 		return false
 	engine = e
 	encounter = e.encounter
+	# Wetter/Tageszeit wirken für die Dauer des Kampfes (#78)
+	var world := get_node_or_null("/root/World")
+	CombatModifiers.begin(world.call("tags") if world else PackedStringArray())
 	var summary: Array = []
 	for u in e.enemies:
 		summary.append(u.to_summary())
@@ -196,6 +199,7 @@ func finish() -> void:
 		director.pause(str(result.get("entity_id", "")))
 	e.end()
 	engine = null
+	CombatModifiers.clear()
 	encounter = {}
 	director.combat_finished()
 	_refresh_actors()
@@ -552,6 +556,7 @@ func load_data(data: Dictionary) -> void:
 ## Testisolation / neues Spiel.
 func reset() -> void:
 	engine = null
+	CombatModifiers.clear()
 	encounter = {}
 	presenter = null
 	auto_mode = false

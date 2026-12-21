@@ -89,3 +89,34 @@ Tests: `tests/graphics/test_ambient_random.gd`.
 Regen bei Nacht: ![](images/forest_weather_rain_night_e.png)
 
 Tests: `tests/world/test_weather_world.gd`.
+
+## Kampf bei Wetter und Tageszeit (#78)
+
+`CombatModifiers` (`scripts/combat/combat_modifiers.gd`) liest Regeln aus
+`data/combat/conditions.json` im Format `{ "when": [tags], "effect": {...}, "label" }`.
+
+- **Effekte:** `damage_mult` (multiplikativ), `hit_add` (Prozentpunkte) und `initiative_add`.
+  Mit den Filtern `element` (Schadensart) und `attack` (`melee`/`reach`/`ranged`/`spell`)
+  lassen sie sich einschränken.
+- **Gültigkeit:** Beim Kampfbeginn übernimmt `Combat` die Tags aus `World.tags()`, sie gelten
+  bis zum Kampfende.
+- **Für beide Seiten gleich:** eingebaut in `CombatRules.initiative`, `hit_chance`,
+  `physical_attack` und `apply_effect` (Zauberschaden).
+- **Startwerte:**
+
+  | Bedingung | Wirkung |
+  |---|---|
+  | Regen | Feuer −25 %, Blitz +25 %, Fernkampf −5 % |
+  | Schnee | Eis +25 %, Feuer −15 %, Initiative −2 |
+  | Wind | Fernkampf −15 %, Blitz +10 % |
+  | Nacht | Treffer −5 %, Dunkel +20 %, Heilig −10 % |
+  | Tag | Heilig +10 % |
+
+- **Anzeige:** Die Rundenzeile zeigt die Bedingungen („Runde 1 · Nacht, Regen“), das Kampflog
+  zu Beginn eine Zeile je Bedingung.
+- **Später (#79):** Skills und Items bringen eigene Regeln über `CombatModifiers.extra_rules`
+  bzw. eigene Tags mit.
+
+![Kampf bei Regen in der Nacht](images/combat_conditions.png)
+
+Tests (inkl. Balancing-Grenzen für alle Kombinationen): `tests/combat/test_combat_conditions.gd`.

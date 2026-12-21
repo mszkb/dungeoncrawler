@@ -1,0 +1,21 @@
+{
+  "comment": "Kampfmodifikatoren durch Wetter und Tageszeit (#78), gleich für Party und Gegner. when: alle Tags müssen gelten (World.tags(), später auch Tags von Skills/Items #79). effect: element (Schadensart) und/oder attack (melee|reach|ranged|spell) als Filter; damage_mult (multiplikativ), hit_add (Prozentpunkte, additiv), initiative_add (additiv). label: Text fürs Kampflog. Startwerte bewusst klein (±10–25 %).",
+  "rules": [
+    {"when": ["weather:rain"], "effect": {"element": "fire", "damage_mult": 0.75}, "label": "Feuer −25 %"},
+    {"when": ["weather:rain"], "effect": {"element": "lightning", "damage_mult": 1.25}, "label": "Blitz +25 %"},
+    {"when": ["weather:rain"], "effect": {"attack": "ranged", "hit_add": -5}, "label": "Fernkampf −5 % Treffer"},
+    {"when": ["weather:snow"], "effect": {"element": "ice", "damage_mult": 1.25}, "label": "Eis +25 %"},
+    {"when": ["weather:snow"], "effect": {"element": "fire", "damage_mult": 0.85}, "label": "Feuer −15 %"},
+    {"when": ["weather:snow"], "effect": {"initiative_add": -2}, "label": "Initiative −2"},
+    {"when": ["weather:wind"], "effect": {"attack": "ranged", "hit_add": -15}, "label": "Fernkampf −15 % Treffer"},
+    {"when": ["weather:wind"], "effect": {"element": "lightning", "damage_mult": 1.1}, "label": "Blitz +10 %"},
+    {"when": ["time:night"], "effect": {"hit_add": -5}, "label": "Treffer −5 %"},
+    {"when": ["time:night"], "effect": {"element": "dark", "damage_mult": 1.2}, "label": "Dunkel +20 %"},
+    {"when": ["time:night"], "effect": {"element": "holy", "damage_mult": 0.9}, "label": "Heilig −10 %"},
+    {"when": ["time:day"], "effect": {"element": "holy", "damage_mult": 1.1}, "label": "Heilig +10 %"}
+  ],
+  "tag_names": {
+    "weather:rain": "Regen", "weather:snow": "Schnee", "weather:wind": "Wind",
+    "time:night": "Nacht", "time:dawn": "Morgengrauen", "time:dusk": "Abenddämmerung", "time:day": "Tag"
+  }
+}
