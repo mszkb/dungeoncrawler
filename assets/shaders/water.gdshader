@@ -6,6 +6,7 @@ shader_type spatial;
 render_mode unshaded, cull_back, depth_draw_opaque, shadows_disabled;
 
 uniform sampler2D water_tex : source_color, filter_nearest, repeat_enable;
+uniform sampler2D water_tex_2 : source_color, filter_nearest, repeat_enable;
 uniform sampler2D ground_tex : source_color, filter_nearest, repeat_enable;
 // 0 = tief (nur Wasser), > 0 = Anteil Boden (Flachwasser)
 uniform float ground_mix = 0.0;
@@ -68,7 +69,7 @@ void fragment() {
 	// Zeit in groben Schritten (ruhiges Pixel-Wasser statt Schlieren)
 	float t = floor(TIME * 6.0) / 6.0;
 	vec4 a = texture(water_tex, q + flow * t);
-	vec4 b = texture(water_tex, q.yx * vec2(1.0, -1.0) * 0.8 - flow.yx * t * 0.7);
+	vec4 b = texture(water_tex_2, q.yx * vec2(1.0, -1.0) * 0.8 - flow.yx * t * 0.7);
 	vec3 c = mix(a.rgb, b.rgb, 0.4);
 	// Spiegelung: flacher Blick (fern) zeigt mehr Himmel
 	float fres = clamp(view_depth / max(light_radius, 0.001), 0.0, 1.0);

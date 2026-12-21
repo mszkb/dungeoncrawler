@@ -150,3 +150,57 @@ func test_renderer_builds_water_materials() -> void:
 	assert_eq(shaders.size(), 2, "tief + flach")
 	for mat: ShaderMaterial in shaders:
 		assert_not_null(mat.get_shader_parameter("water_tex"))
+
+
+func test_boat_item_unlocks_water() -> void:
+	assert_true(ItemDB.get_item("boat").get("traverse", []).has("water"))
+	assert_false(Party.can_traverse("water"))
+	Party.inventory.add_item("boat", 1)
+	assert_true(Party.can_traverse("water"))
+	Party.inventory.remove_item("boat", 1)
+	assert_false(Party.can_traverse("water"))
+
+
+func test_audio_water_level_by_distance() -> void:
+	assert_eq(Audio.water_level_at(map, Vector2i(0, 0)), 1.0, "angrenzend")
+	var big := (
+		MapLoader
+		. from_dict(
+			{
+				"id": "w2",
+				"width": 6,
+				"height": 1,
+				"layout": ["+-+-+-+-+-+-+", "|~ . . . . .|", "+-+-+-+-+-+-+"],
+				"start": {"x": 5, "y": 0, "facing": "W"},
+			}
+		)
+	)
+	assert_eq(Audio.water_level_at(big, Vector2i(2, 0)), 0.6)
+	assert_eq(Audio.water_level_at(big, Vector2i(3, 0)), 0.3)
+	assert_eq(Audio.water_level_at(big, Vector2i(5, 0)), 0.0)
+
+
+func test_forest_shore_and_water_clutter() -> void:
+	var view := DungeonView.new()
+	view.follow_game = false
+	view.size = Vector2(320, 200)
+	add_child_autofree(view)
+	await wait_process_frames(1)
+	var m := MapLoader.load_map("forest_1")
+	view.set_map(m)
+	view.set_view(Vector2i(20, 15), Dir.S)
+	var t := BiomeTheme.load_biome("forest")
+	var shore_mesh := false
+	for mi in view.find_child("Geometry", true, false).get_children():
+		if mi is MeshInstance3D and not mi.is_queued_for_deletion():
+			var mat := (mi as MeshInstance3D).material_override as ShaderMaterial
+			if mat and mat.get_shader_parameter("albedo_tex") == t.shore_edge:
+				shore_mesh = true
+	assert_true(shore_mesh, "Uferstreifen gebaut")
+	var reeds := 0
+	for c in view.find_child("OpenSprites", true, false).get_children():
+		if c.name.begins_with("WaterClutter_"):
+			reeds += 1
+			var p := Vector2i(floori(c.position.x), floori(c.position.z))
+			assert_true(m.is_water(p), "Wasser-Clutter steht im Wasser: %s" % p)
+	assert_gt(reeds, 3)

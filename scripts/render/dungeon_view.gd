@@ -217,12 +217,15 @@ func rebuild() -> void:
 			if map.is_solid(p):
 				continue
 			_build_cell(p, tools)
+	var tree_cells: Array[Vector2i] = []
 	if theme_res.uses_wall_sprites():
 		# Offene Optik: Boden auch unter den Bäumen (sonst Löcher zwischen den Stämmen)
-		for c in open_edge_cells():
+		tree_cells = open_edge_cells()
+		for c in tree_cells:
 			var ft := theme_res.floor_for(c)
 			if ft:
 				_add_floor(_tool(tools, ft), c)
+	_build_shores(tools, tree_cells)
 	var blend_base: Texture2D = (
 		theme_res.floor_variants[0] if theme_res.uses_floor_blend() else null
 	)
@@ -243,6 +246,8 @@ func rebuild() -> void:
 		_build_open_sprites()
 	if not theme_res.clutter_sprites.is_empty():
 		_build_clutter()
+	if not theme_res.water_clutter.is_empty():
+		_build_water_clutter()
 	_rebuild_entities()
 	set_view(view_pos, view_facing)
 
@@ -400,6 +405,84 @@ func _add_floor(st: SurfaceTool, p: Vector2i) -> void:
 ## Wasserfeld: Quad wie Boden (Ufersaum rechnet der Shader aus der Wassermaske).
 func _add_water(st: SurfaceTool, p: Vector2i) -> void:
 	_add_floor(st, p)
+
+
+## Ufer-Overlays (#81): Streifen auf Landfeldern an Wasserkanten, Ecken bei nur
+## diagonalem Wasser. Auch unter Bäumen (tree_cells), damit das Ufer durchläuft.
+func _build_shores(tools: Dictionary, tree_cells: Array[Vector2i]) -> void:
+	var t := theme_res
+	if t.shore_edge == null and t.shore_corner == null:
+		return
+	var cells: Array[Vector2i] = tree_cells.duplicate()
+	for y in map.height:
+		for x in map.width:
+			var p := Vector2i(x, y)
+			if not map.is_solid(p) and not map.is_water(p):
+				cells.append(p)
+	for p in cells:
+		for d in 4:
+			var wet := map.is_water(p + Dir.vec(d))
+			if wet and t.shore_edge:
+				_add_overlay(_tool(tools, t.shore_edge), p, d, Vector2(1.0, 0.25))
+			# Ecke zwischen d und d+1 (im Uhrzeigersinn): N/O, O/S, S/W, W/N
+			var d2 := (d + 1) % 4
+			var diag := p + Dir.vec(d) + Dir.vec(d2)
+			if t.shore_corner and map.is_water(diag):
+				if not wet and not map.is_water(p + Dir.vec(d2)):
+					# Ecke oben rechts im N-Bezug = Drehung (d+1) der Textur „oben links“
+					_add_overlay(_tool(tools, t.shore_corner), p, d2, Vector2(0.25, 0.25))
+
+
+## Flaches Overlay knapp über dem Boden in Zelle p. Bezug „Norden“: Textur oben an der
+## N-Kante, links an der W-Kante, Größe `size` (Zellanteile); dann um d·90° gedreht.
+func _add_overlay(st: SurfaceTool, p: Vector2i, d: int, size: Vector2) -> void:
+	const LIFT := 0.004
+	var pts: Array[Vector3] = []
+	for k: Vector2 in [Vector2(0, 0), Vector2(size.x, 0), size, Vector2(0, size.y)]:
+		var r := k
+		match d:
+			Dir.E:
+				r = Vector2(1.0 - k.y, k.x)
+			Dir.S:
+				r = Vector2(1.0 - k.x, 1.0 - k.y)
+			Dir.W:
+				r = Vector2(k.y, 1.0 - k.x)
+		pts.append(Vector3(p.x + r.x, LIFT, p.y + r.y) * CELL)
+	_quad(st, pts[0], pts[1], pts[2], pts[3])
+
+
+## Schilf/Steine im Wasser an Landkanten (Seed je Zelle), Party-Zelle ausgeblendet.
+func _build_water_clutter() -> void:
+	var t := theme_res
+	var per := t.water_clutter_per_cell
+	for y in map.height:
+		for x in map.width:
+			var p := Vector2i(x, y)
+			if not map.is_water(p):
+				continue
+			var land: Array[int] = []
+			for d in 4:
+				if not map.is_water(p + Dir.vec(d)):
+					land.append(d)
+			if land.is_empty():
+				continue
+			var n := BiomeTheme.cell_hash(p, 61) % (per + 1)
+			var nodes: Array[Node3D] = []
+			for i in n:
+				var h := BiomeTheme.cell_hash(p, 67 + i * 11)
+				var tex: Texture2D = t.water_clutter[h % t.water_clutter.size()]
+				var toward := Vector2(Dir.vec(land[(h / 5) % land.size()])) * 0.32
+				var along := (float((h / 13) % 1000) / 999.0 - 0.5) * 0.7
+				var off := toward + Vector2(-toward.y, toward.x).normalized() * along
+				var node := _make_open_billboard(tex, t.clutter_size)
+				node.position = Vector3(p.x + 0.5 + off.x, 0.0, p.y + 0.5 + off.y) * CELL
+				node.name = "WaterClutter_%d_%d_%d" % [p.x, p.y, i]
+				_open.add_child(node)
+				nodes.append(node)
+			if not nodes.is_empty():
+				var prev: Array = _clutter_by_cell.get(p, [])
+				prev.append_array(nodes)
+				_clutter_by_cell[p] = prev
 
 
 ## Wassermaske der Karte: 1 Texel je Zelle, weiß = Wasser (für den Ufersaum im Shader).
@@ -605,6 +688,10 @@ func _water_material(key: StringName) -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
 	mat.shader = _water_shader
 	mat.set_shader_parameter("water_tex", tex)
+	var tex2: Texture2D = t.water_tex_2 if (t.water_tex_2 and not shallow) else tex
+	mat.set_shader_parameter("water_tex_2", tex2)
+	# Raster in Texelgröße (Platzhalter 64 px, Assets 128 px je Zelle)
+	mat.set_shader_parameter("pixel_steps", float(tex.get_width()))
 	mat.set_shader_parameter("water_mask", _water_mask())
 	mat.set_shader_parameter("map_size", Vector2(map.width, map.height))
 	var ground := t.floor_for(Vector2i.ZERO)

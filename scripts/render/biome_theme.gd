@@ -91,8 +91,19 @@ extends Resource
 @export_group("Wasser (#81)")
 ## Tiefes Wasser (kachelnd, 1 Zelle); leer = Platzhalter aus assets/gfx/placeholder.
 @export var water_tex: Texture2D
+## Zweite Wasserschicht (gegenläufig verschoben); leer = water_tex.
+@export var water_tex_2: Texture2D
 ## Flachwasser/Furt; leer = Platzhalter.
 @export var water_shallow_tex: Texture2D
+## Uferstreifen auf dem Landfeld (128×32, Wasserseite oben), wird je Richtung gedreht.
+@export var shore_edge: Texture2D
+## Uferecke (32×32, Wasser oben links) für Land, das Wasser nur diagonal berührt.
+@export var shore_corner: Texture2D
+## Clutter am Ufer im Wasser (Schilf, Steine); 64×64 wie clutter_sprites.
+@export var water_clutter: Array[Texture2D] = []
+@export_range(0, 4) var water_clutter_per_cell: int = 2
+## Loop in Wassernähe (lauter, je näher), leer = keiner.
+@export_file("*.ogg") var water_loop: String = ""
 ## Anteil Boden im Flachwasser (0 = nur Wasser).
 @export_range(0.0, 1.0, 0.05) var shallow_ground_mix: float = 0.35
 ## Himmelsspiegelung (0 = keine).

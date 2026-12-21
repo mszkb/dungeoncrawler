@@ -343,7 +343,8 @@
         "blocks": true,
         "loot": [
           "antidote",
-          "gold:40"
+          "gold:40",
+          "boat"
         ]
       }
     },

@@ -368,5 +368,10 @@ Siehe ADR 0003 (Wasser). Zellen `DungeonMap.Cell.WATER_DEEP` (`~`) und `WATER_SH
   8 Nachbarfeldern). Der Kampf übernimmt sie zusätzlich zu `World.tags()`.
 - Validator: Entities mit Prop `"requires_traverse": "water"` dürfen hinter Wasser liegen
   (Prüfung: mit Boot/Schwimmen erreichbar).
-- Renderer: `BiomeTheme.water_tex`, `water_shallow_tex`, `shallow_ground_mix`,
-  `water_reflect`; leer = Platzhalter `assets/gfx/placeholder/water*.png`.
+- Renderer: `BiomeTheme.water_tex`, `water_tex_2`, `water_shallow_tex`, `shallow_ground_mix`,
+  `water_reflect`; leer = Platzhalter `assets/gfx/placeholder/water*.png`. Ufer:
+  `shore_edge` (Streifen auf dem Landfeld, Wasserseite oben), `shore_corner` (Wasser oben
+  links); `water_clutter`/`water_clutter_per_cell` (Schilf, Steine an Landkanten).
+- Audio: `BiomeTheme.water_loop` spielt in bis zu 3 Feldern Abstand zum Wasser
+  (`Audio.water_level_at(map, pos)` → 1,0/0,6/0,3); Schritte im Wasser `splash_1..2`.
+- Item-Feld `"traverse": ["water"]` (z. B. `boat`, „Faltboot“; im Wald in der Spinnentruhe).
