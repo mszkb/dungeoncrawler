@@ -150,6 +150,20 @@ Loops unter `sfx/ambient/weather/` (mono, 24 s, −18 LUFS, True Peak ≤ −3,2
 50 ms Überblendung, `loop=true` im Import): `rain_light`, `rain_heavy`, `wind`, `snow`,
 `night_forest`. Test: `tests/graphics/test_weather.gd`.
 
+## Wasser (#81, v1.7, additiv; Vertrag: ADR 0003)
+
+| Datei | Größe | Art |
+|---|---|---|
+| `water/water_1..2.png` | 128×128 | deckend, nahtlos, hell |
+| `water/shallow.png` | 128×128 | deckend, nahtlos, Kiesgrund ist gemalt; mehr Durchsicht über Alpha im Shader |
+| `water/shore_n.png` | 128×32 | Uferstreifen auf dem Landfeld, Wasserseite oben, links/rechts nahtlos |
+| `water/shore_corner.png` | 32×32 | Wasser an der Ecke oben links, für Landfelder mit Wasser nur in der Diagonale |
+| `biomes/forest/clutter/{reeds,water_stones}_1..3.png` | 64×64 | wie Boden-Clutter |
+| `icons/items/boat.png` | 24×24 | Inventar-Icon |
+
+Audio: `sfx/ambient/water_lake.ogg` (24 s, Loop, −20 LUFS), `sfx/splash_1..2.ogg`.
+Test: `tests/graphics/test_water_assets.gd`.
+
 ## Deko & Objekte
 
 | Ordner | IDs |

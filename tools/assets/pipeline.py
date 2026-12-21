@@ -426,13 +426,52 @@ def alpha_tile(src_path, w, h, threshold=160):
     return harden_alpha(_unpremul(np.array(pm).astype(np.float32)), 128)
 
 
+def shore_strip(src_path, w, h, span, threshold=160):
+    """Uferstreifen (Wasserseite oben) -> w×h, links/rechts nahtlos: Ausschnitt der Breite `span`
+    an der Stelle mit der besten Anschlussnaht wählen, verkleinern, oben anlegen."""
+    a = np.array(Image.open(src_path).convert("RGBA"))
+    a[..., 3] = np.where(a[..., 3] >= threshold, 255, 0)
+    a[a[..., 3] == 0] = 0
+    ys = np.where(a[..., 3].max(axis=1) > 0)[0]
+    a = a[ys[0]:ys[-1] + 1].astype(np.float32)
+    err = [np.abs(a[:, x:x + 8] - a[:, x + span - 8:x + span]).mean()
+           for x in range(a.shape[1] - span + 1)]
+    x0 = int(np.argmin(err))
+    pm = Image.fromarray(_premul(a[:, x0:x0 + span]).astype(np.uint8), "RGBA")
+    sh = min(h, round(pm.height * w / span))
+    pm = seam_blend(pm.resize((w, sh), Image.BOX), 4)
+    out = Image.new("RGBA", (w, h))
+    out.alpha_composite(harden_alpha(_unpremul(np.array(pm).astype(np.float32)), 128), (0, 0))
+    return out
+
+
+def shore_corner(strip, n):
+    """Ufer-Ecke n×n aus dem Streifen: Wasser an der Ecke oben links, Abstand zur Ecke = Zeile
+    im Streifen (für Landfelder, die das Wasser nur über die Diagonale berühren)."""
+    a = np.array(strip)
+    y, x = np.mgrid[0:n, 0:n] + 0.5
+    d = np.hypot(x, y).astype(int)
+    u = (np.arctan2(y, x) / (np.pi / 2) * n * 1.2).astype(int) % a.shape[1]
+    out = np.where((d < a.shape[0])[..., None], a[np.minimum(d, a.shape[0] - 1), u], 0)
+    return Image.fromarray(out.astype(np.uint8), "RGBA")
+
+
 def run_recipe(path, r, size):
     """Baut ein Rezept; size aus dem Manifest ([0, h] = Streifen, Breite frei)."""
     if "ai_sprite" in r:  # freigestelltes KI-Bild, Anker unten mittig
         pack, rel = r["ai_sprite"].split(":", 1)
-        img = quantize(ai_sprite(os.path.join(SRC, pack, "files", rel), size[0], size[1],
+        img = ai_sprite(os.path.join(SRC, pack, "files", rel), size[0], size[1],
                                  part=r.get("part"), parts=r.get("parts", 3),
-                                 fill=r.get("fill", 1.0)))
+                                 fill=r.get("fill", 1.0))
+        img = quantize(auto_levels(img, r["bright"]) if "bright" in r else img)
+        out = res_to_fs(path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        img.save(out)
+        return img
+    if "shore" in r:  # Uferstreifen bzw. daraus abgeleitete Ecke
+        pack, rel = r["shore"].split(":", 1)
+        img = shore_strip(os.path.join(SRC, pack, "files", rel), 128, 32, r["span"])
+        img = quantize(shore_corner(img, size[0]) if r.get("corner") else img)
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)

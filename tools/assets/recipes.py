@@ -129,6 +129,22 @@ r(WG + "snow_cover.png", src=WE + "snow_cover.png", box=128, seam=4, levels=Fals
 for _i in range(3):
     r(WG + f"snow_patch_{_i + 1}.png", ai_sprite=WE + "snow_patches.png", part=_i, parts=3)
 
+# ------------------------------------------------------------------ Wasser (#81, KI)
+# Vertrag: docs/adr/0003-water.md. shore_n liegt auf dem Landfeld, Wasserseite oben.
+WA = "elevenlabs:water/"
+WT = "res://assets/gfx/water/"
+for _i in (1, 2):
+    r(WT + f"water_{_i}.png", src=WA + f"water_{_i}.png", box=128, seam=4, levels=True, bright=0.42)
+r(WT + "shallow.png", src=WA + "test_shallow.png", box=128, seam=4, levels=False)
+r(WT + "shore_n.png", shore=WA + "shore.png", span=1000)
+r(WT + "shore_corner.png", shore=WA + "shore.png", span=1000, corner=True)
+for _m in ("reeds", "water_stones"):
+    for _i in range(3):
+        r(B + f"forest/clutter/{_m}_{_i + 1}.png", ai_sprite=WA + f"{_m}.png", part=_i, parts=3,
+          bright=0.4)
+r("res://assets/gfx/icons/items/boat.png", ai_sprite=WA + "boat.png", part=0, parts=3,
+  bright=0.5)
+
 # ------------------------------------------------------------------ Boden-Clutter (KI)
 # Je Motiv ein 3:1-Master mit drei freigestellten Varianten nebeneinander
 # (build/asset_src/elevenlabs/files/clutter/<biom>_<motiv>.png); ai_sprite schneidet sie an

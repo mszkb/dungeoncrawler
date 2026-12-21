@@ -1222,6 +1222,54 @@
    800,
    60
   ],
+  "res://assets/gfx/water/water_1.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/water/water_2.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/water/shallow.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/water/shore_n.png": [
+   128,
+   32
+  ],
+  "res://assets/gfx/water/shore_corner.png": [
+   32,
+   32
+  ],
+  "res://assets/gfx/icons/items/boat.png": [
+   24,
+   24
+  ],
+  "res://assets/gfx/biomes/forest/clutter/reeds_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/reeds_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/reeds_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/water_stones_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/water_stones_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/water_stones_3.png": [
+   64,
+   64
+  ],
   "res://assets/gfx/weather/rain_1.png": [
    2,
    8
@@ -1523,7 +1571,10 @@
   "res://assets/sfx/ambient/weather/rain_heavy.ogg",
   "res://assets/sfx/ambient/weather/wind.ogg",
   "res://assets/sfx/ambient/weather/snow.ogg",
-  "res://assets/sfx/ambient/weather/night_forest.ogg"
+  "res://assets/sfx/ambient/weather/night_forest.ogg",
+  "res://assets/sfx/ambient/water_lake.ogg",
+  "res://assets/sfx/splash_1.ogg",
+  "res://assets/sfx/splash_2.ogg"
  ],
  "fonts": [
   "res://assets/fonts/Pixelzone.ttf",
