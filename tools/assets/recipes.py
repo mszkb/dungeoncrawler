@@ -98,6 +98,21 @@ for _biome, _surfaces in {
     r(B + f"{_biome}/pit.png", levels=False,
       layers=[src("out:" + B + f"{_biome}/floor.png"), src("self:pit_hole")])
 
+# ------------------------------------------------------------------ Wald im W7-Stil (KI)
+# Freistehende Sprites mit Alpha statt Kachelwände (Vertrag mit dem Renderer: Bäume
+# 128×192 Anker unten mittig, Boden 128×128 nahtlos, Panorama 800×80 links/rechts
+# nahtlos, Deko 64×64). Master unter build/asset_src/elevenlabs/files/forest_w7/.
+W7 = B + "forest/w7/"
+FW = "elevenlabs:forest_w7/"
+for _i in range(1, 9):
+    r(W7 + f"tree_{_i}.png", ai_sprite=FW + f"tree_{_i}.png")
+for _i in range(1, 5):
+    r(W7 + f"ground_{_i}.png", src=FW + f"ground_{_i}.png", box=128, seam=4, bright=0.4)
+r(W7 + "backdrop.png", src=FW + "backdrop.png", crop=[0, 200, 1440, 144], box=[800, 80],
+  seam_x=24, levels=False)
+for _d in ["bush", "fern", "mushrooms", "log", "rock", "grass"]:
+    r(W7 + f"deco_{_d}.png", ai_sprite=FW + f"deco_{_d}.png")
+
 # ------------------------------------------------------------------ Monster (#14)
 r(M + "forest/wolf.png", src=MON + "animals/wolf.png")
 r(M + "forest/bandit.png", src=MON + "unique/joseph_new.png")

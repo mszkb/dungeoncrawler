@@ -69,6 +69,23 @@ Beispiel: `res://assets/gfx/monsters/cellar/skeleton.png`.
 - Portraits NPC: `npc_<id>` für alle NPC-Billboards oben, dazu Aliase `forest_hermit`,
   `cellar_innkeeper` (von Dialogen genutzt)
 
+## Wald im W7-Stil (`biomes/forest/w7/`, v1.3, additiv)
+
+Freistehende, gemalte Sprites mit Transparenz statt 64er-Kachelwänden, damit das Raster im
+Wald verschwindet (Auftrag „Wald wie Wizardry 7“). Vertrag mit dem Renderer (Integrations-
+Session baut ein; BiomeTheme-Felder `wall_sprites`, `floor_variants`, `backdrop`,
+`deco_sprites`):
+
+| Datei | Größe | Verwendung |
+|---|---|---|
+| `tree_1` … `tree_8` | 128×192, Alpha 0/255 | Wandzelle: Billboard zur Kamera, ca. 1,3 Zellen breit, 1,9 hoch, Anker unten mittig (`alpha_scissor` 0.5); Variante per Seed aus den Koordinaten. `tree_7` = Dickicht |
+| `ground_1` … `ground_4` | 128×128, deckend, nahtlos | Boden je Zelle gemischt (`ground_2` Herbstlaub kräftig – sparsam bzw. weich überblenden, sonst wird das Raster sichtbar) |
+| `backdrop` | 800×80 (2× skalieren → 1600×160), links/rechts nahtlos | Himmel + ferne Baumlinie hinter allem; pro 90°-Drehung 400 px (bei 2×) versetzen |
+| `deco_{bush,fern,mushrooms,log,rock,grass}` | 64×64, Alpha 0/255 | Deko-Billboards am Zellrand, verdecken Kanten |
+
+Assets kommen hell und ohne Nebel (Tiefenabdunkelung/Nebel macht der Shader).
+Test: `tests/graphics/test_forest_w7.gd` (harter Alpha, Anker, Größen, Nähte).
+
 ## Deko & Objekte
 
 | Ordner | IDs |

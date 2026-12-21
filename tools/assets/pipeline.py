@@ -231,11 +231,13 @@ def load_src(spec):
     if "crop" in spec:
         x, y, w, h = spec["crop"]
         img = img.crop((x, y, x + w, y + h))
-    if "box" in spec:  # große Quelle (z. B. KI-Bild 1024²) gemittelt auf n×n verkleinern
+    if "box" in spec:  # große Quelle (z. B. KI-Bild 1024²) gemittelt auf n×n bzw. [w, h]
         n = spec["box"]
-        img = img.resize((n, n), Image.BOX)
+        img = img.resize(tuple(n) if isinstance(n, (list, tuple)) else (n, n), Image.BOX)
     if "median" in spec:  # Pixelrauschen (z. B. nach Box-Verkleinerung) glätten
         img = img.filter(ImageFilter.MedianFilter(spec["median"]))
+    if "seam_x" in spec:  # nur links/rechts (z. B. Panorama)
+        img = seam_blend(img, spec["seam_x"])
     if "seam" in spec:  # Kachelnähte links/rechts und oben/unten weich angleichen
         img = seam_blend(img, spec["seam"])
         img = seam_blend(img.transpose(Image.TRANSPOSE), spec["seam"]).transpose(Image.TRANSPOSE)
@@ -259,8 +261,40 @@ def load_src(spec):
     return img
 
 
+def ai_sprite(src_path, w, h, threshold=160):
+    """Freigestelltes KI-Bild (RGBA, weicher Rand) -> Sprite w×h: Alpha hart bei `threshold`,
+    auf den Inhalt zuschneiden, premultipliziert per Box-Filter verkleinern (kein heller
+    Lichthof), unten mittig einpassen, Alpha erneut hart."""
+    img = Image.open(src_path).convert("RGBA")
+    a = np.array(img)
+    a[..., 3] = np.where(a[..., 3] >= threshold, 255, 0)
+    img = Image.fromarray(a, "RGBA")
+    img = img.crop(img.getbbox())
+    f = min(w / img.width, h / img.height)
+    sw, sh = max(1, round(img.width * f)), max(1, round(img.height * f))
+    arr = np.array(img).astype(np.float32)
+    al = arr[..., 3:4] / 255.0
+    pm = np.concatenate([arr[..., :3] * al, arr[..., 3:4]], -1).astype(np.uint8)
+    sm = np.array(Image.fromarray(pm, "RGBA").resize((sw, sh), Image.BOX)).astype(np.float32)
+    a2 = sm[..., 3:4] / 255.0
+    rgb = np.where(a2 > 0, sm[..., :3] / np.maximum(a2, 1e-3), 0)
+    sm = np.concatenate([np.clip(rgb, 0, 255), sm[..., 3:4]], -1).astype(np.uint8)
+    small = harden_alpha(Image.fromarray(sm, "RGBA"), 128)
+    small = small.crop(small.getbbox())  # nach dem Verkleinern erneut zuschneiden: Anker exakt unten
+    out = Image.new("RGBA", (w, h))
+    out.alpha_composite(small, ((w - small.width) // 2, h - small.height))
+    return out
+
+
 def run_recipe(path, r, size):
     """Baut ein Rezept; size aus dem Manifest ([0, h] = Streifen, Breite frei)."""
+    if "ai_sprite" in r:  # freigestelltes KI-Bild, Anker unten mittig
+        pack, rel = r["ai_sprite"].split(":", 1)
+        img = quantize(ai_sprite(os.path.join(SRC, pack, "files", rel), size[0], size[1]))
+        out = res_to_fs(path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        img.save(out)
+        return img
     if "frames" in r:  # VFX-Streifen
         h = size[1]
         frames = [fit(harden_alpha(load_src(f)), (h, h)) for f in r["frames"]]
@@ -340,7 +374,7 @@ def build(filters):
 def _missing_ai_master(r):
     """KI-generierte Quellen (Paket "elevenlabs") sind nicht per fetch_packs.py abrufbar."""
     for layer in r.get("layers", [r]):
-        spec = str(layer.get("src", ""))
+        spec = str(layer.get("src", layer.get("ai_sprite", "")))
         if spec.startswith("elevenlabs:"):
             if not os.path.exists(os.path.join(SRC, "elevenlabs", "files", spec.split(":", 1)[1])):
                 return True
