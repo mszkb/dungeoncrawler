@@ -3,8 +3,6 @@ name: CI
 on:
   push:
     branches: ["**"]
-    # Reine Release-Commits (nur VERSION geändert) baut release-tag.yml – erst nach dem Taggen.
-    paths-ignore: ["VERSION"]
   pull_request:
   workflow_dispatch:
   # Aufruf aus release-tag.yml nach dem Anlegen des Tags (Export + Deploy mit neuer Version).
@@ -35,21 +33,40 @@ jobs:
         run: gdlint scripts tests tools
       - name: gdformat (check)
         run: gdformat --check scripts tests tools
-      - name: Versions-Konsistenz (VERSION / project.godot / Tag)
+      - name: Versions-Konsistenz (project.godot / Tag)
         run: |
-          P="$(sed -nE 's/^config\/version="([^"]+)"/\1/p' project.godot)"
-          # Datei VERSION ist optional (zweiter Release-Weg); ohne sie gilt project.godot.
-          if [ -f VERSION ]; then V="$(tr -d '[:space:]' < VERSION)"; else V="$P"; fi
+          V="$(sed -nE 's/^config\/version="([^"]+)"/\1/p' project.godot)"
           BASE="$(git describe --tags --abbrev=0 2>/dev/null | sed -E 's/^v//' || true)"
-          echo "VERSION=$V project.godot=$P letzter-Tag=${BASE:-keiner} describe=$(git describe --tags --always)"
-          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::VERSION '$V' ist kein SemVer X.Y.Z"; exit 1; }
-          [ "$V" = "$P" ] || echo "::warning::project.godot config/version ($P) != VERSION ($V)"
+          echo "config/version=$V letzter-Tag=${BASE:-keiner} describe=$(git describe --tags --always)"
+          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::config/version '$V' ist kein SemVer X.Y.Z"; exit 1; }
           if [ -n "$BASE" ] && [ "$BASE" != "$V" ]; then
             HIGHER="$(printf '%s\n%s\n' "$BASE" "$V" | sort -V | tail -1)"
             if [ "$HIGHER" = "$BASE" ]; then
-              echo "::error::VERSION $V liegt hinter dem letzten Tag v$BASE"; exit 1
+              echo "::error::config/version $V liegt hinter dem letzten Tag v$BASE"; exit 1
             fi
-            echo "::warning::Release v$V noch nicht getaggt (letzter Tag v$BASE) – release-tag.yml legt ihn an"
+            echo "::notice::Neue Version v$V – release-tag.yml legt den Tag an (auf main)"
+          fi
+
+  # Ist config/version auf main neu (noch kein Tag), übernimmt release-tag.yml Tag + Deploy.
+  # Dieser Lauf deployt dann nicht, damit kein Build ohne Tag den Web-Build überschreibt.
+  release-check:
+    runs-on: ubuntu-latest
+    outputs:
+      pending: ${{ steps.check.outputs.pending }}
+    steps:
+      - name: Tag für config/version vorhanden?
+        id: check
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          git clone --depth 1 --branch "$BRANCH" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          V="$(sed -nE 's/^config\/version="([^"]+)"/\1/p' project.godot)"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$V" >/dev/null; then
+            echo "pending=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::v$V noch nicht getaggt – Deploy übernimmt release-tag.yml"
+            echo "pending=true" >> "$GITHUB_OUTPUT"
           fi
 
   test:
@@ -133,10 +150,10 @@ jobs:
   # Veröffentlicht den Web-Export als Orphan-Branch `web-build` (statische Dateien für Vercel).
   # Export ist Single-Thread (variant/thread_support=false) -> keine COOP/COEP-Header nötig.
   deploy-web:
-    needs: export
+    needs: [export, release-check]
     runs-on: ubuntu-latest
     # Nur von main veröffentlichen, sonst überschreibt ein anderer Branch den Build.
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.release-check.outputs.pending != 'true'
     permissions:
       contents: write
     concurrency:

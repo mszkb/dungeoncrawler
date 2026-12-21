@@ -57,11 +57,11 @@ zeigen sich erst bei `--import`/Testlauf („SCRIPT ERROR“, „Parse Error“ 
 
 ## Versionen
 
-- Versionsnummer = Git-Tag `vX.Y.Z` auf `main` (MINOR pro Meilenstein, PATCH für Fixes).
-  Tag anlegen: Actions → „Release-Tag“ → Run workflow mit `version` (Tag-Pushes aus
-  Agenten-Sessions sind gesperrt). Die CI schreibt `git describe --tags --always --dirty`
-  nach `build_info.json`; im Spiel über `BuildInfo.display_version()`. Anleitung:
-  `docs/releases.md`.
+- Versionsnummer steht nur in `project.godot` (`application/config/version`), SemVer:
+  MINOR pro Meilenstein, PATCH für Fixes. **Release = Version dort hochsetzen und auf
+  `main` committen** – `release-tag.yml` legt den Tag `vX.Y.Z` automatisch an und deployt.
+  Tag-Pushes aus Agenten-Sessions sind gesperrt. Im Spiel: `BuildInfo.display_version()`
+  (aus `git describe` in `build_info.json`). Anleitung: `docs/releases.md`.
 
 ## Arbeitsweise bei paralleler Entwicklung
 

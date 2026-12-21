@@ -1,20 +1,20 @@
 name: Release-Tag
 
-# Legt den annotierten Tag v<version> auf main an und stößt danach Export + Deploy mit
-# der neuen Version an (ein Tag-Push per GITHUB_TOKEN löst selbst keine Workflows aus).
-# Zwei Wege (siehe docs/releases.md):
-#   1. Actions → "Release-Tag" → "Run workflow" mit Eingabe version (z. B. 0.2.1)
-#   2. Datei VERSION auf main ändern und committen (Push-Trigger unten)
+# Release = application/config/version in project.godot ändern und auf main committen.
+# Ist für diese Version noch kein Tag vorhanden, legt dieser Workflow den annotierten Tag
+# v<version> an und ruft danach die CI (Export + deploy-web) auf – ein Tag-Push per
+# GITHUB_TOKEN löst selbst keine Workflows aus. Pushes ohne neue Version: nichts zu tun.
+# Siehe docs/releases.md.
 on:
+  push:
+    branches: [main]
+    paths: ["project.godot", ".github/workflows/release-tag.yml"]
   workflow_dispatch:
     inputs:
       version:
-        description: "Version ohne v, z. B. 0.2.1 (leer = Inhalt der Datei VERSION)"
+        description: "Optional: Version ohne v (leer = config/version aus project.godot)"
         required: false
         default: ""
-  push:
-    branches: [main]
-    paths: ["VERSION"]
 
 concurrency:
   group: release-tag
@@ -45,24 +45,21 @@ jobs:
           INPUT_VERSION: ${{ github.event.inputs.version }}
         run: |
           set -euo pipefail
-          V="$(echo "${INPUT_VERSION:-}" | tr -d '[:space:]' | sed -E 's/^v//')"
-          if [ -z "$V" ]; then
-            [ -f VERSION ] || { echo "::error::Keine Version angegeben und keine Datei VERSION"; exit 1; }
-            V="$(tr -d '[:space:]' < VERSION)"
-          fi
-          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::Version '$V' ist kein SemVer X.Y.Z"; exit 1; }
           P="$(sed -nE 's/^config\/version="([^"]+)"/\1/p' project.godot)"
-          [ "$V" = "$P" ] || echo "::warning::project.godot config/version ($P) != $V – bitte angleichen"
-          LAST="$(git describe --tags --abbrev=0 2>/dev/null | sed -E 's/^v//' || true)"
-          if [ -n "$LAST" ] && [ "$LAST" != "$V" ] && [ "$(printf '%s\n%s\n' "$LAST" "$V" | sort -V | tail -1)" = "$LAST" ]; then
-            echo "::error::Version $V liegt hinter dem letzten Tag v$LAST"; exit 1
-          fi
+          V="$(echo "${INPUT_VERSION:-}" | tr -d '[:space:]' | sed -E 's/^v//')"
+          V="${V:-$P}"
+          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::Version '$V' ist kein SemVer X.Y.Z"; exit 1; }
+          [ "$V" = "$P" ] || echo "::warning::Eingabe $V weicht von project.godot config/version ($P) ab"
           T="v$V"
           echo "tag=$T" >> "$GITHUB_OUTPUT"
           if git rev-parse -q --verify "refs/tags/$T" >/dev/null; then
             echo "::notice::Tag $T existiert bereits – nichts zu tun."
             echo "created=false" >> "$GITHUB_OUTPUT"
             exit 0
+          fi
+          LAST="$(git describe --tags --abbrev=0 2>/dev/null | sed -E 's/^v//' || true)"
+          if [ -n "$LAST" ] && [ "$(printf '%s\n%s\n' "$LAST" "$V" | sort -V | tail -1)" = "$LAST" ]; then
+            echo "::error::Version $V liegt hinter dem letzten Tag v$LAST"; exit 1
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
