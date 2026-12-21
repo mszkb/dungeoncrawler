@@ -229,9 +229,8 @@ echte Party (Mock, Tests) schreibt `Combat.apply_rewards()` selbst gut.
 - `phases` (Boss): `[{"hp_below": 0.5, "text": "…", "ai": "caster", "abilities": [...], "attack": 14}]`
   – ab dem Schwellwert überschreiben die Felder die Grundwerte.
 - `sprite`: Pfad aus `assets/manifest.json` (`res://assets/gfx/monsters/<biom>/<id>.png`,
-  Bereich Grafik). Monster ohne eigenes Sprite leihen das nächstpassende und
-  setzen `tint` (Anführer → Wegelagerer, Tintenschemen → Grabschatten, Velmor →
-  `lich.png`). Fehlt eine Datei, nimmt der Kampf den Platzhalter (ebenfalls mit `tint`).
+  Bereich Grafik). Alle Monster haben ein eigenes Sprite (Velmor: `lich.png`); mit
+  `tint` lässt sich ein geliehenes einfärben. Fehlt eine Datei, nimmt der Kampf den Platzhalter (ebenfalls mit `tint`).
 
 Wirkungen (`effect`) – genutzt von Monster-Fähigkeiten, Fallback-Zaubern und Items:
 `{"damage": [min, max], "element": "fire", "heal": [min, max], "flat": true, "restore_mp": n,
