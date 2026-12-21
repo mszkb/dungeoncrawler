@@ -119,3 +119,32 @@ func test_floor_variants_replace_floor_tex() -> void:
 		assert_true(t.floor_variants.has(t.floor_for(Vector2i(x, 3))))
 	var c := BiomeTheme.load_biome("cellar")
 	assert_eq(c.floor_for(Vector2i(2, 2)), c.floor_tex)
+
+
+func test_forest_floor_blends_without_grid() -> void:
+	var t := BiomeTheme.load_biome("forest")
+	assert_true(t.uses_floor_blend(), "Wald: Basis + weiche Flecken")
+	# Alle normalen Felder nutzen dieselbe Basis -> ein Material, kein Wechsel pro Zelle
+	for x in 6:
+		assert_eq(t.floor_for(Vector2i(x, x * 2)), t.floor_variants[0])
+	_show("forest")
+	await wait_process_frames(1)
+	var blend := 0
+	for mi in view.find_child("Geometry", true, false).get_children():
+		var mat := (mi as MeshInstance3D).material_override as ShaderMaterial
+		if mat and mat.shader.resource_path.ends_with("open_floor.gdshader"):
+			blend += 1
+			assert_lt(mat.get_shader_parameter("coverage").z, 0.15, "Herbstlaub sparsam")
+	assert_eq(blend, 1, "genau ein überblendetes Bodenmaterial")
+
+
+func test_forest_deco_on_open_cells() -> void:
+	var m := _show("forest")
+	await wait_process_frames(1)
+	var deco := 0
+	for n: Node3D in _open_sprites().get_children():
+		if str(n.name).begins_with("Deco_"):
+			deco += 1
+			var c := Vector2i(floori(n.position.x), floori(n.position.z))
+			assert_false(m.is_solid(c), "Deko steht auf offenem Feld")
+	assert_gt(deco, 0)

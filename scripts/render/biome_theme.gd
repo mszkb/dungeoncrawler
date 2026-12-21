@@ -57,8 +57,14 @@ extends Resource
 @export_range(0.5, 3.0, 0.05) var wall_sprite_width: float = 1.3
 ## Zufälliger Versatz der Sprites innerhalb der Zelle (deterministisch pro Zelle).
 @export_range(0.0, 0.4, 0.01) var wall_sprite_jitter: float = 0.15
-## Bodenvarianten (ersetzen floor_tex), gemischt per Zell-Seed.
+## Bodenvarianten (ersetzen floor_tex). Mit floor_blend: [0] = Basis, [1..3] werden in
+## großen Flecken weich darüber gelegt (kein Zellraster); sonst Wechsel pro Zelle.
 @export var floor_variants: Array[Texture2D] = []
+@export var floor_blend: bool = true
+## Flächenanteil der Varianten 1..3 bei floor_blend (z. B. Herbstlaub selten).
+@export var floor_coverage: Vector3 = Vector3(0.35, 0.3, 0.1)
+## Fleckgröße: Rausch-Perioden pro Zelle (klein = große Flecken).
+@export_range(0.05, 2.0, 0.05) var floor_blend_scale: float = 0.35
 ## Panorama (horizontal nahtlos, Baumlinie unten), springt pro Drehung um ein Viertel.
 @export var backdrop: Texture2D
 ## Pixel-Skalierung des Panoramas in der Ansicht (800×80 bei 2 = 1600×160).
@@ -81,11 +87,18 @@ static func cell_hash(cell: Vector2i, salt: int = 0) -> int:
 	return absi(cell.x * 73856093 ^ cell.y * 19349663 ^ (salt + 1) * 83492791)
 
 
-## Bodentextur einer Zelle: mit Varianten nur diese (gemischt), sonst floor_tex.
+## Bodentextur einer Zelle: mit Varianten nur diese (Basis bzw. pro Zelle), sonst floor_tex.
 func floor_for(cell: Vector2i) -> Texture2D:
 	if floor_variants.is_empty():
 		return floor_tex
+	if uses_floor_blend():
+		return floor_variants[0]
 	return floor_variants[cell_hash(cell, 7) % floor_variants.size()]
+
+
+## Boden als überblendete Basis (ein Material für alle normalen Bodenfelder)?
+func uses_floor_blend() -> bool:
+	return floor_blend and floor_variants.size() >= 2
 
 
 ## Lädt res://data/biomes/<id>.tres; Fallback: "cellar".

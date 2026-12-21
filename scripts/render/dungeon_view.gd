@@ -75,6 +75,7 @@ var _light_bonus := 0.0
 var _surface_shader: Shader = preload("res://assets/shaders/dungeon_surface.gdshader")
 var _palette_shader: Shader = preload("res://assets/shaders/palette_quantize.gdshader")
 var _backdrop_shader: Shader = preload("res://assets/shaders/backdrop_panorama.gdshader")
+var _open_floor_shader: Shader = preload("res://assets/shaders/open_floor.gdshader")
 
 
 func _ready() -> void:
@@ -208,11 +209,14 @@ func rebuild() -> void:
 			var ft := theme_res.floor_for(c)
 			if ft:
 				_add_floor(_tool(tools, ft), c)
+	var blend_base: Texture2D = (
+		theme_res.floor_variants[0] if theme_res.uses_floor_blend() else null
+	)
 	for tex: Texture2D in tools:
 		var st: SurfaceTool = tools[tex]
 		var mi := MeshInstance3D.new()
 		mi.mesh = st.commit()
-		mi.material_override = _material_for(tex)
+		mi.material_override = _open_floor_material() if tex == blend_base else _material_for(tex)
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_geometry.add_child(mi)
 	if theme_res.uses_wall_sprites():
@@ -476,6 +480,34 @@ func _make_open_billboard(tex: Texture2D, width: float) -> MeshInstance3D:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.rotation.y = _camera.rotation.y if _camera else 0.0
 	return mi
+
+
+## Überblendeter Boden (Basis + bis zu drei Varianten in Flecken), ein Material für alle
+## normalen Bodenfelder; liegt in _materials, damit Licht-Bonus/Flackern mitlaufen.
+func _open_floor_material() -> ShaderMaterial:
+	const KEY := &"open_floor"
+	if _materials.has(KEY):
+		return _materials[KEY]
+	var t := theme_res
+	var mat := ShaderMaterial.new()
+	mat.shader = _open_floor_shader
+	var names := ["base_tex", "var1_tex", "var2_tex", "var3_tex"]
+	for i in mini(4, t.floor_variants.size()):
+		mat.set_shader_parameter(names[i], t.floor_variants[i])
+	var cov := t.floor_coverage
+	for i in 3:
+		if i + 1 >= t.floor_variants.size():
+			cov[i] = 0.0
+	mat.set_shader_parameter("coverage", cov)
+	mat.set_shader_parameter("blend_scale", t.floor_blend_scale)
+	mat.set_shader_parameter("tint", t.tint)
+	mat.set_shader_parameter("fog_color", t.fog_color)
+	mat.set_shader_parameter("light_radius", t.light_radius)
+	mat.set_shader_parameter("light_steps", float(t.light_steps))
+	mat.set_shader_parameter("light_curve", t.light_curve)
+	_apply_light(mat)
+	_materials[KEY] = mat
+	return mat
 
 
 func _setup_backdrop() -> void:

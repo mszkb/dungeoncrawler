@@ -1,0 +1,74 @@
+// Boden für offene Biome (Wald, Wizardry-7-Stil): eine Basistextur, darüber bis zu drei
+// Varianten in großen, unregelmäßigen Flecken (Rauschmaske in Weltkoordinaten), damit kein
+// Zellraster sichtbar wird. Die Fleckränder sind auf 1/16 Zelle gerastert (Pixel-Look).
+// Licht/Nebel wie dungeon_surface.gdshader.
+shader_type spatial;
+render_mode unshaded, cull_back, depth_draw_opaque, shadows_disabled;
+
+uniform sampler2D base_tex : source_color, filter_nearest, repeat_enable;
+uniform sampler2D var1_tex : source_color, filter_nearest, repeat_enable;
+uniform sampler2D var2_tex : source_color, filter_nearest, repeat_enable;
+uniform sampler2D var3_tex : source_color, filter_nearest, repeat_enable;
+// Anteil der Fläche je Variante (0 = aus); var1..var3
+uniform vec3 coverage = vec3(0.0);
+// Fleckgröße: Rausch-Perioden pro Zelle (klein = große Flecken)
+uniform float blend_scale = 0.35;
+uniform float pixel_steps = 16.0;
+uniform vec4 tint : source_color = vec4(1.0);
+uniform vec4 fog_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform float light_radius = 5.0;
+uniform float light_full = 0.8;
+uniform float ambient = 0.0;
+uniform float light_steps = 5.0;
+uniform float light_curve = 1.6;
+uniform float flicker = 0.0;
+
+varying float view_depth;
+varying vec2 world_xz;
+
+float hash(vec2 p) {
+	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+float vnoise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	vec2 u = f * f * (3.0 - 2.0 * f);
+	float a = hash(i);
+	float b = hash(i + vec2(1.0, 0.0));
+	float c = hash(i + vec2(0.0, 1.0));
+	float d = hash(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+void vertex() {
+	view_depth = -(MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).z;
+	world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
+}
+
+void fragment() {
+	vec2 uv = world_xz;
+	vec2 q = floor(world_xz * pixel_steps) / pixel_steps;
+	vec4 c = texture(base_tex, uv);
+	// Je Variante eigenes Rauschfeld (versetzt); spätere Varianten liegen oben
+	if (coverage.x > 0.0 && vnoise(q * blend_scale + vec2(3.1, 7.7)) > 1.0 - coverage.x) {
+		c = texture(var1_tex, uv);
+	}
+	if (coverage.y > 0.0 && vnoise(q * blend_scale + vec2(11.3, 2.9)) > 1.0 - coverage.y) {
+		c = texture(var2_tex, uv);
+	}
+	if (coverage.z > 0.0 && vnoise(q * blend_scale * 1.7 + vec2(5.5, 13.1)) > 1.0 - coverage.z) {
+		c = texture(var3_tex, uv);
+	}
+	c *= tint;
+	float t = clamp((view_depth - light_full) / max(light_radius - light_full, 0.001), 0.0, 1.0);
+	float light = pow(1.0 - t, light_curve);
+	if (light_steps > 0.0) {
+		light = ceil(light * light_steps) / light_steps;
+	}
+	if (view_depth > light_radius) {
+		light = 0.0;
+	}
+	light = clamp(max(light, ambient) * (1.0 + flicker), 0.0, 1.0);
+	ALBEDO = mix(fog_color.rgb, c.rgb, light);
+}

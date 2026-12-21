@@ -18,7 +18,7 @@ Additiv im `DungeonView`, nur für Biome, die die neuen `BiomeTheme`-Felder setz
 | Feld | Wirkung |
 |---|---|
 | `wall_sprites` | Massive Zellen, die (auch diagonal) an ein offenes Feld grenzen, bekommen 1–2 Billboards statt Wandflächen. Deren Breite ist `wall_sprite_width` Zellen (Standard 1,3, die Nachbarn überlappen). Der Anker sitzt unten mittig, die Bäume drehen zur Kamera. Variante und Versatz (`wall_sprite_jitter`) hängen deterministisch vom Zell-Hash ab. |
-| `floor_variants` | Ersetzen `floor_tex` und werden pro Zelle gemischt. Boden liegt auch unter den Bäumen. |
+| `floor_variants` | Ersetzen `floor_tex`. Mit `floor_blend` (Standard) ist `[0]` die Basis, `[1..3]` liegen in großen, unregelmäßigen Flecken darüber (`open_floor.gdshader`, Rauschmaske in Weltkoordinaten, Ränder auf 1/16 Zelle gerastert, Anteile `floor_coverage`, Fleckgröße `floor_blend_scale`). So entsteht kein Zellraster, Herbstlaub bleibt sparsam. Ohne `floor_blend` wechselt die Textur pro Zelle. Boden liegt auch unter den Bäumen. |
 | `backdrop` | Panorama, horizontal nahtlos, mit der Baumlinie unten. Ein Quad liegt vor der fernen Clip-Ebene der Kamera (`backdrop_panorama.gdshader`). Pro 90°-Drehung springt es um ein Viertel, ohne Überblendung. Darüber steht `sky_color`, darunter `fog_color`. Steuerung über `backdrop_scale` (Standard 2) und `backdrop_offset` (Unterkante relativ zum Horizont). |
 | `deco_sprites` | Kleine Billboards (Büsche, Farn) am Rand offener Felder, Anteil `deco_chance`, Größe `deco_size`. |
 
@@ -35,7 +35,7 @@ Panorama: 360° ≈ 1600 px, z. B. 800×80 bei Skalierung 2.
 ## Folgen
 
 - Keller und Gewölbe sind unverändert (Tests `tests/graphics/test_open_biome.gd`).
-- Leistung: Startkarte mit 300 Baum-Billboards. Lokal (Xvfb) gleiche Bildzeit wie vorher
+- Leistung: Startkarte mit ~390 Billboards (Bäume und Deko). Lokal (Xvfb) gleiche Bildzeit wie vorher
   (~9 ms mit Spielrahmen). Web: siehe Bericht zum Branch.
 - Bilder: `docs/images/forest_before_*.png` und `forest_w7_*.png`
   (`tools/forest_shots.tscn`).
