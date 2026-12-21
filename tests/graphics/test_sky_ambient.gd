@@ -1,20 +1,11 @@
 extends GutTest
-## Himmel (#76) und zufällige Umgebungsgeräusche (#75, Testsatz): Baumlinie und Wolken mit
+## Himmel (#76) und zufällige Umgebungsgeräusche (#75): Baumlinie und Wolken mit
 ## hartem Alpha und horizontal nahtlos, Geräusche ladbar und kurz (docs/assets.md).
 
 const TREELINE := "res://assets/gfx/biomes/forest/w7/backdrop_treeline.png"
 const CLOUDS := "res://assets/gfx/sky/clouds.png"
-const AMBIENT := [
-	"forest_owl",
-	"forest_wolf",
-	"forest_branch",
-	"cellar_drips",
-	"cellar_chains",
-	"cellar_scratch",
-	"vault_scream",
-	"vault_stone",
-	"vault_whispers",
-]
+const BIOMES := ["forest", "cellar", "vault"]
+const MIN_PER_BIOME := 12
 
 
 func _img(path: String) -> Image:
@@ -62,9 +53,24 @@ func test_clouds_are_hard_alpha_and_free_at_seam() -> void:
 		assert_eq(img.get_pixel(799, y).a8, 0, "Naht rechts frei")
 
 
+func _random_sounds() -> Array[String]:
+	var f := FileAccess.open("res://assets/manifest.json", FileAccess.READ)
+	var data: Dictionary = JSON.parse_string(f.get_as_text())
+	var out: Array[String] = []
+	for path: String in data["audio"]:
+		if path.begins_with("res://assets/sfx/random/"):
+			out.append(path)
+	return out
+
+
 func test_random_ambient_sounds_load() -> void:
-	for a: String in AMBIENT:
-		var stream := load("res://assets/sfx/random/%s.ogg" % a) as AudioStream
-		assert_not_null(stream, a)
+	var paths := _random_sounds()
+	for b: String in BIOMES:
+		var n := paths.filter(func(p: String) -> bool: return p.get_file().begins_with(b + "_"))
+		assert_gte(n.size(), MIN_PER_BIOME, "%s: genug Umgebungsgeräusche" % b)
+	for path in paths:
+		var stream := load(path) as AudioStreamOggVorbis
+		assert_not_null(stream, path)
 		if stream:
-			assert_between(stream.get_length(), 1.5, 8.0, "%s: kurzes Einzelgeräusch" % a)
+			assert_false(stream.loop, "%s: Einzelgeräusch, kein Loop" % path)
+			assert_between(stream.get_length(), 1.5, 8.0, "%s: kurz" % path)

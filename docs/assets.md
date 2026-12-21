@@ -113,13 +113,22 @@ Test: `tests/graphics/test_clutter.gd` (Größe, harter Alpha, Anker, Varianten 
 
 `backdrop.png` bleibt als Rückfall. Sterne und Mond macht der Renderer prozedural.
 
-## Zufällige Umgebungsgeräusche (`sfx/random/<biom>_<name>.ogg`, #75, Testsatz)
+## Zufällige Umgebungsgeräusche (`sfx/random/<biom>_<name>.ogg`, #75)
 
-Kurze Einzelgeräusche (2,8–5,9 s, mono), Lautheit −24 LUFS (bewusst leiser als Spiel-SFX),
-**kein Loop** (nicht unter `ambient/`, das sind die Loops). Testsatz je Biom:
-Wald `owl`, `wolf`, `branch`; Keller `drips`, `chains`, `scratch`; Gewölbe `scream`, `stone`,
-`whispers`. Die Serie (12–15 je Biom) folgt nach Rückmeldung.
-Test: `tests/graphics/test_sky_ambient.gd`.
+Kurze Einzelgeräusche (2,1–6,0 s, mono), **kein Loop** (nicht unter `ambient/`, das sind die
+Loops). Ziel −24 LUFS (bewusst leiser als Spiel-SFX, wirkt entfernt), Limiter 0,6.
+13 je Biom:
+
+- Wald: bell, branch, crows, footsteps, growl, nightbird, owl, rustle, scream, treecreak, wind, wings, wolf
+- Keller: beam, chains, door, drips, footsteps, groan, knock, metal, pebbles, rats, scratch, thud, whisper
+- Gewölbe: bones, breath, crystal, draft, footsteps, murmur, rumble, scream, sigh, stone, stonedrop, toll, whispers
+
+**Gemessene Streuung** (ebur128 nach dem Bau): integrierte Lautheit −32,9 bis −21,1 LUFS,
+Median −25,0 LUFS; True Peak höchstens −1,4 dBTP. Am leisesten sind kurze Einzelschläge
+(`vault_stonedrop`, `cellar_drips`, `cellar_thud`), bei denen die integrierte Lautheit die
+wahrgenommene unterschätzt; am lautesten Rufe (`forest_owl`, `forest_scream`, `forest_nightbird`).
+Der Scheduler sollte trotzdem pro Datei eine Lautstärke erlauben (`data/ambient_sounds.json`).
+Test: `tests/graphics/test_sky_ambient.gd` (≥ 12 je Biom, kein Loop, 1,5–8 s).
 
 ## Deko & Objekte
 

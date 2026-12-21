@@ -208,10 +208,10 @@ entfernt, Spitze auf −3 dBFS, mono, Ogg Vorbis. Die MP3-Master liegen nicht im
 | `assets/sfx/monster/wraith.ogg` | Wraith chilling high shriek with cold wind rush, ghostly, short, reverberant crypt | 1.6 |
 | `assets/sfx/monster/zombie.ogg` | Zombie slow low guttural moan and groan, rotten wet breath, close, crypt | 1.6 |
 
-**Zufällige Umgebungsgeräusche (#75, Testsatz)** – gleiche Ausnahme, gleiches Modell
+**Zufällige Umgebungsgeräusche (#75, Testsatz und Serie)** – gleiche Ausnahme, gleiches Modell
 (`eleven_text_to_sound_v3`, `prompt_influence` 0.5, eine Variante), **2026-12-21**.
 Verarbeitung mit `tools/assets/audio_build.py` (`AMBIENT_RANDOM`): Stille am Anfang entfernt,
-0,3 s Ausblenden am Ende, `loudnorm` −24 LUFS (TP −2), mono, Ogg Vorbis q4.
+0,3 s Ausblenden am Ende, `loudnorm` −24 LUFS (TP −2), Limiter 0,6, mono, Ogg Vorbis q4.
 
 | Datei | Prompt | Länge (s) |
 |---|---|---|
@@ -224,6 +224,36 @@ Verarbeitung mit `tools/assets/audio_build.py` (`AMBIENT_RANDOM`): Stille am Anf
 | `assets/sfx/random/vault_scream.ogg` | A faint distant agonized scream echoing through long stone crypt corridors, very far away, long cathedral reverb tail, haunting, no music | 4.6 |
 | `assets/sfx/random/vault_stone.ogg` | A heavy stone slab slowly grinding and sliding somewhere in an ancient crypt, low rumbling scrape that stops with a dull thud, echoing vault, no music | 4.2 |
 | `assets/sfx/random/vault_whispers.ogg` | Several ghostly voices whispering unintelligibly in an echoing stone crypt, rising and fading away, no words understandable, eerie, no music | 4.3 |
+| `assets/sfx/random/cellar_beam.ogg` | Old wooden ceiling beams creaking under weight in a damp cellar, slow long creak, settling timber, dark, realistic, no music | 3.4 |
+| `assets/sfx/random/cellar_door.ogg` | A heavy wooden door creaking slowly open somewhere far away down a cellar corridor, rusty hinges, echoing, then silence, ominous, realistic, no music | 3.7 |
+| `assets/sfx/random/cellar_footsteps.ogg` | Slow footsteps on stone in a distant cellar corridor, echoing, a few steps then they stop, as if someone is listening, dark dungeon, realistic, no music | 3.7 |
+| `assets/sfx/random/cellar_groan.ogg` | A low pained human groan from behind a wall in a dark cellar, muffled, weak, fading, disturbing, realistic, no music | 2.3 |
+| `assets/sfx/random/cellar_knock.ogg` | Three slow dull knocks on the other side of a thick stone wall in a dark cellar, muffled, then silence, eerie, realistic, no music | 2.3 |
+| `assets/sfx/random/cellar_metal.ogg` | A rusty metal object scraping slowly across a stone floor somewhere in a dark cellar, distant, reverberant, unsettling, realistic, no music | 2.7 |
+| `assets/sfx/random/cellar_pebbles.ogg` | Small pebbles and mortar crumbs trickling down from a crumbling brick wall in a quiet cellar, brief, close, realistic, no music | 2.5 |
+| `assets/sfx/random/cellar_rats.ogg` | Rats squeaking and scurrying somewhere in the dark of a stone cellar, brief, distant, claws on stone, realistic, not cartoonish, no music | 2.8 |
+| `assets/sfx/random/cellar_thud.ogg` | A single dull heavy thud from somewhere above the cellar ceiling, dust trickling down, muffled, ominous, realistic, no music | 2.5 |
+| `assets/sfx/random/cellar_whisper.ogg` | A single hoarse whisper close by in a dark damp cellar, unintelligible, no words understandable, then silence, creepy, realistic, no music | 2.7 |
+| `assets/sfx/random/forest_bell.ogg` | A tiny lonely bell ringing faintly three times from somewhere deep in a dark forest, as if out of nowhere, long reverb, eerie and mysterious, no music | 4.5 |
+| `assets/sfx/random/forest_crows.ogg` | A few crows cawing harshly far away over a dark forest at dusk, sparse calls, distant, ominous, realistic, not cartoonish, no music | 3.8 |
+| `assets/sfx/random/forest_footsteps.ogg` | Slow heavy footsteps on forest floor somewhere behind, crunching twigs and leaves, four or five steps then they stop, distant, menacing, realistic, no music | 3.5 |
+| `assets/sfx/random/forest_growl.ogg` | A low deep animal growl from the darkness between the trees, distant and muffled, short, then silence, threatening beast, realistic, not cartoonish, no music | 2.8 |
+| `assets/sfx/random/forest_nightbird.ogg` | A strange lonely night bird call, a slow eerie whistling cry repeated twice far away in a dark forest, haunting, realistic, no music | 3.4 |
+| `assets/sfx/random/forest_rustle.ogg` | Something small but unseen rustling through dry leaves and bushes at the side, stopping suddenly, tense silence, forest at night, realistic, no music | 2.1 |
+| `assets/sfx/random/forest_scream.ogg` | A single faint human scream very far away through a dark forest, cut short, then silence with soft wind, distant echo, unsettling, realistic, not cartoonish, no music | 3.9 |
+| `assets/sfx/random/forest_treecreak.ogg` | An old tall tree trunk creaking and groaning slowly as it sways in the wind, long wooden creak, dark forest, realistic, no music | 2.9 |
+| `assets/sfx/random/forest_wind.ogg` | A single cold gust of wind sweeping through tall pine treetops, rising and dying away, needles hissing, lonely and dark, realistic, no music | 4.1 |
+| `assets/sfx/random/forest_wings.ogg` | A large bird suddenly taking off from a branch nearby, heavy wing flaps disappearing into the distance, dark forest at night, startling, realistic, no music | 2.2 |
+| `assets/sfx/random/vault_bones.ogg` | Dry bones rattling and clattering briefly somewhere in a dark ossuary, as if a pile collapsed or something stirred, echoing crypt, realistic, not cartoonish, no music | 2.6 |
+| `assets/sfx/random/vault_breath.ogg` | Slow heavy raspy breathing close by in the darkness of a stone crypt, two or three breaths, then silence, as if something unseen is near, creepy, realistic, no music | 3.7 |
+| `assets/sfx/random/vault_crystal.ogg` | A single cold crystal resonance ringing softly in an ancient vault, glassy shimmering tone slowly fading with long reverb, mysterious, no music | 4.9 |
+| `assets/sfx/random/vault_draft.ogg` | A cold draft of air moaning softly through cracks in an ancient crypt, low hollow wind tone swelling and fading, desolate, no music | 4.1 |
+| `assets/sfx/random/vault_footsteps.ogg` | Slow dragging footsteps echoing through a long stone vault corridor far away, shuffling, a few steps then stopping, undead presence, realistic, no music | 3.6 |
+| `assets/sfx/random/vault_murmur.ogg` | A low murmur of several distant voices chanting softly in an echoing stone crypt, unintelligible, no words understandable, rising and fading, ominous ritual, no music | 5.8 |
+| `assets/sfx/random/vault_rumble.ogg` | A deep low rumble rolling through the stone walls of an underground crypt, like distant collapse or something huge moving below, slowly fading, ominous, no music | 4.9 |
+| `assets/sfx/random/vault_sigh.ogg` | A long ghostly sigh drifting through an empty stone crypt, breathy and sorrowful, echoing and fading away, eerie, no words, no music | 3.6 |
+| `assets/sfx/random/vault_stonedrop.ogg` | A small stone falling from the vaulted ceiling and clattering on the floor of a vast empty crypt, sharp click then long echo, realistic, no music | 2.5 |
+| `assets/sfx/random/vault_toll.ogg` | A single deep funeral bell toll heard faintly from far above through thick stone, long fading resonance, mournful, crypt atmosphere, no music | 6.0 |
 
 ## Schriften
 

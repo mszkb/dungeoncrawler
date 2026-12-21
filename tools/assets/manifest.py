@@ -81,9 +81,16 @@ FOREST_W7 = ([(f"tree_{i}", [128, 192]) for i in range(1, 9)]
 # v1.5 (additiv): Himmel (#76) und zufällige Umgebungsgeräusche (#75, Test je Biom)
 SKY = {"res://assets/gfx/biomes/forest/w7/backdrop_treeline.png": [800, 80],
        "res://assets/gfx/sky/clouds.png": [800, 60]}
-AMBIENT_RANDOM = ["forest_owl", "forest_wolf", "forest_branch",
-                  "cellar_drips", "cellar_chains", "cellar_scratch",
-                  "vault_scream", "vault_stone", "vault_whispers"]
+AMBIENT_RANDOM = [
+    "forest_owl", "forest_wolf", "forest_branch", "forest_crows", "forest_scream",
+    "forest_wind", "forest_bell", "forest_rustle", "forest_footsteps", "forest_growl",
+    "forest_treecreak", "forest_wings", "forest_nightbird",
+    "cellar_drips", "cellar_chains", "cellar_scratch", "cellar_footsteps", "cellar_thud",
+    "cellar_whisper", "cellar_rats", "cellar_beam", "cellar_door", "cellar_groan",
+    "cellar_metal", "cellar_pebbles", "cellar_knock",
+    "vault_scream", "vault_stone", "vault_whispers", "vault_murmur", "vault_breath",
+    "vault_crystal", "vault_rumble", "vault_bones", "vault_toll", "vault_sigh",
+    "vault_footsteps", "vault_draft", "vault_stonedrop"]
 # v1.4 (additiv): Boden-Clutter je Biom, 3 Varianten pro Motiv (KI, ElevenLabs), 64×64
 CLUTTER = {
     "forest": ["stones", "mushrooms", "leaves", "twigs", "tufts", "roots", "moss"],
