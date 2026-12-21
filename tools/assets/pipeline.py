@@ -484,6 +484,20 @@ def nine_slice(src_path, w, h, margin, part=None, parts=3, threshold=160, gain=1
     return harden_alpha(Image.fromarray(a, "RGBA"), 128)
 
 
+def portrait_tile(src_path, quadrant, n, bright=0.24, colors=16, without=()):
+    """Feld 0..3 eines 2×2-Porträtbogens -> n×n: Median je Block (harte Pixelcluster statt
+    weicher Mischfarben), aufhellen, dann höchstens `colors` Farben der Palette."""
+    img = Image.open(src_path).convert("RGBA")
+    h = img.width // 2
+    x, y = quadrant % 2 * h, quadrant // 2 * h
+    a = np.array(img.crop((x, y, x + h, y + h)).resize((n * 8, n * 8), Image.BOX))
+    a = np.median(a.reshape(n, 8, n, 8, 4), axis=(1, 3)).astype(np.uint8)
+    img = quantize(auto_levels(Image.fromarray(a, "RGBA"), bright),
+                   np.delete(PAL, list(without), axis=0))
+    used, count = np.unique(np.array(img)[..., :3].reshape(-1, 3), axis=0, return_counts=True)
+    return quantize(img, used[np.argsort(-count, kind="stable")][:colors])
+
+
 def run_recipe(path, r, size):
     """Baut ein Rezept; size aus dem Manifest ([0, h] = Streifen, Breite frei)."""
     if "ai_sprite" in r:  # freigestelltes KI-Bild, Anker unten mittig
@@ -492,6 +506,14 @@ def run_recipe(path, r, size):
                                  part=r.get("part"), parts=r.get("parts", 3),
                                  fill=r.get("fill", 1.0))
         img = quantize(auto_levels(img, r["bright"]) if "bright" in r else img)
+        out = res_to_fs(path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        img.save(out)
+        return img
+    if "sheet" in r:  # Porträt aus einem 2×2-Bogen
+        pack, rel = r["sheet"].split(":", 1)
+        img = portrait_tile(os.path.join(SRC, pack, "files", rel), r["quadrant"], size[0],
+                            r.get("bright", 0.24), without=r.get("without", ()))
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)
@@ -623,10 +645,11 @@ def build(filters):
 def _missing_ai_master(r):
     """KI-generierte Quellen (Paket "elevenlabs") sind nicht per fetch_packs.py abrufbar."""
     for layer in r.get("layers", [r]):
-        spec = str(layer.get("src", layer.get("ai_sprite", "")))
-        if spec.startswith("elevenlabs:"):
-            if not os.path.exists(os.path.join(SRC, "elevenlabs", "files", spec.split(":", 1)[1])):
-                return True
+        for spec in layer.values():  # gleich unter welchem Schlüssel (src, nine, sheet …)
+            if isinstance(spec, str) and spec.startswith("elevenlabs:"):
+                if not os.path.exists(os.path.join(SRC, "elevenlabs", "files",
+                                                   spec.split(":", 1)[1])):
+                    return True
     return False
 
 
