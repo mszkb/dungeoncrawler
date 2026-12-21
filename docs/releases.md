@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.7.0 | 2026-12-21 | Wetter und Tageszeit wirken im Kampf, für Party und Gegner gleich (#78): Regen, Schnee, Wind, Nacht und Tag ändern Element-Schaden, Trefferchance und Initiative; Anzeige in Rundenzeile und Kampflog; Werte in `data/combat/conditions.json` |
 | v0.6.0 | 2026-12-21 | Wetter im Wald (#77): Wind, Regen, Schnee mit Partikeln, nassem Boden, Pfützen und Schneeflecken, Wetter- und Nacht-Geräuschen; Icons für Tageszeit und Wetter am Kompass (`docs/world.md`) |
 | v0.5.0 | 2026-12-21 | Spielzeit und Tag-/Nachtwechsel im Wald (#76): Himmelsverlauf, Sterne, Mond, Wolken, Licht und Nebel je Tageszeit, Uhrzeit am Kompass; zufällige Umgebungsgeräusche wie in Wizardry 7 (#75): 39 Geräusche, eigener Regler „Geräusche“, abhängig von Biom und Tageszeit (`docs/world.md`) |
 | v0.4.2 | 2026-12-21 | Wald: Pilz-Clutter verkleinert (55 % Füllgrad), wirkt aus der Nähe nicht mehr wie Büsche |
