@@ -1,0 +1,47 @@
+# Stilstudie Monster: düster und gemalt (#80)
+
+Wunsch des Projektinhabers (2026-12-21): „viel viel düsterer und weniger comic haft“, Stimmung
+wie die Gegner in Wizardry 7. Nur die Machart dient als Vorbild. Keine Bilder, Figuren oder
+Entwürfe daraus sind im Repo oder waren Vorlage für die Bilderzeugung; die Kreaturen sind eigene.
+
+Quelle: Screenshots und Berichte im Blog „The CRPG Addict“ (August bis Dezember 2018, neun
+Kampfansichten ausgewertet). Gegnerarten dort: Rieseninsekten und Käfer, Spinnenwesen,
+Rattenkrieger, gehörnte Skelette, Geister, Drachen, zweiköpfige Raubkatzen, Kultisten, Soldaten.
+
+## Was den Eindruck macht
+
+| Merkmal | Vorbild | Unsere erste Serie |
+|---|---|---|
+| Umriss | keiner, Form nur durch Licht | dunkle Linie um alles |
+| Schattierung | lange weiche Verläufe, wie Airbrush | 3 Stufen je Material |
+| Schwarz (Helligkeit < 30 von 255) | 28 bis 86 % der Ansicht | 0 % |
+| Mittlere Helligkeit | 11 bis 61 | 78 |
+| Farben je Ansicht | 76 bis 161 | höchstens 64 |
+| Farbe | je Wesen ein kräftiger, schmutziger Ton | viele helle Pastelltöne |
+| Anatomie | ernst, schwer, fremdartig, eklige Details | rundlich, ulkig |
+| Bildaufbau | groß, überlappt, vom Rand angeschnitten | klein, nebeneinander |
+
+## Palette
+
+Resurrect 64 hat kein Schwarz: Der dunkelste Ton ist `#2e222f` (Helligkeit 40). Alle Schatten
+werden zu einer violetten Fläche. Eine eigene dunkle Palette mit 128 Farben, aus den Vorlagen
+gewonnen und mit fast schwarzem Grundton, erhält das Bild praktisch vollständig.
+
+## Prompt-Rahmen (Testbild)
+
+*„… hand-painted VGA fantasy art: airbrushed, semi-realistic, serious horror mood … NOT cartoon,
+NOT comic: absolutely no black outlines … Form is modeled only by light and shadow: long smooth
+tonal ramps … down to pure black, more than half of every body sinks into black shadow … One
+weak cold light from above left, a faint dull red rim light from below right. Believable heavy
+anatomy … unsettling and wrong in details … muted dirty colors: umber, ochre, dried blood, moldy
+green, cold bone … original creature designs, not from any film or existing game.“*
+
+![Vergleich im Kampf](images/monster_dark_test.png)
+
+## Folgen, falls der Stil kommt (noch nicht entschieden)
+
+- `test_palette` und der Stil-Guide erlauben nur Resurrect 64; Monster (später NPCs, Deko)
+  brauchen eine zweite, dunkle Palette.
+- Kampf-Hintergrund abdunkeln (im Test 50 % fast schwarze Fläche hinter den Gegnern).
+- Monster-Serie neu zeichnen: 5 weitere Bögen, etwa 490 Credits. Porträts und Icons sind im
+  bisherigen Stil und würden danach heller und comichafter wirken als die Monster.
