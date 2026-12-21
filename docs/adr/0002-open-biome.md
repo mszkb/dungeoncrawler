@@ -1,0 +1,41 @@
+# ADR 0002: Offene Optik für den Wald (Wizardry-7-Stil)
+
+Status: umgesetzt auf Branch `claude/forest-w7-renderer`; Release 0.4.0 nach Freigabe durch den Projektinhaber.
+
+## Kontext
+
+Im Wald wirkten die Wandwürfel wie Hecken. Man sah das Raster, und hinter den Wänden war es
+dunkel. Gewünscht ist eine Optik wie in Wizardry 7: freigestellte Bäume, kein sichtbares
+Raster, Himmel und Baumlinie im Hintergrund. Spiellogik (Gangbarkeit, Kollision, Automap)
+und die Regeln aus ADR 0001 (Low-Res-3D + Billboards, Sicht max. 5 Felder, keine
+Bewegungsanimation) bleiben.
+
+## Entscheidung
+
+Additiv im `DungeonView`, nur für Biome, die die neuen `BiomeTheme`-Felder setzen
+(Gruppe „Offene Optik“):
+
+| Feld | Wirkung |
+|---|---|
+| `wall_sprites` | Massive Zellen, die (auch diagonal) an ein offenes Feld grenzen, bekommen 1–2 Billboards statt Wandflächen. Deren Breite ist `wall_sprite_width` Zellen (Standard 1,3, die Nachbarn überlappen). Der Anker sitzt unten mittig, die Bäume drehen zur Kamera. Variante und Versatz (`wall_sprite_jitter`) hängen deterministisch vom Zell-Hash ab. |
+| `floor_variants` | Ersetzen `floor_tex` und werden pro Zelle gemischt. Boden liegt auch unter den Bäumen. |
+| `backdrop` | Panorama, horizontal nahtlos, mit der Baumlinie unten. Ein Quad liegt vor der fernen Clip-Ebene der Kamera (`backdrop_panorama.gdshader`). Pro 90°-Drehung springt es um ein Viertel, ohne Überblendung. Darüber steht `sky_color`, darunter `fog_color`. Steuerung über `backdrop_scale` (Standard 2) und `backdrop_offset` (Unterkante relativ zum Horizont). |
+| `deco_sprites` | Kleine Billboards (Büsche, Farn) am Rand offener Felder, Anteil `deco_chance`, Größe `deco_size`. |
+
+Wände zwischen zwei offenen Feldern, Türen, Gitter und Geheimtüren bleiben Flächen.
+Licht und Nebel macht weiter `dungeon_surface.gdshader`; Assets kommen deshalb hell und
+ohne Nebel. Alpha ist hart (Schwelle 0,5), deshalb gibt es keine Sortierprobleme.
+
+## Maße (400×250-Ansicht, vertikales FOV 60°)
+
+Eine Wand der Höhe 1 ist auf Distanz 1 ~120 px hoch, auf Distanz 2 ~77 px, direkt
+vor der Party ~270 px. Bäume mit 128×192 px laufen auf Distanz 1 etwa 1:1.
+Panorama: 360° ≈ 1600 px, z. B. 800×80 bei Skalierung 2.
+
+## Folgen
+
+- Keller und Gewölbe sind unverändert (Tests `tests/graphics/test_open_biome.gd`).
+- Leistung: Startkarte mit 300 Baum-Billboards. Lokal (Xvfb) gleiche Bildzeit wie vorher
+  (~9 ms mit Spielrahmen). Web: siehe Bericht zum Branch.
+- Bilder: `docs/images/forest_before_*.png` und `forest_w7_*.png`
+  (`tools/forest_shots.tscn`).

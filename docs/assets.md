@@ -43,6 +43,12 @@ Biome: `forest`, `cellar`, `vault`.
 `door.png`, `door_open.png` (Rahmen, Mitte transparent), `grate.png`,
 `stairs_down.png`, `stairs_up.png` (nicht Wald), `pit.png`.
 
+**Offene Optik (Wald, Wizardry-7-Stil)** unter `assets/gfx/biomes/forest/w7/`: Bäume und
+Dickicht 128×192 (Alpha 0/255, Anker unten mittig, hell, ohne Nebel), Böden 128×128
+nahtlos, Deko 64×64 mit Alpha, Panorama 800×80 (2×) bzw. 1600×160, horizontal nahtlos,
+Baumlinie unten. Eingebunden über die `BiomeTheme`-Felder `wall_sprites`,
+`floor_variants`, `backdrop`, `deco_sprites` (siehe `docs/adr/0002-open-biome.md`).
+
 ## Gegner
 
 | Biom | IDs |
