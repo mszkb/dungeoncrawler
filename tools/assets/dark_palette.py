@@ -1,0 +1,42 @@
+"""Erzeugt assets/palettes/monster-dark.hex: 128 Farben aus allen gemalten Monstern (#80),
+dazu ein fast schwarzer Grundton. Nur nach neuen Bögen nötig, danach
+`pipeline.py build gfx/monsters/`. Aufruf: python3 tools/assets/dark_palette.py"""
+import os
+
+import numpy as np
+
+import manifest
+import pipeline
+import recipes
+
+COLORS = 128
+BLACK = [4, 3, 5]
+
+
+def main():
+    seen = []
+    for name, (sheet, grid, cell) in recipes.MONSTER_CELLS.items():
+        src = os.path.join(pipeline.SRC, "elevenlabs", "files", "monsters", sheet + ".png")
+        size = manifest.MONSTER_SIZE.get(name.split("/")[1], 96)
+        a = np.array(pipeline.painted_cell(src, cell, size, grid))
+        # je Figur jede Farbe nur einmal, damit seltene Töne (Moos, Runen, Blut) nicht untergehen
+        seen.append(np.unique(a[a[..., 3] > 0][:, :3] // 6 * 6, axis=0))
+    rng = np.random.default_rng(3)
+    # jede Figur zählt gleich viel, egal wie groß sie ist
+    px = np.concatenate([s[rng.choice(len(s), min(700, len(s)), replace=False)] for s in seen])
+    px = px.astype(np.float32)
+    mid = px[rng.choice(len(px), COLORS - 1, replace=False)]
+    for _ in range(30):
+        near = ((px[:, None] - mid[None]) ** 2).sum(axis=-1).argmin(axis=1)
+        for i in range(len(mid)):
+            if (near == i).any():
+                mid[i] = px[near == i].mean(axis=0)
+    pal = np.unique(np.vstack([[BLACK], mid.round()]).astype(int), axis=0)
+    pal = pal[np.argsort(pal @ np.array([0.3, 0.59, 0.11]))]
+    with open(pipeline.DARK_FILE, "w", encoding="ascii") as f:
+        f.writelines("%02x%02x%02x\n" % tuple(c) for c in pal)
+    print(len(pal), "Farben ->", pipeline.DARK_FILE)
+
+
+if __name__ == "__main__":
+    main()

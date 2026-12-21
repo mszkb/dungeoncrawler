@@ -182,16 +182,17 @@ Fläche auf den Median gesetzt, Resurrect 64 ohne Rot-, Orange- und Olivtöne (B
 ### KI-generierte Grafik: Monster (ElevenLabs, #80)
 
 Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, 1:1, transparent,
-**2026-12-21**, sechs Bögen mit je 2×2 Monstern. Prompt-Rahmen: *„Genuine low-resolution pixel
-art monster sprites for an early 1990s DOS first-person dungeon crawler. Exactly four separate
-full-body monsters in a strict 2 by 2 grid … Only 10 to 14 flat colors per monster … harsh
-light from the upper left … Every monster faces the viewer directly … Grim, strange, gritty,
-crude and characterful, a bit grotesque, dry humor … original designs, not from any film or
-existing game.“* `pipeline.py` `icon_cell`: Feld ausschneiden, Median auf 48 bis 160 px je nach
-Körpergröße, Resurrect 64.
+**2026-12-21**, fünf Bögen (einer mit 3×3, vier mit 2×2 Figuren). Prompt-Rahmen: *„… hand-painted
+VGA fantasy art: airbrushed, semi-realistic, serious horror mood … NOT cartoon, NOT comic:
+absolutely no black outlines … Form is modeled only by light and shadow … down to pure black …
+One cold light from above left, a faint dull red rim light from below right … unsettling and
+wrong in details … original creature designs, not from any film or existing game.“* Ohne
+Referenzbilder. `pipeline.py` `painted_cell`: weich auf 48 bis 160 px verkleinert, je nach
+Körpergröße, dann eigene Palette `assets/palettes/monster-dark.hex` (128 Farben, aus den Bildern
+gewonnen, `tools/assets/dark_palette.py`).
 
 Alle Dateien in `assets/gfx/monsters/`; Zuordnung zu den Bögen in `tools/assets/recipes.py`
-(`MONSTER_SHEETS`, `MONSTER_SAME`).
+(`MONSTER_SHEETS`, `MONSTER_SAME`). Eine erste, comichaftere Serie (sechs Bögen) wurde ersetzt.
 
 ### KI-generierte Grafik: Icons (ElevenLabs, #80)
 

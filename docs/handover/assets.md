@@ -12,9 +12,9 @@ Regeln stehen in `CLAUDE.md`, Verträge in `docs/assets.md`, `docs/ui-skins.md` 
 | 1 UI (#80) | Serie fertig, Stil vom User abgenommen; mit v0.8.0 auf `main` |
 | 4 Wasser (#81) | Serie fertig, Stil abgenommen; mit v0.8.0 auf `main` |
 | 2 Porträts (#80) | Serie fertig (16 Party, 12 NPC), Stil vom User gewählt; mit v0.8.0 auf `main` |
-| 3 Icons (#80) | Serie fertig, 24 px vom User gewählt; mit v0.8.1 in `claude/ui-icons` |
-| 3 Monster (#80) | Serie fertig, Größen nach Körpergröße (Wunsch des Users); noch nicht auf `main` |
-| 3 NPC-Figuren, Deko (#80) | nicht begonnen |
+| 3 Icons (#80) | Serie fertig, 24 px vom User gewählt; mit v0.8.1 auf `main` |
+| 3 Monster (#80) | zweite Serie fertig: düster gemalt, vom User gewählt, Größen nach Körpergröße; noch nicht auf `main` |
+| 3 NPC-Figuren, Deko (#80) | nicht begonnen, im düsteren Stil (`docs/style-study-monsters.md`) |
 | Innenraum-Serie Keller/Gewölbe | nur Spike, Serie wartet auf Freigabe des Users |
 
 ## Offene Branches
@@ -23,7 +23,7 @@ UI, Spielrahmen, Porträts und Wasser sind mit v0.8.0 auf `main`.
 
 | Branch | Commit | Inhalt |
 |---|---|---|
-| `claude/assets-monsters` | dieser Branch | Monster-Serie, auf `claude/ui-icons`; braucht im Kampf-UI Sprites in echter Größe |
+| `claude/assets-monsters-dark` | dieser Branch | düstere Monster-Serie, auf `claude/ui-monsters` |
 | `claude/assets-interior-w7-spike` | `03384d0` | Wand, Bogen, Leuchte je Biom, Mock-Ansicht |
 
 Offen: `npc_ferryman` hat noch keinen Dialog.
@@ -52,6 +52,8 @@ Prompt-Rahmen, die funktionieren (vollständige Beispiele in `CREDITS.md`):
 - Porträts: *„Genuine low-resolution pixel art, early 1990s DOS … only 32 by 32 pixels, enlarged
   with nearest neighbor … 12 to 16 flat colors … crude, characterful, a bit grotesque“*. „Painted“
   oder „semi-realistic“ wurde als zu realistisch und zu filmisch abgelehnt.
+- Monster, NPC-Figuren, Deko: *„hand-painted VGA fantasy art: airbrushed, semi-realistic, serious
+  horror mood … absolutely no black outlines …“*. Der gröbere Pixel-Stil war dem User zu comichaft.
 - Ton: *„distant, ominous, realistic, not cartoonish, no music“*
 
 ## Pipeline (`tools/assets/`)
@@ -60,7 +62,7 @@ Prompt-Rahmen, die funktionieren (vollständige Beispiele in `CREDITS.md`):
 `pipeline.py build <Filter>` → `godot --headless --import`. Ton: `audio_build.py <Filter>`.
 Selbst Gezeichnetes: `selfmade.py`. Rezept-Schlüssel: `ai_sprite` (`part`, `fill`, `bright`),
 `alpha_tile`, `panorama`, `clouds`, `shore`, `nine` (`margin`, `gain`, `grey`, `fill`,
-`without`), `sheet` (`quadrant` 0–3, `bright`, `without`), `icon` (`cell`, `without`, `thin`, `grid`, `lift`, `foot`), `stone` (`box`, `ramp`, `cuts`, `wrap`), sonst `src` mit `box`, `seam`, `levels`.
+`without`), `sheet` (`quadrant` 0–3, `bright`, `without`), `painted` (`cell`, `grid`, dunkle Palette), `icon` (`cell`, `without`, `thin`, `grid`, `lift`, `foot`), `stone` (`box`, `ramp`, `cuts`, `wrap`), sonst `src` mit `box`, `seam`, `levels`.
 
 UI ändern: bauen, importieren, `godot --headless -s res://scripts/ui/theme_builder_cli.gd`,
 Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
@@ -84,8 +86,8 @@ Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
 
 ## Credits
 
-Kontostand 16 494 von 203 115. Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon
-eins verworfen), Spielrahmen 98, Icons 588, Monster 588. Dreimal lag der Kontostand ~190 über der Summe der
+Kontostand 16 984 von 203 115. Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon
+eins verworfen), Spielrahmen 98, Icons 588, Monster 588 (ersetzt) und 490. Dreimal lag der Kontostand ~190 über der Summe der
 Einzelpreise, zuletzt nach dem Spielrahmen (ungeklärt); bei den Porträts stimmte er genau.
 Schätzung offen: Rest von Phase 3 ~600, Innenraum ~3 000–3 500.
 

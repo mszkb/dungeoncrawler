@@ -32,6 +32,7 @@ PAL_FILE = os.path.join(ROOT, "assets", "palettes", "resurrect-64.hex")
 
 PAL = np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)]
                 for h in (line.strip() for line in open(PAL_FILE)) if h], dtype=np.int32)
+DARK_FILE = os.path.join(ROOT, "assets", "palettes", "monster-dark.hex")
 OUTLINE = 0  # Palette-Index des "Schwarz" (#2e222f)
 
 
@@ -522,8 +523,15 @@ def _icon_sheet(src_path, grid):
     """Bogen als Array, Labelbild und Feldnummer je Label: Teile gehören ganz zu dem Feld,
     in dem ihre Mitte liegt, auch wenn sie die Feldgrenze überragen."""
     a = np.array(Image.open(src_path).convert("RGBA"))
-    label, boxes = blobs(a[..., 3] > 128)
     c = a.shape[1] // grid
+    label, boxes = blobs(a[..., 3] > 128)
+    for x0, y0, x1, y1 in boxes:  # berühren sich zwei Figuren, an der dünnsten Zeile trennen
+        if y1 - y0 > 1.3 * c:
+            edge = round((y0 + y1) / 2 / c) * c
+            near = range(edge - c // 6, edge + c // 6)
+            cut = min(near, key=lambda y: ((a[y, x0:x1, 3] > 128).sum(), abs(y - edge)))
+            a[cut, x0:x1] = 0
+            label, boxes = blobs(a[..., 3] > 128)
     cells = [-1] + [(y0 + y1) // 2 // c * grid + (x0 + x1) // 2 // c for x0, y0, x1, y1 in boxes]
     return a, label, np.array(cells)
 
@@ -562,6 +570,42 @@ def icon_cell(src_path, cell, n, without=(), thin=False, grid=4, lift=(1.6, 0.28
     return quantize(Image.fromarray(out, "RGBA"), np.delete(PAL, list(without), axis=0))
 
 
+def painted_cell(src_path, cell, n, grid=2):
+    """Gemalte Figur (Feld `cell` eines grid×grid-Bogens) -> n×n, Füße unten: weich
+    verkleinert statt Median, Lichter und Farbe leicht angehoben, Schatten bleiben schwarz.
+    Noch ohne Palette (siehe dark_palette)."""
+    sheet, label, cells = _icon_sheet(src_path, grid)
+    a = sheet.astype(np.float32)
+    a[cells[label] != cell] = 0
+    ys, xs = np.nonzero(a[..., 3] > 128)
+    a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    f = n / max(a.shape[:2])
+    w, h = max(1, round(a.shape[1] * f)), max(1, round(a.shape[0] * f))
+    a[..., :3] *= a[..., 3:] / 255  # vormultipliziert, sonst franst der Rand aus
+    ch = np.stack([np.array(Image.fromarray(a[..., c]).resize((w, h), Image.LANCZOS))
+                   for c in range(4)], axis=-1)
+    solid = ch[..., 3] > 128
+    rgb = np.clip(ch[..., :3] / np.clip(ch[..., 3:], 1, 255) * 255, 0, 255)
+    lum = rgb @ np.array([0.3, 0.59, 0.11], np.float32)
+    up = 255 * np.clip(lum / 255 * 1.35, 0, 1) ** 0.95
+    rgb = up[..., None] + (rgb - lum[..., None]) * (up / np.maximum(lum, 1))[..., None] * 1.35
+    out = np.zeros((h, w, 4), np.uint8)
+    out[solid, :3] = np.clip(rgb[solid], 0, 255)
+    out[solid, 3] = 255
+    ys = np.nonzero(solid.any(axis=1))[0]  # dünne Reste am Rand fallen beim Verkleinern weg
+    out = out[ys.min():ys.max() + 1]
+    img = Image.new("RGBA", (n, n))
+    img.paste(Image.fromarray(out, "RGBA"), ((n - w) // 2, n - len(out)))
+    return img
+
+
+@functools.lru_cache(maxsize=1)
+def dark_palette():
+    with open(DARK_FILE, encoding="ascii") as f:
+        return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in f.read().split()],
+                        dtype=np.int32)
+
+
 def run_recipe(path, r, size):
     """Baut ein Rezept; size aus dem Manifest ([0, h] = Streifen, Breite frei)."""
     if "ai_sprite" in r:  # freigestelltes KI-Bild, Anker unten mittig
@@ -578,6 +622,14 @@ def run_recipe(path, r, size):
         pack, rel = r["sheet"].split(":", 1)
         img = portrait_tile(os.path.join(SRC, pack, "files", rel), r["quadrant"], size[0],
                             r.get("bright", 0.24), without=r.get("without", ()))
+        out = res_to_fs(path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        img.save(out)
+        return img
+    if "painted" in r:  # gemaltes Monster, dunkle Palette
+        pack, rel = r["painted"].split(":", 1)
+        img = painted_cell(os.path.join(SRC, pack, "files", rel), r["cell"], size[0], r["grid"])
+        img = quantize(img, dark_palette())
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)

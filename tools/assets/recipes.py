@@ -191,27 +191,29 @@ for _biome, _motifs in {
               part=_i, parts=3, fill=CLUTTER_FILL.get(f"{_biome}_{_m}", 1.0))
 
 # ------------------------------------------------------------------ Monster (#80, KI)
-# 2×2-Bögen (build/asset_src/elevenlabs/files/monsters/<bogen>.png), Reihenfolge zeilenweise.
-# Größe aus dem Manifest (MONSTER_SIZE): ein Pixel ist bei allen Monstern gleich groß.
+# Düster gemalte Bögen (docs/style-study-monsters.md), Reihenfolge zeilenweise, je Bogen
+# (Raster, Motive): build/asset_src/elevenlabs/files/monsters/<bogen>.png. Größe aus dem Manifest
+# (MONSTER_SIZE): ein Pixel ist bei allen Monstern gleich groß. Eigene Palette monster-dark.hex
+# (tools/assets/dark_palette.py). None = Motiv nicht verwendet.
 MONSTER_SHEETS = {
-    "test": ["forest/wolf", "forest/ogre", "cellar/rat_king", "vault/skeleton"],
-    "monsters_1": ["forest/bandit", "forest/bandit_archer", "forest/bandit_leader",
-                   "forest/druid"],
-    "monsters_2": ["forest/giant_spider", "forest/boar", "forest/treant", "cellar/rat"],
-    "monsters_3": ["cellar/giant_rat", "cellar/bat", "cellar/slime", "cellar/cultist"],
-    "monsters_4": ["cellar/ghoul", "vault/zombie", "vault/ghost", "vault/wraith"],
-    "monsters_5": ["vault/ink_shade", "vault/rune_golem", "vault/skeleton_archer", "vault/lich"],
+    "dark_test": (2, [None, "forest/ogre", "cellar/rat_king", "vault/skeleton"]),
+    "dark_1": (3, ["cellar/rat", "cellar/giant_rat", "cellar/bat",
+                   "cellar/slime", "forest/wolf", "forest/giant_spider",
+                   "forest/boar", "cellar/ghoul", "vault/zombie"]),
+    "dark_2": (2, ["forest/bandit", "forest/bandit_archer", "forest/bandit_leader",
+                   "forest/druid"]),
+    "dark_3": (2, ["forest/treant", "cellar/cultist", "vault/ghost", "vault/wraith"]),
+    "dark_4": (2, ["vault/ink_shade", "vault/rune_golem", "vault/skeleton_archer",
+                   "vault/lich"]),
 }
 # Nur in Karten verwendet, gleiches Motiv
 MONSTER_SAME = {"cellar/skeleton": "vault/skeleton", "vault/golem": "vault/rune_golem",
                 "vault/dark_mage": "cellar/cultist"}
-_cells = {_id: (_s, _i) for _s, _ids in MONSTER_SHEETS.items() for _i, _id in enumerate(_ids)}
-for _id in [*_cells, *MONSTER_SAME]:
-    _s, _i = _cells[MONSTER_SAME.get(_id, _id)]
-    r(M + _id + ".png", icon=f"elevenlabs:monsters/{_s}.png", cell=_i, grid=2, foot=True,
-      lift=(1.25, 0.15),  # ohne Gelb- und Orangetöne, in die helle Haut kippt
-      without=[17, 22, 23, 25, 26, 27, 28, 33, 42, 43, 62]
-      + ([11, 12, 13, 20, 21] if _id == "forest/treant" else []))  # Borke braun statt orange
+MONSTER_CELLS = {_id: (_s, _g, _i) for _s, (_g, _ids) in MONSTER_SHEETS.items()
+                 for _i, _id in enumerate(_ids) if _id}
+for _id in [*MONSTER_CELLS, *MONSTER_SAME]:
+    _s, _g, _i = MONSTER_CELLS[MONSTER_SAME.get(_id, _id)]
+    r(M + _id + ".png", painted=f"elevenlabs:monsters/{_s}.png", cell=_i, grid=_g)
 
 # ------------------------------------------------------------------ NPCs & Portraits
 NPC = {

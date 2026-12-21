@@ -38,10 +38,14 @@ green, cold bone … original creature designs, not from any film or existing ga
 
 ![Vergleich im Kampf](images/monster_dark_test.png)
 
-## Folgen, falls der Stil kommt (noch nicht entschieden)
+## Entscheidung (2026-12-21)
 
-- `test_palette` und der Stil-Guide erlauben nur Resurrect 64; Monster (später NPCs, Deko)
-  brauchen eine zweite, dunkle Palette.
-- Kampf-Hintergrund abdunkeln (im Test 50 % fast schwarze Fläche hinter den Gegnern).
-- Monster-Serie neu zeichnen: 5 weitere Bögen, etwa 490 Credits. Porträts und Icons sind im
-  bisherigen Stil und würden danach heller und comichafter wirken als die Monster.
+Der Projektinhaber hat Bild 4 gewählt: dunkle Palette und abgedunkelter Hintergrund im Kampf.
+
+- Alle Monster sind in diesem Stil neu gezeichnet, Palette `assets/palettes/monster-dark.hex`,
+  `test_palette` prüft sie getrennt.
+- Der Kampf legt eine fast schwarze, halb deckende Fläche hinter die Gegner.
+- NPC-Figuren und Deko folgen im selben Stil. Porträts und Icons sind im früheren Stil und wirken
+  daneben heller; ob sie überarbeitet werden, ist offen.
+
+![Die Serie](images/assets_monsters.png)
