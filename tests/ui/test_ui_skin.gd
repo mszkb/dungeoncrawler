@@ -28,6 +28,7 @@ func test_project_theme_has_variations() -> void:
 
 
 func test_without_skin_textures_flat_fallback() -> void:
+	UiSkin._cached = UiSkin.new()
 	var t := UiThemeBuilder.build(false)
 	for v: String in VARIATIONS:
 		var sb := t.get_stylebox("panel", v)
@@ -75,3 +76,26 @@ func test_combat_panels_use_variations() -> void:
 
 func test_dialog_portrait_is_64() -> void:
 	assert_eq(load("res://scripts/dialog/dialog_box.gd").get("PORTRAIT_SIZE"), 64)
+
+
+func test_skin_keeps_fallback_content_margins() -> void:
+	var flat := UiThemeBuilder.build(true)
+	var skinned := UiThemeBuilder.build(false)
+	for v: String in ["WindowFrame", "DialogBox", "CombatPanel", "SlotFrame"]:
+		var a := flat.get_stylebox("panel", v)
+		var b := skinned.get_stylebox("panel", v)
+		assert_eq(b.content_margin_left, a.content_margin_left, v)
+
+
+func test_active_combat_panel_distinct_with_skin() -> void:
+	var t := UiThemeBuilder.build(false)
+	var act := t.get_stylebox("panel", "CombatPanelActive")
+	var normal := t.get_stylebox("panel", "CombatPanelSolid")
+	if act is StyleBoxTexture and normal is StyleBoxTexture:
+		var differs := (
+			(act as StyleBoxTexture).texture != (normal as StyleBoxTexture).texture
+			or (act as StyleBoxTexture).modulate_color != (normal as StyleBoxTexture).modulate_color
+		)
+		assert_true(differs, "aktive Einheit bleibt erkennbar")
+	else:
+		assert_ne(act, normal)

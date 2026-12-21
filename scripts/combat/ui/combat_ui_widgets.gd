@@ -6,11 +6,23 @@ extends RefCounted
 
 static func label(parent: Node, pos: Vector2, color: Color) -> Label:
 	var l := Label.new()
-	l.position = pos
+	l.position = pos + inset_for(parent)
 	l.add_theme_color_override("font_color", color)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(l)
 	return l
+
+
+## Versatz für Inhalte in Kampf-Panels mit Skin-Rahmen (#80): Texte/Balken nicht auf
+## dem Ornament. Ohne Skin-Textur oder bei Hohem Kontrast kein Versatz.
+static func inset_for(parent: Node) -> Vector2:
+	if not parent is Panel:
+		return Vector2.ZERO
+	if not str((parent as Panel).theme_type_variation).begins_with("CombatPanel"):
+		return Vector2.ZERO
+	if UiPalette.high_contrast or UiSkin.current().combat_panel == null:
+		return Vector2.ZERO
+	return Vector2(2, 3)
 
 
 ## Panel mit Theme-Typvariante (#80: CombatPanel, CombatPanelSolid, CombatPanelActive);
@@ -28,7 +40,7 @@ static func panel(parent: Node, rect: Rect2, variation: StringName) -> Panel:
 ## Balken: [Hintergrund, Füllung]; die Füllung ist Kind des Hintergrunds.
 static func bar(parent: Node, rect: Rect2, color: Color, dark: Color) -> Array[ColorRect]:
 	var bg := ColorRect.new()
-	bg.position = rect.position
+	bg.position = rect.position + inset_for(parent)
 	bg.size = rect.size
 	bg.color = dark
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -11,6 +11,12 @@ signal options_requested
 signal credits_requested
 signal quit_requested
 
+## Titelbild (#80, 640×360); fehlt es, zeichnet das Menü die alten Kerkerbögen.
+const BACKGROUND := "res://assets/gfx/ui/title_bg.png"
+## Spalte für Titel und Buttons (links, das Tor im Bild steht rechts)
+const COLUMN_X := 16.0
+const COLUMN_W := 368.0
+
 var _continue: Button
 var _version: Label
 
@@ -27,27 +33,32 @@ func build() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
-	# Deko: Kerkerbögen aus Rechtecken
+	var has_bg := ResourceLoader.exists(BACKGROUND)
+	if has_bg:
+		_add_background()
+	# Deko: Kerkerbögen aus Rechtecken (nur ohne Titelbild)
 	var deco := Control.new()
 	deco.set_anchors_preset(Control.PRESET_FULL_RECT)
 	deco.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	deco.draw.connect(_draw_deco.bind(deco))
+	deco.draw.connect(_draw_deco.bind(deco, has_bg))
 	add_child(deco)
+	var col_x := COLUMN_X if has_bg else 0.0
+	var col_w := COLUMN_W if has_bg else 640.0
 	var title := UiWidgets.heading("DUNGEON CRAWLER", UiPalette.GOLD, 24)
-	title.position = Vector2(0, 50)
-	title.size = Vector2(640, 30)
+	title.position = Vector2(col_x, 50)
+	title.size = Vector2(col_w, 30)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_outline_color", UiPalette.DARK_RED)
 	title.add_theme_constant_override("outline_size", 2)
 	add_child(title)
 	var sub := UiWidgets.label("Wald · Keller · Gewölbe", UiPalette.PAPER)
-	sub.position = Vector2(0, 84)
-	sub.size = Vector2(640, 16)
+	sub.position = Vector2(col_x, 84)
+	sub.size = Vector2(col_w, 16)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(sub)
 	var vb := VBoxContainer.new()
 	vb.name = "Buttons"
-	vb.position = Vector2(250, 120)
+	vb.position = Vector2(col_x + (col_w - 140.0) / 2.0, 120)
 	vb.custom_minimum_size = Vector2(140, 0)
 	vb.add_theme_constant_override("separation", 3)
 	add_child(vb)
@@ -125,7 +136,38 @@ static func latest_save_slot() -> int:
 	return best
 
 
-func _draw_deco(c: Control) -> void:
+## Titelbild plus Abdunklung links (Lesbarkeit von Titel und Buttons).
+func _add_background() -> void:
+	var img := TextureRect.new()
+	img.name = "Background"
+	img.texture = load(BACKGROUND)
+	img.set_anchors_preset(Control.PRESET_FULL_RECT)
+	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	img.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(img)
+	var g := Gradient.new()
+	g.set_color(0, Color(0, 0, 0, 0.62))
+	g.set_color(1, Color(0, 0, 0, 0.0))
+	g.add_point(0.55, Color(0, 0, 0, 0.5))
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 64
+	gt.height = 1
+	var shade := TextureRect.new()
+	shade.texture = gt
+	shade.position = Vector2.ZERO
+	shade.size = Vector2(420, 360)
+	shade.stretch_mode = TextureRect.STRETCH_SCALE
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(shade)
+
+
+func _draw_deco(c: Control, has_bg := false) -> void:
+	if has_bg:
+		# nur die Fußleiste für Hinweis/Version
+		c.draw_rect(Rect2(0, 318, 640, 42), Color(0, 0, 0, 0.55))
+		return
 	var col := UiPalette.DARK
 	for i in 5:
 		var w := 480.0 - i * 80.0

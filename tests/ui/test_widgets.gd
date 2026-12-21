@@ -87,7 +87,9 @@ func test_pixel_fonts_in_theme() -> void:
 
 
 func test_theme_builds_both_variants() -> void:
+	UiSkin._cached = UiSkin.new()  # Flat-Boxen prüfen, unabhängig vom echten Skin
 	var normal := UiThemeBuilder.build(false)
+	UiSkin.reset_cache()
 	var contrast := UiThemeBuilder.build(true)
 	var a: StyleBoxFlat = normal.get_stylebox("panel", "Panel")
 	var b: StyleBoxFlat = contrast.get_stylebox("panel", "Panel")

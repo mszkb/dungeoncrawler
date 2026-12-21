@@ -24,6 +24,10 @@ static var _cached: UiSkin = null
 @export var dialog_box_margin := 8
 @export var combat_panel: Texture2D
 @export var combat_panel_margin := 6
+## Aktive Einheit im Kampf; leer = combat_panel, goldgetönt (active_tint).
+@export var combat_panel_active: Texture2D
+@export var combat_panel_active_margin := 6
+@export var active_tint := Color(1.0, 0.86, 0.45)
 @export var slot_frame: Texture2D
 @export var slot_frame_margin := 6
 @export var portrait_frame: Texture2D

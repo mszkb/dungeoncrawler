@@ -209,8 +209,13 @@ static func _apply_variations(t: Theme, high_contrast: bool) -> void:
 	]
 	for spec: Array in specs:
 		t.set_type_variation(spec[0], spec[1])
-		var tex_box: StyleBox = skin.style_for(spec[3]) if skin else null
-		t.set_stylebox(spec[2], spec[0], tex_box if tex_box else spec[4])
+		# Innenabstand wie beim Rückfall, damit das Layout mit Skin gleich bleibt
+		var fallback: StyleBox = spec[4]
+		var cm := int(fallback.content_margin_left) if fallback.content_margin_left >= 0 else -1
+		var tex_box: StyleBox = skin.style_for(spec[3], cm) if skin else null
+		if skin and spec[0] == "CombatPanelActive":
+			tex_box = _active_combat_box(skin, cm)
+		t.set_stylebox(spec[2], spec[0], tex_box if tex_box else fallback)
 	# Buttons und Grund-Panels mit Skin-Texturen (sonst bleiben die Flat-Boxen von oben)
 	if skin:
 		var map := {
@@ -223,6 +228,9 @@ static func _apply_variations(t: Theme, high_contrast: bool) -> void:
 		for state: String in map:
 			var sb := skin.style_for(map[state], 2)
 			if sb:
+				# schmale Buttons: Text nicht am Rahmen
+				sb.content_margin_left = 5
+				sb.content_margin_right = 5
 				t.set_stylebox(state, "Button", sb)
 				t.set_stylebox(state, "OptionButton", sb)
 		var panel_sb := skin.style_for("panel")
@@ -235,6 +243,17 @@ static func _apply_variations(t: Theme, high_contrast: bool) -> void:
 	# Kampf: aktive Einheit mit Akzentrahmen bleibt auch mit Skin erkennbar
 	if t.get_stylebox("panel", "CombatPanelActive") is StyleBoxFlat:
 		(t.get_stylebox("panel", "CombatPanelActive") as StyleBoxFlat).border_color = acc
+
+
+## Aktive Kampf-Einheit: eigene Textur oder die normale, goldgetönt; null ohne Skin-Textur.
+static func _active_combat_box(skin: UiSkin, content_margin: int) -> StyleBox:
+	var sb := skin.style_for("combat_panel_active", content_margin)
+	if sb:
+		return sb
+	sb = skin.style_for("combat_panel", content_margin)
+	if sb:
+		sb.modulate_color = skin.active_tint
+	return sb
 
 
 ## 1-px-Rahmen-Stylebox. `margin` = Innenabstand des Inhalts.

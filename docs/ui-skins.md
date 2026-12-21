@@ -16,3 +16,15 @@
   `godot --headless -s res://scripts/ui/theme_builder_cli.gd` ausführen; Code ist nicht nötig.
 
 Tests: `tests/ui/test_ui_skin.gd`.
+
+## Umsetzung Schritt 2 (Skin mit Assets)
+
+- `data/ui/skin.tres` mit den Texturen der Assets-Session (`assets/gfx/ui/*.png`).
+- Innenabstände mit Skin wie beim Rückfall (Layout bleibt gleich, Fenster passen in die
+  Mitte 400×250); Buttons horizontal 5 px.
+- Aktive Kampf-Einheit: `UiSkin.combat_panel_active` oder `combat_panel` mit `active_tint`.
+- Kampf-Panels: Texte und Balken mit Versatz `CombatUiWidgets.inset_for()` (2/3 px) nur
+  bei Skin-Rahmen.
+- Titelbild `assets/gfx/ui/title_bg.png`; Titel und Buttons in der linken Spalte mit
+  Abdunklung; ohne Bild die alten Kerkerbögen.
+- Screenshots: `docs/images/ui_skin_*.png`.
