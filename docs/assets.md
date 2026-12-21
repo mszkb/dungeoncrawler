@@ -86,6 +86,21 @@ Session baut ein; BiomeTheme-Felder `wall_sprites`, `floor_variants`, `backdrop`
 Assets kommen hell und ohne Nebel (Tiefenabdunkelung/Nebel macht der Shader).
 Test: `tests/graphics/test_forest_w7.gd` (harter Alpha, Anker, Größen, Nähte).
 
+## Boden-Clutter (`biomes/<biom>/clutter/`, v1.4, additiv)
+
+Kleine freistehende Sprites 64×64 (Alpha 0/255, Anker unten mittig), je Motiv drei
+Varianten `<motiv>_1..3.png` mit **gemeinsamem Maßstab** – kleine Dinge (Kiesel, Pfütze)
+füllen die Fläche nicht aus, damit die Größen untereinander stimmen. Gedacht als Billboards
+wie `deco_*` (ca. 0,5 Zelle), mehrere pro Zelle, zufällig versetzt (Seed aus Koordinaten).
+
+| Biom | Motive | Status |
+|---|---|---|
+| forest | `stones`, `mushrooms`, `leaves`, `twigs`, `tufts`, `roots`, `moss` | für `deco_sprites` bzw. eigene Clutter-Liste (Renderer) |
+| cellar | `rubble`, `bones`, `shards`, `puddles`, `straw`, `containers` | auf Vorrat (Innenraum-Renderer) |
+| vault | `bonepiles`, `urns`, `dust`, `candles`, `crystals` | auf Vorrat (Innenraum-Renderer) |
+
+Test: `tests/graphics/test_clutter.gd` (Größe, harter Alpha, Anker, Varianten verschieden).
+
 ## Deko & Objekte
 
 | Ordner | IDs |

@@ -113,6 +113,21 @@ r(W7 + "backdrop.png", src=FW + "backdrop.png", crop=[0, 200, 1440, 144], box=[8
 for _d in ["bush", "fern", "mushrooms", "log", "rock", "grass"]:
     r(W7 + f"deco_{_d}.png", ai_sprite=FW + f"deco_{_d}.png")
 
+# ------------------------------------------------------------------ Boden-Clutter (KI)
+# Je Motiv ein 3:1-Master mit drei freigestellten Varianten nebeneinander
+# (build/asset_src/elevenlabs/files/clutter/<biom>_<motiv>.png); ai_sprite schneidet sie an
+# den Alpha-Lücken auseinander, gleicher Maßstab für alle drei (Größenunterschiede bleiben).
+CL = "elevenlabs:clutter/"
+for _biome, _motifs in {
+    "forest": ["stones", "mushrooms", "leaves", "twigs", "tufts", "roots", "moss"],
+    "cellar": ["rubble", "bones", "shards", "puddles", "straw", "containers"],
+    "vault": ["bonepiles", "urns", "dust", "candles", "crystals"],
+}.items():
+    for _m in _motifs:
+        for _i in range(3):
+            r(B + f"{_biome}/clutter/{_m}_{_i + 1}.png", ai_sprite=CL + f"{_biome}_{_m}.png",
+              part=_i, parts=3)
+
 # ------------------------------------------------------------------ Monster (#14)
 r(M + "forest/wolf.png", src=MON + "animals/wolf.png")
 r(M + "forest/bandit.png", src=MON + "unique/joseph_new.png")

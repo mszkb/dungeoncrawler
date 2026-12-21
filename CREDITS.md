@@ -91,6 +91,41 @@ left-right and top-bottom, even flat lighting, no vignette, no text, fills the w
 | `deco_rock.png` | large grey boulder partly covered in moss, small ferns at its foot |
 | `deco_grass.png` | wide tuft of tall wild grass and reeds with small white wildflowers |
 
+### KI-generierte Grafik: Boden-Clutter (ElevenLabs)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**
+(`gpt-image-2.5-sunburst`, 3:1, 1440×480, transparenter Hintergrund, Qualität „medium“),
+**2026-12-21**. Je Motiv **ein** Bild mit drei freistehenden Varianten nebeneinander;
+`tools/assets/pipeline.py` (`split_parts` + `ai_sprite`) schneidet sie an den Alpha-Lücken
+auseinander, skaliert alle drei mit gleichem Maßstab auf 64×64 (Anker unten mittig, Alpha
+hart, Resurrect 64). Prompt-Rahmen: *„Early 1990s VGA painted pixel art, 256-color,
+semi-realistic hand-painted look of classic first-person fantasy RPGs[, dark cellar mood |
+ancient crypt mood]. Three separate small ground clutter objects in a row with wide empty space
+between them, not touching, not overlapping: left …, middle …, right …. Each a different size
+and shape, viewed from the side at a slight top-down angle, light from the upper left, crisp
+pixel edges. Isolated on a fully transparent background, no ground plane, no shadow, no text.“*
+
+| Dateien (`assets/gfx/biomes/…`) | links · Mitte · rechts |
+|---|---|
+| `forest/clutter/stones_{1..3}.png` | cluster of three grey pebbles · larger flat mossy stone · pile of small rounded rocks with moss |
+| `forest/clutter/mushrooms_{1..3}.png` | two small brown mushrooms · cluster of tall pale ochre toadstools · small red-capped mushroom with white spots |
+| `forest/clutter/leaves_{1..3}.png` | flat scatter of brown fallen leaves · heap of dry autumn leaves · pile of dark wet leaves with a twig |
+| `forest/clutter/twigs_{1..3}.png` | fallen forked branch · bundle of crossed dry twigs · broken mossy stick with leaves |
+| `forest/clutter/tufts_{1..3}.png` | tuft of short green grass · young fern with three fronds · clump of clover and weeds with yellow flowers |
+| `forest/clutter/roots_{1..3}.png` | gnarled root arching out of the ground · small rotten mossy stump · two thin twisted roots crossing |
+| `forest/clutter/moss_{1..3}.png` | low cushion of bright green moss · flat moss patch with sprouts · mossy mound with a pebble |
+| `cellar/clutter/rubble_{1..3}.png` | broken red-brown brick pieces · heap of brick rubble and mortar dust · single cracked brick |
+| `cellar/clutter/bones_{1..3}.png` | single old long bone · small rat skeleton · scattered gnawed bones |
+| `cellar/clutter/shards_{1..3}.png` | shards of a broken clay jug · broken green glass bottle · cracked clay bowl on its side |
+| `cellar/clutter/puddles_{1..3}.png` | small round dark water puddle · larger irregular shallow puddle · tiny puddle with splash ring |
+| `cellar/clutter/straw_{1..3}.png` | scatter of loose straw · heap of old straw with a broken plank · splintered wood scraps and a rusty nail |
+| `cellar/clutter/containers_{1..3}.png` | small wooden keg with iron bands · small battered wooden crate · small barrel lying on its side |
+| `vault/clutter/bonepiles_{1..3}.png` | human skull with jawbone · heap of old bones and ribs · scatter of finger bones and a broken femur |
+| `vault/clutter/urns_{1..3}.png` | shards of a broken stone urn with ash · small intact funeral urn · toppled cracked urn spilling ash |
+| `vault/clutter/dust_{1..3}.png` | scatter of grey pebbles and grit · low pile of stone dust and masonry · fallen carved stone fragment with a rune |
+| `vault/clutter/candles_{1..3}.png` | short melted candle stub with flame · three burnt-down candles in wax · toppled unlit candle |
+| `vault/clutter/crystals_{1..3}.png` | tiny glowing turquoise crystal splinters · cluster of violet crystal shards · broken crystal point on its side |
+
 ## Audio
 
 Alle Dateien mit `tools/assets/audio_build.py` verarbeitet (Stille am Anfang entfernt,

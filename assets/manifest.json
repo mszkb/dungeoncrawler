@@ -922,6 +922,222 @@
    16,
    16
   ],
+  "res://assets/gfx/biomes/forest/clutter/stones_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/stones_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/stones_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/mushrooms_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/mushrooms_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/mushrooms_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/leaves_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/leaves_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/leaves_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/twigs_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/twigs_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/twigs_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/tufts_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/tufts_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/tufts_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/roots_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/roots_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/roots_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/moss_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/moss_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/clutter/moss_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/rubble_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/rubble_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/rubble_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/bones_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/bones_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/bones_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/shards_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/shards_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/shards_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/puddles_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/puddles_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/puddles_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/straw_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/straw_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/straw_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/containers_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/containers_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/cellar/clutter/containers_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/vault/clutter/bonepiles_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/vault/clutter/bonepiles_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/vault/clutter/bonepiles_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/vault/clutter/urns_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/vault/clutter/urns_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/vault/clutter/urns_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/vault/clutter/dust_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/vault/clutter/dust_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/vault/clutter/dust_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/vault/clutter/candles_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/vault/clutter/candles_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/vault/clutter/candles_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/vault/clutter/crystals_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/vault/clutter/crystals_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/vault/clutter/crystals_3.png": [
+   64,
+   64
+  ],
   "res://assets/gfx/biomes/forest/w7/tree_1.png": [
    128,
    192

@@ -261,16 +261,45 @@ def load_src(spec):
     return img
 
 
-def ai_sprite(src_path, w, h, threshold=160):
+def split_parts(img, n):
+    """Zerlegt ein Bild mit n nebeneinander freigestellten Objekten (Alpha hart) an den
+    breitesten vollständig transparenten Spaltenlücken; liefert n Ausschnitte von links."""
+    cols = np.array(img)[..., 3].max(axis=0) > 0
+    runs, x = [], 0
+    while x < len(cols):  # Lücken (transparente Spaltenfolgen) zwischen Inhalt sammeln
+        if not cols[x]:
+            s = x
+            while x < len(cols) and not cols[x]:
+                x += 1
+            if s > 0 and x < len(cols):
+                runs.append((x - s, s, x))
+        else:
+            x += 1
+    cuts = sorted(r[1] + (r[2] - r[1]) // 2 for r in sorted(runs, reverse=True)[:n - 1])
+    if len(cuts) != n - 1:
+        raise ValueError(f"nur {len(cuts) + 1} Teile gefunden, erwartet {n}")
+    edges = [0] + cuts + [img.width]
+    return [img.crop((edges[i], 0, edges[i + 1], img.height)) for i in range(n)]
+
+
+def ai_sprite(src_path, w, h, threshold=160, part=None, parts=3):
     """Freigestelltes KI-Bild (RGBA, weicher Rand) -> Sprite w×h: Alpha hart bei `threshold`,
-    auf den Inhalt zuschneiden, premultipliziert per Box-Filter verkleinern (kein heller
-    Lichthof), unten mittig einpassen, Alpha erneut hart."""
+    ggf. Teil `part` von `parts` nebeneinander liegenden Objekten, auf den Inhalt zuschneiden,
+    premultipliziert per Box-Filter verkleinern (kein heller Lichthof), unten mittig
+    einpassen, Alpha erneut hart."""
     img = Image.open(src_path).convert("RGBA")
     a = np.array(img)
     a[..., 3] = np.where(a[..., 3] >= threshold, 255, 0)
+    a[a[..., 3] == 0] = 0
     img = Image.fromarray(a, "RGBA")
+    ref = None
+    if part is not None:  # alle Teile mit gleichem Maßstab: Größenunterschiede bleiben erhalten
+        pieces = [p.crop(p.getbbox()) for p in split_parts(img, parts)]
+        ref = (max(p.width for p in pieces), max(p.height for p in pieces))
+        img = pieces[part]
     img = img.crop(img.getbbox())
-    f = min(w / img.width, h / img.height)
+    rw, rh = ref if ref else (img.width, img.height)
+    f = min(w / rw, h / rh)
     sw, sh = max(1, round(img.width * f)), max(1, round(img.height * f))
     arr = np.array(img).astype(np.float32)
     al = arr[..., 3:4] / 255.0
@@ -290,7 +319,8 @@ def run_recipe(path, r, size):
     """Baut ein Rezept; size aus dem Manifest ([0, h] = Streifen, Breite frei)."""
     if "ai_sprite" in r:  # freigestelltes KI-Bild, Anker unten mittig
         pack, rel = r["ai_sprite"].split(":", 1)
-        img = quantize(ai_sprite(os.path.join(SRC, pack, "files", rel), size[0], size[1]))
+        img = quantize(ai_sprite(os.path.join(SRC, pack, "files", rel), size[0], size[1],
+                                 part=r.get("part"), parts=r.get("parts", 3)))
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)
