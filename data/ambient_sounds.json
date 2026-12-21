@@ -1,0 +1,24 @@
+{
+  "comment": "Zufällige Umgebungsgeräusche (#75). Pausen in Sekunden Echtzeit, nur beim Erkunden. when = alle Tags müssen gelten, when_any = mindestens einer (Tags aus World.tags(), z. B. time:night). pan: left|right|center|random. weight: relative Häufigkeit; cooldown: Mindestabstand für dasselbe Geräusch.",
+  "pause_min": 25.0,
+  "pause_max": 70.0,
+  "first_pause": 12.0,
+  "duck_db": -14.0,
+  "biomes": {
+    "forest": [
+      {"id": "forest_owl", "file": "res://assets/sfx/random/forest_owl.ogg", "volume_db": -4.0, "pan": "random", "weight": 3, "cooldown": 90, "when_any": ["time:night", "time:dusk"]},
+      {"id": "forest_wolf", "file": "res://assets/sfx/random/forest_wolf.ogg", "volume_db": -8.0, "pan": "random", "weight": 1, "cooldown": 240, "when_any": ["time:night", "time:dusk", "time:dawn"]},
+      {"id": "forest_branch", "file": "res://assets/sfx/random/forest_branch.ogg", "volume_db": -2.0, "pan": "random", "weight": 3, "cooldown": 60}
+    ],
+    "cellar": [
+      {"id": "cellar_drips", "file": "res://assets/sfx/random/cellar_drips.ogg", "volume_db": -3.0, "pan": "random", "weight": 4, "cooldown": 45},
+      {"id": "cellar_chains", "file": "res://assets/sfx/random/cellar_chains.ogg", "volume_db": -6.0, "pan": "random", "weight": 2, "cooldown": 150},
+      {"id": "cellar_scratch", "file": "res://assets/sfx/random/cellar_scratch.ogg", "volume_db": -6.0, "pan": "random", "weight": 1, "cooldown": 200}
+    ],
+    "vault": [
+      {"id": "vault_stone", "file": "res://assets/sfx/random/vault_stone.ogg", "volume_db": -4.0, "pan": "random", "weight": 3, "cooldown": 90},
+      {"id": "vault_whispers", "file": "res://assets/sfx/random/vault_whispers.ogg", "volume_db": -8.0, "pan": "random", "weight": 2, "cooldown": 180},
+      {"id": "vault_scream", "file": "res://assets/sfx/random/vault_scream.ogg", "volume_db": -12.0, "pan": "random", "weight": 1, "cooldown": 400}
+    ]
+  }
+}

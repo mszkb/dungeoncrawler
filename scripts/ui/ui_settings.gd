@@ -10,6 +10,7 @@ const DEFAULTS := {
 	"vol_sfx": 0.8,
 	"vol_ambient": 0.8,
 	"vol_ui": 0.8,
+	"vol_atmo": 0.8,
 	"palette": false,
 	"window_scale": 2,
 	"fullscreen": false,
@@ -24,6 +25,7 @@ const BUSES := {
 	"vol_sfx": &"SFX",
 	"vol_ambient": &"Ambient",
 	"vol_ui": &"UI",
+	"vol_atmo": &"Atmo",
 }
 ## Neu belegbare Actions -> Anzeigename.
 const REBINDABLE := {

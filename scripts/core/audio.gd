@@ -19,7 +19,9 @@ const BUS_MUSIC := &"Music"
 const BUS_SFX := &"SFX"
 const BUS_AMBIENT := &"Ambient"
 const BUS_UI := &"UI"
-const BUSES: Array[StringName] = [BUS_MASTER, BUS_MUSIC, BUS_SFX, BUS_AMBIENT, BUS_UI]
+## Zufällige Umgebungsgeräusche (#75)
+const BUS_ATMO := &"Atmo"
+const BUSES: Array[StringName] = [BUS_MASTER, BUS_MUSIC, BUS_SFX, BUS_AMBIENT, BUS_UI, BUS_ATMO]
 const SFX_VOICES := 12
 const UI_VOICES := 4
 const DEFAULT_FADE := 1.5
@@ -41,6 +43,8 @@ var footstep_pitch_variation := 0.08
 
 ## Spieler-Playlist (Kind-Node), siehe MusicPlaylist.
 var playlist: MusicPlaylist
+## Zufällige Umgebungsgeräusche (Kind-Node), siehe AmbientScheduler (#75).
+var ambient_random: AmbientScheduler
 
 var _music: Array[AudioStreamPlayer] = []
 var _ambient: Array[AudioStreamPlayer] = []
@@ -74,6 +78,9 @@ func _ready() -> void:
 	add_child(playlist)
 	if not OS.has_feature("web"):
 		playlist.load_config()
+	ambient_random = AmbientScheduler.new()
+	ambient_random.name = "AmbientRandom"
+	add_child(ambient_random)
 	Events.map_loaded.connect(_on_map_loaded)
 	Events.player_moved.connect(_on_player_moved)
 	Events.player_bumped.connect(_on_player_bumped)

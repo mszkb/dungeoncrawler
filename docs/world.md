@@ -41,3 +41,23 @@ Autoload **`World`** (`scripts/core/world.gd`), Daten in `data/world/`.
 Nacht mit Mond (Blick Osten, 01:00): ![](images/forest_time_night_e.png)
 
 Tests: `tests/world/test_world_time.gd`, `tests/graphics/test_open_biome.gd`.
+
+## Zufällige Umgebungsgeräusche (#75)
+
+`AmbientScheduler` (`scripts/core/ambient_scheduler.gd`, als `Audio.ambient_random`) spielt
+beim Erkunden einzelne Geräusche in unregelmäßigen Abständen, wie in Wizardry 7.
+
+- **Daten:** `data/ambient_sounds.json`, je Biom `file`, `volume_db`, `weight`, `cooldown`
+  (Sekunden), `pan` (`left`/`right`/`center`/`random`) und Bedingungen. `when` verlangt
+  alle Tags, `when_any` mindestens einen, Tags aus `World.tags()`, z. B. die Eule nur bei
+  `time:night`/`time:dusk`. Pausen `pause_min`–`pause_max`, erste Pause `first_pause`.
+- **Wiederholung:** Kein Geräusch zweimal hintereinander. Jedes Geräusch hat einen eigenen
+  Cooldown, Auswahl gewichtet per RNG.
+- **Bus:** Eigener Bus **Atmo** mit Panner für die Stereo-Position und Regler „Geräusche“ in
+  den Optionen.
+- **Ducking:** Bei Dialog, Kampf und Menü wird der Bus um `duck_db` abgesenkt, es startet
+  nichts Neues und der Timer steht.
+- **Dateien:** Test-Geräusche liegen unter `assets/sfx/random/<biom>_<name>.ogg` (kein Loop).
+  Die Serie liefert die Assets-Session, eingetragen wird sie nur in der JSON.
+
+Tests: `tests/graphics/test_ambient_random.gd`.

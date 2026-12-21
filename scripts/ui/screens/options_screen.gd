@@ -10,6 +10,7 @@ const VOLUMES := {
 	"vol_sfx": "Effekte",
 	"vol_ambient": "Umgebung",
 	"vol_ui": "Oberfläche",
+	"vol_atmo": "Geräusche",
 }
 
 ## Action, die gerade neu belegt wird ("" = keine)
