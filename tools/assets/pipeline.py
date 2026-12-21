@@ -456,7 +456,8 @@ def shore_corner(strip, n):
     return Image.fromarray(out.astype(np.uint8), "RGBA")
 
 
-def nine_slice(src_path, w, h, margin, part=None, parts=3, threshold=160, gain=1.0, grey=False):
+def nine_slice(src_path, w, h, margin, part=None, parts=3, threshold=160, gain=1.0, grey=False,
+               tint_rgb=None):
     """UI-Element -> 9-Slice-Textur w×h: auf den Inhalt zuschneiden, exakt auf w×h bringen; nur
     die Ecken (margin) behalten ihr Bild. Kanten und Fläche werden auf den Median gesetzt,
     damit sie sich beim Kacheln nicht mustern und Text darauf lesbar bleibt. `gain` hellt auf,
@@ -480,6 +481,8 @@ def nine_slice(src_path, w, h, margin, part=None, parts=3, threshold=160, gain=1
     if grey:
         rgb = np.repeat(rgb.mean(axis=2, keepdims=True), 3, axis=2)
         rgb += np.array([4, 0, 6])  # leicht violett, sonst wählt die Palette Grüntöne
+    if tint_rgb is not None:  # Rahmen umfärben, Helligkeit bleibt (z. B. Eisen -> Gold)
+        rgb = rgb.mean(axis=2, keepdims=True) / 255.0 * np.array(tint_rgb, np.float32)
     a[..., :3] = np.clip(rgb, 0, 255)
     return harden_alpha(Image.fromarray(a, "RGBA"), 128)
 

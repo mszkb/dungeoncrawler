@@ -175,7 +175,7 @@ Fläche auf den Median gesetzt, Resurrect 64.
 | Datei (`assets/gfx/ui/`) | Quelle |
 |---|---|
 | `panel.png`, `window.png`, `dialog_box.png` | ein 3:1-Bild (Stein, Stein mit Bronze-Ecken, Holz mit Bronze-Ecken) |
-| `slot_frame.png`, `portrait_frame.png`, `combat_panel.png` | ein 3:1-Bild (Vertiefung, Bronzerahmen, Eisen mit Nieten) |
+| `slot_frame.png`, `portrait_frame.png`, `combat_panel.png` | ein 3:1-Bild (Vertiefung, Bronzerahmen, Eisen mit Nieten); `combat_panel_active.png` ist das Kampf-Panel golden umgefärbt |
 | `title_bar.png`, `line_edit.png` | ein 3:1-Bild (drittes Element nicht verwendet) |
 | `button_{normal,hover,pressed}.png` | ein 3:1-Bild; `button_disabled.png` ist der entsättigte gedrückte Zustand |
 | `view_frame.png` | 1:1, Steinrahmen mit Bronze-Ecken |

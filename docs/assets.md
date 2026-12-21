@@ -167,7 +167,7 @@ Test: `tests/graphics/test_water_assets.gd`.
 ## UI-Skin (`ui/`, #80, v1.8, additiv; Vertrag: `docs/ui-skins.md`)
 
 9-Slice-Texturen für `data/ui/skin.tres`, Dateiname = Feldname, Rand = `<feld>_margin`:
-`panel`, `window`, `dialog_box`, `slot_frame`, `portrait_frame`, `combat_panel` (32×32),
+`panel`, `window`, `dialog_box`, `slot_frame`, `portrait_frame`, `combat_panel`, `combat_panel_active` (32×32),
 `title_bar` (36×16), `line_edit` (32×14), `button_normal/hover/pressed/disabled` (36×18),
 `view_frame` (48×48). Verzierung nur in den Ecken, Kanten und Fläche einfarbig je Zeile/Spalte.
 `title_bg.png` (640×360) ist der Titelhintergrund, noch nicht eingebunden.

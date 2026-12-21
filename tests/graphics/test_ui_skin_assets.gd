@@ -9,6 +9,7 @@ const FIELDS := [
 	"view_frame",
 	"dialog_box",
 	"combat_panel",
+	"combat_panel_active",
 	"slot_frame",
 	"portrait_frame",
 	"button_normal",
