@@ -227,7 +227,7 @@
       "y": 15,
       "props": {
         "dialog": "cellar_ghost",
-        "sprite": "res://assets/gfx/monsters/vault/ghost.png",
+        "sprite": "res://assets/gfx/npc/ghost.png",
         "blocks": true
       }
     },

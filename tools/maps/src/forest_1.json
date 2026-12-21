@@ -183,7 +183,7 @@
       "id": "npc_forest_prisoner",
       "props": {
         "dialog": "forest_prisoner",
-        "sprite": "res://assets/gfx/npc/merchant.png",
+        "sprite": "res://assets/gfx/npc/prisoner.png",
         "blocks": true,
         "hidden_flag": "prisoner_freed"
       }

@@ -256,7 +256,7 @@
       "id": "npc_vault_chronicler",
       "props": {
         "dialog": "vault_chronicler",
-        "sprite": "res://assets/gfx/monsters/vault/ghost.png",
+        "sprite": "res://assets/gfx/npc/chronicler.png",
         "blocks": true
       }
     }

@@ -218,7 +218,7 @@
       "id": "npc_cellar_ghost",
       "props": {
         "dialog": "cellar_ghost",
-        "sprite": "res://assets/gfx/monsters/vault/ghost.png",
+        "sprite": "res://assets/gfx/npc/ghost.png",
         "blocks": true
       }
     },
