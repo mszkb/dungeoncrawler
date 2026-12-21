@@ -170,7 +170,7 @@ Prompt-Rahmen wie oben; Texturen und Ufer in Draufsicht, Clutter von der Seite.
 Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, **2026-12-21**,
 Prompt-Rahmen *„Pixel art interface art of classic first-person fantasy RPGs of the early
 1990s …“*. `pipeline.py` `nine_slice`: exakte Größe, Verzierung nur in den Ecken, Kanten und
-Fläche auf den Median gesetzt, Resurrect 64.
+Fläche auf den Median gesetzt, Resurrect 64 ohne Rot-, Orange- und Olivtöne (Bronze).
 
 | Datei (`assets/gfx/ui/`) | Quelle |
 |---|---|

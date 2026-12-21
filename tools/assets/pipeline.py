@@ -498,13 +498,16 @@ def run_recipe(path, r, size):
         return img
     if "nine" in r:  # UI-Rahmen (9-Slice)
         pack, rel = r["nine"].split(":", 1)
-        img = quantize(nine_slice(os.path.join(SRC, pack, "files", rel), size[0], size[1],
-                                  r["margin"], r.get("part"), gain=r.get("gain", 1.0),
-                                  grey=r.get("grey", False)))
+        img = nine_slice(os.path.join(SRC, pack, "files", rel), size[0], size[1],
+                         r["margin"], r.get("part"), gain=r.get("gain", 1.0),
+                         grey=r.get("grey", False))
+        # Bronze soll Bronze bleiben: störende Farbtöne der Palette auslassen
+        img = quantize(img, np.delete(PAL, r.get("without", []), axis=0))
         if "fill" in r:  # Fläche auf feste Palettenfarbe (Text bleibt lesbar)
             a = np.array(img)
             mid = a[size[1] // 2, size[0] // 2].copy()
-            a[(a == mid).all(axis=2)] = [*PAL[r["fill"]], 255]
+            inner = a[3:-3, 3:-3]  # äußere 3 px sind Rahmen, auch wenn die Farbe gleich ist
+            inner[(inner == mid).all(axis=2)] = [*PAL[r["fill"]], 255]
             img = Image.fromarray(a, "RGBA")
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
