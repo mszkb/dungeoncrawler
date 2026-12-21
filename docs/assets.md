@@ -107,7 +107,7 @@ Beispiel: `res://assets/gfx/vfx/fire.png` (z. B. 384×64 = 6 Frames).
 | Objekte | `door_open`, `door_close`, `door_locked`, `grate`, `lever`, `chest_open`, `trap`, `secret` |
 | Beute | `pickup_gold`, `pickup_item`, `potion` |
 | Kampf | `swing`, `hit`, `hit_crit`, `miss`, `block`, `monster_hurt`, `monster_die`, `party_hurt`, `party_die`, `victory`, `defeat` |
-| Zauber | `spell_fire`, `spell_ice`, `spell_lightning`, `spell_arcane`, `spell_holy`, `spell_nature`, `spell_heal`, `spell_buff`, `spell_fail` |
+| Zauber | `spell_fire`, `spell_ice`, `spell_lightning`, `spell_arcane`, `spell_holy`, `spell_nature`, `spell_heal`, `spell_buff`, `spell_fail`, `spell_poison`, `spell_resurrection` |
 | UI | `ui_click`, `ui_hover`, `ui_confirm`, `ui_cancel`, `ui_error`, `ui_open`, `ui_close`, `level_up`, `quest_update` |
 
 **Gegnerlaute** (`res://assets/sfx/monster/<id>.ogg`, v1.2, additiv): ein kurzer Laut
@@ -118,6 +118,12 @@ Beispiel: `res://assets/gfx/vfx/fire.png` (z. B. 384×64 = 6 Frames).
 `skeleton_archer`, `slime`, `treant`, `velmor`, `wolf`, `wraith`, `zombie`. KI-generiert
 (ElevenLabs, siehe `CREDITS.md`); neue Gegner brauchen einen eigenen Laut (Test
 `test_every_monster_has_own_sfx`).
+
+Zauber-Sounds: `SpellSfx.key_for(spell)` wählt nach Effekt (Wiederbeleben →
+`spell_resurrection`, Gift verursachen → `spell_poison`), Kategorie (Heilung → `spell_heal`,
+Unterstützung/Schutz → `spell_buff`) und sonst Schule (`spell_<school>`). Die Sounds
+`spell_fire/ice/lightning/arcane/holy/heal/poison/resurrection` sind ElevenLabs-Sounds des
+Projektinhabers (Ausnahme, siehe `CREDITS.md`).
 
 ## Musik & Ambient
 

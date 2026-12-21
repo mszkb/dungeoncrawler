@@ -4,7 +4,8 @@ extends RefCounted
 ## Platzhalter (AudioStreamWAV, 16 bit mono), damit jede Schule hörbar ist.
 ##
 ## Schlüssel: spell_fire, spell_ice, spell_lightning, spell_arcane, spell_holy,
-## spell_nature, spell_heal, spell_buff, spell_fail.
+## spell_nature, spell_heal, spell_buff, spell_fail, spell_poison (Zauber, die Gift
+## verursachen), spell_resurrection (Wiederbeleben).
 
 const SFX_DIR := "res://assets/sfx"
 const MIX_RATE := 22050
@@ -17,7 +18,9 @@ const KEYS := [
 	"spell_nature",
 	"spell_heal",
 	"spell_buff",
-	"spell_fail"
+	"spell_fail",
+	"spell_poison",
+	"spell_resurrection",
 ]
 
 static var _cache: Dictionary = {}
@@ -25,12 +28,27 @@ static var _cache: Dictionary = {}
 
 ## Sound-Schlüssel eines Zaubers (Kategorie Heilung/Unterstützung vor Schule).
 static func key_for(spell: Dictionary) -> String:
+	for effect: Variant in SpellData.effects_of(spell):
+		if not effect is Dictionary:
+			continue
+		if str(effect.get("type", "")) == "revive":
+			return "spell_resurrection"
+		if _status_id(effect.get("status", "")) == "poison":
+			return "spell_poison"
+	if str(spell.get("school", "")) == "poison":
+		return "spell_poison"
 	match str(spell.get("category", "")):
 		"healing":
 			return "spell_heal"
 		"support", "protection":
 			return "spell_buff"
 	return "spell_" + str(spell.get("school", "arcane"))
+
+
+static func _status_id(status: Variant) -> String:
+	if status is Dictionary:
+		return str(status.get("id", ""))
+	return str(status)
 
 
 ## Stream für einen Zauber: `sfx`-Pfad, Asset nach Schlüssel oder Platzhalter.
@@ -81,13 +99,13 @@ static func generate(key: String) -> AudioStreamWAV:
 			"spell_arcane":  # steigender Doppelton mit Vibrato
 				var f := lerpf(300, 900, k) * (1.0 + 0.03 * sin(TAU * t * 12))
 				v = (sin(TAU * t * f) + 0.5 * sin(TAU * t * f * 1.5)) * 0.4 * _env(k, 0.05)
-			"spell_holy", "spell_heal":  # Glocke, Dur-Arpeggio
+			"spell_holy", "spell_heal", "spell_resurrection":  # Glocke, Dur-Arpeggio
 				var notes := [523.25, 659.25, 783.99, 1046.5]
 				var idx := mini(int(k * 4), 3)
 				v = sin(TAU * t * notes[idx]) * 0.45 * _env(fmod(k * 4, 1.0), 0.02)
 			"spell_buff":  # schneller Aufwärtslauf
 				v = _square(t * lerpf(400, 1200, k)) * 0.25 * _env(k, 0.02)
-			"spell_nature":  # weiches Rauschen + tiefer Ton
+			"spell_nature", "spell_poison":  # weiches Rauschen + tiefer Ton
 				lp = lerpf(lp, rng.randf_range(-1, 1), 0.05)
 				v = (lp * 1.5 + sin(TAU * t * 180) * 0.3) * _env(k, 0.1)
 			_:  # spell_fail: fallender Rechteckton, "Verpuffen"

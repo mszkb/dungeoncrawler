@@ -1013,6 +1013,8 @@
   "res://assets/sfx/spell_heal.ogg",
   "res://assets/sfx/spell_buff.ogg",
   "res://assets/sfx/spell_fail.ogg",
+  "res://assets/sfx/spell_poison.ogg",
+  "res://assets/sfx/spell_resurrection.ogg",
   "res://assets/sfx/ui_click.ogg",
   "res://assets/sfx/ui_hover.ogg",
   "res://assets/sfx/ui_confirm.ogg",

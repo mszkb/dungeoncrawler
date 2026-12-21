@@ -80,6 +80,12 @@ func test_procedural_sfx_for_every_key() -> void:
 	assert_eq(SpellSfx.key_for(Spells.get_spell("fireball")), "spell_fire")
 	assert_eq(SpellSfx.key_for(Spells.get_spell("heal_all")), "spell_heal")
 	assert_eq(SpellSfx.key_for(Spells.get_spell("shield")), "spell_buff")
+	assert_eq(SpellSfx.key_for(Spells.get_spell("revive")), "spell_resurrection")
+	assert_eq(
+		SpellSfx.key_for({"school": "arcane", "effect": {"status": {"id": "poison"}}}),
+		"spell_poison"
+	)
+	assert_eq(SpellSfx.key_for({"school": "poison"}), "spell_poison")
 	assert_same(SpellSfx.stream_for_key("spell_ice"), SpellSfx.stream_for_key("spell_ice"))
 
 
@@ -110,3 +116,12 @@ func test_spell_menu_select_only_for_combat() -> void:
 	menu.choose(0, "fire_dart")
 	assert_signal_emitted_with_parameters(menu, "spell_selected", [mage, "fire_dart"])
 	assert_eq(mage.mp, 20)
+
+
+func test_spell_sfx_assets_exist_and_are_small() -> void:
+	# Zauber-Sounds (ElevenLabs, Ausnahme in CREDITS.md): echte Dateien, klein fürs Web
+	for key in SpellSfx.KEYS:
+		var path := SpellSfx.SFX_DIR.path_join(key + ".ogg")
+		assert_true(ResourceLoader.exists(path), path)
+		assert_lt(FileAccess.get_file_as_bytes(path).size(), 64 * 1024, path)
+		assert_true(SpellSfx.stream_for_key(key) is AudioStreamOggVorbis, key)

@@ -57,13 +57,9 @@ SFX = {
     "party_die": (RC + "grunt_05.ogg", {"speed": 0.8}),
     "victory": (WB + "Rise03.aif", {"max": 2.5, "fade": 0.6}),
     "defeat": (WB + "Downer01.aif", {"max": 3.0, "fade": 0.8}),
-    "spell_fire": (RR + "spell_fire_01.ogg", {}),
-    "spell_ice": (MG + "magical_2.ogg", {"af": "highpass=f=500"}),
-    "spell_lightning": (MG + "magical_4.ogg", {"af": "highpass=f=800"}),
-    "spell_arcane": (RP + "battle/magic1.wav", {}),
-    "spell_holy": (MG + "magical_1_0.ogg", {}),
+    # spell_fire/ice/lightning/arcane/holy/heal (+ spell_poison, spell_resurrection):
+    # ElevenLabs-Sounds des Projektinhabers (CREDITS.md), nicht hier neu bauen.
     "spell_nature": (MG + "magical_5.ogg", {"af": "lowpass=f=4000"}),
-    "spell_heal": (MG + "magical_3.ogg", {}),
     "spell_buff": (MG + "magical_6_0.ogg", {}),
     "spell_fail": (KI + "error_004.ogg", {"gain": -4}),
     "ui_click": (KI + "click_001.ogg", {"gain": -6}),

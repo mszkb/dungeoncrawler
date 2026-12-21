@@ -66,12 +66,13 @@ Datei ↔ Quelle: siehe `SFX`/`AMBIENT`/`MUSIC` in `tools/assets/audio_build.py`
 |---|---|---|---|---|
 | `assets/sfx/{step_*,stairs,door_open,door_close,lever,chest_open,pickup_gold}.ogg` | Kenney | https://opengameart.org/content/50-rpg-sound-effects | CC0 | Schritte gefiltert (Wald: Tiefpass, Gewölbe: Echo) |
 | `assets/sfx/{ui_*,spell_fail,quest_update}.ogg` | Kenney | https://opengameart.org/content/interface-sounds | CC0 | Pegel |
-| `assets/sfx/{pickup_item,potion,swing,miss,spell_arcane}.ogg` | artisticdude | https://opengameart.org/content/rpg-sound-pack | CC0 | Pegel |
-| `assets/sfx/{bump,door_locked,secret,hit,hit_crit,monster_die,spell_fire}.ogg` | rubberduck | https://opengameart.org/content/80-cc0-rpg-sfx | CC0 | gekürzt, Filter |
+| `assets/sfx/{pickup_item,potion,swing,miss}.ogg` | artisticdude | https://opengameart.org/content/rpg-sound-pack | CC0 | Pegel |
+| `assets/sfx/{bump,door_locked,secret,hit,hit_crit,monster_die}.ogg` | rubberduck | https://opengameart.org/content/80-cc0-rpg-sfx | CC0 | gekürzt, Filter |
 | `assets/sfx/{fall,grate,trap,block}.ogg` | rubberduck | https://opengameart.org/content/100-cc0-metal-and-wood-sfx | CC0 | gekürzt |
 | `assets/sfx/{monster_hurt,party_hurt,party_die}.ogg` | rubberduck | https://opengameart.org/content/80-cc0-creature-sfx | CC0 | `party_die` verlangsamt |
-| `assets/sfx/{spell_ice,spell_lightning,spell_holy,spell_nature,spell_heal,spell_buff}.ogg` | JaggedStone | https://opengameart.org/content/magic-spell-sfx | CC0 | Hoch-/Tiefpass |
+| `assets/sfx/{spell_nature,spell_buff}.ogg` | JaggedStone | https://opengameart.org/content/magic-spell-sfx | CC0 | Hoch-/Tiefpass |
 | `assets/sfx/{victory,defeat,level_up}.ogg` | wobbleboxx | https://opengameart.org/content/level-up-power-up-coin-get-13-sounds | CC0 | gekürzt, ausgeblendet |
+| `assets/sfx/{spell_fire,spell_ice,spell_lightning,spell_arcane,spell_holy,spell_heal,spell_poison,spell_resurrection}.ogg` | KI-generiert mit ElevenLabs (Sound Effects), vom Projektinhaber erzeugt | ElevenLabs (Konto des Projektinhabers) | Nutzung gemäß ElevenLabs-Bedingungen (Ausnahme zur CC0/CC-BY-Regel, s. u.) | Stille entfernt, `loudnorm` −16 LUFS, mono, Ogg Vorbis q4 |
 | `assets/sfx/ambient/forest.ogg` | TinyWorlds | https://opengameart.org/content/forest-ambience | CC0 | mono |
 | `assets/sfx/ambient/cellar.ogg` | qubodup | https://opengameart.org/content/dripping-water-loop | CC0 | mono |
 | `assets/sfx/ambient/vault.ogg` | JaggedStone | https://opengameart.org/content/loopable-dungeon-ambience | CC0 | mono |
@@ -127,3 +128,12 @@ entfernt, Spitze auf −3 dBFS, mono, Ogg Vorbis. Die MP3-Master liegen nicht im
 |---|---|---|---|---|
 | `assets/fonts/Pixelzone.ttf` | GGBotNet | https://opengameart.org/content/ggbotnet-fonts-cc0-all-in-1 | CC0 (`assets/third_party/ggbotnet_fonts/LICENSE.txt`) | – |
 | `assets/fonts/PublicPixel.ttf` | GGBotNet | https://opengameart.org/content/public-pixel-font | CC0 | – |
+
+## Ausnahme: KI-generierte Assets (ElevenLabs)
+
+Auf ausdrücklichen Wunsch des Projektinhabers enthält das Spiel einzelne Sounds, die er
+selbst mit ElevenLabs erzeugt hat (bezahltes Konto). Sie sind **nicht** CC0/CC-BY; die
+Nutzungsrechte ergeben sich aus den ElevenLabs-Bedingungen für das Konto des
+Projektinhabers. Weitergabe der Dateien außerhalb dieses Spiels nur nach Rücksprache.
+Betroffen sind ausschließlich die oben als „ElevenLabs“ markierten Dateien; neue
+KI-Assets nur im Auftrag des Projektinhabers und mit eigenem Eintrag hier.

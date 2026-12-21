@@ -94,3 +94,5 @@ erlaubte Quellen verfügbar). Details: [`docs/assets.md`](assets.md#schrift-für
 
 Nur **CC0** oder **CC-BY** (3.0/4.0). Jede Datei in `CREDITS.md` mit Autor,
 Quelle (URL), Lizenz und Änderungen eintragen. Kein CC-BY-SA/NC/ND ohne Rücksprache.
+Ausnahme: vom Projektinhaber beauftragte, mit ElevenLabs erzeugte Assets (derzeit die
+Zauber-Sounds), gekennzeichnet in `CREDITS.md`.
