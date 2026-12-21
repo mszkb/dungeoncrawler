@@ -456,6 +456,34 @@ def shore_corner(strip, n):
     return Image.fromarray(out.astype(np.uint8), "RGBA")
 
 
+def nine_slice(src_path, w, h, margin, part=None, parts=3, threshold=160, gain=1.0, grey=False):
+    """UI-Element -> 9-Slice-Textur w×h: auf den Inhalt zuschneiden, exakt auf w×h bringen; nur
+    die Ecken (margin) behalten ihr Bild. Kanten und Fläche werden auf den Median gesetzt,
+    damit sie sich beim Kacheln nicht mustern und Text darauf lesbar bleibt. `gain` hellt auf,
+    `grey` entsättigt (gesperrter Zustand)."""
+    a = np.array(Image.open(src_path).convert("RGBA"))
+    a[..., 3] = np.where(a[..., 3] >= threshold, 255, 0)
+    a[a[..., 3] == 0] = 0
+    img = Image.fromarray(a, "RGBA")
+    if part is not None:
+        img = split_parts(img, parts)[part]
+    img = img.crop(img.getbbox())
+    pm = Image.fromarray(_premul(np.array(img)).astype(np.uint8), "RGBA").resize((w, h), Image.BOX)
+    a = np.array(harden_alpha(_unpremul(np.array(pm).astype(np.float32)), 128))
+    m = margin
+    a[:m, m:w - m] = np.median(a[:m, m:w - m], axis=1, keepdims=True)
+    a[h - m:, m:w - m] = np.median(a[h - m:, m:w - m], axis=1, keepdims=True)
+    a[m:h - m, :m] = np.median(a[m:h - m, :m], axis=0, keepdims=True)
+    a[m:h - m, w - m:] = np.median(a[m:h - m, w - m:], axis=0, keepdims=True)
+    a[m:h - m, m:w - m] = np.median(a[m:h - m, m:w - m], axis=(0, 1))
+    rgb = a[..., :3].astype(np.float32) * gain
+    if grey:
+        rgb = np.repeat(rgb.mean(axis=2, keepdims=True), 3, axis=2)
+        rgb += np.array([4, 0, 6])  # leicht violett, sonst wählt die Palette Grüntöne
+    a[..., :3] = np.clip(rgb, 0, 255)
+    return harden_alpha(Image.fromarray(a, "RGBA"), 128)
+
+
 def run_recipe(path, r, size):
     """Baut ein Rezept; size aus dem Manifest ([0, h] = Streifen, Breite frei)."""
     if "ai_sprite" in r:  # freigestelltes KI-Bild, Anker unten mittig
@@ -464,6 +492,20 @@ def run_recipe(path, r, size):
                                  part=r.get("part"), parts=r.get("parts", 3),
                                  fill=r.get("fill", 1.0))
         img = quantize(auto_levels(img, r["bright"]) if "bright" in r else img)
+        out = res_to_fs(path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        img.save(out)
+        return img
+    if "nine" in r:  # UI-Rahmen (9-Slice)
+        pack, rel = r["nine"].split(":", 1)
+        img = quantize(nine_slice(os.path.join(SRC, pack, "files", rel), size[0], size[1],
+                                  r["margin"], r.get("part"), gain=r.get("gain", 1.0),
+                                  grey=r.get("grey", False)))
+        if "fill" in r:  # Fläche auf feste Palettenfarbe (Text bleibt lesbar)
+            a = np.array(img)
+            mid = a[size[1] // 2, size[0] // 2].copy()
+            a[(a == mid).all(axis=2)] = [*PAL[r["fill"]], 255]
+            img = Image.fromarray(a, "RGBA")
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)

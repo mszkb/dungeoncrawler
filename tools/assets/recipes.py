@@ -145,6 +145,22 @@ for _m in ("reeds", "water_stones"):
 r("res://assets/gfx/icons/items/boat.png", ai_sprite=WA + "boat.png", part=0, parts=3,
   bright=0.5)
 
+# ------------------------------------------------------------------ UI-Skin (#80, KI)
+# Ränder = <feld>_margin in data/ui/skin.tres (UiSkin); Ecken müssen in den Rand passen.
+UI = "elevenlabs:ui/"
+UG = "res://assets/gfx/ui/"
+for _n, _src, _part, _mg in [
+        ("panel", "panels", 0, 8), ("window", "panels", 1, 8), ("dialog_box", "panels", 2, 8),
+        ("slot_frame", "slots", 0, 6), ("portrait_frame", "slots", 1, 4),
+        ("combat_panel", "slots", 2, 6), ("title_bar", "inputs", 0, 6),
+        ("line_edit", "inputs", 1, 4), ("button_disabled", "test_buttons", 2, 6),
+        ("button_normal", "test_buttons", 0, 6), ("button_hover", "test_buttons", 1, 6),
+        ("button_pressed", "test_buttons", 2, 6), ("view_frame", "test_frame", None, 12)]:
+    r(UG + _n + ".png", nine=UI + _src + ".png", part=_part, margin=_mg,
+      gain={"dialog_box": 1.9, "combat_panel": 1.5, "view_frame": 1.3}.get(_n, 1.0),
+      grey=_n == "button_disabled", **({"fill": 0} if _n in ("dialog_box", "combat_panel") else {}))
+r(UG + "title_bg.png", src=UI + "title_bg.png", box=[640, 360], levels=True, bright=0.24)
+
 # ------------------------------------------------------------------ Boden-Clutter (KI)
 # Je Motiv ein 3:1-Master mit drei freigestellten Varianten nebeneinander
 # (build/asset_src/elevenlabs/files/clutter/<biom>_<motiv>.png); ai_sprite schneidet sie an

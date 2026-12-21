@@ -1222,6 +1222,62 @@
    800,
    60
   ],
+  "res://assets/gfx/ui/panel.png": [
+   32,
+   32
+  ],
+  "res://assets/gfx/ui/window.png": [
+   32,
+   32
+  ],
+  "res://assets/gfx/ui/dialog_box.png": [
+   32,
+   32
+  ],
+  "res://assets/gfx/ui/slot_frame.png": [
+   32,
+   32
+  ],
+  "res://assets/gfx/ui/portrait_frame.png": [
+   32,
+   32
+  ],
+  "res://assets/gfx/ui/combat_panel.png": [
+   32,
+   32
+  ],
+  "res://assets/gfx/ui/title_bar.png": [
+   36,
+   16
+  ],
+  "res://assets/gfx/ui/line_edit.png": [
+   32,
+   14
+  ],
+  "res://assets/gfx/ui/button_normal.png": [
+   36,
+   18
+  ],
+  "res://assets/gfx/ui/button_hover.png": [
+   36,
+   18
+  ],
+  "res://assets/gfx/ui/button_pressed.png": [
+   36,
+   18
+  ],
+  "res://assets/gfx/ui/button_disabled.png": [
+   36,
+   18
+  ],
+  "res://assets/gfx/ui/view_frame.png": [
+   48,
+   48
+  ],
+  "res://assets/gfx/ui/title_bg.png": [
+   640,
+   360
+  ],
   "res://assets/gfx/water/water_1.png": [
    128,
    128

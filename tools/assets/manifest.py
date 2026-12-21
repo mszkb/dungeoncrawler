@@ -107,6 +107,12 @@ WATER_GFX = {"water/water_1": [128, 128], "water/water_2": [128, 128],
 WATER_GFX.update({f"biomes/forest/clutter/{m}_{i}": [64, 64]
                   for m in ("reeds", "water_stones") for i in range(1, 4)})
 WATER_SFX = ["ambient/water_lake", "splash_1", "splash_2"]
+# v1.8 (additiv): UI-Skin (#80), 9-Slice-Texturen für data/ui/skin.tres und Titelbild
+UI_SKIN = {"panel": [32, 32], "window": [32, 32], "dialog_box": [32, 32],
+           "slot_frame": [32, 32], "portrait_frame": [32, 32], "combat_panel": [32, 32],
+           "title_bar": [36, 16], "line_edit": [32, 14], "button_normal": [36, 18],
+           "button_hover": [36, 18], "button_pressed": [36, 18], "button_disabled": [36, 18],
+           "view_frame": [48, 48], "title_bg": [640, 360]}
 # v1.4 (additiv): Boden-Clutter je Biom, 3 Varianten pro Motiv (KI, ElevenLabs), 64×64
 CLUTTER = {
     "forest": ["stones", "mushrooms", "leaves", "twigs", "tufts", "roots", "moss"],
@@ -146,6 +152,8 @@ def entries():
     for name, sz in FOREST_W7:
         gfx[f"res://assets/gfx/biomes/forest/w7/{name}.png"] = sz
     gfx.update(SKY)
+    for name, sz in UI_SKIN.items():
+        gfx[f"res://assets/gfx/ui/{name}.png"] = sz
     for name, sz in WATER_GFX.items():
         gfx[f"res://assets/gfx/{name}.png"] = sz
     for name, sz in WEATHER_GFX:

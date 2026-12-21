@@ -164,6 +164,18 @@ Loops unter `sfx/ambient/weather/` (mono, 24 s, −18 LUFS, True Peak ≤ −3,2
 Audio: `sfx/ambient/water_lake.ogg` (24 s, Loop, −20 LUFS), `sfx/splash_1..2.ogg`.
 Test: `tests/graphics/test_water_assets.gd`.
 
+## UI-Skin (`ui/`, #80, v1.8, additiv; Vertrag: `docs/ui-skins.md`)
+
+9-Slice-Texturen für `data/ui/skin.tres`, Dateiname = Feldname, Rand = `<feld>_margin`:
+`panel`, `window`, `dialog_box`, `slot_frame`, `portrait_frame`, `combat_panel` (32×32),
+`title_bar` (36×16), `line_edit` (32×14), `button_normal/hover/pressed/disabled` (36×18),
+`view_frame` (48×48). Verzierung nur in den Ecken, Kanten und Fläche einfarbig je Zeile/Spalte.
+`title_bg.png` (640×360) ist der Titelhintergrund, noch nicht eingebunden.
+
+Nach Änderungen: `pipeline.py build gfx/ui/`, `--import`, dann
+`godot --headless -s res://scripts/ui/theme_builder_cli.gd`.
+Test: `tests/graphics/test_ui_skin_assets.gd`.
+
 ## Deko & Objekte
 
 | Ordner | IDs |

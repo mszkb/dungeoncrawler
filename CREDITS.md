@@ -165,6 +165,22 @@ Prompt-Rahmen wie oben; Texturen und Ufer in Draufsicht, Clutter von der Seite.
 | `assets/gfx/biomes/forest/clutter/{reeds,water_stones}_{1,2,3}.png` | je ein 3:1-Bild mit drei Varianten, per `ai_sprite` zerlegt |
 | `assets/gfx/icons/items/boat.png` | Ruderboot, 3:1 mit drei Ansichten, verwendet die linke |
 
+### KI-generierte Grafik: UI-Skin (ElevenLabs, #80)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, **2026-12-21**,
+Prompt-Rahmen *„Pixel art interface art of classic first-person fantasy RPGs of the early
+1990s …“*. `pipeline.py` `nine_slice`: exakte Größe, Verzierung nur in den Ecken, Kanten und
+Fläche auf den Median gesetzt, Resurrect 64.
+
+| Datei (`assets/gfx/ui/`) | Quelle |
+|---|---|
+| `panel.png`, `window.png`, `dialog_box.png` | ein 3:1-Bild (Stein, Stein mit Bronze-Ecken, Holz mit Bronze-Ecken) |
+| `slot_frame.png`, `portrait_frame.png`, `combat_panel.png` | ein 3:1-Bild (Vertiefung, Bronzerahmen, Eisen mit Nieten) |
+| `title_bar.png`, `line_edit.png` | ein 3:1-Bild (drittes Element nicht verwendet) |
+| `button_{normal,hover,pressed}.png` | ein 3:1-Bild; `button_disabled.png` ist der entsättigte gedrückte Zustand |
+| `view_frame.png` | 1:1, Steinrahmen mit Bronze-Ecken |
+| `title_bg.png` | 16:9, Waldpfad mit Kerkertor in der Dämmerung, 640×360, aufgehellt |
+
 ## Audio
 
 Alle Dateien mit `tools/assets/audio_build.py` verarbeitet (Stille am Anfang entfernt,
