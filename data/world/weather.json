@@ -1,0 +1,107 @@
+{
+  "comment": "Wetter (#77). Dauer in Spielminuten (zufällig zwischen min und max, deterministisch per Seed). Biome ohne Eintrag haben immer 'clear'. Optik: darken (0..1, Abdunklung), fog_mix (Nebel zur Wetterfarbe), fog_color, wet (Boden dunkler), puddles/snow (Bodenanteil 0..1). particles: Sprite-Gruppe, Anzahl, Richtung/Geschwindigkeit in Ansichts-Pixeln/s. loop: Ambient-Loop.",
+  "start": "clear",
+  "duration_min": 90,
+  "duration_max": 360,
+  "biomes": {
+    "forest": {
+      "clear": 5,
+      "wind": 2,
+      "rain": 2,
+      "snow": 1
+    }
+  },
+  "states": {
+    "clear": {
+      "name": "Klar",
+      "icon": "res://assets/gfx/icons/ui/weather_clear.png"
+    },
+    "wind": {
+      "name": "Wind",
+      "icon": "res://assets/gfx/icons/ui/weather_wind.png",
+      "loop": "res://assets/sfx/ambient/weather/wind.ogg",
+      "darken": 0.05,
+      "particles": [
+        {
+          "sprites": [
+            "res://assets/gfx/weather/leaf_1a.png",
+            "res://assets/gfx/weather/leaf_2a.png",
+            "res://assets/gfx/weather/leaf_3b.png",
+            "res://assets/gfx/weather/leaf_4b.png"
+          ],
+          "amount": 36,
+          "velocity": [
+            150,
+            30
+          ],
+          "spread": 25,
+          "lifetime": 3.0
+        },
+        {
+          "sprites": [
+            "res://assets/gfx/weather/dust_1.png"
+          ],
+          "amount": 60,
+          "velocity": [
+            210,
+            10
+          ],
+          "spread": 10,
+          "lifetime": 2.2
+        }
+      ]
+    },
+    "rain": {
+      "name": "Regen",
+      "icon": "res://assets/gfx/icons/ui/weather_rain.png",
+      "loop": "res://assets/sfx/ambient/weather/rain_light.ogg",
+      "darken": 0.22,
+      "fog_mix": 0.35,
+      "fog_color": "#3a4650",
+      "wet": 0.35,
+      "puddles": 0.35,
+      "particles": [
+        {
+          "sprites": [
+            "res://assets/gfx/weather/rain_1.png",
+            "res://assets/gfx/weather/rain_2.png",
+            "res://assets/gfx/weather/rain_3.png"
+          ],
+          "amount": 160,
+          "velocity": [
+            -40,
+            420
+          ],
+          "spread": 3,
+          "lifetime": 0.7
+        }
+      ]
+    },
+    "snow": {
+      "name": "Schnee",
+      "icon": "res://assets/gfx/icons/ui/weather_snow.png",
+      "loop": "res://assets/sfx/ambient/weather/snow.ogg",
+      "darken": 0.08,
+      "fog_mix": 0.4,
+      "fog_color": "#9aa6b8",
+      "snow": 0.7,
+      "particles": [
+        {
+          "sprites": [
+            "res://assets/gfx/weather/snow_1.png",
+            "res://assets/gfx/weather/snow_3.png",
+            "res://assets/gfx/weather/snow_5.png",
+            "res://assets/gfx/weather/snow_2.png"
+          ],
+          "amount": 110,
+          "velocity": [
+            12,
+            38
+          ],
+          "spread": 30,
+          "lifetime": 7.0
+        }
+      ]
+    }
+  }
+}

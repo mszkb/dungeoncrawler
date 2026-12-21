@@ -1,5 +1,5 @@
 extends Node
-## Welt-Zustand (Autoload "World", #74/#76): Spielzeit und Tageszeit, später Wetter (#77).
+## Welt-Zustand (Autoload "World", #74): Spielzeit und Tageszeit (#76), Wetter (#77).
 ##
 ## - Zeit vergeht nur durch Aktionen: Schritte, Rasten, Kampf, Idle-Abwesenheit
 ##   (Werte in data/world/time.json). Dialoge, Menüs und Kampf-Eingaben halten sie an,
@@ -8,15 +8,25 @@ extends Node
 ##   datengetriebene Regeln (Kampf #78, Skills/Items #79, Umgebungsgeräusche #75),
 ##   z. B. ["time:night"].
 ## - `atmosphere()` = zyklisch interpolierte Farben/Werte für den Renderer.
+## - Wetter: `weather()` = "clear" | "wind" | "rain" | "snow" (data/world/weather.json), je
+##   Biom gewichtet, Dauer zufällig per Seed (deterministisch), Wechsel beim Zeitfortschritt.
+##   Tags: "weather:<id>". Signal Events.weather_changed(old, new).
 ## - Speicherstand über SaveSystem ("world").
 
 const DATA_PATH := "res://data/world/time.json"
+const WEATHER_PATH := "res://data/world/weather.json"
 const DAY_MINUTES := 1440
 const SAVE_KEY := "world"
 
 ## Spielzeit in Minuten seit Spielbeginn (Tag 1, 00:00 = 0).
 var minutes: int = 0
 var config: Dictionary = {}
+var weather_config: Dictionary = {}
+## Aktuelles Wetter und Spielminute des nächsten Wechsels.
+var weather_id := "clear"
+var weather_until := 0
+## Seed für die Wetterfolge (neues Spiel = neuer Seed, im Speicherstand).
+var weather_seed := 0
 
 var _keyframes: Array = []
 var _phases: Array = []
@@ -24,6 +34,7 @@ var _phases: Array = []
 
 func _ready() -> void:
 	load_config()
+	load_weather_config()
 	reset()
 	SaveSystem.register_provider(SAVE_KEY, self)
 	Events.player_moved.connect(func(_p: Vector2i, _f: int) -> void: _on_action("step"))
@@ -35,6 +46,12 @@ func _ready() -> void:
 		party.connect(
 			"rested", func(_r: Dictionary) -> void: advance(int(config.get("rest_minutes", 480)))
 		)
+
+
+func load_weather_config(path: String = WEATHER_PATH) -> void:
+	var f := FileAccess.open(path, FileAccess.READ)
+	var d: Variant = JSON.parse_string(f.get_as_text()) if f else null
+	weather_config = d if d is Dictionary else {}
 
 
 func load_config(path: String = DATA_PATH) -> void:
@@ -49,7 +66,10 @@ func load_config(path: String = DATA_PATH) -> void:
 	_keyframes.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.hour < b.hour)
 
 
-func reset() -> void:
+func reset(seed_value: int = -1) -> void:
+	weather_seed = seed_value if seed_value >= 0 else randi()
+	weather_id = str(weather_config.get("start", "clear"))
+	weather_until = int(config.get("start_minutes", 480)) + _weather_duration(0)
 	set_minutes(int(config.get("start_minutes", 480)))
 
 
@@ -63,6 +83,7 @@ func advance(delta_minutes: int) -> void:
 
 func set_minutes(value: int) -> void:
 	minutes = maxi(0, value)
+	_update_weather()
 	Events.world_time_changed.emit(minutes, phase())
 
 
@@ -96,7 +117,7 @@ func phase() -> String:
 
 ## Bedingungs-Tags für Regeln (Kampf, Skills, Items, Geräusche).
 func tags() -> PackedStringArray:
-	return PackedStringArray(["time:" + phase()])
+	return PackedStringArray(["time:" + phase(), "weather:" + weather()])
 
 
 func has_tag(tag: String) -> bool:
@@ -131,6 +152,77 @@ func atmosphere(at_hour: float = -1.0) -> Dictionary:
 	return out
 
 
+# --- Wetter ---------------------------------------------------------------------------
+
+
+## Aktuelles Wetter im Biom der aktuellen Karte (Biome ohne Wetter: immer "clear").
+func weather() -> String:
+	return weather_id if not _biome_weights().is_empty() else "clear"
+
+
+## Daten des Wetters (name, icon, loop, darken, particles …), siehe weather.json.
+func weather_data(id: String = "") -> Dictionary:
+	var wid := weather() if id.is_empty() else id
+	return weather_config.get("states", {}).get(wid, {})
+
+
+## Wetter setzen (Debug/Tests); hält bis zum nächsten regulären Wechsel.
+func set_weather(id: String, duration: int = -1) -> void:
+	if not weather_config.get("states", {}).has(id):
+		return
+	var old := weather_id
+	weather_id = id
+	weather_until = minutes + (duration if duration > 0 else _weather_duration(minutes))
+	if old != id:
+		Events.weather_changed.emit(old, id)
+
+
+func _biome_weights() -> Dictionary:
+	var biome := Game.map.biome if Game.map else "forest"
+	return weather_config.get("biomes", {}).get(biome, {})
+
+
+## Wechselt das Wetter, sobald seine Dauer abgelaufen ist (auch mehrfach bei großen Sprüngen).
+func _update_weather() -> void:
+	var guard := 0
+	while minutes >= weather_until and guard < 64:
+		guard += 1
+		var old := weather_id
+		weather_id = _roll_weather(weather_until)
+		weather_until += _weather_duration(weather_until)
+		if old != weather_id:
+			Events.weather_changed.emit(old, weather_id)
+
+
+func _rng_at(at_minute: int) -> RandomNumberGenerator:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([weather_seed, at_minute])
+	return rng
+
+
+func _weather_duration(at_minute: int) -> int:
+	var lo := int(weather_config.get("duration_min", 90))
+	var hi := int(weather_config.get("duration_max", 360))
+	return _rng_at(at_minute + 7).randi_range(lo, maxi(lo, hi))
+
+
+func _roll_weather(at_minute: int) -> String:
+	var weights := weather_config.get("biomes", {}).get("forest", {}) as Dictionary
+	if not _biome_weights().is_empty():
+		weights = _biome_weights()
+	if weights.is_empty():
+		return "clear"
+	var total := 0.0
+	for k: String in weights:
+		total += float(weights[k])
+	var r := _rng_at(at_minute).randf() * total
+	for k: String in weights:
+		r -= float(weights[k])
+		if r <= 0.0:
+			return k
+	return str(weights.keys()[-1])
+
+
 # --- Auslöser -------------------------------------------------------------------------
 
 
@@ -156,8 +248,17 @@ func _on_idle_report(report: Dictionary) -> void:
 
 
 func save_data() -> Dictionary:
-	return {"minutes": minutes}
+	return {
+		"minutes": minutes,
+		"weather": weather_id,
+		"weather_until": weather_until,
+		"weather_seed": weather_seed,
+	}
 
 
 func load_data(data: Dictionary) -> void:
+	weather_seed = int(data.get("weather_seed", weather_seed))
+	weather_id = str(data.get("weather", "clear"))
+	weather_until = int(data.get("weather_until", 0))
 	set_minutes(int(data.get("minutes", config.get("start_minutes", 480))))
+	Events.weather_changed.emit("", weather_id)

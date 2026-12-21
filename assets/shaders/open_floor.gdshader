@@ -22,6 +22,12 @@ uniform float ambient = 0.0;
 uniform float light_steps = 5.0;
 uniform float light_curve = 1.6;
 uniform float flicker = 0.0;
+// Wetter (#77): nasser Boden (dunkler), Pfützen-Flecken, Schnee-Flecken
+uniform float wet = 0.0;
+uniform sampler2D puddle_tex : source_color, filter_nearest, repeat_enable;
+uniform float puddle_amount = 0.0;
+uniform sampler2D snow_tex : source_color, filter_nearest, repeat_enable;
+uniform float snow_amount = 0.0;
 
 varying float view_depth;
 varying vec2 world_xz;
@@ -59,6 +65,16 @@ void fragment() {
 	}
 	if (coverage.z > 0.0 && vnoise(q * blend_scale * 1.7 + vec2(5.5, 13.1)) > 1.0 - coverage.z) {
 		c = texture(var3_tex, uv);
+	}
+	c.rgb *= 1.0 - wet * 0.45;
+	if (puddle_amount > 0.0 && vnoise(q * 0.6 + vec2(21.7, 4.3)) > 1.0 - puddle_amount) {
+		vec4 p = texture(puddle_tex, uv);
+		if (p.a >= 0.5) {
+			c.rgb = mix(c.rgb, p.rgb, 0.85);
+		}
+	}
+	if (snow_amount > 0.0 && vnoise(q * 0.45 + vec2(8.9, 17.3)) > 1.0 - snow_amount) {
+		c = texture(snow_tex, uv);
 	}
 	c *= tint;
 	float t = clamp((view_depth - light_full) / max(light_radius - light_full, 0.001), 0.0, 1.0);

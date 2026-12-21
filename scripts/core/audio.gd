@@ -45,6 +45,9 @@ var footstep_pitch_variation := 0.08
 var playlist: MusicPlaylist
 ## Zufällige Umgebungsgeräusche (Kind-Node), siehe AmbientScheduler (#75).
 var ambient_random: AmbientScheduler
+## Wetter-/Nacht-Loop zusätzlich zum Biom-Ambient (#77), Pfad oder "".
+var weather_loop := ""
+var _weather_player: AudioStreamPlayer
 
 var _music: Array[AudioStreamPlayer] = []
 var _ambient: Array[AudioStreamPlayer] = []
@@ -81,6 +84,10 @@ func _ready() -> void:
 	ambient_random = AmbientScheduler.new()
 	ambient_random.name = "AmbientRandom"
 	add_child(ambient_random)
+	_weather_player = _make_player(BUS_AMBIENT)
+	_weather_player.name = "WeatherLoop"
+	Events.weather_changed.connect(func(_o: String, _n: String) -> void: update_weather_loop())
+	Events.world_time_changed.connect(func(_m: int, _p: String) -> void: update_weather_loop())
 	Events.map_loaded.connect(_on_map_loaded)
 	Events.player_moved.connect(_on_player_moved)
 	Events.player_bumped.connect(_on_player_bumped)
@@ -356,6 +363,35 @@ func load_settings(path: String = SETTINGS_PATH) -> void:
 func _on_map_loaded(map: DungeonMap) -> void:
 	if auto_biome_audio and map != null:
 		apply_biome(BiomeTheme.load_biome(map.biome))
+	update_weather_loop.call_deferred()
+
+
+## Wetter-Loop (Regen, Wind, Schnee) bzw. nachts im Wald der Nacht-Loop; sonst still.
+## Wechsel mit Überblendung (Lautstärke-Tween, keine Bewegungsanimation).
+func update_weather_loop() -> void:
+	var world := get_node_or_null("/root/World")
+	var path := ""
+	if world and _biome and _biome.day_night:
+		path = str(world.call("weather_data").get("loop", ""))
+		if path.is_empty() and str(world.call("phase")) == "night":
+			path = "res://assets/sfx/ambient/weather/night_forest.ogg"
+	if path == weather_loop:
+		return
+	weather_loop = path
+	_fade_to(_weather_player, SILENT, DEFAULT_FADE, true)
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return
+	var stream := load(path) as AudioStream
+	_make_looping(stream)
+	var p := _make_player(BUS_AMBIENT)
+	p.name = "WeatherLoop"
+	p.stream = stream
+	p.volume_linear = SILENT
+	p.play()
+	_fade_to(p, 1.0, DEFAULT_FADE, false)
+	var old := _weather_player
+	_weather_player = p
+	get_tree().create_timer(DEFAULT_FADE + 0.2).timeout.connect(old.queue_free)
 
 
 func _on_player_moved(_pos: Vector2i, _facing: int) -> void:

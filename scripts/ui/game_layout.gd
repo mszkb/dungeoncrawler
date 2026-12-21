@@ -48,6 +48,8 @@ const COMBAT_BUTTONS := [
 var combat_ui: Node = null
 var dialog_box: Node = null
 var journal: Node = null
+## Wetter-Partikel über der Ego-Ansicht (#77)
+var weather_overlay: WeatherOverlay = null
 ## Charaktere mit Stufenaufstieg, deren Dialog noch aussteht (z. B. nach dem Kampf).
 var pending_level_ups: Array = []
 
@@ -378,6 +380,10 @@ func _mount_overlays() -> void:
 	if dialog_box:
 		dialog_box.name = "DialogBox"
 		text_host.add_child(dialog_box)
+	weather_overlay = WeatherOverlay.new()
+	weather_overlay.name = "WeatherOverlay"
+	weather_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay_host.add_child(weather_overlay)
 	journal = UiData.instantiate_if_exists(JOURNAL)
 	if journal:
 		journal.name = "Journal"

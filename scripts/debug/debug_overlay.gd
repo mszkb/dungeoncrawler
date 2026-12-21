@@ -254,6 +254,7 @@ func show_cheats() -> void:
 	box.add_child(_cheat_line("Teleport (karte x y):", _do_teleport))
 	box.add_child(_cheat_line("Item (id anzahl):", _do_give))
 	box.add_child(_cheat_line("Uhrzeit (hh[:mm] oder +min):", _do_time))
+	box.add_child(_cheat_line("Wetter (clear/wind/rain/snow):", _do_weather))
 	_open_popup("Dev-Cheats", box)
 
 
@@ -286,6 +287,13 @@ func _do_time(text: String) -> void:
 		var h := float(parts[0]) + (float(parts[1]) / 60.0 if parts.size() > 1 else 0.0)
 		world.call("set_time_of_day", h)
 	Events.log_message("[Debug] %s" % world.call("clock_text"), "system")
+
+
+func _do_weather(text: String) -> void:
+	var world := get_node_or_null("/root/World")
+	if world:
+		world.call("set_weather", text.strip_edges().to_lower())
+		Events.log_message("[Debug] Wetter: %s" % world.call("weather"), "system")
 
 
 func _do_teleport(text: String) -> void:

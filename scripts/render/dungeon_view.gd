@@ -41,6 +41,9 @@ const DEFAULT_FLOOR_SPRITES := {
 	"plate": "res://assets/gfx/deco/common/button.png",
 }
 const FLOOR_SPRITE_SIZE := 0.6
+## Boden-Overlays bei Wetter (#77)
+const PUDDLES_TEX := "res://assets/gfx/weather/puddles.png"
+const SNOW_TEX := "res://assets/gfx/weather/snow_cover.png"
 
 @export var follow_game: bool = true
 @export var palette_enabled: bool = false:
@@ -139,6 +142,7 @@ func _ready() -> void:
 		Events.entity_changed.connect(func(_id: String) -> void: _rebuild_entities())
 		Events.light_bonus_changed.connect(set_light_bonus)
 		Events.world_time_changed.connect(func(_m: int, _p: String) -> void: apply_atmosphere())
+		Events.weather_changed.connect(func(_o: String, _n: String) -> void: apply_atmosphere())
 		_light_bonus = Game.light_bonus
 		if Game.map != null:
 			set_map(Game.map)
@@ -557,6 +561,7 @@ func _open_floor_material() -> ShaderMaterial:
 	mat.set_shader_parameter("light_curve", t.light_curve)
 	_apply_light(mat)
 	_materials[KEY] = mat
+	_apply_floor_weather(mat)
 	return mat
 
 
@@ -608,7 +613,35 @@ func _world_atmosphere() -> Dictionary:
 	if theme_res == null or not theme_res.day_night:
 		return {}
 	var world := get_node_or_null("/root/World")
-	return world.call("atmosphere") if world else {}
+	if world == null:
+		return {}
+	var atmo: Dictionary = world.call("atmosphere")
+	return with_weather(atmo, world.call("weather_data"))
+
+
+## Wetter (#77) in die Tageszeit-Werte einrechnen: Abdunklung, Nebel zur Wetterfarbe,
+## Himmel zur Wetterfarbe, Boden nass/Pfützen/Schnee (für open_floor).
+static func with_weather(atmo: Dictionary, w: Dictionary) -> Dictionary:
+	if atmo.is_empty() or w.is_empty():
+		return atmo
+	var out := atmo.duplicate()
+	var dark := 1.0 - float(w.get("darken", 0.0))
+	var mul := Color(dark, dark, dark)
+	out["tint"] = (atmo.get("tint", Color.WHITE) as Color) * mul
+	out["backdrop_tint"] = (atmo.get("backdrop_tint", Color.WHITE) as Color) * mul
+	var mix := float(w.get("fog_mix", 0.0))
+	if mix > 0.0:
+		var wc := Color(str(w.get("fog_color", "#808080")))
+		# Wetterfarbe bei Tag; nachts bleibt es dunkel (mit der Helligkeit der Tageszeit)
+		var lum := clampf((atmo.get("tint", Color.WHITE) as Color).get_luminance(), 0.15, 1.0)
+		wc = wc * Color(lum, lum, lum)
+		for key in ["fog", "sky_top", "sky_bottom"]:
+			if atmo.has(key):
+				out[key] = (atmo[key] as Color).lerp(wc, mix)
+	out["wet"] = float(w.get("wet", 0.0))
+	out["puddles"] = float(w.get("puddles", 0.0))
+	out["snow"] = float(w.get("snow", 0.0))
+	return out
 
 
 func _fog() -> Color:
@@ -630,7 +663,22 @@ func apply_atmosphere() -> void:
 		mat.set_shader_parameter("tint", _tint())
 		mat.set_shader_parameter("fog_color", _fog())
 		_apply_light(mat)
+	if _materials.has(&"open_floor"):
+		_apply_floor_weather(_materials[&"open_floor"])
 	_apply_backdrop_atmosphere()
+
+
+## Boden bei Wetter: nass (dunkler), Pfützen-Flecken, Schnee-Flecken (open_floor.gdshader).
+func _apply_floor_weather(mat: ShaderMaterial) -> void:
+	mat.set_shader_parameter("wet", float(_atmo.get("wet", 0.0)))
+	var puddles := float(_atmo.get("puddles", 0.0))
+	var snow := float(_atmo.get("snow", 0.0))
+	mat.set_shader_parameter("puddle_amount", puddles)
+	mat.set_shader_parameter("snow_amount", snow)
+	if puddles > 0.0 and ResourceLoader.exists(PUDDLES_TEX):
+		mat.set_shader_parameter("puddle_tex", load(PUDDLES_TEX))
+	if snow > 0.0 and ResourceLoader.exists(SNOW_TEX):
+		mat.set_shader_parameter("snow_tex", load(SNOW_TEX))
 
 
 func _apply_backdrop_atmosphere() -> void:

@@ -9,6 +9,9 @@ const NAMES_DE: Array[String] = ["N", "O", "S", "W"]
 var facing := Dir.N
 var map_name := ""
 var time_text := ""
+## Icons für Tageszeit und Wetter (#76/#77), 16×16
+var time_icon: Texture2D
+var weather_icon: Texture2D
 
 
 func _ready() -> void:
@@ -22,6 +25,7 @@ func _ready() -> void:
 			queue_redraw()
 	)
 	Events.world_time_changed.connect(_on_time)
+	Events.weather_changed.connect(func(_o: String, _n: String) -> void: _on_time(0, ""))
 	var world := get_node_or_null("/root/World")
 	if world:
 		time_text = str(world.call("clock_text"))
@@ -32,7 +36,18 @@ func _ready() -> void:
 
 func _on_time(_minutes: int, _phase: String) -> void:
 	var world := get_node_or_null("/root/World")
-	time_text = str(world.call("clock_text")) if world else ""
+	time_text = str(world.call("clock_text")).replace("Tag ", "T") if world else ""
+	time_icon = null
+	weather_icon = null
+	if world:
+		var tp := "res://assets/gfx/icons/ui/time_%s.png" % world.call("phase")
+		time_icon = load(tp) as Texture2D if ResourceLoader.exists(tp) else null
+		var wp := str(world.call("weather_data").get("icon", ""))
+		var in_sky := Game.map != null and BiomeTheme.load_biome(Game.map.biome).day_night
+		if in_sky and ResourceLoader.exists(wp):
+			weather_icon = load(wp) as Texture2D
+		var wname := str(world.call("weather_data").get("name", ""))
+		tooltip_text = "%s – %s" % [world.call("clock_text"), wname if in_sky else "drinnen"]
 	queue_redraw()
 
 
@@ -87,12 +102,16 @@ func _draw() -> void:
 			UiPalette.text()
 		)
 	if size.y >= 30 and not time_text.is_empty():
+		if time_icon:
+			draw_texture(time_icon, Vector2(2, size.y - 18))
+		if weather_icon:
+			draw_texture(weather_icon, Vector2(size.x - 18, size.y - 18))
 		draw_string(
 			font,
-			Vector2(2, 33),
+			Vector2(18, 33),
 			time_text,
 			HORIZONTAL_ALIGNMENT_CENTER,
-			size.x - 4,
+			size.x - 36,
 			UiThemeBuilder.base_size(),
 			UiPalette.GREY
 		)

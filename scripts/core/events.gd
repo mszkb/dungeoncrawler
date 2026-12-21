@@ -73,6 +73,8 @@ signal flavor_text(text: String, speaker: String)
 # --- Welt: Zeit & Wetter (#74) ------------------------------------------------------
 ## Spielzeit geändert (Minuten seit Spielbeginn, Phase dawn/day/dusk/night).
 signal world_time_changed(minutes: int, phase: String)
+## Wetter gewechselt (#77): "clear" | "wind" | "rain" | "snow".
+signal weather_changed(old_weather: String, new_weather: String)
 
 
 func log_message(text: String, category: String = "info") -> void:

@@ -61,3 +61,31 @@ beim Erkunden einzelne Geräusche in unregelmäßigen Abständen, wie in Wizardr
   Die Serie liefert die Assets-Session, eingetragen wird sie nur in der JSON.
 
 Tests: `tests/graphics/test_ambient_random.gd`.
+
+## Wetter (#77)
+
+- **Zustände:** `clear`, `wind`, `rain`, `snow`, definiert in `data/world/weather.json`.
+- **Wechsel:** je Biom gewichtet (`biomes`), Dauer `duration_min`–`duration_max` Spielminuten.
+  Der Wechsel geschieht beim Zeitfortschritt und folgt einem Seed (`weather_seed`, im
+  Speicherstand), ist also deterministisch. Biome ohne Eintrag (Keller, Gewölbe) haben immer
+  `clear`. Tags: `weather:<id>`, Signal `Events.weather_changed(old, new)`.
+- **Optik:**
+  - `WeatherOverlay` (`scripts/render/weather_overlay.gd`, im `OverlayHost` des
+    Spielrahmens) zeigt `CPUParticles2D` aus `states.<id>.particles`: Regenstreifen,
+    Schneeflocken sowie Blätter und Staub bei Wind.
+  - `DungeonView.with_weather()` dunkelt ab (`darken`) und mischt Nebel und Himmel zur
+    Wetterfarbe (`fog_mix`, `fog_color`).
+  - Der Boden (`open_floor.gdshader`) wird nass (`wet`) und bekommt Pfützen- bzw.
+    Schneeflecken (`puddles`, `snow`).
+- **Audio:** Wetter-Loop (`loop`) auf dem Ambient-Bus zusätzlich zum Biom-Ambient, nachts im
+  Wald ohne Wetter `night_forest`. Wechsel mit Überblendung (`Audio.update_weather_loop()`).
+- **Anzeige:** Icons für Tageszeit und Wetter am Kompass. Debug: F6 → „Wetter“.
+- **Leistung (Web, SwiftShader):** Regen −11 % gegenüber ohne Wetter.
+
+| Klar | Wind | Regen | Schnee |
+|---|---|---|---|
+| ![](images/forest_weather_clear_n.png) | ![](images/forest_weather_wind_n.png) | ![](images/forest_weather_rain_n.png) | ![](images/forest_weather_snow_n.png) |
+
+Regen bei Nacht: ![](images/forest_weather_rain_night_e.png)
+
+Tests: `tests/world/test_weather_world.gd`.

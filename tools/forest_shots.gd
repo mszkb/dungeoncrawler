@@ -9,6 +9,8 @@ var out_dir := "user://screenshots"
 var prefix := "forest"
 ## Uhrzeit für die Aufnahme (-1 = Startzeit), z. B. --hour=21
 var hour := -1.0
+## Wetter für die Aufnahme, z. B. --weather=rain
+var weather := ""
 ## Nur diese Richtungen (z. B. --dirs=n)
 var dirs := "nesw"
 
@@ -21,6 +23,8 @@ func _ready() -> void:
 			prefix = arg.substr(9)
 		elif arg.begins_with("--hour="):
 			hour = float(arg.substr(7))
+		elif arg.begins_with("--weather="):
+			weather = arg.substr(10)
 		elif arg.begins_with("--dirs="):
 			dirs = arg.substr(7)
 	if out_dir.is_relative_path() and not out_dir.begins_with("res://"):
@@ -34,6 +38,8 @@ func _ready() -> void:
 		dbg.visible = false
 	if hour >= 0.0:
 		World.set_time_of_day(hour)
+	if not weather.is_empty():
+		World.set_weather(weather, 10000)
 	for f in 4:
 		if not dirs.contains("nesw"[f]):
 			continue
