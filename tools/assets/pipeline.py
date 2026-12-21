@@ -528,11 +528,11 @@ def _icon_sheet(src_path, grid):
     return a, label, np.array(cells)
 
 
-def icon_cell(src_path, cell, n, without=(), thin=False, grid=4):
+def icon_cell(src_path, cell, n, without=(), thin=False, grid=4, lift=(1.6, 0.28)):
     """Feld `cell` (zeilenweise) eines freigestellten grid×grid-Bogens -> Icon n×n: auf den
     Inhalt beschnitten, dunkle Mitteltöne angehoben (Umriss bleibt), Median je Block, damit
     harte Pixel statt Mischfarben entstehen. `thin` zieht bei schmalen Motiven die Füllung
-    dem Umriss vor."""
+    dem Umriss vor, `lift` = höchste Verstärkung und Anhebung der dunklen Töne."""
     sheet, label, cells = _icon_sheet(src_path, grid)
     a = sheet.astype(np.float32)
     keep = cells[label] == cell
@@ -541,9 +541,9 @@ def icon_cell(src_path, cell, n, without=(), thin=False, grid=4):
     a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     lum = a[..., :3].max(axis=-1)
     lit = lum > 45  # darunter: Umriss
-    gain = np.clip(235 / np.percentile(lum[lit & (a[..., 3] > 128)], 90), 1.0, 1.6)
-    lift = np.where(lit, gain * np.clip(lum / 255 * gain, 0.01, 1) ** -0.28, 1.0)
-    a[..., :3] = np.clip(a[..., :3] * lift[..., None], 0, 255)
+    gain = np.clip(235 / np.percentile(lum[lit & (a[..., 3] > 128)], 90), 1.0, lift[0])
+    gain = np.where(lit, gain * np.clip(lum / 255 * gain, 0.01, 1) ** -lift[1], 1.0)
+    a[..., :3] = np.clip(a[..., :3] * gain[..., None], 0, 255)
     img = Image.fromarray(a.astype(np.uint8), "RGBA")
     f = n * 8 / max(img.size)
     img = img.resize([max(1, round(v * f)) for v in img.size], Image.BOX)
