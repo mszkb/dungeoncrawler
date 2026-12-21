@@ -69,6 +69,35 @@ r(B + "forest/stairs_down.png", src="dcss:dungeon/gateways/stone_stairs_down.png
 r(B + "forest/pit.png", bright=0.38, layers=[src(F + "grass/grass_1_new.png", hue=-8, sat=0.85),
                                 src("self:pit_hole")])
 
+# ------------------------------------------------------------------ KI-Texturen (ElevenLabs)
+# Wand/Boden/Decke je Biom, generiert mit gpt-image-2.5 über ElevenLabs (Prompts in
+# CREDITS.md). Master 1024² liegen nur lokal unter build/asset_src/elevenlabs/files/textures/
+# (nicht per fetch_packs.py abrufbar; fehlt ein Master, bleibt die Datei im Repo).
+# Überschreibt die Rezepte oben für diese Flächen.
+EL = "elevenlabs:textures/"
+# Farbabstimmung je Fläche (Hue in Grad, Sättigung, Median gegen Rauschen)
+EL_TUNE = {
+    "forest/wall_2": {"hue": 0, "sat": 0.7, "median": 3},
+    "forest/floor": {"hue": 0, "sat": 0.8, "median": 3},
+    "cellar/floor": {"median": 3},
+    "vault/wall": {"hue": 0, "sat": 1.0},
+    "vault/floor": {"hue": 60, "sat": 1.5, "bright": 0.36},
+}
+for _biome, _surfaces in {
+    # Decken und die Wald-Baumwand bleiben CC0: nach Palettenreduktion zu rot bzw. zu
+    # verrauscht (Masters forest_wall, cellar_ceiling, vault_ceiling verworfen).
+    "forest": ["wall_2", "floor"],
+    "cellar": ["wall", "wall_2", "floor"],
+    "vault": ["wall", "wall_2", "floor"],
+}.items():
+    for _s in _surfaces:
+        _kw = {"bright": {"floor": 0.4, "ceiling": 0.38}.get(_s, 0.42)}
+        _kw.update(EL_TUNE.get(f"{_biome}/{_s}", {}))
+        r(B + f"{_biome}/{_s}.png", src=EL + f"{_biome}_{_s}.png", box=64, seam=3, **_kw)
+    # Grube auf dem neuen Boden (gebaute Datei), damit Boden und Grube zusammenpassen
+    r(B + f"{_biome}/pit.png", levels=False,
+      layers=[src("out:" + B + f"{_biome}/floor.png"), src("self:pit_hole")])
+
 # ------------------------------------------------------------------ Monster (#14)
 r(M + "forest/wolf.png", src=MON + "animals/wolf.png")
 r(M + "forest/bandit.png", src=MON + "unique/joseph_new.png")
