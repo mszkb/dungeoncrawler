@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.4.0 | 2026-12-21 | Wald im Wizardry-7-Stil: freigestellte Bäume (8 Sorten) statt Heckenwürfel, Panorama mit Himmel und Baumlinie, weich überblendeter Boden ohne Zellraster, Deko am Wegrand; nur Wald, Keller/Gewölbe unverändert (`docs/adr/0002-open-biome.md`) |
 | v0.3.2 | 2026-12-21 | Zauber-Sounds von ElevenLabs (Feuer, Eis, Blitz, Arkan, Heilig, Heilung, neu Gift und Wiederbeleben; Ausnahme zur CC0/CC-BY-Regel in `CREDITS.md`); eigene Musik der Spieler (#73): Optionen → Musik, Dateien im Browser oder Dateien/Ordner auf dem Desktop, Vorrang vor der Spielmusik auf dem Bus „Music“ |
 | v0.3.1 | 2026-12-21 | Assets: eigene Gegnerlaute für alle 24 Monster (`assets/sfx/monster/<id>.ogg`, im Kampf bei Tod/Schaden über Zeit mit Fallback, #16); neue Biom-Texturen für Keller/Gewölbe (Wand, Wand 2, Boden) und Wald (Dickicht, Boden), nahtlos gekachelt (#11–#13); Pipeline-Optionen `box`/`median`/`seam`; KI-generiert mit ElevenLabs (Credits in `CREDITS.md`) |
 | v0.3.0 | 2026-12-21 | UI-Rahmen im Wizardry-7-Stil (#72): Basis 640×360 (×2 = 1280×720 scharf), Party-Panels links (vorne)/rechts (hinten), Ego-Ansicht 400×250 in der Mitte, unterer Rand mit Controls-, Text- und Kampf-Modus; Dialoge, Schilder und Hinweise beim Benutzen ohne schwebende Fenster; Inventar, Charakter, Karte, Zauberbuch, Journal, Optionen, Basis in der Mitte; Kampfbefehle unten; `docs/ui-layout.md` |
