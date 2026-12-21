@@ -131,6 +131,7 @@ func _menu_height() -> int:
 
 func _build() -> void:
 	_measure_font()
+	add_child(CombatStage.backdrop(view_rect))
 	_enemy_layer = Control.new()
 	_enemy_layer.name = "Enemies"
 	_enemy_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -39,6 +39,13 @@ func test_combat_started_shows_ui_and_menu() -> void:
 	assert_eq(ui._party_nodes.size(), Combat.engine.party.size())
 
 
+func test_backdrop_lies_behind_enemies() -> void:
+	var dim := ui.get_node("Backdrop") as ColorRect
+	assert_lt(dim.get_index(), ui._enemy_layer.get_index())
+	assert_eq(dim.get_rect(), ui.view_rect)
+	assert_eq(dim.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+
+
 func test_attack_targeting_and_playback() -> void:
 	Combat.start_encounter({"group": "cellar_rats"})
 	var first: CombatUnit = ui._actor

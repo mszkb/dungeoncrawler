@@ -13,6 +13,19 @@ const GAP := 4.0
 ## Erlaubte Überlappung als Anteil der mittleren Breite (Sprites haben leere Ränder).
 const MAX_OVERLAP := 0.15
 const MARGIN := 4.0
+## Abdunkelung der Ansicht im Kampf, damit sich die düsteren Gegner abheben.
+const BACKDROP := Color(0.02, 0.015, 0.03, 0.5)
+
+
+## Dunkle Fläche zwischen Dungeon-Ansicht und Gegnern.
+static func backdrop(rect: Rect2) -> ColorRect:
+	var c := ColorRect.new()
+	c.name = "Backdrop"
+	c.color = BACKDROP
+	c.position = rect.position
+	c.size = rect.size
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return c
 
 
 ## Rechtecke einer Reihe, in der Reihenfolge von `sizes`; `bottom` = Fußlinie.
