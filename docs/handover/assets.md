@@ -21,12 +21,11 @@ Regeln stehen in `CLAUDE.md`, Verträge in `docs/assets.md`, `docs/ui-skins.md` 
 |---|---|---|
 | `claude/assets-water` | `3cac907` | Wasser-Assets, von `main`, CI grün |
 | `claude/assets-ui-active` | `d566562` | UI-Texturen, Skin und Theme eingebunden, Wasser; CI grün, enthält die älteren `assets-ui`-Branches |
-| `claude/assets-portraits` | dieser Branch | Porträts und dieses Protokoll, auf `assets-ui-active` |
+| `claude/assets-portraits` | `917ce9c` | Porträts, auf `assets-ui-active`; in `claude/ui-frame` enthalten |
+| `claude/assets-ui-frame` | dieser Branch | Säule und Steingrund für den Spielrahmen (vom User gewählt), auf `claude/ui-frame` |
 | `claude/assets-interior-w7-spike` | `03384d0` | Wand, Bogen, Leuchte je Biom, Mock-Ansicht |
 
-Offen im Code (Integrations-Session): `PORTRAITS_PER_CLASS` in
-`scripts/party/character_creation.gd` steht auf 3 und muss auf 4, sonst ist das vierte
-Porträt je Klasse nicht wählbar. `npc_ferryman` hat noch keinen Dialog.
+Offen: `npc_ferryman` hat noch keinen Dialog.
 
 ## Erzeugen mit ElevenLabs
 
@@ -60,7 +59,7 @@ Prompt-Rahmen, die funktionieren (vollständige Beispiele in `CREDITS.md`):
 `pipeline.py build <Filter>` → `godot --headless --import`. Ton: `audio_build.py <Filter>`.
 Selbst Gezeichnetes: `selfmade.py`. Rezept-Schlüssel: `ai_sprite` (`part`, `fill`, `bright`),
 `alpha_tile`, `panorama`, `clouds`, `shore`, `nine` (`margin`, `gain`, `grey`, `fill`,
-`without`), `sheet` (`quadrant` 0–3, `bright`, `without`), sonst `src` mit `box`, `seam`, `levels`.
+`without`), `sheet` (`quadrant` 0–3, `bright`, `without`), `stone` (`box`, `ramp`, `cuts`, `wrap`), sonst `src` mit `box`, `seam`, `levels`.
 
 UI ändern: bauen, importieren, `godot --headless -s res://scripts/ui/theme_builder_cli.gd`,
 Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
@@ -84,8 +83,9 @@ Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
 
 ## Credits
 
-Kontostand 15 030 von 203 115. Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon eins verworfen). Zweimal lag der Kontostand
-~190 über der Summe der Einzelpreise (ungeklärt), bei der letzten Serie stimmte er genau.
+Kontostand 15 318 von 203 115. Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon
+eins verworfen), Spielrahmen 98. Dreimal lag der Kontostand ~190 über der Summe der
+Einzelpreise, zuletzt nach dem Spielrahmen (ungeklärt); bei den Porträts stimmte er genau.
 Schätzung offen: Phase 3 ~1 820, Innenraum ~3 000–3 500.
 
 ## Nächste Schritte
