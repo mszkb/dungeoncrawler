@@ -104,6 +104,23 @@ Waldpilze auf 55 %, weil sie auf Distanz 1 wie Büsche wirkten.
 
 Test: `tests/graphics/test_clutter.gd` (Größe, harter Alpha, Anker, Varianten verschieden).
 
+## Himmel (#76, v1.5, additiv)
+
+| Datei | Größe | Art |
+|---|---|---|
+| `biomes/forest/w7/backdrop_treeline.png` | 800×80 | Baumlinie, Himmel Alpha 0, Bäume bis zur Unterkante, horizontal nahtlos, hell (Tönung im Shader) |
+| `sky/clouds.png` | 800×60 | lose Wolken, Alpha hart, an der Naht frei (nahtlos), neutral grau zum Tönen |
+
+`backdrop.png` bleibt als Rückfall. Sterne und Mond macht der Renderer prozedural.
+
+## Zufällige Umgebungsgeräusche (`sfx/random/<biom>_<name>.ogg`, #75, Testsatz)
+
+Kurze Einzelgeräusche (2,8–5,9 s, mono), Lautheit −24 LUFS (bewusst leiser als Spiel-SFX),
+**kein Loop** (nicht unter `ambient/`, das sind die Loops). Testsatz je Biom:
+Wald `owl`, `wolf`, `branch`; Keller `drips`, `chains`, `scratch`; Gewölbe `scream`, `stone`,
+`whispers`. Die Serie (12–15 je Biom) folgt nach Rückmeldung.
+Test: `tests/graphics/test_sky_ambient.gd`.
+
 ## Deko & Objekte
 
 | Ordner | IDs |

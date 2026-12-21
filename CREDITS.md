@@ -126,6 +126,17 @@ pixel edges. Isolated on a fully transparent background, no ground plane, no sha
 | `vault/clutter/candles_{1..3}.png` | short melted candle stub with flame · three burnt-down candles in wax · toppled unlit candle |
 | `vault/clutter/crystals_{1..3}.png` | tiny glowing turquoise crystal splinters · cluster of violet crystal shards · broken crystal point on its side |
 
+### KI-generierte Grafik: Himmel (ElevenLabs, #76)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**
+(`gpt-image-2.5-sunburst`, 3:1, 1440×480, transparenter Hintergrund, Qualität „medium“),
+**2026-12-21**, Prompt-Rahmen wie oben (*„Early 1990s VGA painted pixel art …“*).
+
+| Datei | Inhalt / Verarbeitung |
+|---|---|
+| `assets/gfx/biomes/forest/w7/backdrop_treeline.png` | ferne Nadelwald-Baumlinie, Himmel transparent; `pipeline.py` `panorama`: 3× wiederholt, Box-Filter auf 800 px, Ränder angeglichen, aufgehellt, Resurrect 64 |
+| `assets/gfx/sky/clouds.png` | lose Wolken; `pipeline.py` `cloud_band`: Wolken einzeln herausgelöst, Maßstab 0,3, mit Lücken aufgereiht (nahtlos), Resurrect 64 |
+
 ## Audio
 
 Alle Dateien mit `tools/assets/audio_build.py` verarbeitet (Stille am Anfang entfernt,
@@ -196,6 +207,23 @@ entfernt, Spitze auf −3 dBFS, mono, Ogg Vorbis. Die MP3-Master liegen nicht im
 | `assets/sfx/monster/wolf.ogg` | Wolf aggressive snarl and short bark growl, close, outdoors forest | 1.3 |
 | `assets/sfx/monster/wraith.ogg` | Wraith chilling high shriek with cold wind rush, ghostly, short, reverberant crypt | 1.6 |
 | `assets/sfx/monster/zombie.ogg` | Zombie slow low guttural moan and groan, rotten wet breath, close, crypt | 1.6 |
+
+**Zufällige Umgebungsgeräusche (#75, Testsatz)** – gleiche Ausnahme, gleiches Modell
+(`eleven_text_to_sound_v3`, `prompt_influence` 0.5, eine Variante), **2026-12-21**.
+Verarbeitung mit `tools/assets/audio_build.py` (`AMBIENT_RANDOM`): Stille am Anfang entfernt,
+0,3 s Ausblenden am Ende, `loudnorm` −24 LUFS (TP −2), mono, Ogg Vorbis q4.
+
+| Datei | Prompt | Länge (s) |
+|---|---|---|
+| `assets/sfx/random/forest_owl.ogg` | A single eerie owl hooting twice in a dark forest at night, distant, slight natural reverb, quiet background, no music | 3.1 |
+| `assets/sfx/random/forest_wolf.ogg` | Lone wolf howling far away across a dark forest valley, long mournful howl fading out, distant and echoing, ominous, no music | 5.9 |
+| `assets/sfx/random/forest_branch.ogg` | A dry branch snapping somewhere in the undergrowth nearby, followed by a short rustle of leaves as if something unseen moves away, then silence, forest at night, no music | 2.8 |
+| `assets/sfx/random/cellar_drips.ogg` | Slow irregular water drips falling into a small puddle in a damp stone cellar, hollow echo, a few drops only, quiet, no music | 4.6 |
+| `assets/sfx/random/cellar_chains.ogg` | Heavy iron chains rattling briefly and dragging over stone somewhere in a dark dungeon cellar, muffled by distance, reverberant, ominous, no music | 3.7 |
+| `assets/sfx/random/cellar_scratch.ogg` | Something scratching and clawing slowly behind a thick brick wall, muffled, a few scrapes then it stops, creepy, dungeon cellar, no music | 3.5 |
+| `assets/sfx/random/vault_scream.ogg` | A faint distant agonized scream echoing through long stone crypt corridors, very far away, long cathedral reverb tail, haunting, no music | 4.6 |
+| `assets/sfx/random/vault_stone.ogg` | A heavy stone slab slowly grinding and sliding somewhere in an ancient crypt, low rumbling scrape that stops with a dull thud, echoing vault, no music | 4.2 |
+| `assets/sfx/random/vault_whispers.ogg` | Several ghostly voices whispering unintelligibly in an echoing stone crypt, rising and fading away, no words understandable, eerie, no music | 4.3 |
 
 ## Schriften
 

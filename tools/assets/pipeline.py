@@ -316,6 +316,106 @@ def ai_sprite(src_path, w, h, threshold=160, part=None, parts=3, fill=1.0):
     return out
 
 
+def _premul(a):
+    a = a.astype(np.float32)
+    al = a[..., 3:4] / 255.0
+    return np.concatenate([a[..., :3] * al, a[..., 3:4]], -1)
+
+
+def _unpremul(pm):
+    al = pm[..., 3:4] / 255.0
+    rgb = np.where(al > 0, pm[..., :3] / np.maximum(al, 1e-3), 0)
+    return Image.fromarray(np.clip(np.concatenate([rgb, pm[..., 3:4]], -1), 0, 255)
+                           .astype(np.uint8), "RGBA")
+
+
+def panorama(src_path, w, h, tiles=1, rows=1, anchor="bottom", seam=24, threshold=160):
+    """Freigestelltes KI-Band (z. B. Baumlinie, Wolken) -> nahtloses Panorama w×h mit hartem
+    Alpha: Inhalt vertikal zuschneiden, optional in `rows` Zeilenbänder teilen und
+    nebeneinanderlegen, `tiles`-mal wiederholen, premultipliziert per Box-Filter auf Breite w
+    verkleinern, Ränder links/rechts angleichen und unten bzw. mittig einpassen."""
+    img = Image.open(src_path).convert("RGBA")
+    a = np.array(img)
+    a[..., 3] = np.where(a[..., 3] >= threshold, 255, 0)
+    a[a[..., 3] == 0] = 0
+    ys = np.where(a[..., 3].max(axis=1) > 0)[0]
+    a = a[ys[0]:ys[-1] + 1]
+    if rows > 1:
+        bands = np.array_split(a, rows, axis=0)
+        bh = max(b.shape[0] for b in bands)
+        a = np.concatenate([np.pad(b, ((bh - b.shape[0], 0), (0, 0), (0, 0))) for b in bands], 1)
+    a = np.concatenate([a] * tiles, 1)
+    sh = max(1, round(a.shape[0] * w / a.shape[1]))
+    if sh > h:
+        raise ValueError(f"Panorama zu hoch: {sh} > {h} (tiles/rows erhöhen)")
+    pm = _premul(a)
+    pm = np.array(Image.fromarray(pm.astype(np.uint8), "RGBA").resize((w, sh), Image.BOX))
+    pm = np.array(seam_blend(Image.fromarray(pm, "RGBA"), seam)).astype(np.float32)
+    small = harden_alpha(_unpremul(pm), 128)
+    out = Image.new("RGBA", (w, h))
+    out.alpha_composite(small, (0, h - sh if anchor == "bottom" else (h - sh) // 2))
+    return out
+
+
+def blobs(mask):
+    """Zusammenhängende Flächen (4er-Nachbarschaft) einer Bool-Maske -> (Labelbild, Boxen
+    (x0, y0, x1, y1) je Label 1..n), ohne scipy."""
+    h, w = mask.shape
+    label = np.zeros(mask.shape, np.int32)
+    boxes = []
+    for y0, x0 in zip(*np.nonzero(mask)):
+        if label[y0, x0]:
+            continue
+        n = len(boxes) + 1
+        stack, bb = [(y0, x0)], [x0, y0, x0, y0]
+        label[y0, x0] = n
+        while stack:
+            y, x = stack.pop()
+            bb = [min(bb[0], x), min(bb[1], y), max(bb[2], x), max(bb[3], y)]
+            for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+                if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not label[ny, nx]:
+                    label[ny, nx] = n
+                    stack.append((ny, nx))
+        boxes.append((bb[0], bb[1], bb[2] + 1, bb[3] + 1))
+    return label, boxes
+
+
+def cloud_band(src_path, w, h, scale=0.28, min_px=10, threshold=160, seed=7):
+    """Freigestellte KI-Wolken -> nahtloses Band w×h: einzelne Wolken herauslösen, mit gleichem
+    Maßstab verkleinern, mit Lücken nebeneinanderlegen (Lücke auch an der Naht, daher nahtlos)
+    und vertikal leicht versetzt einpassen."""
+    img = Image.open(src_path).convert("RGBA")
+    a = np.array(img)
+    a[..., 3] = np.where(a[..., 3] >= threshold, 255, 0)
+    a[a[..., 3] == 0] = 0
+    q = 4  # Flächensuche auf grobem Raster
+    m = a[..., 3].reshape(a.shape[0] // q, q, a.shape[1] // q, q).max(axis=(1, 3)) > 0
+    label, boxes = blobs(m)
+    full = np.repeat(np.repeat(label, q, 0), q, 1)
+    pieces = []
+    for n, (x0, y0, x1, y1) in sorted(enumerate(boxes, 1), key=lambda e: e[1][0]):
+        if x0 == 0 or x1 == m.shape[1]:  # am Bildrand angeschnittene Wolken auslassen
+            continue
+        crop = a[y0 * q:y1 * q, x0 * q:x1 * q].copy()
+        crop[full[y0 * q:y1 * q, x0 * q:x1 * q] != n] = 0  # nur diese Wolke
+        sw, sh = round(crop.shape[1] * scale), round(crop.shape[0] * scale)
+        if sw < min_px or sh < 2 or sh > h:
+            continue
+        pm = Image.fromarray(_premul(crop).astype(np.uint8), "RGBA").resize((sw, sh), Image.BOX)
+        pieces.append(harden_alpha(_unpremul(np.array(pm).astype(np.float32)), 128))
+    rng = np.random.default_rng(seed)
+    while pieces and sum(p.width for p in pieces) + 4 * len(pieces) > w:
+        pieces.remove(min(pieces, key=lambda p: p.width))
+    gap = (w - sum(p.width for p in pieces)) / max(1, len(pieces))
+    out = Image.new("RGBA", (w, h))
+    x = gap / 2
+    for p in pieces:
+        y = int(rng.integers(0, max(1, h - p.height + 1)))
+        out.alpha_composite(p, (round(x), y))
+        x += p.width + gap
+    return out
+
+
 def run_recipe(path, r, size):
     """Baut ein Rezept; size aus dem Manifest ([0, h] = Streifen, Breite frei)."""
     if "ai_sprite" in r:  # freigestelltes KI-Bild, Anker unten mittig
@@ -323,6 +423,21 @@ def run_recipe(path, r, size):
         img = quantize(ai_sprite(os.path.join(SRC, pack, "files", rel), size[0], size[1],
                                  part=r.get("part"), parts=r.get("parts", 3),
                                  fill=r.get("fill", 1.0)))
+        out = res_to_fs(path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        img.save(out)
+        return img
+    if "panorama" in r or "clouds" in r:  # freigestelltes KI-Band -> nahtloses Panorama
+        pack, rel = r.get("panorama", r.get("clouds")).split(":", 1)
+        src = os.path.join(SRC, pack, "files", rel)
+        if "clouds" in r:
+            img = cloud_band(src, size[0], size[1], r.get("scale", 0.28))
+        else:
+            img = panorama(src, size[0], size[1], r.get("tiles", 1), r.get("rows", 1),
+                           r.get("anchor", "bottom"))
+        if "bright" in r:
+            img = auto_levels(img, r["bright"])
+        img = quantize(img)
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)

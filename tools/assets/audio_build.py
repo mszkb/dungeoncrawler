@@ -81,6 +81,14 @@ MONSTER = {m: (EL + m + ".mp3", {"gain": -2}) for m in [
     "ghoul", "giant_rat", "giant_spider", "ink_shade", "ogre", "rat", "rat_king",
     "rune_golem", "skeleton", "skeleton_archer", "slime", "treant", "velmor", "wolf",
     "wraith", "zombie"]}
+# Zufällige Umgebungsgeräusche je Biom (#75, KI-generiert mit ElevenLabs Sound Effects v3,
+# Prompts in CREDITS.md). Lautheitsnormalisiert auf -24 LUFS (leiser als Spiel-SFX, wirkt
+# entfernt), Master nur lokal unter build/asset_src/elevenlabs/files/ambient/.
+EA = "elevenlabs:ambient/"
+AMBIENT_RANDOM = {k: (EA + k + ".mp3", {"lufs": -24, "fade_end": 0.3}) for k in [
+    "forest_owl", "forest_wolf", "forest_branch",
+    "cellar_drips", "cellar_chains", "cellar_scratch",
+    "vault_scream", "vault_stone", "vault_whispers"]}
 AMBIENT = {
     "forest": ("ambient:Forest_Ambience.mp3", {"gain": -4}),
     "cellar": ("ambient:atmosbasement.mp3_.flac", {"gain": -4}),
@@ -125,9 +133,17 @@ def build_one(out_res, spec, opts, kind):
         af.append(f"atrim=0:{opts['max']}")
     if "fade" in opts and "max" in opts:
         af.append(f"afade=t=out:st={opts['max'] - opts['fade']}:d={opts['fade']}")
-    peak = _peak_db(src, af)
-    gain = -1.0 - peak + opts.get("gain", 0.0)
-    af.append(f"volume={gain:.2f}dB")
+    if "fade_end" in opts:  # Ende weich ausblenden (Dauer aus der Quelle)
+        dur = float(subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+             src], capture_output=True, text=True, check=True).stdout)
+        af.append(f"afade=t=out:st={max(0.0, dur - opts['fade_end']):.2f}:d={opts['fade_end']}")
+    if "lufs" in opts:  # Lautheit statt Spitzenpegel angleichen (Einzelgeräusche)
+        af.append(f"loudnorm=I={opts['lufs']}:TP=-2:LRA=11")
+    else:
+        peak = _peak_db(src, af)
+        gain = -1.0 - peak + opts.get("gain", 0.0)
+        af.append(f"volume={gain:.2f}dB")
     channels, quality = {"sfx": ("1", "4"), "ambient": ("1", "2"), "music": ("2", "3")}[kind]
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", src, "-vn",
            "-map_metadata", "-1", "-af", ",".join(af), "-ac", channels, "-ar", "44100",
@@ -139,6 +155,8 @@ def main(filters):
     jobs = [(f"res://assets/sfx/{k}.ogg", s, o, "sfx") for k, (s, o) in SFX.items()]
     jobs += [(f"res://assets/sfx/monster/{k}.ogg", s, o, "sfx") for k, (s, o) in MONSTER.items()]
     jobs += [(f"res://assets/sfx/ambient/{k}.ogg", s, o, "ambient") for k, (s, o) in AMBIENT.items()]
+    jobs += [(f"res://assets/sfx/random/{k}.ogg", s, o, "sfx")
+             for k, (s, o) in AMBIENT_RANDOM.items()]
     jobs += [(f"res://assets/music/{k}.ogg", s, o, "music") for k, (s, o) in MUSIC.items()]
     with open(os.path.join(ROOT, "assets", "manifest.json"), encoding="utf-8") as f:
         wanted = set(json.load(f)["audio"])

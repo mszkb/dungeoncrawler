@@ -113,6 +113,13 @@ r(W7 + "backdrop.png", src=FW + "backdrop.png", crop=[0, 200, 1440, 144], box=[8
 for _d in ["bush", "fern", "mushrooms", "log", "rock", "grass"]:
     r(W7 + f"deco_{_d}.png", ai_sprite=FW + f"deco_{_d}.png")
 
+# ------------------------------------------------------------------ Himmel (#76, KI)
+# Baumlinie mit freigestelltem Himmel (Tag/Nacht im Shader dahinter), 3× wiederholt und
+# links/rechts angeglichen; Wolken einzeln herausgelöst und mit Lücken aufgereiht (nahtlos).
+SK = "elevenlabs:sky/"
+r(W7 + "backdrop_treeline.png", panorama=SK + "treeline.png", tiles=3, bright=0.42)
+r("res://assets/gfx/sky/clouds.png", clouds=SK + "clouds.png", scale=0.3)
+
 # ------------------------------------------------------------------ Boden-Clutter (KI)
 # Je Motiv ein 3:1-Master mit drei freigestellten Varianten nebeneinander
 # (build/asset_src/elevenlabs/files/clutter/<biom>_<motiv>.png); ai_sprite schneidet sie an
