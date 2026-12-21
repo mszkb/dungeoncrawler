@@ -1,6 +1,6 @@
 # Übergabe: Integrations-Session (Engine/Renderer/UI/Welt)
 
-Stand: 2026-12-21 (abends). Veröffentlicht ist **v0.8.0**. Ab v0.3.0 kommen
+Stand: 2026-12-21 (abends). Veröffentlicht ist **v0.8.1**. Ab v0.3.0 kommen
 die Releases aus dieser Session.
 
 ## Releases (alle auf `main`, Tag automatisch per `release-tag.yml`)
@@ -14,6 +14,7 @@ die Releases aus dieser Session.
 | 0.6.0 | #77 Wetter |
 | 0.7.0 | #78 Kampfmodifikatoren nach Wetter/Tageszeit |
 | 0.8.0 | #80 durchgehender Spielrahmen (Steingrund, Säulen, Porträts), #81 Wasser |
+| 0.8.1 | #80 Icon-Serie in 24 px, Inventar und Zauberbuch angepasst |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 
