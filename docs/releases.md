@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.6.0 | 2026-12-21 | Wetter im Wald (#77): Wind, Regen, Schnee mit Partikeln, nassem Boden, Pfützen und Schneeflecken, Wetter- und Nacht-Geräuschen; Icons für Tageszeit und Wetter am Kompass (`docs/world.md`) |
 | v0.5.0 | 2026-12-21 | Spielzeit und Tag-/Nachtwechsel im Wald (#76): Himmelsverlauf, Sterne, Mond, Wolken, Licht und Nebel je Tageszeit, Uhrzeit am Kompass; zufällige Umgebungsgeräusche wie in Wizardry 7 (#75): 39 Geräusche, eigener Regler „Geräusche“, abhängig von Biom und Tageszeit (`docs/world.md`) |
 | v0.4.2 | 2026-12-21 | Wald: Pilz-Clutter verkleinert (55 % Füllgrad), wirkt aus der Nähe nicht mehr wie Büsche |
 | v0.4.1 | 2026-12-21 | Wald: Boden-Clutter (Steine, Pilze, Laub, Zweige, Gras, Wurzeln, Moos) verstreut über die Wege, nicht auf Feldern mit Objekten, im Feld der Party ausgeblendet; Arbeitsregel „Grafik bei jeder Planung mitdenken“ in `CLAUDE.md` |
