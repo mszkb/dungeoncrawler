@@ -1318,6 +1318,14 @@
    640,
    360
   ],
+  "res://assets/gfx/ui/frame_pillar.png": [
+   112,
+   250
+  ],
+  "res://assets/gfx/ui/frame_ground.png": [
+   128,
+   128
+  ],
   "res://assets/gfx/water/water_1.png": [
    128,
    128

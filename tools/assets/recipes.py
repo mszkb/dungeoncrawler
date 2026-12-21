@@ -167,6 +167,11 @@ r(UG + "combat_panel_active.png", nine=UI + "slots.png", part=2, margin=6, gain=
   fill=0,
   without=[i for i in range(64) if i not in (0, 17, 18, 24, 28)])  # nur Goldtöne
 r(UG + "title_bg.png", src=UI + "title_bg.png", box=[640, 360], levels=True, bright=0.24)
+# Spielrahmen (UiGameGround): Säule links, Steinfläche rechts im selben Master
+r(UG + "frame_pillar.png", stone=UI + "frame_stone.png", box=[22, 0, 468, 1024],
+  ramp=[0, 1, 2], cuts=[42, 93])
+r(UG + "frame_ground.png", stone=UI + "frame_stone.png", box=[514, 480, 510, 510],
+  ramp=[0, 1], cuts=[8], wrap=14)  # Risse; cuts=[80]: dunkler, fleckig
 
 # ------------------------------------------------------------------ Boden-Clutter (KI)
 # Je Motiv ein 3:1-Master mit drei freigestellten Varianten nebeneinander

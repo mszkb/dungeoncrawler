@@ -171,6 +171,9 @@ Test: `tests/graphics/test_water_assets.gd`.
 `panel`, `window`, `dialog_box`, `slot_frame`, `portrait_frame`, `combat_panel`, `combat_panel_active` (32×32),
 `title_bar` (36×16), `line_edit` (32×14), `button_normal/hover/pressed/disabled` (36×18),
 `view_frame` (48×48). Verzierung nur in den Ecken, Kanten und Fläche einfarbig je Zeile/Spalte.
+`frame_pillar.png` (112×250, linke Party-Spalte, rechts gespiegelt) und `frame_ground.png`
+(128×128, kachelbar) sind der Hintergrund des Spielrahmens (`UiGameGround`); noch nicht im
+Skin eingetragen, Wahl des Steingrunds durch den User steht aus.
 `title_bg.png` (640×360) ist der Titelhintergrund, noch nicht eingebunden.
 
 Nach Änderungen: `pipeline.py build gfx/ui/`, `--import`, dann
