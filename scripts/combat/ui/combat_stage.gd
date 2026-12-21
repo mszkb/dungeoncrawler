@@ -7,9 +7,11 @@ extends RefCounted
 
 ## Maßstab der hinteren Reihe (steht weiter weg).
 const BACK_SCALE := 0.75
-## So weit steht die hintere Reihe höher im Bild.
-const BACK_RAISE := 56
+## So weit steht die hintere Reihe höher im Bild; die Füße bleiben klar auf dem Boden.
+const BACK_RAISE := 34
 const GAP := 4.0
+## Vordere Reihe rückt auseinander, wenn jemand dahinter steht (Platz vorausgesetzt).
+const GAP_OPEN := 44.0
 ## Erlaubte Überlappung als Anteil der mittleren Breite (Sprites haben leere Ränder).
 const MAX_OVERLAP := 0.15
 const MARGIN := 4.0
@@ -29,7 +31,9 @@ static func backdrop(rect: Rect2) -> ColorRect:
 
 
 ## Rechtecke einer Reihe, in der Reihenfolge von `sizes`; `bottom` = Fußlinie.
-static func row(sizes: Array, view_w: float, bottom: int, factor := 1.0) -> Array[Rect2]:
+static func row(
+	sizes: Array, view_w: float, bottom: int, factor := 1.0, max_gap := GAP
+) -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	if sizes.is_empty():
 		return out
@@ -38,9 +42,9 @@ static func row(sizes: Array, view_w: float, bottom: int, factor := 1.0) -> Arra
 	for s: Vector2 in sizes:
 		sum += s.x * factor
 	var gaps := sizes.size() - 1
-	var gap := GAP
+	var gap := max_gap
 	if gaps > 0:
-		gap = clampf((avail - sum) / gaps, -MAX_OVERLAP * sum / sizes.size(), GAP)
+		gap = clampf((avail - sum) / gaps, -MAX_OVERLAP * sum / sizes.size(), max_gap)
 	var total := sum + gap * gaps
 	var shrink := minf(1.0, avail / total)
 	var x := (view_w - total * shrink) / 2.0
@@ -54,7 +58,7 @@ static func row(sizes: Array, view_w: float, bottom: int, factor := 1.0) -> Arra
 ## Beide Reihen: [vorn, hinten]. Stünde die hintere Reihe genau hinter der vorderen,
 ## wird sie um einen halben Platz versetzt.
 static func layout(front: Array, back: Array, view_w: float, bottom: int) -> Array:
-	var f := row(front, view_w, bottom)
+	var f := row(front, view_w, bottom, 1.0, GAP if back.is_empty() else GAP_OPEN)
 	var b := row(back, view_w, bottom - BACK_RAISE, BACK_SCALE)
 	if not f.is_empty() and not b.is_empty() and f.size() % 2 == b.size() % 2:
 		var shift := (f[-1].end.x - f[0].position.x) / f.size() / 2.0
