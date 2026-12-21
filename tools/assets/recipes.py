@@ -120,6 +120,15 @@ SK = "elevenlabs:sky/"
 r(W7 + "backdrop_treeline.png", panorama=SK + "treeline.png", tiles=3, bright=0.42)
 r("res://assets/gfx/sky/clouds.png", clouds=SK + "clouds.png", scale=0.3)
 
+# ------------------------------------------------------------------ Wetter (#77, KI)
+# Boden-Overlays; Partikel und HUD-Icons kommen aus selfmade.py.
+WE = "elevenlabs:weather/"
+WG = "res://assets/gfx/weather/"
+r(WG + "puddles.png", alpha_tile=WE + "puddles.png", bright=0.5)
+r(WG + "snow_cover.png", src=WE + "snow_cover.png", box=128, seam=4, levels=False)
+for _i in range(3):
+    r(WG + f"snow_patch_{_i + 1}.png", ai_sprite=WE + "snow_patches.png", part=_i, parts=3)
+
 # ------------------------------------------------------------------ Boden-Clutter (KI)
 # Je Motiv ein 3:1-Master mit drei freigestellten Varianten nebeneinander
 # (build/asset_src/elevenlabs/files/clutter/<biom>_<motiv>.png); ai_sprite schneidet sie an

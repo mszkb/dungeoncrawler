@@ -130,6 +130,26 @@ wahrgenommene unterschätzt; am lautesten Rufe (`forest_owl`, `forest_scream`, `
 Der Scheduler sollte trotzdem pro Datei eine Lautstärke erlauben (`data/ambient_sounds.json`).
 Test: `tests/graphics/test_sky_ambient.gd` (≥ 12 je Biom, kein Loop, 1,5–8 s).
 
+## Wetter (`weather/`, #77, v1.6, additiv)
+
+| Datei | Größe | Art |
+|---|---|---|
+| `rain_1..3.png` | 2×8, 2×12, 3×16 | Regenstreifen, leicht schräg, Alpha hart |
+| `snow_1..6.png` | 2×2, 2×2, 3×3, 3×3, 5×5, 5×5 | Flocken, je Größe voll/rund und Kreuz/Stern |
+| `leaf_1a..4b.png` | 6×6 | 4 Blätter (Farben), Frame `a` flach, `b` hochkant (2-Frame-Flattern) |
+| `dust_1.png` | 2×2 | Staubkorn |
+| `puddles.png` | 128×128 | Pfützen-Overlay, Alpha, Rand frei → nahtlos |
+| `snow_cover.png` | 128×128 | Schneedecke, deckend, nahtlos (Palette macht sie leicht mint, Tönung im Shader) |
+| `snow_patch_1..3.png` | 64×64 | Schneeflecken, Alpha |
+
+HUD-Icons 16×16 (mit Umriss wie die übrigen UI-Icons) unter `icons/ui/`: `time_dawn`,
+`time_day`, `time_dusk`, `time_night`, `weather_clear`, `weather_wind`, `weather_rain`,
+`weather_snow`.
+
+Loops unter `sfx/ambient/weather/` (mono, 24 s, −18 LUFS, True Peak ≤ −3,2 dBTP, Naht mit
+50 ms Überblendung, `loop=true` im Import): `rain_light`, `rain_heavy`, `wind`, `snow`,
+`night_forest`. Test: `tests/graphics/test_weather.gd`.
+
 ## Deko & Objekte
 
 | Ordner | IDs |
