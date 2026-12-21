@@ -61,10 +61,9 @@
       "type": "monster_spawn",
       "props": {
         "group": "forest_ogre",
-        "sprite": "res://assets/gfx/monsters/forest/boar.png",
+        "sprite": "res://assets/gfx/monsters/forest/ogre.png",
         "blocks": true,
-        "boss": true,
-        "sprite_size": 1.0
+        "boss": true
       },
       "id": "boss_forest_ogre"
     },

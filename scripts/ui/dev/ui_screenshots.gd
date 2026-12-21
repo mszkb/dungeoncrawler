@@ -14,6 +14,9 @@ var hour := -1.0
 var main: Node
 var layout: GameLayout
 
+## Gegnergruppe für das Kampfbild (z. B. --group=forest_ogre)
+var group := "forest_wolves"
+
 
 func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():
@@ -23,6 +26,8 @@ func _ready() -> void:
 			only = arg.substr(7).split(",")
 		elif arg.begins_with("--weather="):
 			weather = arg.substr(10)
+		elif arg.begins_with("--group="):
+			group = arg.substr(8)
 		elif arg.begins_with("--hour="):
 			hour = float(arg.substr(7))
 	if (
@@ -110,7 +115,7 @@ func _run() -> void:
 	if _wanted("combat"):
 		# Echter Kampf, falls Kampf + Kampf-UI vorhanden, sonst nur der HUD-Modus
 		if layout.combat_ui and UiData.autoload("Combat").has_method("start_encounter"):
-			Events.encounter_triggered.emit({"group": "forest_wolves", "source": "map"})
+			Events.encounter_triggered.emit({"group": group, "source": "map"})
 			for i in 30:
 				await get_tree().process_frame
 		else:

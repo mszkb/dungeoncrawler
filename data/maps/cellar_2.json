@@ -178,7 +178,7 @@
       "y": 14,
       "props": {
         "group": "cellar_cultists",
-        "sprite": "res://assets/gfx/monsters/cellar/skeleton.png",
+        "sprite": "res://assets/gfx/monsters/cellar/cultist.png",
         "blocks": true
       }
     },

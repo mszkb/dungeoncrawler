@@ -142,10 +142,9 @@
       "y": 3,
       "props": {
         "group": "forest_ogre",
-        "sprite": "res://assets/gfx/monsters/forest/boar.png",
+        "sprite": "res://assets/gfx/monsters/forest/ogre.png",
         "blocks": true,
-        "boss": true,
-        "sprite_size": 1
+        "boss": true
       }
     },
     {

@@ -25,6 +25,11 @@ const EYE_HEIGHT := 0.5
 const EYE_BACK := 0.3
 const FOV := 60.0
 const SPRITE_SIZE := 0.8
+## Monster-Sprites: Bildgröße = Körpergröße (#80); 96 px (Mensch) entsprechen SPRITE_SIZE.
+const MONSTER_DIR := "res://assets/gfx/monsters/"
+const MONSTER_REF_PX := 96.0
+## Unter einer Decke nicht höher als der Raum.
+const MONSTER_MAX_INDOOR := 0.96
 const GROUP := &"dungeon_view"
 ## Standard-Optik pro Entity-Typ, falls die Karte kein `sprite`/`wall_sprite` angibt.
 ## Verhindert unsichtbare, aber blockierende/benutzbare Objekte (Issue #71).
@@ -259,6 +264,19 @@ func set_actor(actor_id: String, cell: Vector2i, texture: Texture2D, size := SPR
 	mi.rotation.y = _camera.rotation.y if _camera else 0.0
 	_sprites.add_child(mi)
 	_actors[actor_id] = mi
+
+
+## Höhe eines Billboards in Zellen: `sprite_size` der Karte, sonst bei Monstern nach
+## Bildhöhe, sonst SPRITE_SIZE.
+func sprite_size_for(tex: Texture2D, props: Dictionary) -> float:
+	if props.has("sprite_size"):
+		return float(props["sprite_size"])
+	if tex == null or not tex.resource_path.begins_with(MONSTER_DIR):
+		return SPRITE_SIZE
+	var size := SPRITE_SIZE * tex.get_height() / MONSTER_REF_PX
+	if theme_res == null or theme_res.has_ceiling:
+		size = minf(size, MONSTER_MAX_INDOOR)
+	return size
 
 
 func remove_actor(actor_id: String) -> void:
@@ -935,7 +953,7 @@ func _rebuild_entities() -> void:
 		var node: Node3D
 		match vis["kind"]:
 			"billboard":
-				var size := float(props.get("sprite_size", SPRITE_SIZE))
+				var size := sprite_size_for(tex, props)
 				node = _make_billboard(tex, size)
 				node.position = Vector3(cell.x + 0.5, size * 0.5, cell.y + 0.5) * CELL
 				node.rotation.y = _camera.rotation.y

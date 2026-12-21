@@ -105,7 +105,7 @@
       "y": 2,
       "props": {
         "group": "vault_golems",
-        "sprite": "res://assets/gfx/monsters/vault/golem.png",
+        "sprite": "res://assets/gfx/monsters/vault/rune_golem.png",
         "blocks": true
       }
     },
@@ -116,7 +116,7 @@
       "y": 3,
       "props": {
         "dialog": "vault_boss",
-        "sprite": "res://assets/gfx/monsters/vault/dark_mage.png",
+        "sprite": "res://assets/gfx/monsters/vault/lich.png",
         "blocks": true,
         "hidden_flag": "velmor_defeated",
         "sprite_size": 1
@@ -342,7 +342,7 @@
       "y": 23,
       "props": {
         "group": "vault_golems",
-        "sprite": "res://assets/gfx/monsters/vault/golem.png",
+        "sprite": "res://assets/gfx/monsters/vault/rune_golem.png",
         "blocks": true
       }
     },

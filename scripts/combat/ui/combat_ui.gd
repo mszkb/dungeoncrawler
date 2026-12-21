@@ -21,8 +21,6 @@ const FAST_DELAY := 0.12
 const AUTO_ROUND_DELAY := 0.35
 const NUMBER_FRAMES := 45
 const FLASH_FRAMES := 8
-const SPRITE_FRONT := 64
-const SPRITE_BACK := 44
 const ACTION_NAMES := {
 	"attack": "Angriff",
 	"defend": "Verteidigen",
@@ -288,28 +286,26 @@ func _build_enemies() -> void:
 	for n in _enemy_layer.get_children():
 		n.queue_free()
 	_enemy_nodes.clear()
-	var rows := {0: [], 1: []}
+	var units: Array = [[], []]
+	var sizes: Array = [[], []]
 	for e in engine.enemies:
-		rows[mini(e.row, 1)].append(e)
-	# Hintere Reihe zuerst (liegt optisch dahinter), kleiner und höher.
-	for r in [1, 0]:
-		var list: Array = rows[r]
-		if list.is_empty():
-			continue
-		var base := SPRITE_BACK if r == 1 else SPRITE_FRONT
-		var avail := view_rect.size.x - 16
-		var sz := int(mini(base, int(avail / list.size()) - 2))
-		var total := list.size() * (sz + 2)
-		var x0 := int((view_rect.size.x - total) / 2)
-		var menu_h := 0 if menu_rect.has_area() else _menu_height()
-		var front_bottom := int(view_rect.size.y) - menu_h - 6
-		var bottom := front_bottom - 50 if r == 1 else front_bottom
-		for i in list.size():
-			var e: CombatUnit = list[i]
-			_add_enemy_node(e, Rect2(x0 + i * (sz + 2), bottom - sz, sz, sz))
+		var r := mini(e.row, 1)
+		units[r].append(e)
+		sizes[r].append(_enemy_texture(e).get_size())
+	var menu_h := 0 if menu_rect.has_area() else _menu_height()
+	var bottom := int(view_rect.size.y) - menu_h - 6
+	var rects := CombatStage.layout(sizes[0], sizes[1], view_rect.size.x, bottom)
+	# Hintere Reihe zuerst (liegt optisch dahinter), ihr HP-Balken über dem Kopf.
+	for r: int in [1, 0]:
+		for i in units[r].size():
+			_add_enemy_node(units[r][i], rects[r][i], r == 1)
 
 
-func _add_enemy_node(e: CombatUnit, rect: Rect2) -> void:
+func _enemy_texture(e: CombatUnit) -> Texture2D:
+	return load(str(e.data.get("sprite", CombatData.PLACEHOLDER_SPRITE))) as Texture2D
+
+
+func _add_enemy_node(e: CombatUnit, rect: Rect2, bar_on_top := false) -> void:
 	var root := Control.new()
 	root.position = rect.position
 	root.size = rect.size + Vector2(0, 4)
@@ -320,14 +316,15 @@ func _add_enemy_node(e: CombatUnit, rect: Rect2) -> void:
 	spr.size = rect.size
 	spr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	spr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	spr.texture = load(str(e.data.get("sprite", CombatData.PLACEHOLDER_SPRITE))) as Texture2D
+	spr.texture = _enemy_texture(e)
 	spr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# Farbton: für Platzhalter und für Monster, die ein ähnliches Sprite leihen.
 	var tint := str(e.data.get("tint", ""))
 	var base_col := Color(tint) if not tint.is_empty() else Color.WHITE
 	spr.modulate = base_col
 	root.add_child(spr)
-	var bar := _bar(root, Rect2(4, rect.size.y + 1, rect.size.x - 8, 2), C_RED)
+	var bar_y := -4.0 if bar_on_top else rect.size.y + 1
+	var bar := _bar(root, Rect2(4, bar_y, rect.size.x - 8, 2), C_RED)
 	_enemy_nodes[e.id] = {"root": root, "sprite": spr, "bar": bar[1], "color": base_col}
 	_update_enemy(e.id)
 

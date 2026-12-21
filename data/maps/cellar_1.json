@@ -329,10 +329,9 @@
       "y": 20,
       "props": {
         "group": "cellar_rat_king",
-        "sprite": "res://assets/gfx/monsters/cellar/rat.png",
+        "sprite": "res://assets/gfx/monsters/cellar/rat_king.png",
         "blocks": true,
-        "boss": true,
-        "sprite_size": 1
+        "boss": true
       }
     },
     {

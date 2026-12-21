@@ -353,6 +353,11 @@ Signale (lokal am Autoload): `round_ready(round)` (Befehlseingabe erwartet),
 
 ![Sichtbarer Gegner (verfolgt die Party, Billboard über set_actor)](images/combat_roamer.png)
 
+Aufstellung (`CombatStage`, #80): Jedes Sprite erscheint in seiner Bildgröße (= Körpergröße),
+die Füße einer Reihe stehen auf einer Linie. Die hintere Reihe ist auf 75 % verkleinert und
+steht höher, ihr HP-Balken liegt über dem Kopf. Bei Platzmangel rücken die Gegner zusammen,
+dann schrumpft die ganze Reihe gemeinsam.
+
 `scenes/combat/combat_ui.tscn` (bildschirmfüllend, transparent) – wird vom UI-Bereich bei
 `Events.combat_started` eingeblendet, kann aber auch eigenständig gestartet
 werden (startet dann eine Demo-Begegnung mit Mock-Party). Bestandteile:

@@ -83,7 +83,7 @@ Konventionen für `props`, die die Engine bereits versteht:
 | prop | Wirkung |
 |---|---|
 | `blocks: true` | Feld nicht betretbar (Truhe, Fass, Statue, sichtbarer Gegner) |
-| `sprite: "res://…png"` | Billboard auf dem Boden, `sprite_size` (Standard 0.8 Tiles) |
+| `sprite: "res://…png"` | Billboard auf dem Boden, `sprite_size` (Standard 0.8 Tiles; Monster nach Bildhöhe: 96 px = 0.8, unter Decken höchstens 0.96) |
 | `wall_sprite: "res://…png"` | flaches Bild vor der Wand an Seite `facing` der Zelle (Hebel, Schild, Fackel) |
 
 Reservierte Typen (Semantik liefert der jeweilige Bereich):

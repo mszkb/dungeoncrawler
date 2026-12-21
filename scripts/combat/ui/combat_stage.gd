@@ -1,0 +1,51 @@
+class_name CombatStage
+extends RefCounted
+## Aufstellung der Gegner im Kampf (#80): jedes Sprite in seiner eigenen Größe
+## (Bildgröße = Körpergröße), Füße einer Reihe auf einer Linie. Reicht die Breite
+## nicht, rücken die Gegner erst etwas zusammen, dann schrumpft die ganze Reihe
+## gemeinsam – die Größenverhältnisse bleiben erhalten.
+
+## Maßstab der hinteren Reihe (steht weiter weg).
+const BACK_SCALE := 0.75
+## So weit steht die hintere Reihe höher im Bild.
+const BACK_RAISE := 56
+const GAP := 4.0
+## Erlaubte Überlappung als Anteil der mittleren Breite (Sprites haben leere Ränder).
+const MAX_OVERLAP := 0.15
+const MARGIN := 4.0
+
+
+## Rechtecke einer Reihe, in der Reihenfolge von `sizes`; `bottom` = Fußlinie.
+static func row(sizes: Array, view_w: float, bottom: int, factor := 1.0) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	if sizes.is_empty():
+		return out
+	var avail := view_w - 2.0 * MARGIN
+	var sum := 0.0
+	for s: Vector2 in sizes:
+		sum += s.x * factor
+	var gaps := sizes.size() - 1
+	var gap := GAP
+	if gaps > 0:
+		gap = clampf((avail - sum) / gaps, -MAX_OVERLAP * sum / sizes.size(), GAP)
+	var total := sum + gap * gaps
+	var shrink := minf(1.0, avail / total)
+	var x := (view_w - total * shrink) / 2.0
+	for s: Vector2 in sizes:
+		var size := (s * factor * shrink).floor()
+		out.append(Rect2(Vector2(floorf(x), bottom - size.y), size))
+		x += (s.x * factor + gap) * shrink
+	return out
+
+
+## Beide Reihen: [vorn, hinten]. Stünde die hintere Reihe genau hinter der vorderen,
+## wird sie um einen halben Platz versetzt.
+static func layout(front: Array, back: Array, view_w: float, bottom: int) -> Array:
+	var f := row(front, view_w, bottom)
+	var b := row(back, view_w, bottom - BACK_RAISE, BACK_SCALE)
+	if not f.is_empty() and not b.is_empty() and f.size() % 2 == b.size() % 2:
+		var shift := (f[-1].end.x - f[0].position.x) / f.size() / 2.0
+		shift = floorf(clampf(shift, 0.0, maxf(0.0, view_w - MARGIN - b[-1].end.x)))
+		for i in b.size():
+			b[i].position.x += shift
+	return [f, b]

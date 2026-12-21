@@ -64,8 +64,8 @@ Beispiel: `res://assets/gfx/monsters/cellar/skeleton.png`.
 **Größe (v1.10, #80):** Die Bildgröße ist die Körpergröße, ein Pixel ist bei allen gleich groß
 (Wunsch des Projektinhabers). Ratte 48, Fledermaus und Riesenratte 64, Schleim 72, Wolf 80,
 Spinne, Keiler und Ghul 88, Menschengröße 96 bis 104, Rattenkönig und Velmor 128, Golem 144,
-Baumwächter 152, Oger 160 (`MONSTER_SIZE` in `tools/assets/manifest.py`). Der Kampf soll die
-Sprites deshalb 1:1 zeichnen, Füße auf einer Linie. Test: `tests/graphics/test_monsters.gd`.
+Baumwächter 152, Oger 160 (`MONSTER_SIZE` in `tools/assets/manifest.py`). Der Kampf zeichnet die
+Sprites deshalb 1:1, Füße auf einer Linie (`CombatStage`). Test: `tests/graphics/test_monsters.gd`.
 
 ## NPCs & Portraits
 

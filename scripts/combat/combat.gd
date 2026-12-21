@@ -446,7 +446,7 @@ func _refresh_actors() -> void:
 			continue
 		var aid := str(e.get("id", ""))
 		var cell := Vector2i(int(e.get("x", 0)), int(e.get("y", 0)))
-		view.set_actor(aid, cell, tex, float(e.get("props", {}).get("sprite_size", 0.8)))
+		view.set_actor(aid, cell, tex, view.sprite_size_for(tex, e.get("props", {})))
 		_actor_ids.append(aid)
 
 
