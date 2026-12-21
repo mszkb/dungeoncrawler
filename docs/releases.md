@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.8.2 | 2026-12-21 | Monster (#80): düster gemalte Serie mit eigener Palette, Größe nach Körpergröße (Ratte 48 bis Oger 160 px) in Kampf und Dungeon-Ansicht; Kampf mit abgedunkeltem Hintergrund und neuer Aufstellung (`CombatStage`); richtige Monsterbilder auf den Karten |
 | v0.8.1 | 2026-12-21 | Neue Icon-Serie (#80): Items, Zauber und Schulen in 24×24, Status und UI in 16×16; Inventarfelder und Zauberbuch vergrößert, Icons unskaliert; eigene Icons für Schweben, Rückruf, Geheimnisse aufspüren, Zersetzung, Wiederbeleben |
 | v0.8.0 | 2026-12-21 | Durchgehender Spielrahmen im Wizardry-7-Stil (#80): Steingrund mit Rissen, Säulen hinter der Party, keine Einzelkästen mehr in Erkundung, Kampf, Dialog, Fenstern und Gruppenerstellung; UI-Texturen, Titelbild, neue Porträts (vier je Klasse); Wasser im Wald (#81): Fluss mit Furt, tiefes Wasser blockiert, Inseltruhe per Faltboot, Ufer, Spiegelung und Geräusche; `docs/ui-layout.md`, `docs/map-format.md` |
 | v0.7.0 | 2026-12-21 | Wetter und Tageszeit wirken im Kampf, für Party und Gegner gleich (#78): Regen, Schnee, Wind, Nacht und Tag ändern Element-Schaden, Trefferchance und Initiative; Anzeige in Rundenzeile und Kampflog; Werte in `data/combat/conditions.json` |
