@@ -103,6 +103,20 @@ Eingabe-Hinweise zeigen Tasten aus der InputMap und wechseln bei Gamepad-Eingabe
 Gamepad-Namen; grafische Prompts (z. B. Kenney Input Prompts, CC0) können später
 als Icons ergänzt werden.
 
+## Eigene Musik (#73)
+
+Optionen → **Musik**: Spieler wählen eigene Audiodateien (OGG, MP3, WAV), im Web
+über die Datei-Auswahl des Browsers, auf dem Desktop Dateien oder einen ganzen Ordner.
+„Eigene Musik statt Spielmusik“ schaltet um, dazu „Zufällige Reihenfolge“, „Weiter“
+und „Leeren“. Wiedergabe über `Audio.playlist` (`MusicPlaylist`,
+`scripts/core/music_playlist.gd`) auf dem Bus **Music**; Lautstärke und Stumm wie
+bei der Spielmusik (Seite Audio). Ist die Liste aktiv, schweigt die Spielmusik
+(Biom/Kampf). Wechsel werden gemerkt und laufen nach dem Abschalten weiter.
+Ohne eigene Liste läuft die CC0-Spielmusik aus `assets/music/` (Credits in `CREDITS.md`).
+Es kommen keine Spielerdateien ins Repo. Desktop speichert die Pfade in
+`user://playlist.cfg`; im Web gilt die Auswahl bis zum Neuladen der Seite.
+Tests: `tests/graphics/test_music_playlist.gd`.
+
 ## Screenshots erzeugen
 
 ```bash

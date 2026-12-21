@@ -26,6 +26,7 @@ func build() -> void:
 	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_child(_tabs)
 	_build_audio()
+	_build_music()
 	_build_display()
 	_build_text()
 	_build_keys()
@@ -70,6 +71,100 @@ func _build_audio() -> void:
 		s.value_changed.connect(func(v: float) -> void: UiSettings.set_value(key, v))
 		hb.add_child(s)
 		_controls[key] = s
+
+
+## Eigene Musik (#73): Dateien/Ordner wählen, an/aus, Zufall. Nichts davon im Repo.
+func _build_music() -> void:
+	var page := _page("Musik")
+	var pl := _playlist()
+	var on := CheckBox.new()
+	on.name = "PlaylistOn"
+	on.text = "Eigene Musik statt Spielmusik"
+	on.tooltip_text = "Deine Stücke laufen nacheinander auf dem Musik-Bus"
+	on.toggled.connect(func(v: bool) -> void: _set_playlist("enabled", v))
+	page.add_child(on)
+	_controls["playlist_on"] = on
+	var sh := CheckBox.new()
+	sh.name = "PlaylistShuffle"
+	sh.text = "Zufällige Reihenfolge"
+	sh.toggled.connect(func(v: bool) -> void: _set_playlist("shuffle", v))
+	page.add_child(sh)
+	_controls["playlist_shuffle"] = sh
+	var hb := HBoxContainer.new()
+	page.add_child(hb)
+	hb.add_child(UiWidgets.button("Dateien…", _pick_music.bind(false), "Audiodateien wählen"))
+	if not OS.has_feature("web"):
+		hb.add_child(UiWidgets.button("Ordner…", _pick_music.bind(true), "Ganzen Ordner wählen"))
+	hb.add_child(UiWidgets.button("Weiter", func() -> void: _call_playlist("next"), "Nächstes"))
+	hb.add_child(
+		UiWidgets.button("Leeren", func() -> void: _call_playlist("clear"), "Liste leeren")
+	)
+	var info := UiWidgets.label("", UiPalette.GREY)
+	info.name = "PlaylistInfo"
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	page.add_child(info)
+	_controls["playlist_info"] = info
+	var note := UiWidgets.label(
+		(
+			"Formate: OGG, MP3, WAV. Im Browser gilt die Auswahl bis zum Neuladen."
+			if OS.has_feature("web")
+			else "Formate: OGG, MP3, WAV. Die Auswahl wird gespeichert."
+		),
+		UiPalette.GREY
+	)
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	page.add_child(note)
+	if pl:
+		pl.changed.connect(_refresh_music)
+		pl.track_started.connect(func(_t: String) -> void: _refresh_music())
+
+
+func _playlist() -> MusicPlaylist:
+	var audio := UiData.autoload("Audio")
+	return audio.get("playlist") as MusicPlaylist if audio and "playlist" in audio else null
+
+
+func _set_playlist(prop: String, value: Variant) -> void:
+	var pl := _playlist()
+	if pl:
+		pl.set(prop, value)
+		if not OS.has_feature("web"):
+			pl.save_config()
+	_refresh_music()
+
+
+func _call_playlist(method: String) -> void:
+	var pl := _playlist()
+	if pl:
+		pl.call(method)
+		if not OS.has_feature("web"):
+			pl.save_config()
+	_refresh_music()
+
+
+func _pick_music(folder: bool) -> void:
+	var pl := _playlist()
+	if pl:
+		pl.pick(self, folder)
+
+
+func _refresh_music() -> void:
+	var pl := _playlist()
+	if not _controls.has("playlist_info"):
+		return
+	var info := _controls["playlist_info"] as Label
+	if pl == null:
+		info.text = "Nicht verfügbar."
+		return
+	(_controls["playlist_on"] as CheckBox).set_pressed_no_signal(pl.enabled)
+	(_controls["playlist_shuffle"] as CheckBox).set_pressed_no_signal(pl.shuffle)
+	if pl.tracks.is_empty():
+		info.text = "Keine eigenen Stücke gewählt."
+	else:
+		info.text = (
+			"%d Stück(e). Läuft: %s"
+			% [pl.tracks.size(), pl.current_title() if pl.is_playing() else "–"]
+		)
 
 
 func _build_display() -> void:
@@ -156,6 +251,7 @@ func refresh() -> void:
 		if lo.get_item_metadata(idx) == UiSettings.get_value("locale"):
 			lo.select(idx)
 	_refresh_keys()
+	_refresh_music()
 
 
 func _refresh_keys() -> void:

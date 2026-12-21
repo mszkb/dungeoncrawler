@@ -10,6 +10,8 @@ extends Node
 ## - Automatik (abschaltbar): Biom-Musik/-Ambient bei Events.map_loaded,
 ##   Schritte bei Events.player_moved, Wand-Stoß bei Events.player_bumped,
 ##   Kampfmusik bei Events.combat_started/combat_ended.
+## - Eigene Musik der Spieler (`playlist`, #73): ist sie aktiv, schweigt die Spielmusik;
+##   Musikwünsche (Biom, Kampf) werden gemerkt und laufen nach dem Abschalten weiter.
 ## Pfade/IDs: docs/assets.md, z. B. Audio.sfx("door_open").
 
 const BUS_MASTER := &"Master"
@@ -37,6 +39,9 @@ var combat_music := MUSIC_PATH % "combat"
 ## Zufällige Tonhöhen-Abweichung für Schritte (±).
 var footstep_pitch_variation := 0.08
 
+## Spieler-Playlist (Kind-Node), siehe MusicPlaylist.
+var playlist: MusicPlaylist
+
 var _music: Array[AudioStreamPlayer] = []
 var _ambient: Array[AudioStreamPlayer] = []
 var _music_idx := 0
@@ -44,6 +49,7 @@ var _ambient_idx := 0
 var _music_path := ""
 var _ambient_path := ""
 var _music_before_combat := ""
+var _music_wanted: Variant = null
 var _sfx: Array[AudioStreamPlayer] = []
 var _ui: Array[AudioStreamPlayer] = []
 var _next_sfx := 0
@@ -63,6 +69,11 @@ func _ready() -> void:
 	for i in UI_VOICES:
 		_ui.append(_make_player(BUS_UI))
 	load_settings()
+	playlist = MusicPlaylist.new()
+	playlist.name = "Playlist"
+	add_child(playlist)
+	if not OS.has_feature("web"):
+		playlist.load_config()
 	Events.map_loaded.connect(_on_map_loaded)
 	Events.player_moved.connect(_on_player_moved)
 	Events.player_bumped.connect(_on_player_bumped)
@@ -177,7 +188,19 @@ func play_music(stream_or_path: Variant, fade: float = DEFAULT_FADE) -> void:
 	if path == _music_path and path != "" and _music[_music_idx].playing:
 		return
 	_music_path = path
+	_music_wanted = stream_or_path
+	if playlist and playlist.is_active():
+		return
 	_music_idx = _crossfade(_music, _music_idx, resolve(stream_or_path), fade)
+
+
+## Playlist an/aus oder geändert: Spielmusik aus- bzw. wieder einblenden.
+func _on_playlist_changed() -> void:
+	if playlist.is_active():
+		for p in _music:
+			_fade_to(p, SILENT, DEFAULT_FADE, true)
+	elif not _music[_music_idx].playing and _music_wanted != null:
+		_music_idx = _crossfade(_music, _music_idx, resolve(_music_wanted), DEFAULT_FADE)
 
 
 func play_ambient(stream_or_path: Variant, fade: float = DEFAULT_FADE) -> void:
