@@ -173,7 +173,7 @@ Test: `tests/graphics/test_water_assets.gd`.
 `view_frame` (48×48). Verzierung nur in den Ecken, Kanten und Fläche einfarbig je Zeile/Spalte.
 `frame_pillar.png` (112×250, linke Party-Spalte, rechts gespiegelt) und `frame_ground.png`
 (128×128, kachelbar) sind der Hintergrund des Spielrahmens (`UiGameGround`);
-Wahl des Steingrunds durch den User steht aus.
+Steingrund mit Rissen, vom User gewählt.
 `title_bg.png` (640×360) ist der Titelhintergrund, noch nicht eingebunden.
 
 Nach Änderungen: `pipeline.py build gfx/ui/`, `--import`, dann
