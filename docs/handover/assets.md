@@ -83,8 +83,9 @@ Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
 
 ## Credits
 
-Kontostand 15 128 von 203 115. Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon eins verworfen), Spielrahmen 98. Zweimal lag der Kontostand
-~190 über der Summe der Einzelpreise (ungeklärt), bei der letzten Serie stimmte er genau.
+Kontostand 15 318 von 203 115. Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon
+eins verworfen), Spielrahmen 98. Dreimal lag der Kontostand ~190 über der Summe der
+Einzelpreise, zuletzt nach dem Spielrahmen (ungeklärt); bei den Porträts stimmte er genau.
 Schätzung offen: Phase 3 ~1 820, Innenraum ~3 000–3 500.
 
 ## Nächste Schritte
