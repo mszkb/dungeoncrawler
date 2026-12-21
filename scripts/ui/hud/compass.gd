@@ -1,12 +1,14 @@
 class_name UiCompass
 extends Control
 ## Kompass (#17): Blickrichtung groß in der Mitte, links/rechts die Nachbarn.
-## Darunter Kartenname. Folgt Events.player_moved/player_turned.
+## Darunter Kartenname und Uhrzeit (#76). Folgt Events.player_moved/player_turned
+## und Events.world_time_changed.
 
 const NAMES_DE: Array[String] = ["N", "O", "S", "W"]
 
 var facing := Dir.N
 var map_name := ""
+var time_text := ""
 
 
 func _ready() -> void:
@@ -19,9 +21,19 @@ func _ready() -> void:
 			map_name = m.display_name if not m.display_name.is_empty() else m.id
 			queue_redraw()
 	)
+	Events.world_time_changed.connect(_on_time)
+	var world := get_node_or_null("/root/World")
+	if world:
+		time_text = str(world.call("clock_text"))
 	if Game.map:
 		map_name = Game.map.display_name if not Game.map.display_name.is_empty() else Game.map.id
 		facing = Game.mover.facing
+
+
+func _on_time(_minutes: int, _phase: String) -> void:
+	var world := get_node_or_null("/root/World")
+	time_text = str(world.call("clock_text")) if world else ""
+	queue_redraw()
 
 
 func _on_turned(f: int) -> void:
@@ -73,4 +85,14 @@ func _draw() -> void:
 			size.x - 4,
 			UiThemeBuilder.base_size(),
 			UiPalette.text()
+		)
+	if size.y >= 30 and not time_text.is_empty():
+		draw_string(
+			font,
+			Vector2(2, 33),
+			time_text,
+			HORIZONTAL_ALIGNMENT_CENTER,
+			size.x - 4,
+			UiThemeBuilder.base_size(),
+			UiPalette.GREY
 		)

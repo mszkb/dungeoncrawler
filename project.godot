@@ -28,6 +28,7 @@ Combat="*res://scripts/combat/combat.gd"
 Dialog="*res://scripts/dialog/dialog.gd"
 Quests="*res://scripts/dialog/quests.gd"
 Idle="*res://scripts/idle/idle.gd"
+World="*res://scripts/core/world.gd"
 
 [debug]
 

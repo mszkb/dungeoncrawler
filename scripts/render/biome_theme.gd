@@ -65,7 +65,11 @@ extends Resource
 @export var floor_coverage: Vector3 = Vector3(0.35, 0.3, 0.1)
 ## Fleckgröße: Rausch-Perioden pro Zelle (klein = große Flecken).
 @export_range(0.05, 2.0, 0.05) var floor_blend_scale: float = 0.35
+## Tageszeit wirkt auf Himmel, Licht und Nebel (World.atmosphere(), #76). Nur sinnvoll
+## für Biome mit Himmel (Wald); Keller/Gewölbe bleiben ohne.
+@export var day_night: bool = false
 ## Panorama (horizontal nahtlos, Baumlinie unten), springt pro Drehung um ein Viertel.
+## Transparente Pixel zeigen den Himmel (Verlauf, Sterne, Mond aus der Tageszeit).
 @export var backdrop: Texture2D
 ## Pixel-Skalierung des Panoramas in der Ansicht (800×80 bei 2 = 1600×160).
 @export_range(1, 4) var backdrop_scale: int = 2

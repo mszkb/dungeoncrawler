@@ -192,3 +192,36 @@ func test_cellar_has_no_clutter() -> void:
 	_show("cellar")
 	await wait_process_frames(1)
 	assert_eq(_clutter_nodes().size(), 0)
+
+
+func test_day_night_only_in_forest() -> void:
+	assert_true(BiomeTheme.load_biome("forest").day_night)
+	assert_false(BiomeTheme.load_biome("cellar").day_night)
+	assert_false(BiomeTheme.load_biome("vault").day_night)
+
+
+func test_night_darkens_forest_not_cellar() -> void:
+	_show("forest")
+	await wait_process_frames(1)
+	World.set_time_of_day(12.0)
+	view.apply_atmosphere()
+	var mat := (
+		view.find_child("Geometry", true, false).get_child(0).material_override as ShaderMaterial
+	)
+	var day_tint: Color = mat.get_shader_parameter("tint")
+	World.set_time_of_day(1.0)
+	view.apply_atmosphere()
+	var night_tint: Color = mat.get_shader_parameter("tint")
+	assert_lt(night_tint.get_luminance(), day_tint.get_luminance(), "Nacht dunkler")
+	var bd := _backdrop().material_override as ShaderMaterial
+	assert_gt(float(bd.get_shader_parameter("stars")), 0.5)
+	_show("cellar")
+	await wait_process_frames(1)
+	var cmat := (
+		view.find_child("Geometry", true, false).get_child(0).material_override as ShaderMaterial
+	)
+	var before: Color = cmat.get_shader_parameter("tint")
+	World.set_time_of_day(12.0)
+	view.apply_atmosphere()
+	assert_eq(cmat.get_shader_parameter("tint"), before, "Keller ohne Tageszeit")
+	World.reset()

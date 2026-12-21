@@ -69,6 +69,10 @@ func reset() -> void:
 	_input_blocks.clear()
 	mover.map = null
 	mode = Mode.MENU
+	# Spielzeit/Wetter zurück auf Start (Autoload World, #76)
+	var world := get_node_or_null("/root/World")
+	if world:
+		world.call("reset")
 
 
 # --- Karten -------------------------------------------------------------------------

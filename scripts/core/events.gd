@@ -70,6 +70,10 @@ signal idle_report_ready(report: Dictionary)
 ## Die UI zeigt ihn über Dialog.show_text an; im Log steht er ohnehin schon.
 signal flavor_text(text: String, speaker: String)
 
+# --- Welt: Zeit & Wetter (#74) ------------------------------------------------------
+## Spielzeit geändert (Minuten seit Spielbeginn, Phase dawn/day/dusk/night).
+signal world_time_changed(minutes: int, phase: String)
+
 
 func log_message(text: String, category: String = "info") -> void:
 	message_logged.emit(text, category)

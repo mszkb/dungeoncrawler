@@ -82,3 +82,4 @@ deco_sprites = Array[Texture2D]([ExtResource("w7_deco_bush"), ExtResource("w7_de
 deco_chance = 0.55
 clutter_sprites = Array[Texture2D]([ExtResource("cl_stones_1"), ExtResource("cl_stones_2"), ExtResource("cl_stones_3"), ExtResource("cl_mushrooms_1"), ExtResource("cl_mushrooms_2"), ExtResource("cl_mushrooms_3"), ExtResource("cl_leaves_1"), ExtResource("cl_leaves_2"), ExtResource("cl_leaves_3"), ExtResource("cl_twigs_1"), ExtResource("cl_twigs_2"), ExtResource("cl_twigs_3"), ExtResource("cl_tufts_1"), ExtResource("cl_tufts_2"), ExtResource("cl_tufts_3"), ExtResource("cl_roots_1"), ExtResource("cl_roots_2"), ExtResource("cl_roots_3"), ExtResource("cl_moss_1"), ExtResource("cl_moss_2"), ExtResource("cl_moss_3")])
 clutter_size = 0.35
+day_night = true

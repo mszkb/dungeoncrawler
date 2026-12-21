@@ -253,6 +253,7 @@ func show_cheats() -> void:
 	box.add_child(reveal)
 	box.add_child(_cheat_line("Teleport (karte x y):", _do_teleport))
 	box.add_child(_cheat_line("Item (id anzahl):", _do_give))
+	box.add_child(_cheat_line("Uhrzeit (hh[:mm] oder +min):", _do_time))
 	_open_popup("Dev-Cheats", box)
 
 
@@ -270,6 +271,21 @@ func _cheat_line(caption: String, action: Callable) -> HBoxContainer:
 	go.pressed.connect(func() -> void: action.call(edit.text))
 	row.add_child(go)
 	return row
+
+
+## Zeit setzen (#76): "21", "6:30" oder "+90" (Minuten vorspulen).
+func _do_time(text: String) -> void:
+	var world := get_node_or_null("/root/World")
+	var t := text.strip_edges()
+	if world == null or t.is_empty():
+		return
+	if t.begins_with("+"):
+		world.call("advance", int(t.substr(1)))
+	else:
+		var parts := t.split(":")
+		var h := float(parts[0]) + (float(parts[1]) / 60.0 if parts.size() > 1 else 0.0)
+		world.call("set_time_of_day", h)
+	Events.log_message("[Debug] %s" % world.call("clock_text"), "system")
 
 
 func _do_teleport(text: String) -> void:

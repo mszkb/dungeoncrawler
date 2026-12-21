@@ -7,6 +7,10 @@ extends Node
 
 var out_dir := "user://screenshots"
 var prefix := "forest"
+## Uhrzeit für die Aufnahme (-1 = Startzeit), z. B. --hour=21
+var hour := -1.0
+## Nur diese Richtungen (z. B. --dirs=n)
+var dirs := "nesw"
 
 
 func _ready() -> void:
@@ -15,6 +19,10 @@ func _ready() -> void:
 			out_dir = arg.substr(6)
 		elif arg.begins_with("--prefix="):
 			prefix = arg.substr(9)
+		elif arg.begins_with("--hour="):
+			hour = float(arg.substr(7))
+		elif arg.begins_with("--dirs="):
+			dirs = arg.substr(7)
 	if out_dir.is_relative_path() and not out_dir.begins_with("res://"):
 		out_dir = ProjectSettings.globalize_path("res://").path_join(out_dir)
 	DirAccess.make_dir_recursive_absolute(out_dir)
@@ -24,7 +32,11 @@ func _ready() -> void:
 	var dbg := main.get_node_or_null("DebugOverlay") as CanvasLayer
 	if dbg:
 		dbg.visible = false
+	if hour >= 0.0:
+		World.set_time_of_day(hour)
 	for f in 4:
+		if not dirs.contains("nesw"[f]):
+			continue
 		Game.mover.turn(f)
 		await _shot("%s_%s" % [prefix, Dir.NAMES[f].to_lower()])
 	# Bildzeit grob messen (Renderer + Spielrahmen)

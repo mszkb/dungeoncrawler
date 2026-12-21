@@ -346,3 +346,11 @@ Bildschirm 640×360, Aufteilung in [`docs/ui-layout.md`](ui-layout.md). Additiv:
   (Callable(CombatUnit) -> Rect2); ohne sie bleibt das alte Verhalten.
 - **Fenster**: `UiScreenHost.content_rect` (im Spiel die Mitte 400×250),
   `UiScreen.fit_to(rect)` / `layout_for(rect)`.
+
+## Welt: Zeit & Wetter (Besitz: Grafik/Welt) – Nachtrag #76
+
+Autoload `World` (siehe [`docs/world.md`](world.md)): `minutes`, `phase()`, `tags()`,
+`has_tag(tag)`, `atmosphere()`, `advance(m)`, `set_time_of_day(h)`, `clock_text()`.
+Signal `Events.world_time_changed(minutes, phase)`. Andere Bereiche lesen nur und
+fragen Bedingungen ausschließlich über `World.tags()` ab.
+

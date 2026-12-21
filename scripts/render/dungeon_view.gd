@@ -65,6 +65,8 @@ var _wall_deco: Node3D  # Wand-Sprites aus Karten-Entities
 var _open: Node3D  # offene Optik: Baum-/Deko-Billboards
 var _backdrop: MeshInstance3D  # offene Optik: Panorama vor der fernen Clip-Ebene
 var _clutter_by_cell: Dictionary = {}  # Vector2i -> Array[Node3D] (Boden-Clutter)
+## Tageszeit-Werte (World.atmosphere(), #76); leer = Biom-Werte unverändert.
+var _atmo: Dictionary = {}
 var _camera: Camera3D
 var _env: WorldEnvironment
 var _materials: Dictionary = {}  # Texture2D -> ShaderMaterial
@@ -136,6 +138,7 @@ func _ready() -> void:
 		Events.edge_changed.connect(func(_c: Vector2i, _d: int, _e: int) -> void: rebuild())
 		Events.entity_changed.connect(func(_id: String) -> void: _rebuild_entities())
 		Events.light_bonus_changed.connect(set_light_bonus)
+		Events.world_time_changed.connect(func(_m: int, _p: String) -> void: apply_atmosphere())
 		_light_bonus = Game.light_bonus
 		if Game.map != null:
 			set_map(Game.map)
@@ -165,8 +168,9 @@ func set_map(m: DungeonMap) -> void:
 func set_biome(t: BiomeTheme) -> void:
 	theme_res = t
 	_materials.clear()
+	_atmo = _world_atmosphere()
 	if t != null:
-		_env.environment.background_color = t.sky_color if not t.has_ceiling else t.fog_color
+		_env.environment.background_color = t.sky_color if not t.has_ceiling else _fog()
 		_camera.far = t.light_radius + 0.6
 	_setup_backdrop()
 	rebuild()
@@ -262,7 +266,8 @@ func set_light_bonus(bonus: float) -> void:
 func _apply_light(mat: ShaderMaterial) -> void:
 	if theme_res == null:
 		return
-	var full := minf(theme_res.light_full + _light_bonus, theme_res.light_radius - 0.5)
+	var light_mul := float(_atmo.get("light_scale", 1.0))
+	var full := minf(theme_res.light_full * light_mul + _light_bonus, theme_res.light_radius - 0.5)
 	mat.set_shader_parameter("light_full", full)
 	mat.set_shader_parameter("ambient", clampf(theme_res.ambient + _light_bonus * 0.05, 0.0, 0.5))
 
@@ -394,8 +399,8 @@ func _material_for(tex: Texture2D) -> ShaderMaterial:
 	mat.shader = _surface_shader
 	mat.set_shader_parameter("albedo_tex", tex)
 	if theme_res:
-		mat.set_shader_parameter("tint", theme_res.tint)
-		mat.set_shader_parameter("fog_color", theme_res.fog_color)
+		mat.set_shader_parameter("tint", _tint())
+		mat.set_shader_parameter("fog_color", _fog())
 		mat.set_shader_parameter("light_radius", theme_res.light_radius)
 		mat.set_shader_parameter("light_steps", float(theme_res.light_steps))
 		mat.set_shader_parameter("light_curve", theme_res.light_curve)
@@ -545,8 +550,8 @@ func _open_floor_material() -> ShaderMaterial:
 			cov[i] = 0.0
 	mat.set_shader_parameter("coverage", cov)
 	mat.set_shader_parameter("blend_scale", t.floor_blend_scale)
-	mat.set_shader_parameter("tint", t.tint)
-	mat.set_shader_parameter("fog_color", t.fog_color)
+	mat.set_shader_parameter("tint", _tint())
+	mat.set_shader_parameter("fog_color", _fog())
 	mat.set_shader_parameter("light_radius", t.light_radius)
 	mat.set_shader_parameter("light_steps", float(t.light_steps))
 	mat.set_shader_parameter("light_curve", t.light_curve)
@@ -567,11 +572,13 @@ func _setup_backdrop() -> void:
 	mat.set_shader_parameter("scale", float(t.backdrop_scale))
 	mat.set_shader_parameter("bottom_offset", float(t.backdrop_offset))
 	mat.set_shader_parameter("sky_color", t.sky_color)
+	mat.set_shader_parameter("sky_top", t.sky_color)
 	mat.set_shader_parameter("ground_color", t.fog_color)
 	mat.set_shader_parameter("tint", t.tint)
 	_backdrop.material_override = mat
 	_backdrop.visible = true
 	_update_backdrop()
+	_apply_backdrop_atmosphere()
 
 
 ## Panorama vor die ferne Clip-Ebene legen, Größe = Sichtfeld, Versatz = Blickrichtung.
@@ -587,6 +594,62 @@ func _update_backdrop() -> void:
 	var mat := _backdrop.material_override as ShaderMaterial
 	mat.set_shader_parameter("view_px", vp)
 	mat.set_shader_parameter("offset", float(posmod(view_facing, 4)))
+
+
+# --- Tageszeit (#76) --------------------------------------------------------------------------
+
+
+## Werte der Tageszeit aus World (nur für Biome mit day_night), sonst leer.
+func _world_atmosphere() -> Dictionary:
+	if theme_res == null or not theme_res.day_night:
+		return {}
+	var world := get_node_or_null("/root/World")
+	return world.call("atmosphere") if world else {}
+
+
+func _fog() -> Color:
+	return _atmo.get("fog", theme_res.fog_color if theme_res else Color.BLACK)
+
+
+func _tint() -> Color:
+	var base := theme_res.tint if theme_res else Color.WHITE
+	return base * (_atmo.get("tint", Color.WHITE) as Color)
+
+
+## Tageszeit neu anwenden: Licht, Nebel, Tönung aller Materialien und der Himmel.
+## Sofort (kein Tween); bei 2 Spielminuten pro Schritt wirkt der Wechsel weich.
+func apply_atmosphere() -> void:
+	if theme_res == null:
+		return
+	_atmo = _world_atmosphere()
+	for mat: ShaderMaterial in _materials.values():
+		mat.set_shader_parameter("tint", _tint())
+		mat.set_shader_parameter("fog_color", _fog())
+		_apply_light(mat)
+	_apply_backdrop_atmosphere()
+
+
+func _apply_backdrop_atmosphere() -> void:
+	if _backdrop == null or not _backdrop.visible:
+		return
+	var mat := _backdrop.material_override as ShaderMaterial
+	var t := theme_res
+	if _atmo.is_empty():
+		return
+	mat.set_shader_parameter("sky_top", _atmo.get("sky_top", t.sky_color))
+	mat.set_shader_parameter("sky_color", _atmo.get("sky_bottom", t.sky_color))
+	mat.set_shader_parameter("ground_color", _fog())
+	mat.set_shader_parameter("tint", t.tint * (_atmo.get("backdrop_tint", Color.WHITE) as Color))
+	var stars := float(_atmo.get("stars", 0.0))
+	mat.set_shader_parameter("stars", stars)
+	mat.set_shader_parameter("moon_alpha", clampf(stars * 1.2, 0.0, 1.0))
+	# Mond wandert über die Nacht von Osten nach Westen (Panorama-Raum: N=0, O=0.25 …)
+	var world := get_node_or_null("/root/World")
+	var hour := float(world.call("hour")) if world else 0.0
+	var night_t := fposmod(hour - 20.0, 24.0) / 10.0
+	mat.set_shader_parameter("moon_u", fposmod(0.25 + clampf(night_t, 0.0, 1.0) * 0.5, 1.0))
+	mat.set_shader_parameter("moon_height", 60.0 + sin(clampf(night_t, 0.0, 1.0) * PI) * 40.0)
+	_env.environment.background_color = _atmo.get("sky_top", t.sky_color)
 
 
 # --- Entities / Billboards ------------------------------------------------------------------

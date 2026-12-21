@@ -1,0 +1,26 @@
+{
+  "comment": "Spielzeit und Tageszeit (#76). Zeiten in Spielminuten bzw. Stunden (0–24). Keyframes werden zyklisch interpoliert; Farben als Hex, Werte als Zahlen.",
+  "start_minutes": 480,
+  "minutes_per_step": 2,
+  "minutes_per_turn": 0,
+  "rest_minutes": 480,
+  "combat_minutes_per_round": 1,
+  "combat_minutes_min": 3,
+  "idle_minutes_per_real_minute": 1.0,
+  "phases": [
+    {"id": "night", "from": 0.0},
+    {"id": "dawn", "from": 5.0},
+    {"id": "day", "from": 7.0},
+    {"id": "dusk", "from": 18.5},
+    {"id": "night", "from": 20.5}
+  ],
+  "keyframes": [
+    {"hour": 0.0, "sky_top": "#0b0f1f", "sky_bottom": "#1c2340", "fog": "#0d1218", "tint": "#5a6a9a", "backdrop_tint": "#3a4670", "light_scale": 0.55, "stars": 1.0},
+    {"hour": 4.5, "sky_top": "#0f1428", "sky_bottom": "#232a48", "fog": "#10151d", "tint": "#5e6c98", "backdrop_tint": "#3e4a72", "light_scale": 0.6, "stars": 0.9},
+    {"hour": 6.0, "sky_top": "#3a4a7a", "sky_bottom": "#e8a070", "fog": "#3a3a40", "tint": "#c8b0a0", "backdrop_tint": "#a890a0", "light_scale": 0.85, "stars": 0.2},
+    {"hour": 8.0, "sky_top": "#6b9ac8", "sky_bottom": "#c8dce0", "fog": "#1a2b26", "tint": "#ffffff", "backdrop_tint": "#ffffff", "light_scale": 1.0, "stars": 0.0},
+    {"hour": 17.0, "sky_top": "#6b9ac8", "sky_bottom": "#c8dce0", "fog": "#1a2b26", "tint": "#ffffff", "backdrop_tint": "#ffffff", "light_scale": 1.0, "stars": 0.0},
+    {"hour": 19.5, "sky_top": "#4a3a6a", "sky_bottom": "#f08a50", "fog": "#2e2026", "tint": "#e0a080", "backdrop_tint": "#c08070", "light_scale": 0.8, "stars": 0.15},
+    {"hour": 21.5, "sky_top": "#0e1226", "sky_bottom": "#262c4c", "fog": "#0e1319", "tint": "#606e9c", "backdrop_tint": "#404c74", "light_scale": 0.58, "stars": 0.95}
+  ]
+}
