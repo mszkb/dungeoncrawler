@@ -37,8 +37,9 @@ jobs:
         run: gdformat --check scripts tests tools
       - name: Versions-Konsistenz (VERSION / project.godot / Tag)
         run: |
-          V="$(tr -d '[:space:]' < VERSION)"
           P="$(sed -nE 's/^config\/version="([^"]+)"/\1/p' project.godot)"
+          # Datei VERSION ist optional (zweiter Release-Weg); ohne sie gilt project.godot.
+          if [ -f VERSION ]; then V="$(tr -d '[:space:]' < VERSION)"; else V="$P"; fi
           BASE="$(git describe --tags --abbrev=0 2>/dev/null | sed -E 's/^v//' || true)"
           echo "VERSION=$V project.godot=$P letzter-Tag=${BASE:-keiner} describe=$(git describe --tags --always)"
           echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::VERSION '$V' ist kein SemVer X.Y.Z"; exit 1; }
