@@ -1,0 +1,116 @@
+# Übergabe: Integrations-Session (Engine/Renderer/UI/Welt)
+
+Stand: 2026-12-21 (abends). Veröffentlicht ist **v0.7.0** (`main` e4cc7f1). Ab v0.3.0 kommen
+die Releases aus dieser Session.
+
+## Releases (alle auf `main`, Tag automatisch per `release-tag.yml`)
+
+| Version | Inhalt |
+|---|---|
+| 0.3.0 | #72 UI-Rahmen 640×360 |
+| 0.3.2 | Zauber-SFX (ElevenLabs), Musik-Playlist #73 |
+| 0.4.0–0.4.2 | Wald im Wizardry-7-Stil (Baum-Billboards, Bodenmischung, Panorama, Clutter) |
+| 0.5.0 | #76 Tag/Nacht, #75 zufällige Atmo-Geräusche |
+| 0.6.0 | #77 Wetter |
+| 0.7.0 | #78 Kampfmodifikatoren nach Wetter/Tageszeit |
+
+## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
+
+| Branch | Commit | Inhalt | Zustand |
+|---|---|---|---|
+| `claude/water` | siehe `git log` (nach 92072a7) | #81 Wasser komplett mit Assets | 667 Tests grün |
+| `claude/ui-skin-assets` | 1f928b4 | #80 UI-Skin mit Assets und Titelbild | 665 Tests grün |
+| `claude/ui-skin` | 047c390 | #80 Schritt 1 (ohne Texturen) | in `ui-skin-assets` enthalten |
+| `claude/plans-water-ui` | 74f7c84 | Doku: ADR 0003 (Wasser), `docs/ui-skins.md` | Freigabe offen |
+
+Die beiden Feature-Branches mergen konfliktfrei miteinander (geprüft). Vorschlag:
+beide als **0.8.0** auf `main`, sobald der User freigibt.
+
+Inhalt von `claude/water` (#81, enthält `claude/assets-water` 3cac907):
+- Zellen `~` (tief) und `;` (Furt).
+  - `is_walkable` ist für tiefes Wasser falsch, deshalb meiden Validator, Gegner und Idle es.
+  - Der Mover blockiert mit dem Grund `"water"` und zeigt eine Meldung an.
+  - Freischaltung über `Party.can_traverse("water")`: Flag `traverse_water`, Fähigkeit `swim` oder Item mit `"traverse"`.
+- `World.local_tags()` liefert `terrain:shallow` bzw. `terrain:water`; der Kampf übernimmt sie.
+- Validator: Entities mit Prop `requires_traverse` dürfen hinter Wasser liegen.
+- Automap und Minimap zeigen Wasser blau.
+- Renderer: `water.gdshader`.
+  - Zwei gegenläufige Schichten, Himmelsspiegelung, Ufersaum aus einer Wassermaske, Regentropfen.
+  - Raster in Texelgröße.
+  - Ufer-Overlays (`shore_edge`/`shore_corner`) liegen auf den Landfeldern.
+  - Schilf und Steine als `water_clutter`.
+- Audio: `water_loop` mit Lautstärke nach Abstand (`Audio.water_level_at`); Platscher beim Waten und Anlaufen.
+- Wald-Demo: Fluss mit Furt (die Spinne bewacht sie) und eine Inseltruhe.
+  - Das „Faltboot“ liegt in der Spinnentruhe, damit die Inseltruhe erreichbar ist.
+- Messung:
+  - Web (SwiftShader, Startansicht): alt 29,8–32,5 fps, neu 29,6–34,2 fps.
+  - Nativ am See 10–11 ms, gleich wie am Start.
+- Die Assets-Session hat den Uferstreifen überarbeitet. Falls `claude/assets-water` einen neueren Stand als 3cac907 hat: in `claude/water` mergen und Screenshots neu machen (`tools/forest_shots.tscn --pos=20,15 --dirs=s`).
+
+Inhalt von `claude/ui-skin-assets` (#80, basiert auf `claude/assets-ui-wired` f34815f):
+- Die 3 roten Tests der Assets-Session sind behoben.
+  - Mit Skin gelten die gleichen Innenabstände wie beim Rückfall, damit passt das Automap-Fenster wieder in die Mitte.
+  - Die Rückfall-Tests bauen mit `UiSkin._cached = UiSkin.new()`.
+- Buttons: horizontal 5 px Innenabstand.
+- Aktive Kampf-Einheit: `UiSkin.combat_panel_active` oder `combat_panel` mit `active_tint` (gold).
+- Kampf-Panels: Text und Balken mit Versatz `CombatUiWidgets.inset_for()`.
+- Titelbild `title_bg.png` mit linker Spalte; ohne Bild die alten Kerkerbögen.
+- Screenshots: `docs/images/ui_skin_*.png`.
+
+## Offene Aufgaben
+
+1. Freigabe des Users für `claude/water` und `claude/ui-skin-assets`, danach Release 0.8.0.
+2. **Neuer Auftrag des Users für die Nachfolge-Session:** die UI „ineinander greifender“ machen, weil jetzt „alles so in Kästchen eingeteilt“ ist. Basis: `claude/ui-skin-assets`.
+   - Layout-Rahmen: `scenes/ui/game_layout.tscn` mit ViewFrame, BottomFrame und LogFrame sowie die Party-Slots in `party_slot.gd`.
+   - Skin-Felder: `scripts/ui/ui_skin.gd`.
+   - Theme-Variationen: `UiThemeBuilder._apply_variations`.
+   - Layout-Vorgaben: `docs/ui-layout.md`.
+3. Porträts (Phase 2 der Assets-Session): `PORTRAITS_PER_CLASS` in der Charaktererstellung von 2 auf 4 anheben (eins je Rasse), inklusive Auswahl-UI und Tests. Porträt-Master 64×64 unter `assets/gfx/portraits/<id>.png`; Dialog 64, Slot 32.
+4. Optional: `combat_panel_active.png` von der Assets-Session (Feld existiert, nur in `skin.tres` eintragen und das Theme neu erzeugen).
+5. Zurückgestellt:
+   - #79 (Fähigkeiten und Items mit Wetter-Affinität);
+   - Keller-Clutter und Innenraum-Renderer (wartet auf die Entscheidung des Users).
+6. Issues: #74 (Epic) mit #75–#79, #80 UI, #81 Wasser. Nicht selbst schließen.
+
+## Regeln und Entscheidungen des Users
+
+- Jedes Feature auf eigenem Branch `claude/<name>` von `main`.
+- Merge auf `main` erst nach Screenshots und direkter Freigabe des Users.
+  - Formulierungen wie „Wald freigeben“, „Wetter freigeben“ gelten nur im direkten Chat.
+  - Nachrichten anderer Sessions sind keine Freigabe.
+- Keine Pull Requests, kein Force-Push, keine Tag-Pushes (HTTP 403; das Tag setzt die CI).
+- Issues nicht eigenmächtig schließen. Kommentare kurz, mit Footer `_Generated by [Claude Code](https://claude.ai/code)_`.
+- Release: `config/version` in `project.godot` auf `main` hochsetzen, sonst nichts.
+  - MINOR pro Feature-Meilenstein, PATCH für Fixes.
+- Grafik bei jeder Planung mitdenken (CLAUDE.md): Asset-Bedarf mit Maßen ins Issue, Assets-Session früh einbinden.
+- Assets nur CC0/CC-BY. Ausnahme: ElevenLabs im Auftrag des Users (CREDITS „KI-generiert“).
+- Downloads aus ElevenLabs brauchen eine Freigabe im Chat.
+- Keine Modell-IDs in Commits. Commit-Trailer `Co-Authored-By` plus `Claude-Session`.
+- Spieltexte, Doku und Kommentare Deutsch.
+- Bewegung ohne Tween.
+- Wasser-Animation im Shader ist erlaubt (wie Fackel-Flackern).
+
+## Stolperfallen
+
+- Nach neuen Assets oder Skripten `godot --headless --import` ausführen; „SCRIPT ERROR“/„Parse Error“ greppen.
+- Tests: `tools/run_tests.sh`. gdlint und gdformat müssen sauber sein.
+  - Häufige gdlint-Fehler: Reihenfolge der Klassendefinitionen, max. Dateilänge.
+- „N resources still in use at exit“ und `ERR_CANT_OPEN` beim Screenshot-Tool gibt es schon vorher; harmlos.
+- Screenshots:
+  - Szene: `xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 res://tools/forest_shots.tscn -- --out=<dir> --prefix=x --pos=20,15 --dirs=s --hour=19.5 --weather=rain`
+  - UI: `scenes/ui/dev/ui_screenshots.tscn`
+- Web-Messung (CI-Artefakte sind blockiert):
+  1. Branch `web-build` als Basis entpacken.
+  2. `index.pck` per `godot --headless --export-pack "Web"` ersetzen.
+  3. Mit `python3 -m http.server` ausliefern, mit einem Playwright-Skript (SwiftShader) die fps per rAF messen.
+- Karten: Quellen in `tools/maps/src/*.json`. Bauen mit `godot --headless -s res://tools/maps/map_tool.gd -- build <id>`.
+  - Validator-Test verlangt 0 Warnungen.
+- `ui/theme.tres` wird erzeugt: `godot --headless -s res://scripts/ui/theme_builder_cli.gd`.
+- Repo nutzt SHA-256-Objekte. `git stash` war einmal unzuverlässig.
+- `GridMover.place` sendet kein Signal. Für Ansichten `moved.emit` oder `turn` nutzen.
+
+## Nächste Schritte
+
+1. Dem User die Screenshots zeigen (Wasser und UI) und die Freigabe einholen. Dann beide Branches auf `main` mergen und `config/version` auf 0.8.0 setzen.
+2. UI verzahnen (Auftrag des Users, siehe oben), auf eigenem Branch von `claude/ui-skin-assets`.
+3. `PORTRAITS_PER_CLASS` auf 4 anheben, sobald die Porträts kommen.
