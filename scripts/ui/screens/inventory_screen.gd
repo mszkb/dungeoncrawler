@@ -9,7 +9,7 @@ const ROWS := 5
 ## Paperdoll-Anordnung echter Slots (ItemDB.SLOTS): Slot -> Position im Panel
 const DOLL_REAL := {
 	"head": Vector2(52, 0),
-	"accessory": Vector2(86, 4),
+	"accessory": Vector2(86, 0),
 	"weapon": Vector2(18, 30),
 	"body": Vector2(52, 30),
 	"offhand": Vector2(86, 30),
@@ -19,7 +19,7 @@ const DOLL_REAL := {
 ## Paperdoll-Anordnung der Mock-Slots
 const DOLL := {
 	"head": Vector2(52, 0),
-	"amulet": Vector2(80, 4),
+	"amulet": Vector2(86, 0),
 	"hand_r": Vector2(18, 30),
 	"body": Vector2(52, 30),
 	"hand_l": Vector2(86, 30),
@@ -52,6 +52,11 @@ var _page_label: Label
 
 func build() -> void:
 	var root := make_window("Inventar & Ausrüstung", Rect2(12, 8, 456, 254))
+	# Gold und Last in der Titelzeile, damit das Raster die ganze Höhe bekommt
+	_gold = UiWidgets.label("", UiPalette.GOLD)
+	var title_bar := root.get_node("TitleBar")
+	title_bar.add_child(_gold)
+	title_bar.move_child(_gold, 1)
 	_tabs = HBoxContainer.new()
 	root.add_child(_tabs)
 	var body := HBoxContainer.new()
@@ -62,7 +67,7 @@ func build() -> void:
 	left.custom_minimum_size = Vector2(130, 0)
 	body.add_child(left)
 	_doll = Control.new()
-	_doll.custom_minimum_size = Vector2(130, 116)
+	_doll.custom_minimum_size = Vector2(130, 118)
 	left.add_child(_doll)
 	_build_doll()
 	_stats = UiWidgets.label("")
@@ -72,16 +77,6 @@ func build() -> void:
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_child(right)
-	var head := HBoxContainer.new()
-	right.add_child(head)
-	head.add_child(UiWidgets.label("Party-Inventar", UiPalette.accent()))
-	head.add_child(UiWidgets.spacer())
-	head.add_child(UiWidgets.button("<", func() -> void: _turn_page(-1), "Vorherige Seite"))
-	_page_label = UiWidgets.label("1")
-	head.add_child(_page_label)
-	head.add_child(UiWidgets.button(">", func() -> void: _turn_page(1), "Nächste Seite"))
-	_gold = UiWidgets.label("", UiPalette.GOLD)
-	head.add_child(_gold)
 	_grid = GridContainer.new()
 	_grid.columns = COLS
 	_grid.add_theme_constant_override("h_separation", 2)
@@ -93,7 +88,7 @@ func build() -> void:
 		_inv_slots.append(s)
 	_info = RichTextLabel.new()
 	_info.bbcode_enabled = true
-	_info.custom_minimum_size = Vector2(0, 30)
+	_info.custom_minimum_size = Vector2(0, 36)
 	_info.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_info.scroll_active = false
 	right.add_child(_info)
@@ -105,6 +100,11 @@ func build() -> void:
 	_btn_sell = UiWidgets.button("Verkaufen", sell_selected)
 	for b in [_btn_use, _btn_equip, _btn_drop, _btn_sell]:
 		buttons.add_child(b)
+	buttons.add_child(UiWidgets.spacer())
+	buttons.add_child(UiWidgets.button("<", func() -> void: _turn_page(-1), "Vorherige Seite"))
+	_page_label = UiWidgets.label("1")
+	buttons.add_child(_page_label)
+	buttons.add_child(UiWidgets.button(">", func() -> void: _turn_page(1), "Nächste Seite"))
 	Events.party_changed.connect(_refresh_if_open)
 	Events.character_changed.connect(func(_c: Object) -> void: _refresh_if_open())
 
@@ -171,7 +171,7 @@ func refresh() -> void:
 			_inv_slots[i].set_item(items[idx].id, items[idx].count)
 		else:
 			_inv_slots[i].set_item("")
-	_gold.text = "  %d Gold" % UiData.gold()
+	_gold.text = "%d Gold" % UiData.gold()
 	var party := UiData.party()
 	if party.has_method("total_weight") and party.has_method("carry_capacity"):
 		var w := float(party.total_weight())

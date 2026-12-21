@@ -7,7 +7,8 @@ extends Control
 signal clicked(slot: UiItemSlot)
 signal activated(slot: UiItemSlot)
 
-const SIZE := 24
+## Feldgröße: 24-px-Icon plus Rand
+const SIZE := 28
 
 ## "inventory" oder "equip"
 var kind := "inventory"
@@ -105,8 +106,8 @@ func _draw() -> void:
 	var item := UiData.item_data(item_id)
 	var icon := UiData.item_icon(item)
 	if icon:
-		var isz := Vector2(16, 16)
-		draw_texture_rect(icon, Rect2((size - isz) / 2, isz), false)
+		# Eigene Größe des Icons (24 px), nie skalieren: sonst wird die Pixelgrafik unsauber
+		draw_texture(icon, ((size - icon.get_size()) / 2).floor())
 	else:
 		var col := UiData.rarity_color(item)
 		draw_rect(Rect2(3, 3, size.x - 6, size.y - 6), _type_color(str(item.get("type", ""))))

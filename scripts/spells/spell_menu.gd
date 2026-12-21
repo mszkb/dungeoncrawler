@@ -30,7 +30,7 @@ var _target_objs: Array = []
 
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(360, 170)
+	custom_minimum_size = Vector2(380, 226)
 	clip_contents = true
 	var root := VBoxContainer.new()
 	add_child(root)
@@ -41,15 +41,15 @@ func _ready() -> void:
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_child(cols)
 	_caster_list = _make_list(cols, 100)
-	_spell_list = _make_list(cols, 160)
+	_spell_list = _make_list(cols, 180)
 	_target_list = _make_list(cols, 88)
 	_info = Label.new()
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_info.custom_minimum_size = Vector2(340, 20)
+	_info.custom_minimum_size = Vector2(360, 20)
 	root.add_child(_info)
 	_status = Label.new()
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_status.custom_minimum_size = Vector2(340, 10)
+	_status.custom_minimum_size = Vector2(360, 10)
 	root.add_child(_status)
 	_caster_list.item_selected.connect(func(_i: int) -> void: _refresh_spells())
 	_spell_list.item_selected.connect(func(_i: int) -> void: _refresh_details())

@@ -40,7 +40,7 @@
 				"traps": true
 			},
 			"vfx": "flash",
-			"icon": "res://assets/gfx/icons/spells/light.png",
+			"icon": "res://assets/gfx/icons/spells/detect_secrets.png",
 			"school": "holy"
 		},
 		{
@@ -103,7 +103,7 @@
 				"traps": true
 			},
 			"vfx": "flash",
-			"icon": "res://assets/gfx/icons/spells/light.png",
+			"icon": "res://assets/gfx/icons/spells/detect_secrets.png",
 			"school": "arcane"
 		},
 		{
@@ -123,7 +123,7 @@
 				"steps": 40
 			},
 			"vfx": "sparkle",
-			"icon": "res://assets/gfx/icons/spells/haste.png",
+			"icon": "res://assets/gfx/icons/spells/levitate.png",
 			"school": "arcane"
 		},
 		{
@@ -164,7 +164,7 @@
 				"mode": "recall"
 			},
 			"vfx": "flash",
-			"icon": "res://assets/gfx/icons/spells/magic_missile.png",
+			"icon": "res://assets/gfx/icons/spells/recall.png",
 			"school": "arcane",
 			"learn": "scroll"
 		}

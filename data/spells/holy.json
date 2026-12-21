@@ -208,7 +208,7 @@
 				"hp_percent": 25
 			},
 			"vfx": "flash",
-			"icon": "res://assets/gfx/icons/spells/holy_light.png",
+			"icon": "res://assets/gfx/icons/spells/revive.png",
 			"learn": "teacher"
 		}
 	]
