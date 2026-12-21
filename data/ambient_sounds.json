@@ -1,24 +1,353 @@
 {
-  "comment": "Zufällige Umgebungsgeräusche (#75). Pausen in Sekunden Echtzeit, nur beim Erkunden. when = alle Tags müssen gelten, when_any = mindestens einer (Tags aus World.tags(), z. B. time:night). pan: left|right|center|random. weight: relative Häufigkeit; cooldown: Mindestabstand für dasselbe Geräusch.",
+  "comment": "Zufällige Umgebungsgeräusche (#75). Pausen in Sekunden Echtzeit, nur beim Erkunden. when = alle Tags müssen gelten, when_any = mindestens einer (Tags aus World.tags(), z. B. time:night). pan: left|right|center|random. weight: relative Häufigkeit; cooldown: Mindestabstand für dasselbe Geräusch. volume_db gleicht die gemessene Lautheit (ebur128) auf ca. -24 LUFS an, seltene/schreckhafte Geräusche leiser und mit langem Cooldown.",
   "pause_min": 25.0,
   "pause_max": 70.0,
   "first_pause": 12.0,
   "duck_db": -14.0,
   "biomes": {
-    "forest": [
-      {"id": "forest_owl", "file": "res://assets/sfx/random/forest_owl.ogg", "volume_db": -4.0, "pan": "random", "weight": 3, "cooldown": 90, "when_any": ["time:night", "time:dusk"]},
-      {"id": "forest_wolf", "file": "res://assets/sfx/random/forest_wolf.ogg", "volume_db": -8.0, "pan": "random", "weight": 1, "cooldown": 240, "when_any": ["time:night", "time:dusk", "time:dawn"]},
-      {"id": "forest_branch", "file": "res://assets/sfx/random/forest_branch.ogg", "volume_db": -2.0, "pan": "random", "weight": 3, "cooldown": 60}
-    ],
     "cellar": [
-      {"id": "cellar_drips", "file": "res://assets/sfx/random/cellar_drips.ogg", "volume_db": -3.0, "pan": "random", "weight": 4, "cooldown": 45},
-      {"id": "cellar_chains", "file": "res://assets/sfx/random/cellar_chains.ogg", "volume_db": -6.0, "pan": "random", "weight": 2, "cooldown": 150},
-      {"id": "cellar_scratch", "file": "res://assets/sfx/random/cellar_scratch.ogg", "volume_db": -6.0, "pan": "random", "weight": 1, "cooldown": 200}
+      {
+        "id": "cellar_beam",
+        "file": "res://assets/sfx/random/cellar_beam.ogg",
+        "volume_db": 0.6,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "cellar_chains",
+        "file": "res://assets/sfx/random/cellar_chains.ogg",
+        "volume_db": 2.6,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "cellar_door",
+        "file": "res://assets/sfx/random/cellar_door.ogg",
+        "volume_db": -0.4,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "cellar_drips",
+        "file": "res://assets/sfx/random/cellar_drips.ogg",
+        "volume_db": 7.2,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "cellar_footsteps",
+        "file": "res://assets/sfx/random/cellar_footsteps.ogg",
+        "volume_db": -2.6,
+        "pan": "random",
+        "weight": 1,
+        "cooldown": 300
+      },
+      {
+        "id": "cellar_groan",
+        "file": "res://assets/sfx/random/cellar_groan.ogg",
+        "volume_db": -5.0,
+        "pan": "random",
+        "weight": 1,
+        "cooldown": 360
+      },
+      {
+        "id": "cellar_knock",
+        "file": "res://assets/sfx/random/cellar_knock.ogg",
+        "volume_db": 1.0,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "cellar_metal",
+        "file": "res://assets/sfx/random/cellar_metal.ogg",
+        "volume_db": 2.6,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "cellar_pebbles",
+        "file": "res://assets/sfx/random/cellar_pebbles.ogg",
+        "volume_db": 0.4,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "cellar_rats",
+        "file": "res://assets/sfx/random/cellar_rats.ogg",
+        "volume_db": 0.2,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "cellar_scratch",
+        "file": "res://assets/sfx/random/cellar_scratch.ogg",
+        "volume_db": 0.0,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "cellar_thud",
+        "file": "res://assets/sfx/random/cellar_thud.ogg",
+        "volume_db": 4.7,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "cellar_whisper",
+        "file": "res://assets/sfx/random/cellar_whisper.ogg",
+        "volume_db": -5.7,
+        "pan": "random",
+        "weight": 1,
+        "cooldown": 420
+      }
+    ],
+    "forest": [
+      {
+        "id": "forest_bell",
+        "file": "res://assets/sfx/random/forest_bell.ogg",
+        "volume_db": -9.0,
+        "pan": "random",
+        "weight": 1,
+        "cooldown": 600
+      },
+      {
+        "id": "forest_branch",
+        "file": "res://assets/sfx/random/forest_branch.ogg",
+        "volume_db": 4.1,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "forest_crows",
+        "file": "res://assets/sfx/random/forest_crows.ogg",
+        "volume_db": -0.6,
+        "pan": "random",
+        "weight": 2,
+        "cooldown": 150,
+        "when_any": [
+          "time:day",
+          "time:dawn",
+          "time:dusk"
+        ]
+      },
+      {
+        "id": "forest_footsteps",
+        "file": "res://assets/sfx/random/forest_footsteps.ogg",
+        "volume_db": 3.7,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "forest_growl",
+        "file": "res://assets/sfx/random/forest_growl.ogg",
+        "volume_db": -5.9,
+        "pan": "random",
+        "weight": 1,
+        "cooldown": 420,
+        "when_any": [
+          "time:night",
+          "time:dusk",
+          "time:dawn"
+        ]
+      },
+      {
+        "id": "forest_nightbird",
+        "file": "res://assets/sfx/random/forest_nightbird.ogg",
+        "volume_db": -5.1,
+        "pan": "random",
+        "weight": 2,
+        "cooldown": 150,
+        "when_any": [
+          "time:night",
+          "time:dusk"
+        ]
+      },
+      {
+        "id": "forest_owl",
+        "file": "res://assets/sfx/random/forest_owl.ogg",
+        "volume_db": -4.9,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 120,
+        "when_any": [
+          "time:night",
+          "time:dusk"
+        ]
+      },
+      {
+        "id": "forest_rustle",
+        "file": "res://assets/sfx/random/forest_rustle.ogg",
+        "volume_db": 3.0,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "forest_scream",
+        "file": "res://assets/sfx/random/forest_scream.ogg",
+        "volume_db": -10.1,
+        "pan": "random",
+        "weight": 1,
+        "cooldown": 600,
+        "when_any": [
+          "time:night"
+        ]
+      },
+      {
+        "id": "forest_treecreak",
+        "file": "res://assets/sfx/random/forest_treecreak.ogg",
+        "volume_db": 3.9,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "forest_wind",
+        "file": "res://assets/sfx/random/forest_wind.ogg",
+        "volume_db": 2.2,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "forest_wings",
+        "file": "res://assets/sfx/random/forest_wings.ogg",
+        "volume_db": 2.5,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "forest_wolf",
+        "file": "res://assets/sfx/random/forest_wolf.ogg",
+        "volume_db": -7.1,
+        "pan": "random",
+        "weight": 1,
+        "cooldown": 300,
+        "when_any": [
+          "time:night",
+          "time:dusk",
+          "time:dawn"
+        ]
+      }
     ],
     "vault": [
-      {"id": "vault_stone", "file": "res://assets/sfx/random/vault_stone.ogg", "volume_db": -4.0, "pan": "random", "weight": 3, "cooldown": 90},
-      {"id": "vault_whispers", "file": "res://assets/sfx/random/vault_whispers.ogg", "volume_db": -8.0, "pan": "random", "weight": 2, "cooldown": 180},
-      {"id": "vault_scream", "file": "res://assets/sfx/random/vault_scream.ogg", "volume_db": -12.0, "pan": "random", "weight": 1, "cooldown": 400}
+      {
+        "id": "vault_bones",
+        "file": "res://assets/sfx/random/vault_bones.ogg",
+        "volume_db": 0.3,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "vault_breath",
+        "file": "res://assets/sfx/random/vault_breath.ogg",
+        "volume_db": -5.4,
+        "pan": "random",
+        "weight": 1,
+        "cooldown": 420
+      },
+      {
+        "id": "vault_crystal",
+        "file": "res://assets/sfx/random/vault_crystal.ogg",
+        "volume_db": -0.9,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "vault_draft",
+        "file": "res://assets/sfx/random/vault_draft.ogg",
+        "volume_db": 1.2,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "vault_footsteps",
+        "file": "res://assets/sfx/random/vault_footsteps.ogg",
+        "volume_db": -1.5,
+        "pan": "random",
+        "weight": 1,
+        "cooldown": 300
+      },
+      {
+        "id": "vault_murmur",
+        "file": "res://assets/sfx/random/vault_murmur.ogg",
+        "volume_db": -0.6,
+        "pan": "random",
+        "weight": 1,
+        "cooldown": 360
+      },
+      {
+        "id": "vault_rumble",
+        "file": "res://assets/sfx/random/vault_rumble.ogg",
+        "volume_db": 0.4,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "vault_scream",
+        "file": "res://assets/sfx/random/vault_scream.ogg",
+        "volume_db": -8.1,
+        "pan": "random",
+        "weight": 1,
+        "cooldown": 600
+      },
+      {
+        "id": "vault_sigh",
+        "file": "res://assets/sfx/random/vault_sigh.ogg",
+        "volume_db": 1.1,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "vault_stone",
+        "file": "res://assets/sfx/random/vault_stone.ogg",
+        "volume_db": 0.8,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "vault_stonedrop",
+        "file": "res://assets/sfx/random/vault_stonedrop.ogg",
+        "volume_db": 8.0,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "vault_toll",
+        "file": "res://assets/sfx/random/vault_toll.ogg",
+        "volume_db": -2.8,
+        "pan": "random",
+        "weight": 1,
+        "cooldown": 600
+      },
+      {
+        "id": "vault_whispers",
+        "file": "res://assets/sfx/random/vault_whispers.ogg",
+        "volume_db": -2.8,
+        "pan": "random",
+        "weight": 1,
+        "cooldown": 360
+      }
     ]
   }
 }
