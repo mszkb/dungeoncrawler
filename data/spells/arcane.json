@@ -125,7 +125,7 @@
 				"ignore_armor": true
 			},
 			"vfx": "beam",
-			"icon": "res://assets/gfx/icons/spells/magic_missile.png"
+			"icon": "res://assets/gfx/icons/spells/disintegrate.png"
 		}
 	]
 }
