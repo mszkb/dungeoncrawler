@@ -24,9 +24,9 @@ Maschinenlesbar: `assets/manifest.json` (gleicher Inhalt, wird von
 | NPC (Billboard) | `res://assets/gfx/npc/<id>.png` | 64×64 | wie Gegner |
 | Portraits | `res://assets/gfx/portraits/<id>.png` | 64×64 | Party-Leiste, Dialog |
 | Deko/Objekte | `res://assets/gfx/deco/<biom\|common>/<id>.png` | 64×64 | Billboard bzw. Wand-Sprite |
-| Item-Icons | `res://assets/gfx/icons/items/<id>.png` | 16×16 | 1 px Outline |
-| Zauber-Icons | `res://assets/gfx/icons/spells/<id>.png` | 16×16 | |
-| Schulen | `res://assets/gfx/icons/schools/<school>.png` | 16×16 | `fire`, `ice`, `lightning`, `arcane`, `holy`, `nature` |
+| Item-Icons | `res://assets/gfx/icons/items/<id>.png` | 24×24 | 1 px Outline |
+| Zauber-Icons | `res://assets/gfx/icons/spells/<id>.png` | 24×24 | |
+| Schulen | `res://assets/gfx/icons/schools/<school>.png` | 24×24 | `fire`, `ice`, `lightning`, `arcane`, `holy`, `nature` |
 | Status-Icons | `res://assets/gfx/icons/status/<id>.png` | 16×16 | IDs aus `docs/interfaces.md` |
 | UI-Icons | `res://assets/gfx/icons/ui/<id>.png` | 16×16 | |
 | Effekte (VFX) | `res://assets/gfx/vfx/<id>.png` | Streifen aus 64×64-Frames | **Frames = Breite / Höhe**, horizontal, ~10 fps |
@@ -191,6 +191,10 @@ Test: `tests/graphics/test_ui_skin_assets.gd`.
 
 ## Icons
 
+Seit v1.9 (#80) KI-Icons aus 4×4-Bögen: Items, Zauber und Schulen 24×24, Status und UI 16×16.
+Allgemeine IDs (`sword`, `key` …) zeigen dasselbe Motiv wie die passende Item-ID
+(`ICON_SAME` in `recipes.py`). Test: `tests/graphics/test_icons.gd`.
+
 **Items** (`icons/items/`): `sword`, `dagger`, `axe`, `mace`, `staff`, `bow`,
 `shield`, `helmet`, `armor_leather`, `armor_chain`, `robe`, `boots`, `gloves`,
 `ring`, `amulet`, `potion_health`, `potion_mana`, `potion_antidote`, `key`,
@@ -202,7 +206,8 @@ Test: `tests/graphics/test_ui_skin_assets.gd`.
 **Zauber** (`icons/spells/`): `fireball`, `flame`, `ice_shard`, `frost`,
 `lightning`, `chain_lightning`, `magic_missile`, `heal`, `heal_all`, `cure`,
 `holy_light`, `shield`, `haste`, `bless`, `sleep`, `light`, `poison`,
-`entangle`, `regen`, `silence`.
+`entangle`, `regen`, `silence`; neu, noch keinem Zauber zugeordnet: `levitate`, `recall`,
+`detect_secrets`, `disintegrate`, `revive`.
 
 **Status** (`icons/status/`): `poison`, `sleep`, `paralyze`, `silence`, `blind`,
 `shield`, `haste`, `bless`, `regen`.
@@ -294,6 +299,7 @@ z. B. Levels `Audio.sfx("door_open")`, Zauber `Audio.play_sfx(spell["sfx"])`.
 ![Sprites: Gegner, NPCs, Portraits, Deko](images/assets_sprites.png)
 ![Icons und VFX](images/assets_icons.png)
 ![Porträts](images/assets_portraits.png)
+![Icons](images/assets_icons_ai.png)
 
 Bekannte Lücken / Kandidaten für Eigenproduktion (#9):
 

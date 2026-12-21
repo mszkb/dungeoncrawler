@@ -50,7 +50,8 @@ ITEMS = ["sword", "dagger", "axe", "mace", "staff", "bow", "shield", "helmet",
          "war_hammer", "wine_key", "wooden_shield"]
 SPELLS = ["fireball", "flame", "ice_shard", "frost", "lightning", "chain_lightning",
           "magic_missile", "heal", "heal_all", "cure", "holy_light", "shield", "haste",
-          "bless", "sleep", "light", "poison", "entangle", "regen", "silence"]
+          "bless", "sleep", "light", "poison", "entangle", "regen", "silence",
+          "levitate", "recall", "detect_secrets", "disintegrate", "revive"]
 SCHOOLS = ["fire", "ice", "lightning", "arcane", "holy", "nature"]
 STATUS = ["poison", "sleep", "paralyze", "silence", "blind", "shield", "haste", "bless",
           "regen"]
@@ -145,8 +146,9 @@ def entries():
             gfx[f"res://assets/gfx/deco/{folder}/{d}.png"] = [64, 64]
     for folder, ids in [("items", ITEMS), ("spells", SPELLS), ("schools", SCHOOLS),
                         ("status", STATUS), ("ui", UI_ICONS)]:
+        n = 16 if folder in ("status", "ui") else 24  # v1.9 (#80): KI-Icons
         for i in ids:
-            gfx[f"res://assets/gfx/icons/{folder}/{i}.png"] = [16, 16]
+            gfx[f"res://assets/gfx/icons/{folder}/{i}.png"] = [n, n]
     for b, motifs in CLUTTER.items():
         for m in motifs:
             for i in range(1, 4):

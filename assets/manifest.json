@@ -483,396 +483,416 @@
    64
   ],
   "res://assets/gfx/icons/items/sword.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/dagger.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/axe.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/mace.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/staff.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/bow.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/shield.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/helmet.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/armor_leather.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/armor_chain.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/robe.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/boots.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/gloves.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/ring.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/amulet.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/potion_health.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/potion_mana.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/potion_antidote.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/key.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/key_gold.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/scroll.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/book.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/gold.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/food.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/torch.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/wood.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/stone.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/ore.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/herb.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/gem.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/bone.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/pelt.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/amulet_wisdom.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/antidote.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/battle_axe.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/cage_key.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/cellar_key.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/chain_mail.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/crowbar.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/fog_herb.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/forest_key.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/iron_helm.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/iron_shield.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/leather_armor.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/leather_boots.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/leather_cap.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/leather_gloves.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/lockpick.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/long_bow.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/long_sword.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/names_book.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/oak_staff.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/plate_armor.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/potion_heal.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/potion_minor_heal.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/ration.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/ring_vigor.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/rusty_key.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/scroll_revive.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/seal_moon.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/seal_star.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/seal_sun.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/short_bow.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/short_sword.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/sling.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/smelling_salts.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/spear.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/ulf_ring.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/vault_key.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/war_hammer.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/wine_key.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/items/wooden_shield.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/fireball.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/flame.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/ice_shard.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/frost.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/lightning.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/chain_lightning.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/magic_missile.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/heal.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/heal_all.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/cure.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/holy_light.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/shield.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/haste.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/bless.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/sleep.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/light.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/poison.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/entangle.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/regen.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/spells/silence.png": [
-   16,
-   16
+   24,
+   24
+  ],
+  "res://assets/gfx/icons/spells/levitate.png": [
+   24,
+   24
+  ],
+  "res://assets/gfx/icons/spells/recall.png": [
+   24,
+   24
+  ],
+  "res://assets/gfx/icons/spells/detect_secrets.png": [
+   24,
+   24
+  ],
+  "res://assets/gfx/icons/spells/disintegrate.png": [
+   24,
+   24
+  ],
+  "res://assets/gfx/icons/spells/revive.png": [
+   24,
+   24
   ],
   "res://assets/gfx/icons/schools/fire.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/schools/ice.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/schools/lightning.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/schools/arcane.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/schools/holy.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/schools/nature.png": [
-   16,
-   16
+   24,
+   24
   ],
   "res://assets/gfx/icons/status/poison.png": [
    16,

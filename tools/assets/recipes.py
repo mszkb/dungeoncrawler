@@ -269,156 +269,63 @@ r(D + "vault/portal.png", src="dcss:dungeon/gateways/portal.png")
 r(D + "vault/sarcophagus.png", src="dcss:dungeon/vaults/sarcophagus_sealed.png")
 r(D + "vault/crystal.png", src="dcss:item/misc/misc_crystal_new.png")
 
-# ------------------------------------------------------------------ Item-Icons (#15)
-SH = "shade_icons:"
-KY = "kyrise:spritesheet/spritesheet_16x16.png"
-SW = "shade_weapons:iron-weapons.png"
-OW = "owlish:"
-
-
-def ky(c, row, **kw):
-    return dict(src=KY, grid=[c, row, 16], **kw)
-
-
-ITEM_ICONS = {
-    "sword": dict(src=SW, grid=[4, 1, 16]),
-    "dagger": dict(src=SW, grid=[0, 1, 16]),
-    "axe": dict(src=SW, grid=[1, 10, 16]),
-    "mace": dict(src=SW, grid=[5, 10, 16]),
-    "staff": ky(3, 17),
-    "bow": ky(10, 3),
-    "shield": ky(0, 15),
-    "helmet": ky(5, 9),
-    "armor_leather": dict(src=SH + "armours.png", grid=[0, 0, 16]),
-    "armor_chain": dict(src=SH + "armours.png", grid=[0, 8, 16]),
-    "robe": dict(src=SH + "armours.png", grid=[0, 4, 16]),
-    "boots": dict(src=OW + "boots.png", tint=21),
-    "gloves": dict(src=OW + "hand.png", tint=21),
-    "ring": ky(1, 14),
-    "amulet": ky(3, 11),
-    "potion_health": ky(1, 13),
-    "potion_mana": ky(2, 13),
-    "potion_antidote": ky(3, 13),
-    "key": ky(3, 10),
-    "key_gold": ky(6, 10),
-    "scroll": ky(8, 14),
-    "book": ky(0, 1),
-    "gold": ky(13, 6),
-    "food": ky(9, 7),
-    "ore": ky(0, 10),
-    "gem": ky(1, 7),
+# ------------------------------------------------------------------ Icons (#80, KI)
+# 4×4-Bögen (build/asset_src/elevenlabs/files/icons/<bogen>.png), Reihenfolge zeilenweise;
+# None = Feld nicht verwendet. Größe aus dem Manifest: Items, Zauber, Schulen 24, Status, UI 16.
+ICON_SHEETS = {
+    "test": ["items/long_sword", "items/battle_axe", "items/iron_shield", "items/leather_armor",
+             "items/iron_helm", "items/potion_heal", "items/rusty_key", "items/names_book",
+             "items/ring", "items/herb", "items/ration", "items/seal_sun",
+             "spells/fireball", "spells/ice_shard", "spells/poison", "spells/sleep"],
+    "icons_1": ["items/dagger", "items/short_sword", "items/mace", "items/war_hammer",
+                "items/spear", "items/staff", "items/oak_staff", "items/short_bow",
+                "items/long_bow", "items/sling", "items/robe", "items/chain_mail",
+                "items/plate_armor", "items/leather_cap", "items/leather_gloves",
+                "items/leather_boots"],
+    "icons_2": ["items/wooden_shield", "items/amulet_wisdom", "items/ring_vigor",
+                "items/ulf_ring", "items/potion_minor_heal", "items/potion_mana",
+                "items/antidote", "items/smelling_salts", "items/scroll", "items/scroll_revive",
+                "items/torch", "items/lockpick", "items/gem", "items/bone", "items/fog_herb",
+                "items/crowbar"],
+    "icons_3": ["items/cage_key", "items/vault_key", "items/forest_key", "items/cellar_key",
+                "items/wine_key", "items/seal_moon", "items/seal_star", "items/gold",
+                "items/book", "items/wood", "items/stone", "items/ore",
+                "items/pelt", "ui/hp", "ui/mp", "ui/xp"],
+    "icons_4": ["spells/flame", "spells/frost", "spells/lightning", "spells/chain_lightning",
+                "spells/magic_missile", "spells/heal", "spells/heal_all", "spells/cure",
+                "spells/holy_light", "spells/shield", "spells/haste", "spells/bless",
+                "spells/light", "spells/entangle", "spells/regen", "spells/silence"],
+    "icons_5": ["schools/arcane", "schools/nature", "status/paralyze", "status/blind",
+                "spells/levitate", "spells/recall", "spells/detect_secrets",
+                "spells/disintegrate", "spells/revive", "ui/attack", "ui/flee", "ui/spellbook",
+                "ui/inventory", "ui/map", "ui/quest", "ui/settings"],
 }
-IT = "out:res://assets/gfx/icons/items/"
-ITEM_ICONS.update({
-    # v1.1: Item-IDs aus data/items (Varianten bzw. Verweis auf Grund-Icons)
-    "amulet_wisdom": dict(src=IT + "amulet.png"),
-    "antidote": dict(src=IT + "potion_antidote.png"),
-    "battle_axe": dict(src=IT + "axe.png"),
-    "cage_key": ky(5, 10),
-    "cellar_key": ky(3, 10),
-    "forest_key": ky(12, 10),
-    "rusty_key": ky(8, 10),
-    "vault_key": ky(11, 10),
-    "wine_key": ky(4, 10),
-    "chain_mail": dict(src=IT + "armor_chain.png"),
-    "plate_armor": dict(src=SH + "armours.png", grid=[0, 13, 16]),
-    "crowbar": dict(src=OW + "sceptre.png", tint=7),
-    "fog_herb": dict(src=IT + "herb.png", hue=60),
-    "iron_helm": dict(src=IT + "helmet.png"),
-    "iron_shield": ky(2, 15),
-    "wooden_shield": dict(src=IT + "shield.png"),
-    "leather_armor": dict(src=IT + "armor_leather.png"),
-    "leather_boots": dict(src=IT + "boots.png"),
-    "leather_cap": ky(4, 9),
-    "leather_gloves": dict(src=IT + "gloves.png"),
-    "lockpick": dict(src=OW + "pen.png", tint=7),
-    "long_bow": ky(12, 3),
-    "short_bow": dict(src=IT + "bow.png"),
-    "long_sword": dict(src=SW, grid=[6, 1, 16]),
-    "short_sword": dict(src=SW, grid=[2, 1, 16]),
-    "names_book": ky(3, 1),
-    "oak_staff": dict(src=IT + "staff.png"),
-    "potion_heal": dict(src=IT + "potion_health.png"),
-    "potion_minor_heal": ky(1, 12),
-    "smelling_salts": ky(5, 12),
-    "ration": dict(src=IT + "food.png"),
-    "ring_vigor": ky(2, 14),
-    "ulf_ring": ky(4, 14),
-    "scroll_revive": ky(10, 14),
-    "seal_sun": ky(0, 12),
-    "seal_moon": ky(12, 11),
-    "seal_star": ky(13, 11),
-    "spear": dict(src=SW, grid=[15, 1, 16]),
-    "war_hammer": dict(src=SW, grid=[22, 10, 16]),
-})
-for _n, _spec in ITEM_ICONS.items():
-    r(I16 + f"items/{_n}.png", **_spec)
-
-# ------------------------------------------------------------------ Zauber/Schulen/Status
-SPELL_ICONS = {
-    "fireball": dict(src=OW + "smoulder.png"),
-    "flame": dict(src=OW + "fire.png"),
-    "ice_shard": dict(src=OW + "ice.png", tint=47),
-    "frost": dict(src=OW + "frozen.png"),
-    "lightning": dict(src=OW + "lightning.png"),
-    "chain_lightning": dict(src=OW + "lightning.png", tint=48),
-    "magic_missile": dict(src=OW + "special.png", hue=200),
-    "heal": dict(src=OW + "Heal.png"),
-    "heal_all": dict(src=OW + "cure.png", tint=32),
-    "cure": dict(src=OW + "medicine.png", tint=32),
-    "holy_light": dict(src=OW + "light.png"),
-    "shield": dict(src=OW + "shield.png", tint=47),
-    "haste": dict(src=OW + "swift.png"),
-    "bless": dict(src=OW + "buff.png"),
-    "sleep": dict(src=OW + "sleep.png", tint=48),
-    "light": dict(src=OW + "light.png", tint=23),
-    "poison": dict(src=OW + "poison.png"),
-    "entangle": dict(src=OW + "leaf.png", tint=31),
-    "regen": dict(src=OW + "regen.png"),
-    "silence": dict(src=OW + "silence.png", tint=56),
+# Gleiches Motiv unter weiteren Namen (allgemeine Item-IDs, Schulen, Status und UI)
+ICON_SAME = {
+    "items/sword": "items/long_sword", "items/axe": "items/battle_axe",
+    "items/bow": "items/short_bow", "items/shield": "items/wooden_shield",
+    "items/helmet": "items/iron_helm", "items/armor_leather": "items/leather_armor",
+    "items/armor_chain": "items/chain_mail", "items/boots": "items/leather_boots",
+    "items/gloves": "items/leather_gloves", "items/amulet": "items/amulet_wisdom",
+    "items/potion_health": "items/potion_heal", "items/potion_antidote": "items/antidote",
+    "items/key": "items/cellar_key", "items/key_gold": "items/wine_key",
+    "items/food": "items/ration",
+    "schools/fire": "spells/flame", "schools/ice": "spells/frost",
+    "schools/lightning": "spells/lightning", "schools/holy": "spells/holy_light",
+    "status/poison": "spells/poison", "status/sleep": "spells/sleep",
+    "status/silence": "spells/silence", "status/shield": "spells/shield",
+    "status/haste": "spells/haste", "status/bless": "spells/bless",
+    "status/regen": "spells/regen",
+    "ui/gold": "items/gold", "ui/defend": "items/iron_shield",
 }
-for _n, _spec in SPELL_ICONS.items():
-    r(I16 + f"spells/{_n}.png", **_spec)
-
-SCHOOL_ICONS = {
-    "fire": dict(src=OW + "fire.png"),
-    "ice": dict(src=OW + "frozen.png"),
-    "lightning": dict(src=OW + "lightning.png"),
-    "arcane": dict(src=OW + "non-elemental.png", tint=52),
-    "holy": dict(src=OW + "light.png"),
-    "nature": dict(src=OW + "leaf.png", tint=31),
-}
-for _n, _spec in SCHOOL_ICONS.items():
-    r(I16 + f"schools/{_n}.png", **_spec)
-
-STATUS_ICONS = {
-    "poison": dict(src=OW + "poison_.png"),
-    "sleep": dict(src=OW + "sleep.png", tint=48),
-    "paralyze": dict(src=OW + "stunned.png"),
-    "silence": dict(src=OW + "silence.png", tint=56),
-    "blind": dict(src=OW + "blind.png"),
-    "shield": dict(src=OW + "shield.png", tint=7),
-    "haste": dict(src=OW + "swift.png"),
-    "bless": dict(src=OW + "buff.png"),
-    "regen": dict(src=OW + "regen.png"),
-}
-for _n, _spec in STATUS_ICONS.items():
-    r(I16 + f"status/{_n}.png", **_spec)
-
-UI = {
-    "hp": dict(src=OW + "cure.png", tint=15),
-    "gold": ky(13, 6),
-    "attack": dict(src=OW + "sword.png", tint=8),
-    "defend": dict(src=OW + "shield.png", tint=8),
-    "flee": dict(src=OW + "point.png", tint=8),
-    "spellbook": ky(8, 1),
-    "inventory": dict(src=OW + "pouch.png", tint=21),
-    "map": dict(src=OW + "paper.png", tint=22),
-    "quest": dict(src=OW + "exclamation.png", tint=19),
-    "settings": dict(src=OW + "hourglass.png", tint=8),
-}
-for _n, _spec in UI.items():
-    r(I16 + f"ui/{_n}.png", **_spec)
+ICON_THIN = {"items/" + n for n in ["long_bow", "short_bow", "bow", "sling", "spear", "staff",
+                                     "mace", "lockpick", "crowbar", "cage_key", "cellar_key",
+                                     "key", "amulet", "amulet_wisdom"]}
+_cells = {_id: (_s, _i) for _s, _ids in ICON_SHEETS.items() for _i, _id in enumerate(_ids) if _id}
+for _id in [*_cells, *ICON_SAME]:
+    _s, _i = _cells[ICON_SAME.get(_id, _id)]
+    r(I16 + _id + ".png", icon=f"elevenlabs:icons/{_s}.png", cell=_i, thin=_id in ICON_THIN,
+      without=[17, 25, 37, 38, 42, 43])  # Oliv- und Blassgrüntöne, in die Grau und Braun kippen
 
 # ------------------------------------------------------------------ Effekte (VFX)
 E = "dcss:effect/"

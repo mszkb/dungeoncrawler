@@ -17,6 +17,7 @@ Aufrufe:
   python3 -I tools/assets/pipeline.py sheet out.png      # Kontaktbogen aller Grafiken
 """
 import colorsys
+import functools
 import json
 import os
 import sys
@@ -516,6 +517,49 @@ def stone_ramp(src_path, w, h, box, ramp, cuts, wrap=0):
     return Image.fromarray(rgb, "RGB").convert("RGBA")
 
 
+@functools.lru_cache(maxsize=8)
+def _icon_sheet(src_path, grid):
+    """Bogen als Array, Labelbild und Feldnummer je Label: Teile gehören ganz zu dem Feld,
+    in dem ihre Mitte liegt, auch wenn sie die Feldgrenze überragen."""
+    a = np.array(Image.open(src_path).convert("RGBA"))
+    label, boxes = blobs(a[..., 3] > 128)
+    c = a.shape[1] // grid
+    cells = [-1] + [(y0 + y1) // 2 // c * grid + (x0 + x1) // 2 // c for x0, y0, x1, y1 in boxes]
+    return a, label, np.array(cells)
+
+
+def icon_cell(src_path, cell, n, without=(), thin=False, grid=4):
+    """Feld `cell` (zeilenweise) eines freigestellten grid×grid-Bogens -> Icon n×n: auf den
+    Inhalt beschnitten, dunkle Mitteltöne angehoben (Umriss bleibt), Median je Block, damit
+    harte Pixel statt Mischfarben entstehen. `thin` zieht bei schmalen Motiven die Füllung
+    dem Umriss vor."""
+    sheet, label, cells = _icon_sheet(src_path, grid)
+    a = sheet.astype(np.float32)
+    keep = cells[label] == cell
+    a[~keep] = 0
+    ys, xs = np.nonzero(keep)
+    a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    lum = a[..., :3].max(axis=-1)
+    lit = lum > 45  # darunter: Umriss
+    gain = np.clip(235 / np.percentile(lum[lit & (a[..., 3] > 128)], 90), 1.0, 1.6)
+    lift = np.where(lit, gain * np.clip(lum / 255 * gain, 0.01, 1) ** -0.28, 1.0)
+    a[..., :3] = np.clip(a[..., :3] * lift[..., None], 0, 255)
+    img = Image.fromarray(a.astype(np.uint8), "RGBA")
+    f = n * 8 / max(img.size)
+    img = img.resize([max(1, round(v * f)) for v in img.size], Image.BOX)
+    big = Image.new("RGBA", (n * 8, n * 8))
+    big.paste(img, ((n * 8 - img.width) // 2, (n * 8 - img.height) // 2))
+    blocks = np.array(big).reshape(n, 8, n, 8, 4).transpose(0, 2, 1, 3, 4).reshape(n, n, 64, 4)
+    out = np.zeros((n, n, 4), np.uint8)
+    for iy, ix in np.ndindex(n, n):
+        solid = blocks[iy, ix][blocks[iy, ix][:, 3] > 128]
+        if len(solid) >= 22:
+            inner = solid[solid[:, :3].max(axis=1) > 60]
+            pick = inner if thin and len(inner) >= 0.38 * len(solid) else solid
+            out[iy, ix] = [*np.median(pick[:, :3], axis=0), 255]
+    return quantize(Image.fromarray(out, "RGBA"), np.delete(PAL, list(without), axis=0))
+
+
 def run_recipe(path, r, size):
     """Baut ein Rezept; size aus dem Manifest ([0, h] = Streifen, Breite frei)."""
     if "ai_sprite" in r:  # freigestelltes KI-Bild, Anker unten mittig
@@ -532,6 +576,14 @@ def run_recipe(path, r, size):
         pack, rel = r["sheet"].split(":", 1)
         img = portrait_tile(os.path.join(SRC, pack, "files", rel), r["quadrant"], size[0],
                             r.get("bright", 0.24), without=r.get("without", ()))
+        out = res_to_fs(path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        img.save(out)
+        return img
+    if "icon" in r:  # Icon aus einem 4×4-Bogen
+        pack, rel = r["icon"].split(":", 1)
+        img = icon_cell(os.path.join(SRC, pack, "files", rel), r["cell"], size[0],
+                        r.get("without", ()), r.get("thin", False))
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)

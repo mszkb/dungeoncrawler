@@ -9,20 +9,20 @@ Regeln stehen in `CLAUDE.md`, Verträge in `docs/assets.md`, `docs/ui-skins.md` 
 | Phase | Stand |
 |---|---|
 | Wald W7, Clutter, Himmel, Wetter, Umgebungsgeräusche | auf `main` |
-| 1 UI (#80) | Serie fertig, Stil vom User abgenommen; noch nicht auf `main` |
-| 4 Wasser (#81) | Serie fertig, Stil abgenommen; noch nicht auf `main` |
-| 2 Porträts (#80) | Serie fertig (16 Party, 12 NPC), Stil vom User gewählt; noch nicht auf `main` |
-| 3 Icons, Monster, NPCs, Deko (#80) | nicht begonnen, nach Phase 2 |
+| 1 UI (#80) | Serie fertig, Stil vom User abgenommen; mit v0.8.0 auf `main` |
+| 4 Wasser (#81) | Serie fertig, Stil abgenommen; mit v0.8.0 auf `main` |
+| 2 Porträts (#80) | Serie fertig (16 Party, 12 NPC), Stil vom User gewählt; mit v0.8.0 auf `main` |
+| 3 Icons (#80) | Serie fertig, 24 px vom User gewählt; noch nicht auf `main` |
+| 3 Monster, NPCs, Deko (#80) | nicht begonnen |
 | Innenraum-Serie Keller/Gewölbe | nur Spike, Serie wartet auf Freigabe des Users |
 
 ## Offene Branches
 
+UI, Spielrahmen, Porträts und Wasser sind mit v0.8.0 auf `main`.
+
 | Branch | Commit | Inhalt |
 |---|---|---|
-| `claude/assets-water` | `3cac907` | Wasser-Assets, von `main`, CI grün |
-| `claude/assets-ui-active` | `d566562` | UI-Texturen, Skin und Theme eingebunden, Wasser; CI grün, enthält die älteren `assets-ui`-Branches |
-| `claude/assets-portraits` | `917ce9c` | Porträts, auf `assets-ui-active`; in `claude/ui-frame` enthalten |
-| `claude/assets-ui-frame` | dieser Branch | Säule und Steingrund für den Spielrahmen (vom User gewählt), auf `claude/ui-frame` |
+| `claude/assets-icons` | dieser Branch | Icon-Serie in 24 px, von `main` (v0.8.0); braucht größere Inventarfelder im UI-Code |
 | `claude/assets-interior-w7-spike` | `03384d0` | Wand, Bogen, Leuchte je Biom, Mock-Ansicht |
 
 Offen: `npc_ferryman` hat noch keinen Dialog.
@@ -59,7 +59,7 @@ Prompt-Rahmen, die funktionieren (vollständige Beispiele in `CREDITS.md`):
 `pipeline.py build <Filter>` → `godot --headless --import`. Ton: `audio_build.py <Filter>`.
 Selbst Gezeichnetes: `selfmade.py`. Rezept-Schlüssel: `ai_sprite` (`part`, `fill`, `bright`),
 `alpha_tile`, `panorama`, `clouds`, `shore`, `nine` (`margin`, `gain`, `grey`, `fill`,
-`without`), `sheet` (`quadrant` 0–3, `bright`, `without`), `stone` (`box`, `ramp`, `cuts`, `wrap`), sonst `src` mit `box`, `seam`, `levels`.
+`without`), `sheet` (`quadrant` 0–3, `bright`, `without`), `icon` (`cell`, `without`, `thin`), `stone` (`box`, `ramp`, `cuts`, `wrap`), sonst `src` mit `box`, `seam`, `levels`.
 
 UI ändern: bauen, importieren, `godot --headless -s res://scripts/ui/theme_builder_cli.gd`,
 Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
@@ -83,12 +83,12 @@ Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
 
 ## Credits
 
-Kontostand 15 318 von 203 115. Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon
-eins verworfen), Spielrahmen 98. Dreimal lag der Kontostand ~190 über der Summe der
+Kontostand 15 906 von 203 115. Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon
+eins verworfen), Spielrahmen 98, Icons 588. Dreimal lag der Kontostand ~190 über der Summe der
 Einzelpreise, zuletzt nach dem Spielrahmen (ungeklärt); bei den Porträts stimmte er genau.
-Schätzung offen: Phase 3 ~1 820, Innenraum ~3 000–3 500.
+Schätzung offen: Rest von Phase 3 ~1 100, Innenraum ~3 000–3 500.
 
 ## Nächste Schritte
 
-1. UI, Wasser und Porträts nach `main`, nur mit ausdrücklicher Freigabe des Users.
-2. Phase 3 mit einem Icon-Testbild beginnen (Lesbarkeit bei 16 px).
+1. Icons nach `main`, nur mit ausdrücklicher Freigabe des Users.
+2. Phase 3 mit einem Monster-Testbild fortsetzen.

@@ -391,74 +391,6 @@ def _icon():
     return new(16, 16)
 
 
-def icon_torch():
-    img = _icon()
-    d = ImageDraw.Draw(img)
-    d.line([(4, 14), (10, 6)], fill=c(20), width=2)
-    d.ellipse([8, 1, 13, 7], fill=c(16))
-    d.ellipse([9, 2, 12, 5], fill=c(18))
-    return img
-
-
-def icon_wood():
-    img = _icon()
-    d = ImageDraw.Draw(img)
-    for y in (5, 10):
-        d.rectangle([2, y, 13, y + 3], fill=c(21))
-        d.line([(2, y), (13, y)], fill=c(22))
-        d.ellipse([11, y, 14, y + 3], fill=c(23))
-    return img
-
-
-def icon_stone():
-    img = _icon()
-    d = ImageDraw.Draw(img)
-    d.polygon([(3, 12), (4, 6), (8, 3), (12, 5), (13, 11), (9, 13)], fill=c(2))
-    d.line([(5, 6), (8, 4)], fill=c(7))
-    d.point((9, 9), fill=c(1))
-    return img
-
-
-def icon_herb():
-    img = _icon()
-    d = ImageDraw.Draw(img)
-    d.line([(8, 14), (8, 5)], fill=c(30))
-    for x, y in ((5, 6), (11, 5), (5, 10), (11, 9), (8, 3)):
-        d.ellipse([x - 2, y - 1, x + 2, y + 1], fill=c(31))
-    return img
-
-
-def icon_pelt():
-    img = _icon()
-    d = ImageDraw.Draw(img)
-    d.polygon([(2, 4), (6, 3), (10, 3), (14, 4), (12, 8), (14, 13), (8, 12), (2, 13),
-               (4, 8)], fill=c(21))
-    d.line([(5, 6), (11, 6)], fill=c(22))
-    return img
-
-
-def icon_mp():
-    img = _icon()
-    d = ImageDraw.Draw(img)
-    d.polygon([(8, 1), (13, 9), (8, 14), (3, 9)], fill=c(46))
-    d.ellipse([3, 6, 13, 14], fill=c(46))
-    d.point((6, 8), fill=c(48))
-    return img
-
-
-def icon_xp():
-    img = _icon()
-    d = ImageDraw.Draw(img)
-    pts = []
-    for i in range(10):
-        r = 7 if i % 2 == 0 else 3
-        a = math.radians(-90 + i * 36)
-        pts.append((8 + r * math.cos(a), 8 + r * math.sin(a)))
-    d.polygon(pts, fill=c(18))
-    d.point((7, 6), fill=c(28))
-    return img
-
-
 # ------------------------------------------------------------------ VFX (64er-Frames)
 
 def _strip(frames):
@@ -584,26 +516,6 @@ def mushrooms():
         d.pieslice([x - r, 63 - h - r, x + r, 63 - h + r], 180, 360, fill=c(col), outline=c(0))
         d.point((x - r // 2, 63 - h - r // 2), fill=c(9))
         d.point((x + r // 3, 63 - h - r // 3), fill=c(9))
-    return img
-
-
-def icon_sling():
-    img = _icon()
-    d = ImageDraw.Draw(img)
-    d.arc([2, 1, 14, 13], 200, 340, fill=c(21))
-    d.line([(3, 9), (7, 14)], fill=c(21))
-    d.line([(13, 9), (9, 14)], fill=c(21))
-    d.ellipse([6, 11, 10, 14], fill=c(20))
-    d.point((8, 12), fill=c(2))
-    return img
-
-
-def icon_bone():
-    img = _icon()
-    d = ImageDraw.Draw(img)
-    d.line([(4, 12), (12, 4)], fill=c(8), width=2)
-    for x, y in ((3, 11), (5, 13), (11, 3), (13, 5)):
-        d.ellipse([x - 1, y - 1, x + 1, y + 1], fill=c(8))
     return img
 
 
@@ -800,13 +712,6 @@ BY_PATH = {
     G + "deco/cellar/bottles.png": bottles,
     G + "deco/cellar/bones.png": bones,
     G + "deco/vault/bones.png": bones,
-    G + "icons/items/torch.png": icon_torch,
-    G + "icons/items/wood.png": icon_wood,
-    G + "icons/items/stone.png": icon_stone,
-    G + "icons/items/herb.png": icon_herb,
-    G + "icons/items/pelt.png": icon_pelt,
-    G + "icons/ui/mp.png": icon_mp,
-    G + "icons/ui/xp.png": icon_xp,
     G + "vfx/slash.png": vfx_slash,
     G + "vfx/hit.png": vfx_hit,
     G + "vfx/nature.png": vfx_nature,
@@ -815,8 +720,6 @@ BY_PATH = {
     G + "vfx/arcane.png": vfx_arcane,
     G + "vfx/holy.png": vfx_holy,
     G + "deco/forest/mushrooms.png": mushrooms,
-    G + "icons/items/bone.png": icon_bone,
-    G + "icons/items/sling.png": icon_sling,
     G + "weather/rain_1.png": lambda: rain(2, 8),
     G + "weather/rain_2.png": lambda: rain(2, 12),
     G + "weather/rain_3.png": lambda: rain(3, 16),

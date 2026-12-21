@@ -23,9 +23,6 @@ Datei/Ordner · Autor · Quelle · Lizenz · Änderungen.
 |---|---|---|---|---|
 | `assets/gfx/placeholder/*` | Projekt (generiert) | `tools/gen_placeholders.py`, `tools/gen_water_placeholder.py` | CC0 | Platzhalter (nur noch von Testkarten genutzt) |
 | `assets/gfx/biomes/*/{ceiling,door,door_open,stairs_down}.png` (Keller, Gewölbe; Wald: `stairs_down`), `assets/gfx/monsters/**`, `assets/gfx/npc/*`, `assets/gfx/deco/common/chest*.png`, `deco/forest/{bush,rock}.png`, `deco/cellar/crate.png`, `deco/vault/{altar,statue,portal,sarcophagus,crystal}.png`, `assets/gfx/vfx/{fire,ice,poison,debuff,death,heal}.png` | Dungeon-Crawl-Stone-Soup-Tile-Künstler, gesammelt von MedicineStorm | https://opengameart.org/content/dungeon-crawl-32x32-tiles | CC0 | 32→64 px skaliert (Nearest), Farbton/Sättigung/Helligkeit angepasst, auf Resurrect 64 reduziert, Grube/Runen/Leiter überlagert (Rezepte: `tools/assets/recipes.py`) |
-| `assets/gfx/icons/items/{staff,bow,shield,helmet,ring,amulet,potion_health,potion_mana,potion_antidote,key,key_gold,scroll,book,gold,food,ore,gem,amulet_wisdom,antidote,cage_key,cellar_key,forest_key,iron_helm,iron_shield,leather_cap,long_bow,names_book,oak_staff,potion_heal,potion_minor_heal,ration,ring_vigor,rusty_key,scroll_revive,seal_moon,seal_star,seal_sun,short_bow,smelling_salts,ulf_ring,vault_key,wine_key,wooden_shield}.png`, `assets/gfx/icons/ui/{gold,spellbook}.png` | Kyrise | https://opengameart.org/content/kyrises-free-16x16-rpg-icon-pack | **CC-BY 4.0** | aus Spritesheet ausgeschnitten, teils Farbton geändert, auf Resurrect 64 reduziert |
-| `assets/gfx/icons/items/{sword,dagger,axe,mace,armor_leather,armor_chain,robe,plate_armor,long_sword,short_sword,spear,war_hammer,battle_axe,chain_mail,leather_armor}.png` | Shade | https://opengameart.org/content/16x16-weapon-rpg-icons, https://opengameart.org/content/16x16-assorted-rpg-icons | CC0 | ausgeschnitten, Palette |
-| `assets/gfx/icons/spells/*`, `icons/schools/*`, `icons/status/*`, `icons/ui/{hp,attack,defend,flee,inventory,map,quest,settings}.png`, `icons/items/{boots,gloves,leather_boots,leather_gloves,crowbar,lockpick}.png` | OwlishMedia | https://opengameart.org/content/rpg-ui-icons | CC0 | 32→16 px verkleinert, Silhouetten eingefärbt, Palette |
 | übrige Dateien unter `assets/gfx/` (Waldwände/-tor, Gitter, Deckenluken, Grube, Runen, Deko wie Fass/Hebel/Fackel/Schild/Spinnennetz, einzelne Icons, VFX `slash`, `hit`, `lightning`, `arcane`, `holy`, `nature`, `buff`) | Projekt (prozedural) | `tools/assets/selfmade.py` | CC0 | – |
 | `icon.svg` | Projekt | – | CC0 | – |
 
@@ -181,6 +178,21 @@ Fläche auf den Median gesetzt, Resurrect 64 ohne Rot-, Orange- und Olivtöne (B
 | `view_frame.png` | 1:1, Steinrahmen mit Bronze-Ecken |
 | `frame_pillar.png`, `frame_ground.png` | ein 1:1-Bild, links Säule, rechts Steinfläche (*„… one single weathered stone column … a flat dark stone slab surface … gloomy cold dark purple-grey stone, very dark and low contrast …“*); auf drei bzw. zwei Palettentöne reduziert (`stone_ramp`) |
 | `title_bg.png` | 16:9, Waldpfad mit Kerkertor in der Dämmerung, 640×360, aufgehellt |
+
+### KI-generierte Grafik: Icons (ElevenLabs, #80)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, 1:1, transparent,
+**2026-12-21**, sechs Bögen mit je 4×4 Icons. Prompt-Rahmen: *„Genuine low-resolution pixel
+art icon sheet for an early 1990s DOS dungeon crawler inventory. Exactly 16 separate icons in
+a strict 4 by 4 grid … Each icon is only 24 by 24 pixels, enlarged with nearest neighbor …
+Only 5 to 8 flat colors per icon, no gradients … one bold thick simple readable silhouette,
+black outline, light from the upper left … Gritty, worn, grim dark-fantasy mood … no text, no
+letters, original designs.“* `pipeline.py` `icon_cell`: Feld ausschneiden, aufhellen, Median
+auf 24×24 bzw. 16×16, Resurrect 64.
+
+Alle Dateien in `assets/gfx/icons/{items,spells,schools,status}/` (außer `items/boat.png`, siehe
+Wasser) und `assets/gfx/icons/ui/` (außer `time_*`, `weather_*`, siehe Wetter). Welches Motiv aus
+welchem Bogen stammt, steht in `tools/assets/recipes.py` (`ICON_SHEETS`, `ICON_SAME`).
 
 ### KI-generierte Grafik: Porträts (ElevenLabs, #80)
 
