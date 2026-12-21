@@ -22,7 +22,7 @@ Datei/Ordner · Autor · Quelle · Lizenz · Änderungen.
 | Datei | Autor | Quelle | Lizenz | Änderungen |
 |---|---|---|---|---|
 | `assets/gfx/placeholder/*` | Projekt (generiert) | `tools/gen_placeholders.py`, `tools/gen_water_placeholder.py` | CC0 | Platzhalter (nur noch von Testkarten genutzt) |
-| `assets/gfx/biomes/*/{ceiling,door,door_open,stairs_down}.png` (Keller, Gewölbe; Wald: `stairs_down`), `assets/gfx/monsters/**`, `assets/gfx/npc/*`, `assets/gfx/deco/common/chest*.png`, `deco/forest/{bush,rock}.png`, `deco/cellar/crate.png`, `deco/vault/{altar,statue,portal,sarcophagus,crystal}.png`, `assets/gfx/vfx/{fire,ice,poison,debuff,death,heal}.png` | Dungeon-Crawl-Stone-Soup-Tile-Künstler, gesammelt von MedicineStorm | https://opengameart.org/content/dungeon-crawl-32x32-tiles | CC0 | 32→64 px skaliert (Nearest), Farbton/Sättigung/Helligkeit angepasst, auf Resurrect 64 reduziert, Grube/Runen/Leiter überlagert (Rezepte: `tools/assets/recipes.py`) |
+| `assets/gfx/biomes/*/{ceiling,door,door_open,stairs_down}.png` (Keller, Gewölbe; Wald: `stairs_down`), `assets/gfx/npc/*`, `assets/gfx/deco/common/chest*.png`, `deco/forest/{bush,rock}.png`, `deco/cellar/crate.png`, `deco/vault/{altar,statue,portal,sarcophagus,crystal}.png`, `assets/gfx/vfx/{fire,ice,poison,debuff,death,heal}.png` | Dungeon-Crawl-Stone-Soup-Tile-Künstler, gesammelt von MedicineStorm | https://opengameart.org/content/dungeon-crawl-32x32-tiles | CC0 | 32→64 px skaliert (Nearest), Farbton/Sättigung/Helligkeit angepasst, auf Resurrect 64 reduziert, Grube/Runen/Leiter überlagert (Rezepte: `tools/assets/recipes.py`) |
 | übrige Dateien unter `assets/gfx/` (Waldwände/-tor, Gitter, Deckenluken, Grube, Runen, Deko wie Fass/Hebel/Fackel/Schild/Spinnennetz, einzelne Icons, VFX `slash`, `hit`, `lightning`, `arcane`, `holy`, `nature`, `buff`) | Projekt (prozedural) | `tools/assets/selfmade.py` | CC0 | – |
 | `icon.svg` | Projekt | – | CC0 | – |
 
@@ -178,6 +178,20 @@ Fläche auf den Median gesetzt, Resurrect 64 ohne Rot-, Orange- und Olivtöne (B
 | `view_frame.png` | 1:1, Steinrahmen mit Bronze-Ecken |
 | `frame_pillar.png`, `frame_ground.png` | ein 1:1-Bild, links Säule, rechts Steinfläche (*„… one single weathered stone column … a flat dark stone slab surface … gloomy cold dark purple-grey stone, very dark and low contrast …“*); auf drei bzw. zwei Palettentöne reduziert (`stone_ramp`) |
 | `title_bg.png` | 16:9, Waldpfad mit Kerkertor in der Dämmerung, 640×360, aufgehellt |
+
+### KI-generierte Grafik: Monster (ElevenLabs, #80)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, 1:1, transparent,
+**2026-12-21**, sechs Bögen mit je 2×2 Monstern. Prompt-Rahmen: *„Genuine low-resolution pixel
+art monster sprites for an early 1990s DOS first-person dungeon crawler. Exactly four separate
+full-body monsters in a strict 2 by 2 grid … Only 10 to 14 flat colors per monster … harsh
+light from the upper left … Every monster faces the viewer directly … Grim, strange, gritty,
+crude and characterful, a bit grotesque, dry humor … original designs, not from any film or
+existing game.“* `pipeline.py` `icon_cell`: Feld ausschneiden, Median auf 48 bis 160 px je nach
+Körpergröße, Resurrect 64.
+
+Alle Dateien in `assets/gfx/monsters/`; Zuordnung zu den Bögen in `tools/assets/recipes.py`
+(`MONSTER_SHEETS`, `MONSTER_SAME`).
 
 ### KI-generierte Grafik: Icons (ElevenLabs, #80)
 

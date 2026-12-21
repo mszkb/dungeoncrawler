@@ -528,11 +528,13 @@ def _icon_sheet(src_path, grid):
     return a, label, np.array(cells)
 
 
-def icon_cell(src_path, cell, n, without=(), thin=False, grid=4, lift=(1.6, 0.28)):
+def icon_cell(src_path, cell, n, without=(), thin=False, grid=4, lift=(1.6, 0.28),
+              foot=False):
     """Feld `cell` (zeilenweise) eines freigestellten grid×grid-Bogens -> Icon n×n: auf den
     Inhalt beschnitten, dunkle Mitteltöne angehoben (Umriss bleibt), Median je Block, damit
     harte Pixel statt Mischfarben entstehen. `thin` zieht bei schmalen Motiven die Füllung
-    dem Umriss vor, `lift` = höchste Verstärkung und Anhebung der dunklen Töne."""
+    dem Umriss vor, `lift` = höchste Verstärkung und Anhebung der dunklen Töne,
+    `foot` = unten anstoßen statt mittig (Fußpunkt der Billboards)."""
     sheet, label, cells = _icon_sheet(src_path, grid)
     a = sheet.astype(np.float32)
     keep = cells[label] == cell
@@ -548,7 +550,7 @@ def icon_cell(src_path, cell, n, without=(), thin=False, grid=4, lift=(1.6, 0.28
     f = n * 8 / max(img.size)
     img = img.resize([max(1, round(v * f)) for v in img.size], Image.BOX)
     big = Image.new("RGBA", (n * 8, n * 8))
-    big.paste(img, ((n * 8 - img.width) // 2, (n * 8 - img.height) // 2))
+    big.paste(img, ((n * 8 - img.width) // 2, (n * 8 - img.height) // (1 if foot else 2)))
     blocks = np.array(big).reshape(n, 8, n, 8, 4).transpose(0, 2, 1, 3, 4).reshape(n, n, 64, 4)
     out = np.zeros((n, n, 4), np.uint8)
     for iy, ix in np.ndindex(n, n):
@@ -583,7 +585,8 @@ def run_recipe(path, r, size):
     if "icon" in r:  # Icon aus einem 4×4-Bogen
         pack, rel = r["icon"].split(":", 1)
         img = icon_cell(os.path.join(SRC, pack, "files", rel), r["cell"], size[0],
-                        r.get("without", ()), r.get("thin", False))
+                        r.get("without", ()), r.get("thin", False), r.get("grid", 4),
+                        r.get("lift", (1.6, 0.28)), r.get("foot", False))
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)

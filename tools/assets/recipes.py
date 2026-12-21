@@ -190,34 +190,28 @@ for _biome, _motifs in {
             r(B + f"{_biome}/clutter/{_m}_{_i + 1}.png", ai_sprite=CL + f"{_biome}_{_m}.png",
               part=_i, parts=3, fill=CLUTTER_FILL.get(f"{_biome}_{_m}", 1.0))
 
-# ------------------------------------------------------------------ Monster (#14)
-r(M + "forest/wolf.png", src=MON + "animals/wolf.png")
-r(M + "forest/bandit.png", src=MON + "unique/joseph_new.png")
-r(M + "forest/giant_spider.png", src=MON + "animals/wolf_spider_new.png")
-r(M + "forest/boar.png", src=MON + "animals/hog_new.png", hue=20, sat=0.8, val=0.65)
-r(M + "cellar/rat.png", src=MON + "animals/rat.png")
-r(M + "cellar/skeleton.png", src=MON + "undead/skeletal_warrior_new.png")
-r(M + "cellar/slime.png", src=MON + "amorphous/jelly.png", hue=120)
-r(M + "cellar/bat.png", src=MON + "animals/bat.png")
-r(M + "vault/zombie.png", src=MON + "undead/ghoul.png")
-r(M + "vault/golem.png", src=MON + "nonliving/stone_golem.png")
-r(M + "vault/dark_mage.png", src=MON + "necromancer_new.png")
-r(M + "vault/ghost.png", src=MON + "undead/ghost_new.png")
-r(M + "vault/lich.png", src=MON + "undead/ancient_lich_new.png")
-
-# v1.1: weitere Gegner (IDs aus data/monsters bzw. Levels)
-r(M + "forest/bandit_archer.png", src=MON + "deep_elf_master_archer.png")
-r(M + "forest/druid.png", src=MON + "dryad.png")
-r(M + "forest/treant.png", src=MON + "fungi_plants/treant.png")
-r(M + "forest/ogre.png", src=MON + "ogre_new.png")
-r(M + "cellar/cultist.png", src=MON + "necromancer_old.png")
-r(M + "cellar/ghoul.png", src=MON + "undead/necrophage_new.png")
-r(M + "cellar/giant_rat.png", src=MON + "animals/grey_rat.png")
-r(M + "cellar/rat_king.png", src=MON + "animals/orange_rat.png", hue=-20)
-r(M + "vault/skeleton.png", src=MON + "undead/skeletal_warrior_old.png")
-r(M + "vault/skeleton_archer.png", src=MON + "undead/skeletons/skeleton_humanoid_large_new.png")
-r(M + "vault/rune_golem.png", src=MON + "nonliving/crystal_golem.png")
-r(M + "vault/wraith.png", src=MON + "undead/wraith.png")
+# ------------------------------------------------------------------ Monster (#80, KI)
+# 2×2-Bögen (build/asset_src/elevenlabs/files/monsters/<bogen>.png), Reihenfolge zeilenweise.
+# Größe aus dem Manifest (MONSTER_SIZE): ein Pixel ist bei allen Monstern gleich groß.
+MONSTER_SHEETS = {
+    "test": ["forest/wolf", "forest/ogre", "cellar/rat_king", "vault/skeleton"],
+    "monsters_1": ["forest/bandit", "forest/bandit_archer", "forest/bandit_leader",
+                   "forest/druid"],
+    "monsters_2": ["forest/giant_spider", "forest/boar", "forest/treant", "cellar/rat"],
+    "monsters_3": ["cellar/giant_rat", "cellar/bat", "cellar/slime", "cellar/cultist"],
+    "monsters_4": ["cellar/ghoul", "vault/zombie", "vault/ghost", "vault/wraith"],
+    "monsters_5": ["vault/ink_shade", "vault/rune_golem", "vault/skeleton_archer", "vault/lich"],
+}
+# Nur in Karten verwendet, gleiches Motiv
+MONSTER_SAME = {"cellar/skeleton": "vault/skeleton", "vault/golem": "vault/rune_golem",
+                "vault/dark_mage": "cellar/cultist"}
+_cells = {_id: (_s, _i) for _s, _ids in MONSTER_SHEETS.items() for _i, _id in enumerate(_ids)}
+for _id in [*_cells, *MONSTER_SAME]:
+    _s, _i = _cells[MONSTER_SAME.get(_id, _id)]
+    r(M + _id + ".png", icon=f"elevenlabs:monsters/{_s}.png", cell=_i, grid=2, foot=True,
+      lift=(1.25, 0.15),  # ohne Gelb- und Orangetöne, in die helle Haut kippt
+      without=[17, 22, 23, 25, 26, 27, 28, 33, 42, 43, 62]
+      + ([11, 12, 13, 20, 21] if _id == "forest/treant" else []))  # Borke braun statt orange
 
 # ------------------------------------------------------------------ NPCs & Portraits
 NPC = {

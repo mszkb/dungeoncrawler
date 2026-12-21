@@ -115,60 +115,64 @@
    64
   ],
   "res://assets/gfx/monsters/forest/wolf.png": [
-   64,
-   64
+   80,
+   80
   ],
   "res://assets/gfx/monsters/forest/bandit.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/monsters/forest/giant_spider.png": [
-   64,
-   64
+   88,
+   88
   ],
   "res://assets/gfx/monsters/forest/boar.png": [
-   64,
-   64
+   88,
+   88
   ],
   "res://assets/gfx/monsters/forest/bandit_archer.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/monsters/forest/druid.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/monsters/forest/treant.png": [
-   64,
-   64
+   152,
+   152
   ],
   "res://assets/gfx/monsters/forest/ogre.png": [
-   64,
-   64
+   160,
+   160
+  ],
+  "res://assets/gfx/monsters/forest/bandit_leader.png": [
+   104,
+   104
   ],
   "res://assets/gfx/monsters/cellar/rat.png": [
-   64,
-   64
+   48,
+   48
   ],
   "res://assets/gfx/monsters/cellar/skeleton.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/monsters/cellar/slime.png": [
-   64,
-   64
+   72,
+   72
   ],
   "res://assets/gfx/monsters/cellar/bat.png": [
    64,
    64
   ],
   "res://assets/gfx/monsters/cellar/cultist.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/monsters/cellar/ghoul.png": [
-   64,
-   64
+   88,
+   88
   ],
   "res://assets/gfx/monsters/cellar/giant_rat.png": [
    64,
@@ -179,40 +183,44 @@
    128
   ],
   "res://assets/gfx/monsters/vault/zombie.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/monsters/vault/golem.png": [
-   64,
-   64
+   144,
+   144
   ],
   "res://assets/gfx/monsters/vault/dark_mage.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/monsters/vault/ghost.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/monsters/vault/lich.png": [
    128,
    128
   ],
   "res://assets/gfx/monsters/vault/skeleton.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/monsters/vault/skeleton_archer.png": [
-   64,
-   64
+   104,
+   104
   ],
   "res://assets/gfx/monsters/vault/rune_golem.png": [
-   64,
-   64
+   144,
+   144
   ],
   "res://assets/gfx/monsters/vault/wraith.png": [
-   64,
-   64
+   104,
+   104
+  ],
+  "res://assets/gfx/monsters/vault/ink_shade.png": [
+   96,
+   96
   ],
   "res://assets/gfx/npc/merchant.png": [
    64,

@@ -20,7 +20,7 @@ Maschinenlesbar: `assets/manifest.json` (gleicher Inhalt, wird von
 | Art | Pfad-Schema | Größe | Hinweise |
 |---|---|---|---|
 | Biom-Flächen | `res://assets/gfx/biomes/<biom>/<fläche>.png` | 64×64, kachelbar | über `data/biomes/<biom>.tres` (BiomeTheme) – nicht direkt referenzieren |
-| Gegner | `res://assets/gfx/monsters/<biom>/<id>.png` | 64×64 (Boss 128×128) | Billboard, Fußpunkt unten mittig, Alpha 0/255 |
+| Gegner | `res://assets/gfx/monsters/<biom>/<id>.png` | 48×48 bis 160×160 (Körpergröße) | Billboard, Fußpunkt unten mittig, Alpha 0/255 |
 | NPC (Billboard) | `res://assets/gfx/npc/<id>.png` | 64×64 | wie Gegner |
 | Portraits | `res://assets/gfx/portraits/<id>.png` | 64×64 | Party-Leiste, Dialog |
 | Deko/Objekte | `res://assets/gfx/deco/<biom\|common>/<id>.png` | 64×64 | Billboard bzw. Wand-Sprite |
@@ -53,13 +53,19 @@ Baumlinie unten. Eingebunden über die `BiomeTheme`-Felder `wall_sprites`,
 
 | Biom | IDs |
 |---|---|
-| forest | `wolf`, `bandit`, `giant_spider`, `boar`, `bandit_archer`, `druid`, `treant`, `ogre` |
-| cellar | `rat`, `skeleton`, `slime`, `bat`, `cultist`, `ghoul`, `giant_rat`, `rat_king` (Boss, 128×128) |
-| vault | `zombie`, `golem`, `dark_mage`, `ghost`, `lich` (Boss, 128×128), `skeleton`, `skeleton_archer`, `rune_golem`, `wraith` |
+| forest | `wolf`, `bandit`, `giant_spider`, `boar`, `bandit_archer`, `druid`, `treant`, `ogre`, `bandit_leader` |
+| cellar | `rat`, `skeleton`, `slime`, `bat`, `cultist`, `ghoul`, `giant_rat`, `rat_king` |
+| vault | `zombie`, `golem`, `dark_mage`, `ghost`, `lich` (Velmor), `skeleton`, `skeleton_archer`, `rune_golem`, `wraith`, `ink_shade` |
 
 Die IDs decken `data/monsters/*.json` ab: Pfad = `res://assets/gfx/monsters/<biome>/<id>.png`.
 
 Beispiel: `res://assets/gfx/monsters/cellar/skeleton.png`.
+
+**Größe (v1.10, #80):** Die Bildgröße ist die Körpergröße, ein Pixel ist bei allen gleich groß
+(Wunsch des Projektinhabers). Ratte 48, Fledermaus und Riesenratte 64, Schleim 72, Wolf 80,
+Spinne, Keiler und Ghul 88, Menschengröße 96 bis 104, Rattenkönig und Velmor 128, Golem 144,
+Baumwächter 152, Oger 160 (`MONSTER_SIZE` in `tools/assets/manifest.py`). Der Kampf soll die
+Sprites deshalb 1:1 zeichnen, Füße auf einer Linie. Test: `tests/graphics/test_monsters.gd`.
 
 ## NPCs & Portraits
 
@@ -300,6 +306,7 @@ z. B. Levels `Audio.sfx("door_open")`, Zauber `Audio.play_sfx(spell["sfx"])`.
 ![Icons und VFX](images/assets_icons.png)
 ![Porträts](images/assets_portraits.png)
 ![Icons](images/assets_icons_ai.png)
+![Monster](images/assets_monsters.png)
 
 Bekannte Lücken / Kandidaten für Eigenproduktion (#9):
 

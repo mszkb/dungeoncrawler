@@ -24,7 +24,13 @@ MONSTERS = {
 MONSTERS["forest"] += ["bandit_archer", "druid", "treant", "ogre"]
 MONSTERS["cellar"] += ["cultist", "ghoul", "giant_rat", "rat_king"]
 MONSTERS["vault"] += ["skeleton", "skeleton_archer", "rune_golem", "wraith"]
-BOSSES = {"lich", "rat_king"}
+# v1.10 (#80): eigene Sprites statt eingefärbter Leihgaben; Größe = Körpergröße im Kampf
+MONSTERS["forest"] += ["bandit_leader"]
+MONSTERS["vault"] += ["ink_shade"]
+MONSTER_SIZE = {"rat": 48, "bat": 64, "giant_rat": 64, "slime": 72, "wolf": 80,
+                "giant_spider": 88, "boar": 88, "ghoul": 88, "bandit_leader": 104,
+                "wraith": 104, "skeleton_archer": 104, "rat_king": 128, "lich": 128, "rune_golem": 144, "golem": 144,
+                "treant": 152, "ogre": 160}  # alle übrigen (Menschengröße): 96
 NPCS = ["merchant", "innkeeper", "hermit", "guard", "priest",
         "signpost", "ghost", "chronicler", "velmor", "prisoner", "mayor"]
 PORTRAITS = ([f"{c}_{i}" for c in ["warrior", "mage", "cleric", "rogue"] for i in range(1, 5)]
@@ -135,7 +141,7 @@ def entries():
                 gfx[f"res://assets/gfx/biomes/{b}/{s}.png"] = [64, 64]
     for b, ids in MONSTERS.items():
         for m in ids:
-            n = 128 if m in BOSSES else 64
+            n = MONSTER_SIZE.get(m, 96)
             gfx[f"res://assets/gfx/monsters/{b}/{m}.png"] = [n, n]
     for n in NPCS:
         gfx[f"res://assets/gfx/npc/{n}.png"] = [64, 64]

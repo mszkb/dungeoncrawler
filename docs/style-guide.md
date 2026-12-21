@@ -17,10 +17,11 @@ reduziert) – je Biom: Gang, Gitter, Gegner, Deko. Erzeugt mit
 | Dungeon-Viewport | ca. **320×200** | Größe legt das UI-Layout fest (#17); 3D rendert exakt in dieser Auflösung |
 | Wand-/Boden-/Decken-Texturen | **64×64**, kachelbar | 32×32 erlaubt (wird 2× gezeichnet), nie größer als 64 |
 | Türen, Gitter, offene Türrahmen | 64×64 mit Alpha | Alpha hart (0 oder 255), Schwellwert 0.5 |
-| Gegner/NPC-Sprites | **64×64** (Boss 128×128) | Fußpunkt unten mittig, ~2 px Rand |
+| Gegner-Sprites | **48×48 bis 160×160**, je nach Körpergröße (`docs/assets.md`) | Fußpunkt unten mittig |
+| NPC-Sprites | **64×64** | Fußpunkt unten mittig, ~2 px Rand |
 | Deko-Billboards (Fass, Statue) | 64×64 | wie Gegner |
 | Wand-Sprites (Hebel, Fackel, Schild) | 64×64 mit Alpha | wird flach vor die Wand gelegt |
-| Item-Icons | **16×16** (Inventar 2× = 32 px) | 1 px dunkle Outline |
+| Item-, Zauber-Icons | **24×24** (Status, UI 16×16) | 1 px dunkle Outline |
 | Portraits | **32×32** oder 48×48 | Party-Leiste |
 | UI-Font | Pixel-Font, 8 px Höhe (Kleinbuchstaben 5–6 px) | s. u. |
 
