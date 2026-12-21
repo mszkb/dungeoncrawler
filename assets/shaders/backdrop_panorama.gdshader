@@ -24,6 +24,11 @@ uniform float stars = 0.0;
 uniform float moon_u = 0.3;
 uniform float moon_height = 80.0;
 uniform float moon_alpha = 0.0;
+// Wolken (optional): nahtloses Band oben im Himmel, im Panorama-Raum, getönt
+uniform sampler2D clouds_tex : source_color, filter_nearest, repeat_enable;
+uniform bool has_clouds = false;
+uniform vec2 clouds_size = vec2(800.0, 60.0);
+uniform vec4 clouds_tint : source_color = vec4(1.0);
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
@@ -64,7 +69,14 @@ void fragment() {
 	float horizon = view_px.y * 0.5;
 	vec2 pan_px = vec2(mod(offset * w * 0.25 + px.x, w), px.y);
 	vec3 col = sky(pan_px, px.y, horizon);
-	if (px.y > y_bottom) {
+	if (has_clouds && px.y < clouds_size.y * scale) {
+		vec2 cuv = vec2(pan_px.x / (clouds_size.x * scale), px.y / (clouds_size.y * scale));
+		vec4 cc = texture(clouds_tex, cuv);
+		if (cc.a >= 0.5) {
+			col = cc.rgb * clouds_tint.rgb;
+		}
+	}
+	if (px.y >= y_bottom) {
 		col = ground_color.rgb;
 	} else if (px.y >= y_top) {
 		float u = pan_px.x / w;

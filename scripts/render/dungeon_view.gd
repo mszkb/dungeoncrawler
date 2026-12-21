@@ -575,6 +575,10 @@ func _setup_backdrop() -> void:
 	mat.set_shader_parameter("sky_top", t.sky_color)
 	mat.set_shader_parameter("ground_color", t.fog_color)
 	mat.set_shader_parameter("tint", t.tint)
+	mat.set_shader_parameter("has_clouds", t.clouds != null)
+	if t.clouds:
+		mat.set_shader_parameter("clouds_tex", t.clouds)
+		mat.set_shader_parameter("clouds_size", Vector2(t.clouds.get_size()))
 	_backdrop.material_override = mat
 	_backdrop.visible = true
 	_update_backdrop()
@@ -639,7 +643,11 @@ func _apply_backdrop_atmosphere() -> void:
 	mat.set_shader_parameter("sky_top", _atmo.get("sky_top", t.sky_color))
 	mat.set_shader_parameter("sky_color", _atmo.get("sky_bottom", t.sky_color))
 	mat.set_shader_parameter("ground_color", _fog())
-	mat.set_shader_parameter("tint", t.tint * (_atmo.get("backdrop_tint", Color.WHITE) as Color))
+	var bt := t.tint * (_atmo.get("backdrop_tint", Color.WHITE) as Color)
+	mat.set_shader_parameter("tint", bt)
+	# Wolken: Mischung aus Panorama-Tönung und Himmel unten (nachts dunkel, abends warm)
+	var sky_bottom: Color = _atmo.get("sky_bottom", t.sky_color)
+	mat.set_shader_parameter("clouds_tint", bt.lerp(sky_bottom.lightened(0.3), 0.35))
 	var stars := float(_atmo.get("stars", 0.0))
 	mat.set_shader_parameter("stars", stars)
 	mat.set_shader_parameter("moon_alpha", clampf(stars * 1.2, 0.0, 1.0))

@@ -71,6 +71,8 @@ extends Resource
 ## Panorama (horizontal nahtlos, Baumlinie unten), springt pro Drehung um ein Viertel.
 ## Transparente Pixel zeigen den Himmel (Verlauf, Sterne, Mond aus der Tageszeit).
 @export var backdrop: Texture2D
+## Wolkenband oben im Himmel (horizontal nahtlos, Alpha, neutral zum Tönen); optional.
+@export var clouds: Texture2D
 ## Pixel-Skalierung des Panoramas in der Ansicht (800×80 bei 2 = 1600×160).
 @export_range(1, 4) var backdrop_scale: int = 2
 ## Unterkante des Panoramas unter dem Horizont (Bildmitte), in Ansichts-Pixeln.

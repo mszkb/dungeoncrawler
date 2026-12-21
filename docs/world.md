@@ -27,13 +27,17 @@ Autoload **`World`** (`scripts/core/world.gd`), Daten in `data/world/`.
   - Sterne
 - Renderer: Biome mit `day_night = true` (nur der Wald) übernehmen diese Werte bei jedem
   `Events.world_time_changed` sofort, ohne Tween. Bei 2 Minuten pro Schritt wirkt das weich.
-  Transparente Pixel im Panorama zeigen den Himmelsverlauf, Sterne und Mond (prozedural im
-  `backdrop_panorama.gdshader`). Ist das Panorama deckend, wird es nur getönt.
+  Der Wald nutzt die freigestellte Baumlinie (`forest/w7/backdrop_treeline.png`). Dahinter
+  zeichnet `backdrop_panorama.gdshader` den Himmelsverlauf sowie prozedurale Sterne und
+  Mond, darüber liegt das Wolkenband `sky/clouds.png` (`BiomeTheme.clouds`, getönt). Ist
+  ein Panorama deckend, wird es nur getönt.
 - Anzeige: Uhrzeit unter dem Kompass („Tag 1, 08:00“). Speicherstand: Schlüssel `world`.
 - Debug: F6 → „Uhrzeit“ (`21`, `6:30` oder `+90`).
 
 | Morgen | Tag | Abend | Nacht |
 |---|---|---|---|
 | ![](images/forest_time_dawn_n.png) | ![](images/forest_time_day_n.png) | ![](images/forest_time_dusk_n.png) | ![](images/forest_time_night_n.png) |
+
+Nacht mit Mond (Blick Osten, 01:00): ![](images/forest_time_night_e.png)
 
 Tests: `tests/world/test_world_time.gd`, `tests/graphics/test_open_biome.gd`.
