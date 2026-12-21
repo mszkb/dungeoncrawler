@@ -13,6 +13,8 @@ var hour := -1.0
 var weather := ""
 ## Nur diese Richtungen (z. B. --dirs=n)
 var dirs := "nesw"
+## Standort (z. B. --pos=20,15), leer = Kartenstart
+var pos := Vector2i(-1, -1)
 
 
 func _ready() -> void:
@@ -27,6 +29,9 @@ func _ready() -> void:
 			weather = arg.substr(10)
 		elif arg.begins_with("--dirs="):
 			dirs = arg.substr(7)
+		elif arg.begins_with("--pos="):
+			var xy := arg.substr(6).split(",")
+			pos = Vector2i(int(xy[0]), int(xy[1]))
 	if out_dir.is_relative_path() and not out_dir.begins_with("res://"):
 		out_dir = ProjectSettings.globalize_path("res://").path_join(out_dir)
 	DirAccess.make_dir_recursive_absolute(out_dir)
@@ -40,6 +45,9 @@ func _ready() -> void:
 		World.set_time_of_day(hour)
 	if not weather.is_empty():
 		World.set_weather(weather, 10000)
+	if pos.x >= 0:
+		Game.mover.place(pos, Game.mover.facing)
+		Game.mover.moved.emit(pos, Game.mover.facing)
 	for f in 4:
 		if not dirs.contains("nesw"[f]):
 			continue

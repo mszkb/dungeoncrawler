@@ -47,7 +47,10 @@ var playlist: MusicPlaylist
 var ambient_random: AmbientScheduler
 ## Wetter-/Nacht-Loop zusätzlich zum Biom-Ambient (#77), Pfad oder "".
 var weather_loop := ""
+## Wasser-Loop (#81): Lautstärke nach Abstand zum nächsten Wasserfeld (0 = still).
+var water_level := 0.0
 var _weather_player: AudioStreamPlayer
+var _water_player: AudioStreamPlayer
 
 var _music: Array[AudioStreamPlayer] = []
 var _ambient: Array[AudioStreamPlayer] = []
@@ -86,6 +89,8 @@ func _ready() -> void:
 	add_child(ambient_random)
 	_weather_player = _make_player(BUS_AMBIENT)
 	_weather_player.name = "WeatherLoop"
+	_water_player = _make_player(BUS_AMBIENT)
+	_water_player.name = "WaterLoop"
 	Events.weather_changed.connect(func(_o: String, _n: String) -> void: update_weather_loop())
 	Events.world_time_changed.connect(func(_m: int, _p: String) -> void: update_weather_loop())
 	Events.map_loaded.connect(_on_map_loaded)
@@ -364,6 +369,7 @@ func _on_map_loaded(map: DungeonMap) -> void:
 	if auto_biome_audio and map != null:
 		apply_biome(BiomeTheme.load_biome(map.biome))
 	update_weather_loop.call_deferred()
+	_update_water_loop.call_deferred()
 
 
 ## Wetter-Loop (Regen, Wind, Schnee) bzw. nachts im Wald der Nacht-Loop; sonst still.
@@ -394,14 +400,59 @@ func update_weather_loop() -> void:
 	get_tree().create_timer(DEFAULT_FADE + 0.2).timeout.connect(old.queue_free)
 
 
-func _on_player_moved(_pos: Vector2i, _facing: int) -> void:
-	if auto_footsteps and _biome != null and _biome.step_sfx != "":
+func _on_player_moved(pos: Vector2i, _facing: int) -> void:
+	_update_water_loop()
+	if not auto_footsteps or _biome == null:
+		return
+	var game := get_node_or_null("/root/Game")
+	var m: DungeonMap = game.get("map") if game else null
+	if m != null and m.is_water(pos):
+		sfx("splash_%d" % (1 + randi() % 2), -6.0, randf_range(0.92, 1.08))
+	elif _biome.step_sfx != "":
 		play_sfx(_biome.step_sfx, -4.0, 1.0, footstep_pitch_variation)
 
 
-func _on_player_bumped(_pos: Vector2i, _dir: int, _reason: String) -> void:
-	if auto_footsteps:
+func _on_player_bumped(_pos: Vector2i, _dir: int, reason: String) -> void:
+	if not auto_footsteps:
+		return
+	if reason == "water":
+		sfx("splash_2", -12.0, 0.8)
+	else:
 		sfx("bump", -6.0)
+
+
+## Wasser in bis zu 3 Feldern Abstand (Chebyshev) -> Pegel 1,0 / 0,6 / 0,3, sonst still.
+static func water_level_at(m: DungeonMap, pos: Vector2i) -> float:
+	if m == null:
+		return 0.0
+	for r in 4:
+		for oy in range(-r, r + 1):
+			for ox in range(-r, r + 1):
+				if maxi(absi(ox), absi(oy)) == r and m.is_water(pos + Vector2i(ox, oy)):
+					return [1.0, 1.0, 0.6, 0.3][r]
+	return 0.0
+
+
+func _update_water_loop() -> void:
+	var game := get_node_or_null("/root/Game")
+	var m: DungeonMap = game.get("map") if game else null
+	var path := _biome.water_loop if _biome else ""
+	var level := 0.0
+	if m != null and not path.is_empty() and ResourceLoader.exists(path):
+		level = water_level_at(m, game.get("mover").pos)
+	if is_equal_approx(level, water_level):
+		return
+	water_level = level
+	if level <= 0.0:
+		_fade_to(_water_player, SILENT, DEFAULT_FADE, true)
+		return
+	if not _water_player.playing or _path_of(_water_player.stream) != path:
+		var stream := load(path) as AudioStream
+		_make_looping(stream)
+		_water_player.stream = stream
+		_water_player.volume_linear = SILENT
+		_water_player.play()
+	_fade_to(_water_player, level, DEFAULT_FADE * 0.5, false)
 
 
 func _on_combat_started(_encounter: Dictionary) -> void:

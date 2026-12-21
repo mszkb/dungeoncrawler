@@ -78,6 +78,8 @@ static func bump_text(p: Vector2i, d: int, reason: String) -> String:
 			return "Eine geschlossene Tür.%s Öffnen." % key
 		"grate":
 			return "Ein Gitter versperrt den Weg – irgendwo muss ein Mechanismus sein."
+		"water":
+			return "Tiefes Wasser. Ohne Boot oder Schwimmkunst kommt ihr hier nicht weiter."
 		"blocker":
 			if map == null:
 				return ""

@@ -18,6 +18,8 @@ var facing: int = Dir.N
 ## Optionaler Zusatz-Check für dynamische Blocker (Gegner, NPCs ...):
 ## func(cell: Vector2i) -> bool  (true = blockiert)
 var blocker_check: Callable = Callable()
+## Freischaltung für Terrain (#81): Callable(kind: String) -> bool. Leer = Party.can_traverse.
+var traverse_check: Callable = Callable()
 ## Sichtweite für "gesehen"-Markierung der Automap.
 var sight_depth: int = 5
 ## Debug-Cheat (#71): durch Wände/Blocker laufen (nur innerhalb der Karte).
@@ -79,13 +81,24 @@ func block_reason(dir: int) -> String:
 			return "door"
 		DungeonMap.Edge.GRATE:
 			return "grate"
-	if not map.is_walkable(target):
+	if map.is_deep_water(target):
+		if not can_traverse("water"):
+			return "water"
+	elif not map.is_walkable(target):
 		return "wall"
 	if map.has_blocking_entity(target):
 		return "blocker"
 	if blocker_check.is_valid() and blocker_check.call(target):
 		return "blocker"
 	return ""
+
+
+## Darf die Party dieses Terrain betreten (z. B. "water")?
+func can_traverse(kind: String) -> bool:
+	if traverse_check.is_valid():
+		return bool(traverse_check.call(kind))
+	var party := Engine.get_main_loop().root.get_node_or_null("Party") as Node
+	return party != null and party.has_method("can_traverse") and party.call("can_traverse", kind)
 
 
 func can_step(dir: int) -> bool:

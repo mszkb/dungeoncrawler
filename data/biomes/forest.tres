@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BiomeTheme" load_steps=52 format=3]
+[gd_resource type="Resource" script_class="BiomeTheme" load_steps=63 format=3]
 
 [ext_resource type="Script" path="res://scripts/render/biome_theme.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/wall.png" id="2_wall"]
@@ -51,6 +51,17 @@
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/moss_3.png" id="cl_moss_3"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/w7/backdrop_treeline.png" id="w7_treeline"]
 [ext_resource type="Texture2D" path="res://assets/gfx/sky/clouds.png" id="sky_clouds"]
+[ext_resource type="Texture2D" path="res://assets/gfx/water/water_1.png" id="wt_water_1"]
+[ext_resource type="Texture2D" path="res://assets/gfx/water/water_2.png" id="wt_water_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/water/shallow.png" id="wt_shallow"]
+[ext_resource type="Texture2D" path="res://assets/gfx/water/shore_n.png" id="wt_shore"]
+[ext_resource type="Texture2D" path="res://assets/gfx/water/shore_corner.png" id="wt_corner"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/reeds_1.png" id="wc_reeds_1"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/reeds_2.png" id="wc_reeds_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/reeds_3.png" id="wc_reeds_3"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/water_stones_1.png" id="wc_water_stones_1"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/water_stones_2.png" id="wc_water_stones_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/water_stones_3.png" id="wc_water_stones_3"]
 
 [resource]
 script = ExtResource("1_script")
@@ -86,3 +97,11 @@ deco_chance = 0.55
 clutter_sprites = Array[Texture2D]([ExtResource("cl_stones_1"), ExtResource("cl_stones_2"), ExtResource("cl_stones_3"), ExtResource("cl_mushrooms_1"), ExtResource("cl_mushrooms_2"), ExtResource("cl_mushrooms_3"), ExtResource("cl_leaves_1"), ExtResource("cl_leaves_2"), ExtResource("cl_leaves_3"), ExtResource("cl_twigs_1"), ExtResource("cl_twigs_2"), ExtResource("cl_twigs_3"), ExtResource("cl_tufts_1"), ExtResource("cl_tufts_2"), ExtResource("cl_tufts_3"), ExtResource("cl_roots_1"), ExtResource("cl_roots_2"), ExtResource("cl_roots_3"), ExtResource("cl_moss_1"), ExtResource("cl_moss_2"), ExtResource("cl_moss_3")])
 clutter_size = 0.35
 day_night = true
+water_tex = ExtResource("wt_water_1")
+water_tex_2 = ExtResource("wt_water_2")
+water_shallow_tex = ExtResource("wt_shallow")
+shallow_ground_mix = 0.0
+shore_edge = ExtResource("wt_shore")
+shore_corner = ExtResource("wt_corner")
+water_clutter = Array[Texture2D]([ExtResource("wc_reeds_1"), ExtResource("wc_reeds_2"), ExtResource("wc_reeds_3"), ExtResource("wc_water_stones_1"), ExtResource("wc_water_stones_2"), ExtResource("wc_water_stones_3")])
+water_loop = "res://assets/sfx/ambient/water_lake.ogg"

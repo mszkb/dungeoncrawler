@@ -19,6 +19,8 @@ signal character_leveled_up(character: Character, new_level: int)
 signal rested(report: Dictionary)
 
 const SAVE_KEY := "party"
+## Fähigkeit je Terrain (#81), z. B. Schwimmen; Inhalte folgen mit #79.
+const TRAVERSE_SKILLS := {"water": "swim"}
 
 var members: Array[Character] = []
 var inventory: Inventory = Inventory.new()
@@ -388,6 +390,23 @@ func _rest_cfg() -> Dictionary:
 
 
 ## Rationen, die eine Rast kostet (1 pro lebendem Mitglied, konfigurierbar).
+## Terrain-Freischaltung (#81): Darf die Party `kind` (z. B. "water") betreten?
+## Wahr bei Flag `traverse_<kind>` (Story/Debug), bei einem Mitglied mit passender
+## Fähigkeit (TRAVERSE_SKILLS, Inhalte folgen mit #79) oder bei einem Item im Inventar
+## mit `"traverse": [kind]` (z. B. Boot).
+func can_traverse(kind: String) -> bool:
+	if bool(Game.get_flag("traverse_" + kind, false)):
+		return true
+	var skill: String = TRAVERSE_SKILLS.get(kind, "")
+	for c: Character in members:
+		if not skill.is_empty() and c.skills.has(skill):
+			return true
+	for item_id: String in inventory.list_ids():
+		if ItemDB.get_item(item_id).get("traverse", []).has(kind):
+			return true
+	return false
+
+
 func rest_cost() -> int:
 	return int(_rest_cfg().get("per_member", 1)) * get_alive().size()
 

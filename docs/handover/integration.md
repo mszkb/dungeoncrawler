@@ -1,6 +1,6 @@
 # Übergabe: Integrations-Session (Engine/Renderer/UI/Welt)
 
-Stand: 2026-12-21 (abends). Veröffentlicht ist **v0.7.0** (`main` e4cc7f1). Ab v0.3.0 kommen
+Stand: 2026-12-21 (abends). Veröffentlicht ist **v0.8.0**. Ab v0.3.0 kommen
 die Releases aus dieser Session.
 
 ## Releases (alle auf `main`, Tag automatisch per `release-tag.yml`)
@@ -13,18 +13,15 @@ die Releases aus dieser Session.
 | 0.5.0 | #76 Tag/Nacht, #75 zufällige Atmo-Geräusche |
 | 0.6.0 | #77 Wetter |
 | 0.7.0 | #78 Kampfmodifikatoren nach Wetter/Tageszeit |
+| 0.8.0 | #80 durchgehender Spielrahmen (Steingrund, Säulen, Porträts), #81 Wasser |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 
 | Branch | Commit | Inhalt | Zustand |
 |---|---|---|---|
-| `claude/water` | siehe `git log` (nach 92072a7) | #81 Wasser komplett mit Assets | 667 Tests grün |
-| `claude/ui-skin-assets` | 1f928b4 | #80 UI-Skin mit Assets und Titelbild | 665 Tests grün |
-| `claude/ui-skin` | 047c390 | #80 Schritt 1 (ohne Texturen) | in `ui-skin-assets` enthalten |
 | `claude/plans-water-ui` | 74f7c84 | Doku: ADR 0003 (Wasser), `docs/ui-skins.md` | Freigabe offen |
 
-Die beiden Feature-Branches mergen konfliktfrei miteinander (geprüft). Vorschlag:
-beide als **0.8.0** auf `main`, sobald der User freigibt.
+`claude/water`, `claude/ui-skin-assets` und `claude/ui-frame` sind mit 0.8.0 auf `main`.
 
 Inhalt von `claude/water` (#81, enthält `claude/assets-water` 3cac907):
 - Zellen `~` (tief) und `;` (Furt).
@@ -59,18 +56,11 @@ Inhalt von `claude/ui-skin-assets` (#80, basiert auf `claude/assets-ui-wired` f3
 
 ## Offene Aufgaben
 
-1. Freigabe des Users für `claude/water` und `claude/ui-skin-assets`, danach Release 0.8.0.
-2. **Neuer Auftrag des Users für die Nachfolge-Session:** die UI „ineinander greifender“ machen, weil jetzt „alles so in Kästchen eingeteilt“ ist. Basis: `claude/ui-skin-assets`.
-   - Layout-Rahmen: `scenes/ui/game_layout.tscn` mit ViewFrame, BottomFrame und LogFrame sowie die Party-Slots in `party_slot.gd`.
-   - Skin-Felder: `scripts/ui/ui_skin.gd`.
-   - Theme-Variationen: `UiThemeBuilder._apply_variations`.
-   - Layout-Vorgaben: `docs/ui-layout.md`.
-3. Porträts (Phase 2 der Assets-Session): `PORTRAITS_PER_CLASS` in der Charaktererstellung von 2 auf 4 anheben (eins je Rasse), inklusive Auswahl-UI und Tests. Porträt-Master 64×64 unter `assets/gfx/portraits/<id>.png`; Dialog 64, Slot 32.
-4. Optional: `combat_panel_active.png` von der Assets-Session (Feld existiert, nur in `skin.tres` eintragen und das Theme neu erzeugen).
-5. Zurückgestellt:
+1. Neuer Uferstreifen: falls `claude/assets-water` über 3cac907 hinausgeht, einbinden.
+2. Zurückgestellt:
    - #79 (Fähigkeiten und Items mit Wetter-Affinität);
    - Keller-Clutter und Innenraum-Renderer (wartet auf die Entscheidung des Users).
-6. Issues: #74 (Epic) mit #75–#79, #80 UI, #81 Wasser. Nicht selbst schließen.
+3. Issues: #74 (Epic) mit #75–#79, #80 UI, #81 Wasser. Nicht selbst schließen.
 
 ## Regeln und Entscheidungen des Users
 
@@ -108,9 +98,3 @@ Inhalt von `claude/ui-skin-assets` (#80, basiert auf `claude/assets-ui-wired` f3
 - `ui/theme.tres` wird erzeugt: `godot --headless -s res://scripts/ui/theme_builder_cli.gd`.
 - Repo nutzt SHA-256-Objekte. `git stash` war einmal unzuverlässig.
 - `GridMover.place` sendet kein Signal. Für Ansichten `moved.emit` oder `turn` nutzen.
-
-## Nächste Schritte
-
-1. Dem User die Screenshots zeigen (Wasser und UI) und die Freigabe einholen. Dann beide Branches auf `main` mergen und `config/version` auf 0.8.0 setzen.
-2. UI verzahnen (Auftrag des Users, siehe oben), auf eigenem Branch von `claude/ui-skin-assets`.
-3. `PORTRAITS_PER_CLASS` auf 4 anheben, sobald die Porträts kommen.

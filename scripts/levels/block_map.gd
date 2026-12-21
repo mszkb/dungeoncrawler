@@ -8,7 +8,7 @@ extends RefCounted
 ## Kanten-Layout, das MapLoader liest.
 ##
 ## Zellzeichen:
-##   "#" Fels, "." oder " " Boden, "<"/">" Treppe, "^" Grube,
+##   "#" Fels, "." oder " " Boden, "<"/">" Treppe, "^" Grube, "~"/";" Wasser tief/flach,
 ##   "D" Tür, "O" offene Tür, "S" Geheimtür, "G" Gitter, "W" Wand (dünn).
 ##   Türzeichen markieren eine Durchgangszelle (Boden); die Kante liegt auf der
 ##   West- (Gang Ost-West) bzw. Nordseite (Gang Nord-Süd) dieser Zelle.
@@ -24,7 +24,9 @@ extends RefCounted
 
 const DOOR_CELLS := ["D", "O", "S", "G", "W"]
 const EDGE_OF := {"D": "D", "O": "O", "S": "S", "G": "G", "W": "-"}
-const PLAIN_CELLS := {"#": "#", ".": ".", " ": ".", "<": "<", ">": ">", "^": "^"}
+const PLAIN_CELLS := {
+	"#": "#", ".": ".", " ": ".", "<": "<", ">": ">", "^": "^", "~": "~", ";": ";"
+}
 
 ## Fehler der letzten Konvertierung (leer = ok).
 static var last_errors: PackedStringArray = PackedStringArray()

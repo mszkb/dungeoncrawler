@@ -10,7 +10,8 @@ extends RefCounted
 ## Kanten: " " offen, "-"/"|" Wand, "D" Tür (zu), "O" Tür (offen),
 ##         "S" Geheimtür, "G" Gitter
 ## Zellen: "." oder " " Boden, "#" Fels, "<" Treppe hoch, ">" Treppe runter,
-##         "^" Grube, jedes andere Zeichen -> Boden + Entity aus "legend".
+##         "^" Grube, "~" tiefes Wasser, ";" Flachwasser (#81),
+##         jedes andere Zeichen -> Boden + Entity aus "legend".
 
 const FORMAT_VERSION := 1
 const MAP_DIR := "res://data/maps/"
@@ -31,6 +32,8 @@ const CELL_CHARS := {
 	"<": DungeonMap.Cell.STAIRS_UP,
 	">": DungeonMap.Cell.STAIRS_DOWN,
 	"^": DungeonMap.Cell.PIT,
+	"~": DungeonMap.Cell.WATER_DEEP,
+	";": DungeonMap.Cell.WATER_SHALLOW,
 }
 
 ## Fehler des letzten Ladevorgangs (leer = ok).

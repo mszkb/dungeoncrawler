@@ -44,6 +44,9 @@ const FLOOR_SPRITE_SIZE := 0.6
 ## Boden-Overlays bei Wetter (#77)
 const PUDDLES_TEX := "res://assets/gfx/weather/puddles.png"
 const SNOW_TEX := "res://assets/gfx/weather/snow_cover.png"
+## Wasser-Platzhalter (#81), bis die Assets-Session eigene Texturen liefert
+const WATER_TEX := "res://assets/gfx/placeholder/water.png"
+const WATER_SHALLOW_TEX := "res://assets/gfx/placeholder/water_shallow.png"
 
 @export var follow_game: bool = true
 @export var palette_enabled: bool = false:
@@ -82,6 +85,7 @@ var _surface_shader: Shader = preload("res://assets/shaders/dungeon_surface.gdsh
 var _palette_shader: Shader = preload("res://assets/shaders/palette_quantize.gdshader")
 var _backdrop_shader: Shader = preload("res://assets/shaders/backdrop_panorama.gdshader")
 var _open_floor_shader: Shader = preload("res://assets/shaders/open_floor.gdshader")
+var _water_shader: Shader = preload("res://assets/shaders/water.gdshader")
 
 
 func _ready() -> void:
@@ -206,27 +210,35 @@ func rebuild() -> void:
 		c.queue_free()
 	if map == null or theme_res == null:
 		return
-	var tools: Dictionary = {}  # Texture2D -> SurfaceTool
+	var tools: Dictionary = {}  # Texture2D oder &"water_deep"/&"water_shallow" -> SurfaceTool
 	for y in map.height:
 		for x in map.width:
 			var p := Vector2i(x, y)
 			if map.is_solid(p):
 				continue
 			_build_cell(p, tools)
+	var tree_cells: Array[Vector2i] = []
 	if theme_res.uses_wall_sprites():
 		# Offene Optik: Boden auch unter den Bäumen (sonst Löcher zwischen den Stämmen)
-		for c in open_edge_cells():
+		tree_cells = open_edge_cells()
+		for c in tree_cells:
 			var ft := theme_res.floor_for(c)
 			if ft:
 				_add_floor(_tool(tools, ft), c)
+	_build_shores(tools, tree_cells)
 	var blend_base: Texture2D = (
 		theme_res.floor_variants[0] if theme_res.uses_floor_blend() else null
 	)
-	for tex: Texture2D in tools:
-		var st: SurfaceTool = tools[tex]
+	for key: Variant in tools:
+		var st: SurfaceTool = tools[key]
 		var mi := MeshInstance3D.new()
 		mi.mesh = st.commit()
-		mi.material_override = _open_floor_material() if tex == blend_base else _material_for(tex)
+		if key is StringName:
+			mi.material_override = _water_material(key)
+		else:
+			mi.material_override = (
+				_open_floor_material() if key == blend_base else _material_for(key)
+			)
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_geometry.add_child(mi)
 	_clutter_by_cell.clear()
@@ -234,6 +246,8 @@ func rebuild() -> void:
 		_build_open_sprites()
 	if not theme_res.clutter_sprites.is_empty():
 		_build_clutter()
+	if not theme_res.water_clutter.is_empty():
+		_build_water_clutter()
 	_rebuild_entities()
 	set_view(view_pos, view_facing)
 
@@ -307,7 +321,11 @@ func _build_cell(p: Vector2i, tools: Dictionary) -> void:
 	var t := theme_res
 	var cell_type := map.get_cell(p)
 	var floor_tex := t.floor_for(p)
-	if cell_type == DungeonMap.Cell.STAIRS_DOWN and t.stairs_down:
+	if map.is_water(p):
+		floor_tex = null
+		var key := &"water_deep" if cell_type == DungeonMap.Cell.WATER_DEEP else &"water_shallow"
+		_add_water(_tool(tools, key), p)
+	elif cell_type == DungeonMap.Cell.STAIRS_DOWN and t.stairs_down:
 		floor_tex = t.stairs_down
 	elif cell_type == DungeonMap.Cell.PIT and t.pit:
 		floor_tex = t.pit
@@ -338,7 +356,7 @@ func _build_cell(p: Vector2i, tools: Dictionary) -> void:
 			_add_wall(_tool(tools, tex), p, d, 0.0)
 
 
-func _tool(tools: Dictionary, tex: Texture2D) -> SurfaceTool:
+func _tool(tools: Dictionary, tex: Variant) -> SurfaceTool:
 	if not tools.has(tex):
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -382,6 +400,99 @@ func _add_floor(st: SurfaceTool, p: Vector2i) -> void:
 		Vector3(x0 + CELL, 0, z0 + CELL),
 		Vector3(x0, 0, z0 + CELL)
 	)
+
+
+## Wasserfeld: Quad wie Boden (Ufersaum rechnet der Shader aus der Wassermaske).
+func _add_water(st: SurfaceTool, p: Vector2i) -> void:
+	_add_floor(st, p)
+
+
+## Ufer-Overlays (#81): Streifen auf Landfeldern an Wasserkanten, Ecken bei nur
+## diagonalem Wasser. Auch unter Bäumen (tree_cells), damit das Ufer durchläuft.
+func _build_shores(tools: Dictionary, tree_cells: Array[Vector2i]) -> void:
+	var t := theme_res
+	if t.shore_edge == null and t.shore_corner == null:
+		return
+	var cells: Array[Vector2i] = tree_cells.duplicate()
+	for y in map.height:
+		for x in map.width:
+			var p := Vector2i(x, y)
+			if not map.is_solid(p) and not map.is_water(p):
+				cells.append(p)
+	for p in cells:
+		for d in 4:
+			var wet := map.is_water(p + Dir.vec(d))
+			if wet and t.shore_edge:
+				_add_overlay(_tool(tools, t.shore_edge), p, d, Vector2(1.0, 0.25))
+			# Ecke zwischen d und d+1 (im Uhrzeigersinn): N/O, O/S, S/W, W/N
+			var d2 := (d + 1) % 4
+			var diag := p + Dir.vec(d) + Dir.vec(d2)
+			if t.shore_corner and map.is_water(diag):
+				if not wet and not map.is_water(p + Dir.vec(d2)):
+					# Ecke oben rechts im N-Bezug = Drehung (d+1) der Textur „oben links“
+					_add_overlay(_tool(tools, t.shore_corner), p, d2, Vector2(0.25, 0.25))
+
+
+## Flaches Overlay knapp über dem Boden in Zelle p. Bezug „Norden“: Textur oben an der
+## N-Kante, links an der W-Kante, Größe `size` (Zellanteile); dann um d·90° gedreht.
+func _add_overlay(st: SurfaceTool, p: Vector2i, d: int, size: Vector2) -> void:
+	const LIFT := 0.004
+	var pts: Array[Vector3] = []
+	for k: Vector2 in [Vector2(0, 0), Vector2(size.x, 0), size, Vector2(0, size.y)]:
+		var r := k
+		match d:
+			Dir.E:
+				r = Vector2(1.0 - k.y, k.x)
+			Dir.S:
+				r = Vector2(1.0 - k.x, 1.0 - k.y)
+			Dir.W:
+				r = Vector2(k.y, 1.0 - k.x)
+		pts.append(Vector3(p.x + r.x, LIFT, p.y + r.y) * CELL)
+	_quad(st, pts[0], pts[1], pts[2], pts[3])
+
+
+## Schilf/Steine im Wasser an Landkanten (Seed je Zelle), Party-Zelle ausgeblendet.
+func _build_water_clutter() -> void:
+	var t := theme_res
+	var per := t.water_clutter_per_cell
+	for y in map.height:
+		for x in map.width:
+			var p := Vector2i(x, y)
+			if not map.is_water(p):
+				continue
+			var land: Array[int] = []
+			for d in 4:
+				if not map.is_water(p + Dir.vec(d)):
+					land.append(d)
+			if land.is_empty():
+				continue
+			var n := BiomeTheme.cell_hash(p, 61) % (per + 1)
+			var nodes: Array[Node3D] = []
+			for i in n:
+				var h := BiomeTheme.cell_hash(p, 67 + i * 11)
+				var tex: Texture2D = t.water_clutter[h % t.water_clutter.size()]
+				var toward := Vector2(Dir.vec(land[(h / 5) % land.size()])) * 0.32
+				var along := (float((h / 13) % 1000) / 999.0 - 0.5) * 0.7
+				var off := toward + Vector2(-toward.y, toward.x).normalized() * along
+				var node := _make_open_billboard(tex, t.clutter_size)
+				node.position = Vector3(p.x + 0.5 + off.x, 0.0, p.y + 0.5 + off.y) * CELL
+				node.name = "WaterClutter_%d_%d_%d" % [p.x, p.y, i]
+				_open.add_child(node)
+				nodes.append(node)
+			if not nodes.is_empty():
+				var prev: Array = _clutter_by_cell.get(p, [])
+				prev.append_array(nodes)
+				_clutter_by_cell[p] = prev
+
+
+## Wassermaske der Karte: 1 Texel je Zelle, weiß = Wasser (für den Ufersaum im Shader).
+func _water_mask() -> ImageTexture:
+	var img := Image.create(maxi(1, map.width), maxi(1, map.height), false, Image.FORMAT_L8)
+	for y in map.height:
+		for x in map.width:
+			if map.is_water(Vector2i(x, y)):
+				img.set_pixel(x, y, Color.WHITE)
+	return ImageTexture.create_from_image(img)
 
 
 func _add_ceiling(st: SurfaceTool, p: Vector2i) -> void:
@@ -464,7 +575,7 @@ func _build_open_deco() -> void:
 	for y in map.height:
 		for x in map.width:
 			var p := Vector2i(x, y)
-			if map.is_solid(p):
+			if map.is_solid(p) or map.is_water(p):
 				continue
 			var h := BiomeTheme.cell_hash(p, 23)
 			if float(h % 100) / 100.0 >= t.deco_chance:
@@ -497,7 +608,7 @@ func _build_clutter() -> void:
 	for y in map.height:
 		for x in map.width:
 			var p := Vector2i(x, y)
-			if map.is_solid(p) or occupied.has(p):
+			if map.is_solid(p) or occupied.has(p) or map.is_water(p):
 				continue
 			var n := BiomeTheme.cell_hash(p, 41) % (per + 1)
 			var nodes: Array[Node3D] = []
@@ -563,6 +674,47 @@ func _open_floor_material() -> ShaderMaterial:
 	_materials[KEY] = mat
 	_apply_floor_weather(mat)
 	return mat
+
+
+## Wasser-Material (tief/flach), in _materials, damit Licht/Tageszeit mitlaufen.
+func _water_material(key: StringName) -> ShaderMaterial:
+	if _materials.has(key):
+		return _materials[key]
+	var t := theme_res
+	var shallow := key == &"water_shallow"
+	var tex: Texture2D = t.water_shallow_tex if shallow else t.water_tex
+	if tex == null:
+		tex = load(WATER_SHALLOW_TEX if shallow else WATER_TEX)
+	var mat := ShaderMaterial.new()
+	mat.shader = _water_shader
+	mat.set_shader_parameter("water_tex", tex)
+	var tex2: Texture2D = t.water_tex_2 if (t.water_tex_2 and not shallow) else tex
+	mat.set_shader_parameter("water_tex_2", tex2)
+	# Raster in Texelgröße (Platzhalter 64 px, Assets 128 px je Zelle)
+	mat.set_shader_parameter("pixel_steps", float(tex.get_width()))
+	mat.set_shader_parameter("water_mask", _water_mask())
+	mat.set_shader_parameter("map_size", Vector2(map.width, map.height))
+	var ground := t.floor_for(Vector2i.ZERO)
+	if shallow and ground:
+		mat.set_shader_parameter("ground_tex", ground)
+		mat.set_shader_parameter("ground_mix", t.shallow_ground_mix)
+	mat.set_shader_parameter("sky_reflect", t.water_reflect * (0.6 if shallow else 1.0))
+	mat.set_shader_parameter("tint", _tint())
+	mat.set_shader_parameter("fog_color", _fog())
+	mat.set_shader_parameter("light_radius", t.light_radius)
+	mat.set_shader_parameter("light_steps", float(t.light_steps))
+	mat.set_shader_parameter("light_curve", t.light_curve)
+	_apply_light(mat)
+	_materials[key] = mat
+	_apply_water_weather(mat)
+	return mat
+
+
+## Spiegelung der aktuellen Himmelsfarbe, Regentropfen bei Nässe.
+func _apply_water_weather(mat: ShaderMaterial) -> void:
+	var sky: Color = _atmo.get("sky_bottom", theme_res.sky_color)
+	mat.set_shader_parameter("sky_color", sky)
+	mat.set_shader_parameter("rain", float(_atmo.get("wet", 0.0)))
 
 
 func _setup_backdrop() -> void:
@@ -665,6 +817,9 @@ func apply_atmosphere() -> void:
 		_apply_light(mat)
 	if _materials.has(&"open_floor"):
 		_apply_floor_weather(_materials[&"open_floor"])
+	for key: StringName in [&"water_deep", &"water_shallow"]:
+		if _materials.has(key):
+			_apply_water_weather(_materials[key])
 	_apply_backdrop_atmosphere()
 
 

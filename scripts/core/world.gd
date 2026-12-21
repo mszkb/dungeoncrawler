@@ -120,6 +120,24 @@ func tags() -> PackedStringArray:
 	return PackedStringArray(["time:" + phase(), "weather:" + weather()])
 
 
+## Ortsabhängige Tags (#81): "terrain:shallow" im Flachwasser, "terrain:water" wenn Wasser
+## angrenzt. Der Kampf übernimmt sie zusätzlich zu tags().
+func local_tags() -> PackedStringArray:
+	var out := PackedStringArray()
+	var m: DungeonMap = Game.map
+	if m == null:
+		return out
+	var p := Game.mover.pos
+	if m.get_cell(p) == DungeonMap.Cell.WATER_SHALLOW:
+		out.append("terrain:shallow")
+	for oy in range(-1, 2):
+		for ox in range(-1, 2):
+			if m.is_water(p + Vector2i(ox, oy)):
+				if not out.has("terrain:water"):
+					out.append("terrain:water")
+	return out
+
+
 func has_tag(tag: String) -> bool:
 	return tags().has(tag)
 
