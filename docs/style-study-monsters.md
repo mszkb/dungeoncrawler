@@ -45,7 +45,7 @@ Der Projektinhaber hat Bild 4 gewählt: dunkle Palette und abgedunkelter Hinterg
 - Alle Monster sind in diesem Stil neu gezeichnet, Palette `assets/palettes/monster-dark.hex`,
   `test_palette` prüft sie getrennt.
 - Der Kampf legt eine fast schwarze, halb deckende Fläche hinter die Gegner.
-- NPC-Figuren und Deko folgen im selben Stil. Porträts und Icons sind im früheren Stil und wirken
+- NPC-Figuren und Deko sind im selben Stil gezeichnet, Palette `deco-dark.hex`. Porträts und Icons sind im früheren Stil und wirken
   daneben heller; ob sie überarbeitet werden, ist offen.
 
 ![Die Serie](images/assets_monsters.png)

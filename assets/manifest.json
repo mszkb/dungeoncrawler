@@ -223,48 +223,52 @@
    96
   ],
   "res://assets/gfx/npc/merchant.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/npc/innkeeper.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/npc/hermit.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/npc/guard.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/npc/priest.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/npc/signpost.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/npc/ghost.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/npc/chronicler.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/npc/velmor.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/npc/prisoner.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/npc/mayor.png": [
-   64,
-   64
+   96,
+   96
+  ],
+  "res://assets/gfx/npc/ferryman.png": [
+   96,
+   96
   ],
   "res://assets/gfx/portraits/warrior_1.png": [
    64,
@@ -387,108 +391,108 @@
    64
   ],
   "res://assets/gfx/deco/common/chest.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/common/chest_open.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/common/sign.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/common/lever_up.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/common/lever_down.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/common/torch_wall.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/common/button.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/common/keyhole.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/forest/bush.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/forest/stump.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/forest/mushrooms.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/forest/campfire.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/forest/signpost.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/forest/rock.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/cellar/barrel.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/cellar/crate.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/cellar/shelf.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/cellar/cobweb.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/cellar/bottles.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/cellar/bones.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/vault/altar.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/vault/statue.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/vault/bones.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/vault/crystal.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/vault/portal.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/deco/vault/sarcophagus.png": [
-   64,
-   64
+   96,
+   96
   ],
   "res://assets/gfx/icons/items/sword.png": [
    24,

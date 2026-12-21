@@ -1,7 +1,9 @@
-"""Erzeugt assets/palettes/monster-dark.hex: 128 Farben aus allen gemalten Monstern (#80),
-dazu ein fast schwarzer Grundton. Nur nach neuen Bögen nötig, danach
-`pipeline.py build gfx/monsters/`. Aufruf: python3 tools/assets/dark_palette.py"""
+"""Erzeugt die dunklen Paletten aus den gemalten Bildern (#80), je 128 Farben mit einem fast
+schwarzen Grundton: assets/palettes/monster-dark.hex und deco-dark.hex (NPC-Figuren, Deko).
+Nur nach neuen Bögen nötig, danach `pipeline.py build <Filter>`.
+Aufruf: python3 tools/assets/dark_palette.py monster-dark|deco-dark"""
 import os
+import sys
 
 import numpy as np
 
@@ -13,12 +15,21 @@ COLORS = 128
 BLACK = [4, 3, 5]
 
 
-def main():
+def cells(name):
+    if name == "monster-dark":
+        for path, (sheet, grid, cell) in recipes.MONSTER_CELLS.items():
+            size = manifest.MONSTER_SIZE.get(path.split("/")[1], 96)
+            yield "monsters/" + sheet, cell, size, grid, {}
+    else:
+        for sheet, grid, cell, place in recipes.SCENE_CELLS.values():
+            yield sheet, cell, 96, grid, place
+
+
+def main(name):
     seen = []
-    for name, (sheet, grid, cell) in recipes.MONSTER_CELLS.items():
-        src = os.path.join(pipeline.SRC, "elevenlabs", "files", "monsters", sheet + ".png")
-        size = manifest.MONSTER_SIZE.get(name.split("/")[1], 96)
-        a = np.array(pipeline.painted_cell(src, cell, size, grid))
+    for sheet, cell, size, grid, place in cells(name):
+        src = os.path.join(pipeline.SRC, "elevenlabs", "files", sheet + ".png")
+        a = np.array(pipeline.painted_cell(src, cell, size, grid, **place))
         # je Figur jede Farbe nur einmal, damit seltene Töne (Moos, Runen, Blut) nicht untergehen
         seen.append(np.unique(a[a[..., 3] > 0][:, :3] // 6 * 6, axis=0))
     rng = np.random.default_rng(3)
@@ -33,10 +44,11 @@ def main():
                 mid[i] = px[near == i].mean(axis=0)
     pal = np.unique(np.vstack([[BLACK], mid.round()]).astype(int), axis=0)
     pal = pal[np.argsort(pal @ np.array([0.3, 0.59, 0.11]))]
-    with open(pipeline.DARK_FILE, "w", encoding="ascii") as f:
+    out = os.path.join(pipeline.DARK_DIR, name + ".hex")
+    with open(out, "w", encoding="ascii") as f:
         f.writelines("%02x%02x%02x\n" % tuple(c) for c in pal)
-    print(len(pal), "Farben ->", pipeline.DARK_FILE)
+    print(len(pal), "Farben ->", out)
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1])

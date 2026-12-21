@@ -1,19 +1,27 @@
 extends GutTest
-## Alle Projektgrafiken nutzen nur Resurrect-64-Farben und harte Alpha (0/255). Die Monster
-## haben eine eigene, dunkle Palette (docs/style-study-monsters.md).
+## Alle Projektgrafiken nutzen nur Resurrect-64-Farben und harte Alpha (0/255). Monster,
+## NPC-Figuren und Deko haben eigene, dunkle Paletten (docs/style-study-monsters.md).
 
 const MANIFEST := "res://assets/manifest.json"
 const PALETTE := "res://assets/palettes/resurrect-64.hex"
-const DARK_PALETTE := "res://assets/palettes/monster-dark.hex"
-const DARK_DIR := "res://assets/gfx/monsters/"
+const MONSTER_PALETTE := "res://assets/palettes/monster-dark.hex"
+const DECO_PALETTE := "res://assets/palettes/deco-dark.hex"
+const DARK := {
+	"res://assets/gfx/monsters/": MONSTER_PALETTE,
+	"res://assets/gfx/npc/": DECO_PALETTE,
+	"res://assets/gfx/deco/": DECO_PALETTE,
+}
+## Figur stammt aus dem Monster-Bogen (Velmor)
+const MONSTER_FIGURES := ["res://assets/gfx/npc/velmor.png"]
 
 var _colors := {}
-var _dark := {}
+var _dark := {}  # Palettenpfad -> Farben
 
 
 func before_all() -> void:
 	_colors = _read(PALETTE)
-	_dark = _read(DARK_PALETTE)
+	for path: String in [MONSTER_PALETTE, DECO_PALETTE]:
+		_dark[path] = _read(path)
 
 
 func _read(path: String) -> Dictionary:
@@ -24,12 +32,22 @@ func _read(path: String) -> Dictionary:
 	return colors
 
 
-func test_dark_palette_reaches_black() -> void:
-	assert_between(_dark.size(), 64, 128)
-	var darkest := 1.0
-	for hex: String in _dark:
-		darkest = minf(darkest, Color(hex).get_luminance())
-	assert_lt(darkest, 0.03, "echte Schatten statt Violett")
+func _palette_for(path: String) -> Dictionary:
+	if path in MONSTER_FIGURES:
+		return _dark[MONSTER_PALETTE]
+	for dir: String in DARK:
+		if path.begins_with(dir):
+			return _dark[DARK[dir]]
+	return _colors
+
+
+func test_dark_palettes_reach_black() -> void:
+	for path: String in _dark:
+		assert_between(_dark[path].size(), 64, 128, path)
+		var darkest := 1.0
+		for hex: String in _dark[path]:
+			darkest = minf(darkest, Color(hex).get_luminance())
+		assert_lt(darkest, 0.03, "%s: echte Schatten statt Violett" % path)
 
 
 func test_palette_has_64_colors() -> void:
@@ -45,7 +63,7 @@ func test_graphics_use_palette_and_hard_alpha() -> void:
 			bad.append("%s nicht ladbar" % path)
 			continue
 		img.convert(Image.FORMAT_RGBA8)
-		var problem := _check(img, _dark if path.begins_with(DARK_DIR) else _colors)
+		var problem := _check(img, _palette_for(path))
 		if problem != "":
 			bad.append("%s: %s" % [path, problem])
 	assert_eq(bad, [] as Array[String])

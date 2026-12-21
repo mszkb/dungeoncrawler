@@ -22,7 +22,7 @@ Datei/Ordner · Autor · Quelle · Lizenz · Änderungen.
 | Datei | Autor | Quelle | Lizenz | Änderungen |
 |---|---|---|---|---|
 | `assets/gfx/placeholder/*` | Projekt (generiert) | `tools/gen_placeholders.py`, `tools/gen_water_placeholder.py` | CC0 | Platzhalter (nur noch von Testkarten genutzt) |
-| `assets/gfx/biomes/*/{ceiling,door,door_open,stairs_down}.png` (Keller, Gewölbe; Wald: `stairs_down`), `assets/gfx/npc/*`, `assets/gfx/deco/common/chest*.png`, `deco/forest/{bush,rock}.png`, `deco/cellar/crate.png`, `deco/vault/{altar,statue,portal,sarcophagus,crystal}.png`, `assets/gfx/vfx/{fire,ice,poison,debuff,death,heal}.png` | Dungeon-Crawl-Stone-Soup-Tile-Künstler, gesammelt von MedicineStorm | https://opengameart.org/content/dungeon-crawl-32x32-tiles | CC0 | 32→64 px skaliert (Nearest), Farbton/Sättigung/Helligkeit angepasst, auf Resurrect 64 reduziert, Grube/Runen/Leiter überlagert (Rezepte: `tools/assets/recipes.py`) |
+| `assets/gfx/biomes/*/{ceiling,door,door_open,stairs_down}.png` (Keller, Gewölbe; Wald: `stairs_down`), `assets/gfx/vfx/{fire,ice,poison,debuff,death,heal}.png` | Dungeon-Crawl-Stone-Soup-Tile-Künstler, gesammelt von MedicineStorm | https://opengameart.org/content/dungeon-crawl-32x32-tiles | CC0 | 32→64 px skaliert (Nearest), Farbton/Sättigung/Helligkeit angepasst, auf Resurrect 64 reduziert, Grube/Runen/Leiter überlagert (Rezepte: `tools/assets/recipes.py`) |
 | übrige Dateien unter `assets/gfx/` (Waldwände/-tor, Gitter, Deckenluken, Grube, Runen, Deko wie Fass/Hebel/Fackel/Schild/Spinnennetz, einzelne Icons, VFX `slash`, `hit`, `lightning`, `arcane`, `holy`, `nature`, `buff`) | Projekt (prozedural) | `tools/assets/selfmade.py` | CC0 | – |
 | `icon.svg` | Projekt | – | CC0 | – |
 
@@ -193,6 +193,19 @@ gewonnen, `tools/assets/dark_palette.py`).
 
 Alle Dateien in `assets/gfx/monsters/`; Zuordnung zu den Bögen in `tools/assets/recipes.py`
 (`MONSTER_SHEETS`, `MONSTER_SAME`). Eine erste, comichaftere Serie (sechs Bögen) wurde ersetzt.
+
+### KI-generierte Grafik: NPC-Figuren und Deko (ElevenLabs, #80)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, 1:1, transparent,
+**2026-12-21**, vier Bögen mit je 3×3 Motiven, Prompt-Rahmen wie bei den Monstern (*„hand-painted
+VGA fantasy art: airbrushed, semi-realistic, serious gloomy mood … absolutely no black outlines …
+all seen straight from the front … original designs, not from any film or existing game“*), ohne
+Referenzbilder. `pipeline.py` `painted_cell`: weich auf 96×96 verkleinert, eigene Palette
+`assets/palettes/deco-dark.hex` (128 Farben, aus den Bildern gewonnen).
+
+Alle Dateien in `assets/gfx/npc/` und `assets/gfx/deco/`; Zuordnung in `tools/assets/recipes.py`
+(`SCENE_SHEETS`). `npc/velmor.png` stammt aus einem Monster-Bogen, `lever_down.png` ist
+`lever_up.png` gespiegelt.
 
 ### KI-generierte Grafik: Icons (ElevenLabs, #80)
 

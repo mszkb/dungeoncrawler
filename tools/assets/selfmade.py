@@ -229,162 +229,6 @@ def _wood_plate(d, box):
         d.line([(x0 + 1, y), (x1 - 1, y)], fill=c(20))
 
 
-def sign():  # Wand-Schild
-    img = new()
-    d = ImageDraw.Draw(img)
-    _wood_plate(d, (14, 18, 49, 40))
-    for y in (24, 29, 34):
-        d.line([(19, y), (44 - (y % 7), y)], fill=c(0))
-    for x in (16, 47):
-        d.point((x, 20), fill=c(7))
-    return img
-
-
-def _lever(up):
-    img = new()
-    d = ImageDraw.Draw(img)
-    d.rectangle([24, 26, 39, 47], fill=c(2), outline=c(0))
-    d.line([(25, 27), (38, 27)], fill=c(7))
-    if up:
-        d.line([(31, 38), (31, 14)], fill=c(4), width=3)
-        d.ellipse([28, 10, 35, 17], fill=c(15), outline=c(0))
-    else:
-        d.line([(31, 36), (31, 58)], fill=c(4), width=3)
-        d.ellipse([28, 55, 35, 62], fill=c(15), outline=c(0))
-    d.ellipse([29, 34, 34, 39], fill=c(1), outline=c(0))
-    return img
-
-
-def torch_wall():
-    img = new()
-    d = ImageDraw.Draw(img)
-    d.rectangle([29, 30, 34, 50], fill=c(20), outline=c(0))
-    d.rectangle([27, 28, 36, 31], fill=c(2), outline=c(0))
-    d.polygon([(26, 28), (31, 8), (32, 8), (37, 28)], fill=c(16))
-    d.polygon([(28, 28), (31, 14), (33, 14), (35, 28)], fill=c(18))
-    d.polygon([(30, 28), (32, 20), (33, 28)], fill=c(28))
-    return img
-
-
-def button():
-    img = new()
-    d = ImageDraw.Draw(img)
-    d.rectangle([24, 24, 39, 39], fill=c(2), outline=c(0))
-    d.ellipse([27, 27, 36, 36], fill=c(11), outline=c(0))
-    d.point((30, 29), fill=c(13))
-    return img
-
-
-def keyhole():
-    img = new()
-    d = ImageDraw.Draw(img)
-    d.rectangle([24, 22, 39, 43], fill=c(34), outline=c(0))
-    d.line([(25, 23), (38, 23)], fill=c(7))
-    d.ellipse([29, 27, 34, 32], fill=c(0))
-    d.polygon([(30, 31), (33, 31), (34, 38), (29, 38)], fill=c(0))
-    return img
-
-
-def stump():
-    img = new()
-    d = ImageDraw.Draw(img)
-    d.ellipse([12, 54, 52, 63], fill=c(24))
-    d.rectangle([18, 34, 46, 58], fill=c(20), outline=c(0))
-    d.ellipse([18, 30, 46, 39], fill=c(22), outline=c(0))
-    d.ellipse([25, 32, 39, 37], outline=c(21))
-    for x in (23, 30, 39):
-        d.line([(x, 40), (x, 56)], fill=c(24))
-    return img
-
-
-def campfire():
-    img = new()
-    d = ImageDraw.Draw(img)
-    d.line([(14, 60), (48, 50)], fill=c(20), width=5)
-    d.line([(16, 50), (50, 60)], fill=c(24), width=5)
-    for x, y in ((12, 58), (22, 61), (42, 61), (52, 58)):
-        d.ellipse([x - 3, y - 2, x + 3, y + 2], fill=c(2), outline=c(0))
-    d.polygon([(18, 54), (26, 30), (32, 18), (38, 30), (46, 54)], fill=c(16))
-    d.polygon([(24, 54), (29, 36), (32, 28), (35, 36), (40, 54)], fill=c(18))
-    d.polygon([(28, 54), (32, 40), (36, 54)], fill=c(28))
-    return img
-
-
-def signpost():
-    img = new()
-    d = ImageDraw.Draw(img)
-    d.rectangle([29, 20, 34, 63], fill=c(20), outline=c(0))
-    d.polygon([(14, 18), (44, 18), (52, 24), (44, 30), (14, 30)], fill=c(21), outline=c(0))
-    d.line([(18, 24), (42, 24)], fill=c(0))
-    return img
-
-
-def barrel():
-    img = new()
-    d = ImageDraw.Draw(img)
-    d.ellipse([16, 54, 48, 63], fill=c(0))
-    d.rounded_rectangle([17, 24, 47, 61], radius=8, fill=c(21), outline=c(0))
-    for x in (24, 32, 40):
-        d.line([(x, 26), (x, 59)], fill=c(20))
-    for y in (30, 54):
-        d.line([(18, y), (46, y)], fill=c(2), width=2)
-    d.ellipse([19, 21, 45, 28], fill=c(22), outline=c(0))
-    return img
-
-
-def shelf():
-    img = new()
-    d = ImageDraw.Draw(img)
-    d.rectangle([10, 8, 53, 63], fill=c(24), outline=c(0))
-    rnd = random.Random(3)
-    for y in (22, 38, 54):
-        d.rectangle([11, y, 52, y + 2], fill=c(21))
-        x = 13
-        while x < 48:
-            w = rnd.choice((3, 4, 5))
-            h = rnd.choice((6, 8, 10))
-            d.rectangle([x, y - h, x + w, y - 1], fill=c(rnd.choice((11, 30, 46, 23, 3))))
-            x += w + 2
-    return img
-
-
-def cobweb():  # Wand-Sprite (obere Ecke)
-    img = new()
-    d = ImageDraw.Draw(img)
-    for a in range(0, 91, 18):
-        t = math.radians(a)
-        d.line([(0, 0), (int(60 * math.cos(t)), int(60 * math.sin(t)))], fill=c(8))
-    for r in (12, 24, 36, 48):
-        pts = [(int(r * math.cos(math.radians(a))), int(r * math.sin(math.radians(a))))
-               for a in range(0, 91, 18)]
-        d.line(pts, fill=c(7))
-    return img
-
-
-def bottles():
-    img = new()
-    d = ImageDraw.Draw(img)
-    for x, col, h in ((18, 30, 20), (28, 11, 26), (38, 46, 18), (46, 29, 22)):
-        d.rectangle([x, 63 - h, x + 6, 62], fill=c(col), outline=c(0))
-        d.rectangle([x + 2, 63 - h - 6, x + 4, 63 - h], fill=c(col), outline=c(0))
-        d.line([(x + 1, 64 - h), (x + 1, 58)], fill=c(8))
-    return img
-
-
-def bones():
-    img = new()
-    d = ImageDraw.Draw(img)
-    for (x0, y0, x1, y1) in ((14, 58, 40, 50), (24, 61, 50, 55), (18, 52, 30, 60)):
-        d.line([(x0, y0), (x1, y1)], fill=c(8), width=3)
-        for x, y in ((x0, y0), (x1, y1)):
-            d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=c(8), outline=c(0))
-    d.ellipse([34, 40, 48, 52], fill=c(8), outline=c(0))  # Schädel
-    d.point((38, 45), fill=c(0))
-    d.point((43, 45), fill=c(0))
-    d.line([(39, 49), (43, 49)], fill=c(2))
-    return img
-
-
 # ------------------------------------------------------------------ Icons (16x16)
 
 def _icon():
@@ -506,17 +350,6 @@ def vfx_holy():
             d.point((32 - w + (k * 7) % (2 * w), y), fill=c(9))
         frames.append(f)
     return _strip(frames)
-
-
-def mushrooms():
-    img = new()
-    d = ImageDraw.Draw(img)
-    for x, h, r, col in ((22, 14, 9, 11), (38, 20, 11, 12), (50, 10, 6, 11)):
-        d.rectangle([x - 2, 63 - h, x + 2, 62], fill=c(8), outline=c(0))
-        d.pieslice([x - r, 63 - h - r, x + r, 63 - h + r], 180, 360, fill=c(col), outline=c(0))
-        d.point((x - r // 2, 63 - h - r // 2), fill=c(9))
-        d.point((x + r // 3, 63 - h - r // 3), fill=c(9))
-    return img
 
 
 # ------------------------------------------------------------------ Register
@@ -697,21 +530,6 @@ NAMED = {
 }
 G = "res://assets/gfx/"
 BY_PATH = {
-    G + "deco/common/sign.png": sign,
-    G + "deco/common/lever_up.png": lambda: _lever(True),
-    G + "deco/common/lever_down.png": lambda: _lever(False),
-    G + "deco/common/torch_wall.png": torch_wall,
-    G + "deco/common/button.png": button,
-    G + "deco/common/keyhole.png": keyhole,
-    G + "deco/forest/stump.png": stump,
-    G + "deco/forest/campfire.png": campfire,
-    G + "deco/forest/signpost.png": signpost,
-    G + "deco/cellar/barrel.png": barrel,
-    G + "deco/cellar/shelf.png": shelf,
-    G + "deco/cellar/cobweb.png": cobweb,
-    G + "deco/cellar/bottles.png": bottles,
-    G + "deco/cellar/bones.png": bones,
-    G + "deco/vault/bones.png": bones,
     G + "vfx/slash.png": vfx_slash,
     G + "vfx/hit.png": vfx_hit,
     G + "vfx/nature.png": vfx_nature,
@@ -719,7 +537,6 @@ BY_PATH = {
     G + "vfx/lightning.png": vfx_lightning,
     G + "vfx/arcane.png": vfx_arcane,
     G + "vfx/holy.png": vfx_holy,
-    G + "deco/forest/mushrooms.png": mushrooms,
     G + "weather/rain_1.png": lambda: rain(2, 8),
     G + "weather/rain_2.png": lambda: rain(2, 12),
     G + "weather/rain_3.png": lambda: rain(3, 16),

@@ -33,6 +33,7 @@ MONSTER_SIZE = {"rat": 48, "bat": 64, "giant_rat": 64, "slime": 72, "wolf": 80,
                 "treant": 152, "ogre": 160}  # alle übrigen (Menschengröße): 96
 NPCS = ["merchant", "innkeeper", "hermit", "guard", "priest",
         "signpost", "ghost", "chronicler", "velmor", "prisoner", "mayor"]
+NPC_FIGURES = NPCS + ["ferryman"]  # v1.11 (#80): 96×96, gemalt; Fährmann neu (#81)
 PORTRAITS = ([f"{c}_{i}" for c in ["warrior", "mage", "cleric", "rogue"] for i in range(1, 5)]
              + [f"npc_{n}" for n in NPCS] + ["npc_ferryman", "forest_hermit", "cellar_innkeeper"])
 DECO = {
@@ -143,13 +144,13 @@ def entries():
         for m in ids:
             n = MONSTER_SIZE.get(m, 96)
             gfx[f"res://assets/gfx/monsters/{b}/{m}.png"] = [n, n]
-    for n in NPCS:
-        gfx[f"res://assets/gfx/npc/{n}.png"] = [64, 64]
+    for n in NPC_FIGURES:
+        gfx[f"res://assets/gfx/npc/{n}.png"] = [96, 96]
     for p in PORTRAITS:
         gfx[f"res://assets/gfx/portraits/{p}.png"] = [64, 64]  # Party-Slot skaliert auf 32
     for folder, ids in DECO.items():
         for d in ids:
-            gfx[f"res://assets/gfx/deco/{folder}/{d}.png"] = [64, 64]
+            gfx[f"res://assets/gfx/deco/{folder}/{d}.png"] = [96, 96]
     for folder, ids in [("items", ITEMS), ("spells", SPELLS), ("schools", SCHOOLS),
                         ("status", STATUS), ("ui", UI_ICONS)]:
         n = 16 if folder in ("status", "ui") else 24  # v1.9 (#80): KI-Icons

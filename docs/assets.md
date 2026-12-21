@@ -21,9 +21,9 @@ Maschinenlesbar: `assets/manifest.json` (gleicher Inhalt, wird von
 |---|---|---|---|
 | Biom-Flächen | `res://assets/gfx/biomes/<biom>/<fläche>.png` | 64×64, kachelbar | über `data/biomes/<biom>.tres` (BiomeTheme) – nicht direkt referenzieren |
 | Gegner | `res://assets/gfx/monsters/<biom>/<id>.png` | 48×48 bis 160×160 (Körpergröße) | Billboard, Fußpunkt unten mittig, Alpha 0/255 |
-| NPC (Billboard) | `res://assets/gfx/npc/<id>.png` | 64×64 | wie Gegner |
+| NPC (Billboard) | `res://assets/gfx/npc/<id>.png` | 96×96 | wie Gegner, düster gemalt |
 | Portraits | `res://assets/gfx/portraits/<id>.png` | 64×64 | Party-Leiste, Dialog |
-| Deko/Objekte | `res://assets/gfx/deco/<biom\|common>/<id>.png` | 64×64 | Billboard bzw. Wand-Sprite |
+| Deko/Objekte | `res://assets/gfx/deco/<biom\|common>/<id>.png` | 96×96 | Billboard bzw. Wand-Sprite |
 | Item-Icons | `res://assets/gfx/icons/items/<id>.png` | 24×24 | 1 px Outline |
 | Zauber-Icons | `res://assets/gfx/icons/spells/<id>.png` | 24×24 | |
 | Schulen | `res://assets/gfx/icons/schools/<school>.png` | 24×24 | `fire`, `ice`, `lightning`, `arcane`, `holy`, `nature` |
@@ -70,7 +70,7 @@ Sprites deshalb 1:1, Füße auf einer Linie (`CombatStage`). Test: `tests/graphi
 ## NPCs & Portraits
 
 - NPC-Billboards: `merchant`, `innkeeper`, `hermit`, `guard`, `priest`, `signpost`, `ghost`,
-  `chronicler`, `velmor`, `prisoner`, `mayor`
+  `chronicler`, `velmor`, `prisoner`, `mayor`, neu `ferryman` (Fährmann, #81). 96×96, passend zu den Porträts
 - Portraits Party: `warrior`, `mage`, `cleric`, `rogue` (je `_1` bis `_4`, eins je Volk;
   Zuordnung in `CREDITS.md`). 64×64, deckend, höchstens 16 Farben; der Party-Slot skaliert auf 32
 - Portraits NPC: `npc_<id>` für alle NPC-Billboards oben, `npc_ferryman` (Fährmann, #81), dazu Aliase `forest_hermit`,
@@ -187,6 +187,8 @@ Nach Änderungen: `pipeline.py build gfx/ui/`, `--import`, dann
 Test: `tests/graphics/test_ui_skin_assets.gd`.
 
 ## Deko & Objekte
+
+Seit v1.11 (#80) gemalt, 96×96, Stil und Palette wie die NPC-Figuren (`docs/style-study-monsters.md`).
 
 | Ordner | IDs |
 |---|---|
@@ -307,6 +309,7 @@ z. B. Levels `Audio.sfx("door_open")`, Zauber `Audio.play_sfx(spell["sfx"])`.
 ![Porträts](images/assets_portraits.png)
 ![Icons](images/assets_icons_ai.png)
 ![Monster](images/assets_monsters.png)
+![NPC-Figuren und Deko](images/assets_npc_deco.png)
 
 Bekannte Lücken / Kandidaten für Eigenproduktion (#9):
 
@@ -319,7 +322,6 @@ Bekannte Lücken / Kandidaten für Eigenproduktion (#9):
   und -Boden (Rezepte `EL` in `recipes.py`, Credits in `CREDITS.md`). Decken und die
   Wald-Baumwand blieben CC0 (KI-Fassung nach Palettenreduktion zu rot/verrauscht).
 - **VFX:** `slash`, `hit`, `lightning`, `arcane`, `holy`, `nature`, `buff` prozedural.
-- **Deko:** Fass, Regal, Hebel, Fackel, Schild, Spinnennetz, Knochen prozedural.
 - **Musik:** `title` und `vault` sind ruhige Ambient-Stücke; ein eigenes Titelthema fehlt.
 
 ## Pipeline (Issue #10)

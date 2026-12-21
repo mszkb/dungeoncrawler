@@ -18,9 +18,9 @@ reduziert) – je Biom: Gang, Gitter, Gegner, Deko. Erzeugt mit
 | Wand-/Boden-/Decken-Texturen | **64×64**, kachelbar | 32×32 erlaubt (wird 2× gezeichnet), nie größer als 64 |
 | Türen, Gitter, offene Türrahmen | 64×64 mit Alpha | Alpha hart (0 oder 255), Schwellwert 0.5 |
 | Gegner-Sprites | **48×48 bis 160×160**, je nach Körpergröße (`docs/assets.md`) | Fußpunkt unten mittig |
-| NPC-Sprites | **64×64** | Fußpunkt unten mittig, ~2 px Rand |
-| Deko-Billboards (Fass, Statue) | 64×64 | wie Gegner |
-| Wand-Sprites (Hebel, Fackel, Schild) | 64×64 mit Alpha | wird flach vor die Wand gelegt |
+| NPC-Sprites | **96×96** | Fußpunkt unten mittig |
+| Deko-Billboards (Fass, Statue) | 96×96 | wie Gegner |
+| Wand-Sprites (Hebel, Fackel, Schild) | 96×96 mit Alpha | wird flach vor die Wand gelegt |
 | Item-, Zauber-Icons | **24×24** (Status, UI 16×16) | 1 px dunkle Outline |
 | Portraits | **32×32** oder 48×48 | Party-Leiste |
 | UI-Font | Pixel-Font, 8 px Höhe (Kleinbuchstaben 5–6 px) | s. u. |
@@ -37,8 +37,8 @@ Biome plus kräftige Akzente (Feuer, Magie, Blut, Gold) bietet.
 
 Regeln:
 
-- Eigene Assets nur mit Palettenfarben. Ausnahme Monster (#80): düster gemalt, ohne Umriss,
-  eigene Palette `assets/palettes/monster-dark.hex` (`docs/style-study-monsters.md`).
+- Eigene Assets nur mit Palettenfarben. Ausnahme Monster, NPC-Figuren und Deko (#80):
+  düster gemalt, ohne Umriss, Paletten `assets/palettes/{monster,deco}-dark.hex` (`docs/style-study-monsters.md`).
 - Fremd-Assets: per Skript auf die Palette reduzieren (Asset-Pipeline #10) **oder**
   zur Laufzeit `DungeonView.palette_enabled = true` (Shader
   `assets/shaders/palette_quantize.gdshader`, optional leichtes Bayer-Dithering).

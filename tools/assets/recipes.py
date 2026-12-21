@@ -213,24 +213,47 @@ MONSTER_CELLS = {_id: (_s, _g, _i) for _s, (_g, _ids) in MONSTER_SHEETS.items()
                  for _i, _id in enumerate(_ids) if _id}
 for _id in [*MONSTER_CELLS, *MONSTER_SAME]:
     _s, _g, _i = MONSTER_CELLS[MONSTER_SAME.get(_id, _id)]
-    r(M + _id + ".png", painted=f"elevenlabs:monsters/{_s}.png", cell=_i, grid=_g)
+    r(M + _id + ".png", painted=f"elevenlabs:monsters/{_s}.png", cell=_i, grid=_g,
+      pal="monster-dark")
 
 # ------------------------------------------------------------------ NPCs & Portraits
-NPC = {
-    "merchant": MON + "halfling_new.png",
-    "innkeeper": MON + "human_new.png",
-    "hermit": MON + "human.png",
-    "guard": MON + "vault/vault_guard_new.png",
-    "priest": MON + "deep_elf_priest.png",
-    "ghost": MON + "human_monk_ghost.png",
-    "chronicler": MON + "deep_elf_sorcerer.png",
-    "velmor": MON + "deep_elf_death_mage.png",
-    "prisoner": MON + "human_slave.png",
-    "mayor": MON + "deep_dwarf.png",
-    "signpost": "self:res://assets/gfx/deco/forest/signpost.png",
+# Gemalte NPC-Figuren und Deko (#80, KI) im Stil der Monster: 3×3-Bögen
+# (build/asset_src/elevenlabs/files/npc/<bogen>.png), Reihenfolge zeilenweise, je Motiv die
+# Lage im 96er-Bild (painted_cell: fill, wide, top, left). Wandstücke sitzen dort, wo die
+# früheren 64er-Bilder saßen. None = Motiv nicht verwendet. Palette deco-dark.hex.
+FIGURE = {}  # Mensch, füllt das Bild
+SCENE_SHEETS = {
+    "dark_test": [("npc/innkeeper", {"fill": 92}), ("npc/merchant", FIGURE),
+                  ("npc/hermit", FIGURE), ("npc/guard", FIGURE), ("npc/ferryman", FIGURE),
+                  ("deco/cellar/barrel", {"fill": 60}), None, ("deco/vault/statue", FIGURE),
+                  ("deco/vault/sarcophagus", {"fill": 92})],
+    "dark_1": [("npc/priest", FIGURE), ("npc/ghost", FIGURE), ("npc/chronicler", {"fill": 94}),
+               ("npc/prisoner", {"fill": 92}), ("npc/mayor", {"fill": 90}),
+               ("npc/signpost", {"fill": 90}), ("deco/common/chest", {"wide": 58}),
+               ("deco/common/chest_open", {"wide": 58}), ("deco/cellar/crate", {"fill": 62})],
+    "dark_2": [("deco/cellar/shelf", {"fill": 90}), ("deco/cellar/bottles", {"fill": 44}),
+               ("deco/cellar/cobweb", {"fill": 90, "top": 0, "left": 0}),
+               ("deco/cellar/bones", {"fill": 48}), ("deco/vault/altar", {"fill": 84}),
+               ("deco/vault/portal", {"fill": 94}), ("deco/vault/crystal", {"fill": 66}),
+               ("deco/vault/bones", {"fill": 54}), ("deco/forest/campfire", {"fill": 58})],
+    "dark_3": [("deco/forest/stump", {"fill": 58}), ("deco/forest/bush", {"fill": 74}),
+               ("deco/forest/mushrooms", {"fill": 46}), ("deco/forest/rock", {"fill": 70}),
+               ("deco/common/sign", {"wide": 58, "top": 26}),
+               ("deco/common/lever_up", {"fill": 58, "top": 15}),
+               ("deco/common/torch_wall", {"fill": 66, "top": 12}),
+               ("deco/common/button", {"fill": 28, "top": 34}),
+               ("deco/common/keyhole", {"fill": 36, "top": 32})],
 }
-for _n, _s in NPC.items():
-    r(f"res://assets/gfx/npc/{_n}.png", src=_s)
+SCENE_CELLS = {_e[0]: ("npc/" + _s, 3, _i, _e[1]) for _s, _es in SCENE_SHEETS.items()
+               for _i, _e in enumerate(_es) if _e}
+for _id, (_s, _g, _i, _place) in SCENE_CELLS.items():
+    r(f"res://assets/gfx/{_id}.png", painted=f"elevenlabs:{_s}.png", cell=_i, grid=_g,
+      place=_place, pal="deco-dark")
+RECIPES["res://assets/gfx/deco/forest/signpost.png"] = RECIPES["res://assets/gfx/npc/signpost.png"]
+r("res://assets/gfx/deco/common/lever_down.png", **RECIPES["res://assets/gfx/deco/common/lever_up.png"],
+  flip=14)
+r("res://assets/gfx/npc/velmor.png", painted="elevenlabs:monsters/dark_4.png", cell=3, grid=2,
+  pal="monster-dark")
 
 # Porträts (KI, #80): 2×2-Bögen, Reihenfolge = Felder oben links, oben rechts, unten links,
 # unten rechts. <klasse>_1/_2 passen zu den Startgruppen (data/classes/presets.json).
@@ -251,19 +274,6 @@ r("res://assets/gfx/portraits/forest_hermit.png", src="out:res://assets/gfx/port
 r("res://assets/gfx/portraits/cellar_innkeeper.png",
   src="out:res://assets/gfx/portraits/npc_innkeeper.png")
 
-
-# ------------------------------------------------------------------ Deko & Objekte
-D = "res://assets/gfx/deco/"
-r(D + "common/chest.png", src="dcss:dungeon/chest_2_closed.png")
-r(D + "common/chest_open.png", src="dcss:dungeon/chest_2_open.png")
-r(D + "forest/bush.png", src=MON + "fungi_plants/bush_2.png")
-r(D + "forest/rock.png", src="dcss:dungeon/boulder.png")
-r(D + "cellar/crate.png", src="dcss:dungeon/large_box.png")
-r(D + "vault/altar.png", src="dcss:dungeon/altars/altar_base.png")
-r(D + "vault/statue.png", src="dcss:dungeon/statues/statue_ancient_hero.png")
-r(D + "vault/portal.png", src="dcss:dungeon/gateways/portal.png")
-r(D + "vault/sarcophagus.png", src="dcss:dungeon/vaults/sarcophagus_sealed.png")
-r(D + "vault/crystal.png", src="dcss:item/misc/misc_crystal_new.png")
 
 # ------------------------------------------------------------------ Icons (#80, KI)
 # 4×4-Bögen (build/asset_src/elevenlabs/files/icons/<bogen>.png), Reihenfolge zeilenweise;

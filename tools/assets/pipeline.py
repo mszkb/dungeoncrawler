@@ -23,7 +23,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -32,7 +32,7 @@ PAL_FILE = os.path.join(ROOT, "assets", "palettes", "resurrect-64.hex")
 
 PAL = np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)]
                 for h in (line.strip() for line in open(PAL_FILE)) if h], dtype=np.int32)
-DARK_FILE = os.path.join(ROOT, "assets", "palettes", "monster-dark.hex")
+DARK_DIR = os.path.join(ROOT, "assets", "palettes")  # monster-dark.hex, deco-dark.hex
 OUTLINE = 0  # Palette-Index des "Schwarz" (#2e222f)
 
 
@@ -570,16 +570,17 @@ def icon_cell(src_path, cell, n, without=(), thin=False, grid=4, lift=(1.6, 0.28
     return quantize(Image.fromarray(out, "RGBA"), np.delete(PAL, list(without), axis=0))
 
 
-def painted_cell(src_path, cell, n, grid=2):
+def painted_cell(src_path, cell, n, grid=2, fill=None, wide=None, top=None, left=None):
     """Gemalte Figur (Feld `cell` eines grid×grid-Bogens) -> n×n, Füße unten: weich
     verkleinert statt Median, Lichter und Farbe leicht angehoben, Schatten bleiben schwarz.
-    Noch ohne Palette (siehe dark_palette)."""
+    Noch ohne Palette (siehe dark_palette). `fill` = längste Seite, `wide` = Breite des Motivs
+    in px (sonst füllt es das Bild), `top`/`left` = fester Abstand oben/links (Wandstücke)."""
     sheet, label, cells = _icon_sheet(src_path, grid)
     a = sheet.astype(np.float32)
     a[cells[label] != cell] = 0
     ys, xs = np.nonzero(a[..., 3] > 128)
     a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-    f = n / max(a.shape[:2])
+    f = wide / a.shape[1] if wide else (fill or n) / max(a.shape[:2])
     w, h = max(1, round(a.shape[1] * f)), max(1, round(a.shape[0] * f))
     a[..., :3] *= a[..., 3:] / 255  # vormultipliziert, sonst franst der Rand aus
     ch = np.stack([np.array(Image.fromarray(a[..., c]).resize((w, h), Image.LANCZOS))
@@ -595,13 +596,14 @@ def painted_cell(src_path, cell, n, grid=2):
     ys = np.nonzero(solid.any(axis=1))[0]  # dünne Reste am Rand fallen beim Verkleinern weg
     out = out[ys.min():ys.max() + 1]
     img = Image.new("RGBA", (n, n))
-    img.paste(Image.fromarray(out, "RGBA"), ((n - w) // 2, n - len(out)))
+    img.paste(Image.fromarray(out, "RGBA"), ((n - w) // 2 if left is None else left,
+                                              n - len(out) if top is None else top))
     return img
 
 
-@functools.lru_cache(maxsize=1)
-def dark_palette():
-    with open(DARK_FILE, encoding="ascii") as f:
+@functools.lru_cache(maxsize=4)
+def dark_palette(name):
+    with open(os.path.join(DARK_DIR, name + ".hex"), encoding="ascii") as f:
         return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in f.read().split()],
                         dtype=np.int32)
 
@@ -626,10 +628,14 @@ def run_recipe(path, r, size):
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)
         return img
-    if "painted" in r:  # gemaltes Monster, dunkle Palette
+    if "painted" in r:  # gemalte Figur oder Deko, dunkle Palette
         pack, rel = r["painted"].split(":", 1)
-        img = painted_cell(os.path.join(SRC, pack, "files", rel), r["cell"], size[0], r["grid"])
-        img = quantize(img, dark_palette())
+        img = painted_cell(os.path.join(SRC, pack, "files", rel), r["cell"], size[0], r["grid"],
+                           **r.get("place", {}))
+        if r.get("flip"):  # Hebel unten = Hebel oben gespiegelt
+            img = img.transpose(Image.FLIP_TOP_BOTTOM)
+            img = ImageChops.offset(img, 0, r["flip"])
+        img = quantize(img, dark_palette(r["pal"]))
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)

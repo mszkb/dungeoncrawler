@@ -13,8 +13,8 @@ Regeln stehen in `CLAUDE.md`, Verträge in `docs/assets.md`, `docs/ui-skins.md` 
 | 4 Wasser (#81) | Serie fertig, Stil abgenommen; mit v0.8.0 auf `main` |
 | 2 Porträts (#80) | Serie fertig (16 Party, 12 NPC), Stil vom User gewählt; mit v0.8.0 auf `main` |
 | 3 Icons (#80) | Serie fertig, 24 px vom User gewählt; mit v0.8.1 auf `main` |
-| 3 Monster (#80) | zweite Serie fertig: düster gemalt, vom User gewählt, Größen nach Körpergröße; noch nicht auf `main` |
-| 3 NPC-Figuren, Deko (#80) | nicht begonnen, im düsteren Stil (`docs/style-study-monsters.md`) |
+| 3 Monster (#80) | zweite Serie, düster gemalt, vom User gewählt, Größen nach Körpergröße; mit v0.8.2 auf `main` |
+| 3 NPC-Figuren, Deko (#80) | Serie fertig im selben Stil, vom User gewählt; noch nicht auf `main` |
 | Innenraum-Serie Keller/Gewölbe | nur Spike, Serie wartet auf Freigabe des Users |
 
 ## Offene Branches
@@ -23,7 +23,7 @@ UI, Spielrahmen, Porträts und Wasser sind mit v0.8.0 auf `main`.
 
 | Branch | Commit | Inhalt |
 |---|---|---|
-| `claude/assets-monsters-dark` | dieser Branch | düstere Monster-Serie, auf `claude/ui-monsters` |
+| `claude/assets-npc-dark` | dieser Branch | NPC-Figuren und Deko, von `main` (v0.8.2) |
 | `claude/assets-interior-w7-spike` | `03384d0` | Wand, Bogen, Leuchte je Biom, Mock-Ansicht |
 
 Offen: `npc_ferryman` hat noch keinen Dialog.
@@ -86,12 +86,13 @@ Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
 
 ## Credits
 
-Kontostand 16 984 von 203 115. Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon
-eins verworfen), Spielrahmen 98, Icons 588, Monster 588 (ersetzt) und 490. Dreimal lag der Kontostand ~190 über der Summe der
+Kontostand 17 376 von 203 115. Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon
+eins verworfen), Spielrahmen 98, Icons 588, Monster 588 (ersetzt) und 490, NPC und Deko 392. Dreimal lag der Kontostand ~190 über der Summe der
 Einzelpreise, zuletzt nach dem Spielrahmen (ungeklärt); bei den Porträts stimmte er genau.
-Schätzung offen: Rest von Phase 3 ~600, Innenraum ~3 000–3 500.
+Schätzung offen: Innenraum ~3 000–3 500.
 
 ## Nächste Schritte
 
-1. Monster nach `main`, nur mit ausdrücklicher Freigabe des Users.
-2. Phase 3 mit NPC-Figuren und Deko fortsetzen.
+1. NPC-Figuren und Deko nach `main`, nur mit ausdrücklicher Freigabe des Users.
+2. Innenräume (Keller, Gewölbe) im düsteren Stil: Die orangen Kellerwände passen nicht mehr zu
+   den Figuren. Testbild zuerst, Freigabe des Users nötig.
