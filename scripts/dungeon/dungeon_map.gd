@@ -10,7 +10,17 @@ extends RefCounted
 ##
 ## Dateiformat & Laden: siehe MapLoader und docs/map-format.md.
 
-enum Cell { SOLID = 0, FLOOR = 1, STAIRS_UP = 2, STAIRS_DOWN = 3, PIT = 4 }
+## WATER_DEEP: blockiert ohne Freischaltung (Party.can_traverse("water"), #81);
+## WATER_SHALLOW: begehbare Furt.
+enum Cell {
+	SOLID = 0,
+	FLOOR = 1,
+	STAIRS_UP = 2,
+	STAIRS_DOWN = 3,
+	PIT = 4,
+	WATER_DEEP = 5,
+	WATER_SHALLOW = 6,
+}
 enum Edge { OPEN = 0, WALL = 1, DOOR = 2, DOOR_OPEN = 3, SECRET = 4, GRATE = 5 }
 
 var id: String = ""
@@ -77,9 +87,20 @@ func is_solid(p: Vector2i) -> bool:
 	return get_cell(p) == Cell.SOLID
 
 
-## Kann die Party grundsätzlich auf diesem Feld stehen (ohne Entities)?
+## Kann die Party grundsätzlich auf diesem Feld stehen (ohne Entities)? Tiefes Wasser
+## zählt nicht (Wegsuche, Validator, Gegner); der Mover lässt es mit Freischaltung zu.
 func is_walkable(p: Vector2i) -> bool:
-	return get_cell(p) != Cell.SOLID
+	var c := get_cell(p)
+	return c != Cell.SOLID and c != Cell.WATER_DEEP
+
+
+func is_deep_water(p: Vector2i) -> bool:
+	return get_cell(p) == Cell.WATER_DEEP
+
+
+func is_water(p: Vector2i) -> bool:
+	var c := get_cell(p)
+	return c == Cell.WATER_DEEP or c == Cell.WATER_SHALLOW
 
 
 # --- Kanten -----------------------------------------------------------------------

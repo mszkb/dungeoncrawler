@@ -96,6 +96,7 @@ static func check(m: DungeonMap, map_dir := MapLoader.MAP_DIR) -> Dictionary:
 
 	var sim := simulate(m)
 	var reach: Dictionary = sim["reachable"]
+	var water_reach := {}  # erst bei Bedarf: Erreichbarkeit mit Boot/Schwimmen (#81)
 	for e in m.entities:
 		var t := str(e.get("type", ""))
 		var eid := str(e.get("id", ""))
@@ -105,8 +106,16 @@ static func check(m: DungeonMap, map_dir := MapLoader.MAP_DIR) -> Dictionary:
 			if tm != m.id and not reach.has(cell):
 				errors.append("Ausgang '%s' %s ist vom Start aus nicht erreichbar" % [eid, cell])
 		elif t in ["chest", "lever", "switch", "item", "plate", "npc", "sign"]:
-			if not _usable(m, e, reach):
-				warnings.append("'%s' (%s) %s ist nicht erreichbar" % [eid, t, cell])
+			if _usable(m, e, reach):
+				continue
+			# Absichtlich hinter Wasser (Prop "requires_traverse": "water"): nur prüfen,
+			# dass es mit Boot/Schwimmen erreichbar ist
+			if str(e.get("props", {}).get("requires_traverse", "")) == "water":
+				if water_reach.is_empty():
+					water_reach = _flood(m, sim["items"], sim["opened"], sim["activated"], true)
+				if _usable(m, e, water_reach):
+					continue
+			warnings.append("'%s' (%s) %s ist nicht erreichbar" % [eid, t, cell])
 	return {
 		"errors": errors,
 		"warnings": warnings,
@@ -259,7 +268,7 @@ static func simulate(m: DungeonMap) -> Dictionary:
 						activated[eid] = true
 						_activate(m, e, opened, activated)
 						changed = true
-	return {"reachable": reach, "items": items, "activated": activated}
+	return {"reachable": reach, "items": items, "activated": activated, "opened": opened}
 
 
 static func _has_keys(keys: Array[String], items: Dictionary) -> bool:
@@ -285,8 +294,13 @@ static func _activate(
 			activated[str(pt["id"])] = true
 
 
+## `traverse_water`: tiefes Wasser zählt als begehbar (Boot/Schwimmen, #81).
 static func _flood(
-	m: DungeonMap, items: Dictionary, opened: Dictionary, activated: Dictionary
+	m: DungeonMap,
+	items: Dictionary,
+	opened: Dictionary,
+	activated: Dictionary,
+	traverse_water := false
 ) -> Dictionary:
 	var reach := {m.start_pos: true}
 	var frontier: Array[Vector2i] = [m.start_pos]
@@ -306,7 +320,9 @@ static func _flood(
 						Vector2i(int(p.get("target_x", -1)), int(p.get("target_y", -1)))
 					)
 		for n in next_cells:
-			if reach.has(n) or not m.in_bounds(n) or not m.is_walkable(n):
+			if reach.has(n) or not m.in_bounds(n):
+				continue
+			if not m.is_walkable(n) and not (traverse_water and m.is_deep_water(n)):
 				continue
 			if _blocked_by_entity(m, n):
 				continue

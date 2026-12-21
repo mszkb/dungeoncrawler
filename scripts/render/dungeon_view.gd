@@ -44,6 +44,9 @@ const FLOOR_SPRITE_SIZE := 0.6
 ## Boden-Overlays bei Wetter (#77)
 const PUDDLES_TEX := "res://assets/gfx/weather/puddles.png"
 const SNOW_TEX := "res://assets/gfx/weather/snow_cover.png"
+## Wasser-Platzhalter (#81), bis die Assets-Session eigene Texturen liefert
+const WATER_TEX := "res://assets/gfx/placeholder/water.png"
+const WATER_SHALLOW_TEX := "res://assets/gfx/placeholder/water_shallow.png"
 
 @export var follow_game: bool = true
 @export var palette_enabled: bool = false:
@@ -82,6 +85,7 @@ var _surface_shader: Shader = preload("res://assets/shaders/dungeon_surface.gdsh
 var _palette_shader: Shader = preload("res://assets/shaders/palette_quantize.gdshader")
 var _backdrop_shader: Shader = preload("res://assets/shaders/backdrop_panorama.gdshader")
 var _open_floor_shader: Shader = preload("res://assets/shaders/open_floor.gdshader")
+var _water_shader: Shader = preload("res://assets/shaders/water.gdshader")
 
 
 func _ready() -> void:
@@ -206,7 +210,7 @@ func rebuild() -> void:
 		c.queue_free()
 	if map == null or theme_res == null:
 		return
-	var tools: Dictionary = {}  # Texture2D -> SurfaceTool
+	var tools: Dictionary = {}  # Texture2D oder &"water_deep"/&"water_shallow" -> SurfaceTool
 	for y in map.height:
 		for x in map.width:
 			var p := Vector2i(x, y)
@@ -222,11 +226,16 @@ func rebuild() -> void:
 	var blend_base: Texture2D = (
 		theme_res.floor_variants[0] if theme_res.uses_floor_blend() else null
 	)
-	for tex: Texture2D in tools:
-		var st: SurfaceTool = tools[tex]
+	for key: Variant in tools:
+		var st: SurfaceTool = tools[key]
 		var mi := MeshInstance3D.new()
 		mi.mesh = st.commit()
-		mi.material_override = _open_floor_material() if tex == blend_base else _material_for(tex)
+		if key is StringName:
+			mi.material_override = _water_material(key)
+		else:
+			mi.material_override = (
+				_open_floor_material() if key == blend_base else _material_for(key)
+			)
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_geometry.add_child(mi)
 	_clutter_by_cell.clear()
@@ -307,7 +316,11 @@ func _build_cell(p: Vector2i, tools: Dictionary) -> void:
 	var t := theme_res
 	var cell_type := map.get_cell(p)
 	var floor_tex := t.floor_for(p)
-	if cell_type == DungeonMap.Cell.STAIRS_DOWN and t.stairs_down:
+	if map.is_water(p):
+		floor_tex = null
+		var key := &"water_deep" if cell_type == DungeonMap.Cell.WATER_DEEP else &"water_shallow"
+		_add_water(_tool(tools, key), p)
+	elif cell_type == DungeonMap.Cell.STAIRS_DOWN and t.stairs_down:
 		floor_tex = t.stairs_down
 	elif cell_type == DungeonMap.Cell.PIT and t.pit:
 		floor_tex = t.pit
@@ -338,7 +351,7 @@ func _build_cell(p: Vector2i, tools: Dictionary) -> void:
 			_add_wall(_tool(tools, tex), p, d, 0.0)
 
 
-func _tool(tools: Dictionary, tex: Texture2D) -> SurfaceTool:
+func _tool(tools: Dictionary, tex: Variant) -> SurfaceTool:
 	if not tools.has(tex):
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -382,6 +395,21 @@ func _add_floor(st: SurfaceTool, p: Vector2i) -> void:
 		Vector3(x0 + CELL, 0, z0 + CELL),
 		Vector3(x0, 0, z0 + CELL)
 	)
+
+
+## Wasserfeld: Quad wie Boden (Ufersaum rechnet der Shader aus der Wassermaske).
+func _add_water(st: SurfaceTool, p: Vector2i) -> void:
+	_add_floor(st, p)
+
+
+## Wassermaske der Karte: 1 Texel je Zelle, weiß = Wasser (für den Ufersaum im Shader).
+func _water_mask() -> ImageTexture:
+	var img := Image.create(maxi(1, map.width), maxi(1, map.height), false, Image.FORMAT_L8)
+	for y in map.height:
+		for x in map.width:
+			if map.is_water(Vector2i(x, y)):
+				img.set_pixel(x, y, Color.WHITE)
+	return ImageTexture.create_from_image(img)
 
 
 func _add_ceiling(st: SurfaceTool, p: Vector2i) -> void:
@@ -464,7 +492,7 @@ func _build_open_deco() -> void:
 	for y in map.height:
 		for x in map.width:
 			var p := Vector2i(x, y)
-			if map.is_solid(p):
+			if map.is_solid(p) or map.is_water(p):
 				continue
 			var h := BiomeTheme.cell_hash(p, 23)
 			if float(h % 100) / 100.0 >= t.deco_chance:
@@ -497,7 +525,7 @@ func _build_clutter() -> void:
 	for y in map.height:
 		for x in map.width:
 			var p := Vector2i(x, y)
-			if map.is_solid(p) or occupied.has(p):
+			if map.is_solid(p) or occupied.has(p) or map.is_water(p):
 				continue
 			var n := BiomeTheme.cell_hash(p, 41) % (per + 1)
 			var nodes: Array[Node3D] = []
@@ -563,6 +591,43 @@ func _open_floor_material() -> ShaderMaterial:
 	_materials[KEY] = mat
 	_apply_floor_weather(mat)
 	return mat
+
+
+## Wasser-Material (tief/flach), in _materials, damit Licht/Tageszeit mitlaufen.
+func _water_material(key: StringName) -> ShaderMaterial:
+	if _materials.has(key):
+		return _materials[key]
+	var t := theme_res
+	var shallow := key == &"water_shallow"
+	var tex: Texture2D = t.water_shallow_tex if shallow else t.water_tex
+	if tex == null:
+		tex = load(WATER_SHALLOW_TEX if shallow else WATER_TEX)
+	var mat := ShaderMaterial.new()
+	mat.shader = _water_shader
+	mat.set_shader_parameter("water_tex", tex)
+	mat.set_shader_parameter("water_mask", _water_mask())
+	mat.set_shader_parameter("map_size", Vector2(map.width, map.height))
+	var ground := t.floor_for(Vector2i.ZERO)
+	if shallow and ground:
+		mat.set_shader_parameter("ground_tex", ground)
+		mat.set_shader_parameter("ground_mix", t.shallow_ground_mix)
+	mat.set_shader_parameter("sky_reflect", t.water_reflect * (0.6 if shallow else 1.0))
+	mat.set_shader_parameter("tint", _tint())
+	mat.set_shader_parameter("fog_color", _fog())
+	mat.set_shader_parameter("light_radius", t.light_radius)
+	mat.set_shader_parameter("light_steps", float(t.light_steps))
+	mat.set_shader_parameter("light_curve", t.light_curve)
+	_apply_light(mat)
+	_materials[key] = mat
+	_apply_water_weather(mat)
+	return mat
+
+
+## Spiegelung der aktuellen Himmelsfarbe, Regentropfen bei Nässe.
+func _apply_water_weather(mat: ShaderMaterial) -> void:
+	var sky: Color = _atmo.get("sky_bottom", theme_res.sky_color)
+	mat.set_shader_parameter("sky_color", sky)
+	mat.set_shader_parameter("rain", float(_atmo.get("wet", 0.0)))
 
 
 func _setup_backdrop() -> void:
@@ -665,6 +730,9 @@ func apply_atmosphere() -> void:
 		_apply_light(mat)
 	if _materials.has(&"open_floor"):
 		_apply_floor_weather(_materials[&"open_floor"])
+	for key: StringName in [&"water_deep", &"water_shallow"]:
+		if _materials.has(key):
+			_apply_water_weather(_materials[key])
 	_apply_backdrop_atmosphere()
 
 

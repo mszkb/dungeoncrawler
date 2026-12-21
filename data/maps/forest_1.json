@@ -44,13 +44,13 @@
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
     " # # # .S. . . . # # # . # # # # # . . . . . . # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
-    " # # # . # . . . # # # . # # # # # . . . . . . # ",
+    " # # # . # . . . # # # . # # # # # . ~ ~ ~ . . # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
-    " # # # . # # # # # # # . # # # # # . . . . . . # ",
+    " # # # . # # # # # # # . # # # # # . ~ . ~ . . # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
-    " # . . . . . # # . . . . . # # # # . . . . . . # ",
+    " # . . . . . # # . . . . . # # # # . ~ ~ ~ . . # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
-    " # . . . . . # # . . . . . # . . # . . . . . . # ",
+    " # . . . . . # # . . . . . # . . # ~ ~ ~ ~ ~ ; # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
     " # . . . . . . . . . . . . # . .S. . . . . . . # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
@@ -246,9 +246,26 @@
       }
     },
     {
-      "id": "monster_spawn_19_18",
-      "type": "monster_spawn",
+      "id": "chest_island",
+      "type": "chest",
       "x": 19,
+      "y": 17,
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "requires_traverse": "water",
+        "loot": [
+          "gem",
+          "potion_heal",
+          "gold:60"
+        ]
+      }
+    },
+    {
+      "id": "monster_spawn_21_18",
+      "type": "monster_spawn",
+      "x": 21,
       "y": 18,
       "props": {
         "group": "forest_spiders",
@@ -431,6 +448,6 @@
       3
     ],
     "enter_text": "Der Düsterwald. Irgendwo hier soll der Eingang zum alten Keller liegen.",
-    "notes": "Level 1 (#51): Lager mit Wegweiser Pfahl (Weggabelung), Einsiedler Bruder Moos an der Lichtung, Banditenlager mit Gefangenem (Käfigschlüssel droppen die forest_bandits) und Waldschlüssel, Hebel-Gatter, 2 Geheimpfade, Mini-Boss Oger, Brunnen -> cellar_1."
+    "notes": "Level 1 (#51): Lager mit Wegweiser Pfahl (Weggabelung), Einsiedler Bruder Moos an der Lichtung, Banditenlager mit Gefangenem (Käfigschlüssel droppen die forest_bandits) und Waldschlüssel, Hebel-Gatter, 2 Geheimpfade, Mini-Boss Oger, Brunnen -> cellar_1. Wasser (#81): Fluss mit Furt auf der Spinnenwiese, Truhe auf der Insel (nur mit Boot/Schwimmen)."
   }
 }

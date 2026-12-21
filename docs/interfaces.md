@@ -354,3 +354,19 @@ Autoload `World` (siehe [`docs/world.md`](world.md)): `minutes`, `phase()`, `tag
 Signal `Events.world_time_changed(minutes, phase)`. Andere Bereiche lesen nur und
 fragen Bedingungen ausschließlich über `World.tags()` ab.
 
+
+## Wasser (Besitz: Engine/Grafik) – Nachtrag #81
+
+Siehe ADR 0003 (Wasser). Zellen `DungeonMap.Cell.WATER_DEEP` (`~`) und `WATER_SHALLOW` (`;`).
+- `DungeonMap.is_walkable(p)` ist für tiefes Wasser **falsch** (Wegsuche, Validator,
+  Gegner, Idle meiden es); neu `is_deep_water(p)`, `is_water(p)`.
+- `GridMover.block_reason` liefert `"water"`, außer `can_traverse("water")`;
+  Hook `GridMover.traverse_check: Callable(kind) -> bool` (leer = `Party.can_traverse`).
+- `Party.can_traverse(kind)`: Flag `traverse_<kind>`, Mitglied mit Fähigkeit aus
+  `Party.TRAVERSE_SKILLS` (`water` → `swim`) oder Item mit `"traverse": ["water"]` (Boot).
+- `World.local_tags()`: `terrain:shallow` (im Flachwasser), `terrain:water` (Wasser in den
+  8 Nachbarfeldern). Der Kampf übernimmt sie zusätzlich zu `World.tags()`.
+- Validator: Entities mit Prop `"requires_traverse": "water"` dürfen hinter Wasser liegen
+  (Prüfung: mit Boot/Schwimmen erreichbar).
+- Renderer: `BiomeTheme.water_tex`, `water_shallow_tex`, `shallow_ground_mix`,
+  `water_reflect`; leer = Platzhalter `assets/gfx/placeholder/water*.png`.

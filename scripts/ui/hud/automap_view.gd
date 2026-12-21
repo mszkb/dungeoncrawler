@@ -14,6 +14,8 @@ const COL_DOOR := Color("f9c22b")
 const COL_GRATE := Color("4d9be6")
 const COL_STAIRS := Color("1ebc73")
 const COL_PIT := Color("2e222f")
+const COL_WATER := Color("4d65b4")
+const COL_SHALLOW := Color("4d9be6")
 const COL_PARTY := Color("ea4f36")
 const COL_NOTE := Color("fbff86")
 ## Entity-Typen, die auf der Karte erscheinen (wenn erkundet) -> Farbe.
@@ -159,6 +161,15 @@ func _draw_cell_type(p: Vector2i, r: Rect2) -> void:
 				draw_line(Vector2(r.position.x + 1, yy), Vector2(r.end.x - 1, yy), COL_STAIRS)
 		DungeonMap.Cell.PIT:
 			draw_rect(r.grow(-maxf(1.0, r.size.x * 0.2)), COL_PIT)
+		DungeonMap.Cell.WATER_DEEP:
+			draw_rect(r, COL_WATER)
+		DungeonMap.Cell.WATER_SHALLOW:
+			draw_rect(r, COL_SHALLOW)
+			draw_line(
+				r.position + Vector2(1, r.size.y * 0.5),
+				r.end - Vector2(1, r.size.y * 0.5),
+				COL_WATER
+			)
 
 
 func _draw_edge(p: Vector2i, d: int, o: Vector2, s: float) -> void:

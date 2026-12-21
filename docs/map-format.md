@@ -69,6 +69,8 @@ lässt sich mischen.
 | Zelle | `#` | Fels (nicht begehbar, wirkt als Wand) |
 | Zelle | `<` / `>` | Treppe hoch / runter (Ziel über Entity `stairs`) |
 | Zelle | `^` | Grube |
+| Zelle | `~` | Tiefes Wasser (blockiert; mit `Party.can_traverse("water")` begehbar, #81) |
+| Zelle | `;` | Flachwasser / Furt (begehbar, Tag `terrain:shallow`) |
 | Zelle | sonst | Boden + Entity aus `legend` (ID automatisch `<type>_<x>_<y>`) |
 
 Zu kurze Zeilen werden mit Leerzeichen aufgefüllt (Editoren kürzen gern).

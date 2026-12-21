@@ -140,7 +140,10 @@ func start_encounter(enc: Dictionary) -> bool:
 	encounter = e.encounter
 	# Wetter/Tageszeit wirken für die Dauer des Kampfes (#78)
 	var world := get_node_or_null("/root/World")
-	CombatModifiers.begin(world.call("tags") if world else PackedStringArray())
+	var tags: PackedStringArray = world.call("tags") if world else PackedStringArray()
+	if world:
+		tags.append_array(world.call("local_tags"))
+	CombatModifiers.begin(tags)
 	var summary: Array = []
 	for u in e.enemies:
 		summary.append(u.to_summary())

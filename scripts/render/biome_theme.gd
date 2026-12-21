@@ -88,6 +88,16 @@ extends Resource
 ## Breite eines Clutter-Sprites in Zellen (64 px -> 0,5 Zelle; Inhalt darin kleiner).
 @export_range(0.1, 1.0, 0.05) var clutter_size: float = 0.5
 
+@export_group("Wasser (#81)")
+## Tiefes Wasser (kachelnd, 1 Zelle); leer = Platzhalter aus assets/gfx/placeholder.
+@export var water_tex: Texture2D
+## Flachwasser/Furt; leer = Platzhalter.
+@export var water_shallow_tex: Texture2D
+## Anteil Boden im Flachwasser (0 = nur Wasser).
+@export_range(0.0, 1.0, 0.05) var shallow_ground_mix: float = 0.35
+## Himmelsspiegelung (0 = keine).
+@export_range(0.0, 1.0, 0.05) var water_reflect: float = 0.2
+
 
 ## Offene Optik aktiv (Wand-Sprites statt Würfel)?
 func uses_wall_sprites() -> bool:
