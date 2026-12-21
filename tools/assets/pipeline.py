@@ -498,6 +498,24 @@ def portrait_tile(src_path, quadrant, n, bright=0.24, colors=16, without=()):
     return quantize(img, used[np.argsort(-count, kind="stable")][:colors])
 
 
+def stone_ramp(src_path, w, h, box, ramp, cuts, wrap=0):
+    """Dunkler Stein als ruhiger UI-Hintergrund: Ausschnitt `box` [x, y, b, h] -> w×h, nur
+    die Palettentöne `ramp` (dunkel -> hell), Grenzen `cuts` als Perzentile der Helligkeit.
+    `wrap` px Überlappung blenden die Ränder ineinander (kachelbar ohne Naht)."""
+    x, y, bw, bh = box
+    img = Image.open(src_path).convert("L").crop((x, y, x + bw, y + bh))
+    a = np.asarray(img.resize((w + wrap, h + wrap), Image.BOX)).astype(np.float32)
+    if wrap:
+        t = np.linspace(0.0, 1.0, wrap + 2)[1:-1]
+        a[:, :wrap] = a[:, :wrap] * t + a[:, w:] * (1 - t)
+        a = a[:, :w]
+        a[:wrap] = a[:wrap] * t[:, None] + a[h:] * (1 - t[:, None])
+        a = a[:h]
+    tone = np.digitize(a, np.percentile(a, cuts))
+    rgb = np.array([PAL[i][:3] for i in ramp], dtype=np.uint8)[tone]
+    return Image.fromarray(rgb, "RGB").convert("RGBA")
+
+
 def run_recipe(path, r, size):
     """Baut ein Rezept; size aus dem Manifest ([0, h] = Streifen, Breite frei)."""
     if "ai_sprite" in r:  # freigestelltes KI-Bild, Anker unten mittig
@@ -514,6 +532,14 @@ def run_recipe(path, r, size):
         pack, rel = r["sheet"].split(":", 1)
         img = portrait_tile(os.path.join(SRC, pack, "files", rel), r["quadrant"], size[0],
                             r.get("bright", 0.24), without=r.get("without", ()))
+        out = res_to_fs(path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        img.save(out)
+        return img
+    if "stone" in r:  # Hintergrund des Spielrahmens
+        pack, rel = r["stone"].split(":", 1)
+        img = stone_ramp(os.path.join(SRC, pack, "files", rel), size[0], size[1], r["box"],
+                         r["ramp"], r["cuts"], r.get("wrap", 0))
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)

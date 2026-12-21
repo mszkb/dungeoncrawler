@@ -38,6 +38,9 @@ var mode: int = UiBottomBar.Mode.CONTROLS:
 		mode = value
 		queue_redraw()
 
+## Nur Außenrahmen mit Eckbeschlägen (Vollbild-Ansichten außerhalb des Spiels).
+var outer_only := false
+
 
 func _ready() -> void:
 	add_to_group(&"ui_redraw")
@@ -45,6 +48,12 @@ func _ready() -> void:
 
 
 func _draw() -> void:
+	if outer_only:
+		_outer()
+		for x: int in [4, W - 4]:
+			for y: int in [4, H - 4]:
+				_knot(Vector2i(x, y), 5)
+		return
 	# Nebenstege zuerst, die Hauptstege laufen darüber durch. Zwischen den Party-Slots
 	# gibt es bewusst keine Stege.
 	var bottom_y := ROW + GAP

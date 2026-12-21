@@ -245,9 +245,10 @@ func _front_count(exclude := -1) -> int:
 	return n
 
 
-## Spalte in einem Rahmen-Panel (Stil des Projekt-Themes), Breite nach `ratio`.
+## Spalte ohne eigenen Rand (Steingrund läuft durch), Breite nach `ratio`.
 func _framed(column: Control, ratio: float) -> PanelContainer:
 	var panel := PanelContainer.new()
+	panel.theme_type_variation = &"FrameInset"
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	panel.size_flags_stretch_ratio = ratio
@@ -268,17 +269,22 @@ func _build_ui() -> void:
 	custom_minimum_size = Vector2(640, 360)
 	# Schrift/Styles kommen aus dem Projekt-Theme (ui/theme.tres, UiThemeBuilder):
 	# Pixelzone 16 px. Kein eigenes Theme setzen – es würde das Projekt-Theme verdecken.
-	var bg := ColorRect.new()
-	bg.color = Color("#2e222f")
+	# Steingrund und Außenrahmen wie im Spiel, Spalten ohne eigene Kästen
+	var bg := Panel.new()
+	bg.theme_type_variation = &"FrameGround"
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
+	var frame := UiGameFrame.new()
+	frame.outer_only = true
+	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(frame)
 
 	var root := VBoxContainer.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.offset_left = 4
-	root.offset_top = 2
-	root.offset_right = -4
-	root.offset_bottom = -2
+	root.offset_left = 8
+	root.offset_top = 5
+	root.offset_right = -10
+	root.offset_bottom = -8
 	root.add_theme_constant_override("separation", 2)
 	add_child(root)
 

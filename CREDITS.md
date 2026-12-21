@@ -179,6 +179,7 @@ Fläche auf den Median gesetzt, Resurrect 64 ohne Rot-, Orange- und Olivtöne (B
 | `title_bar.png`, `line_edit.png` | ein 3:1-Bild (drittes Element nicht verwendet) |
 | `button_{normal,hover,pressed}.png` | ein 3:1-Bild; `button_disabled.png` ist der entsättigte gedrückte Zustand |
 | `view_frame.png` | 1:1, Steinrahmen mit Bronze-Ecken |
+| `frame_pillar.png`, `frame_ground.png` | ein 1:1-Bild, links Säule, rechts Steinfläche (*„… one single weathered stone column … a flat dark stone slab surface … gloomy cold dark purple-grey stone, very dark and low contrast …“*); auf drei bzw. zwei Palettentöne reduziert (`stone_ramp`) |
 | `title_bg.png` | 16:9, Waldpfad mit Kerkertor in der Dämmerung, 640×360, aufgehellt |
 
 ### KI-generierte Grafik: Porträts (ElevenLabs, #80)

@@ -50,6 +50,7 @@ Steingrund (`UiSkin.frame_ground`, 128×128 gekachelt) und je Spalte eine Säule
 Fenster in der Mitte (`UiScreen.fit_to`), Journal, Dialog und Kampf-Felder haben im
 Rahmen keinen eigenen Rand (`FrameInset`, `FieldInset`), sondern den Steingrund
 (`FrameGround`). Aktiver oder fokussierter Slot: weicher Goldschimmer (`FieldActive`).
+Die Gruppenerstellung nutzt denselben Grund mit reinem Außenrahmen (`UiGameFrame.outer_only`).
 
 ## Unterer Rand: zwei Modi
 
