@@ -259,88 +259,124 @@
    64
   ],
   "res://assets/gfx/portraits/warrior_1.png": [
-   32,
-   32
+   64,
+   64
   ],
   "res://assets/gfx/portraits/warrior_2.png": [
-   32,
-   32
+   64,
+   64
+  ],
+  "res://assets/gfx/portraits/warrior_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/portraits/warrior_4.png": [
+   64,
+   64
   ],
   "res://assets/gfx/portraits/mage_1.png": [
-   32,
-   32
+   64,
+   64
   ],
   "res://assets/gfx/portraits/mage_2.png": [
-   32,
-   32
+   64,
+   64
+  ],
+  "res://assets/gfx/portraits/mage_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/portraits/mage_4.png": [
+   64,
+   64
   ],
   "res://assets/gfx/portraits/cleric_1.png": [
-   32,
-   32
+   64,
+   64
   ],
   "res://assets/gfx/portraits/cleric_2.png": [
-   32,
-   32
+   64,
+   64
+  ],
+  "res://assets/gfx/portraits/cleric_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/portraits/cleric_4.png": [
+   64,
+   64
   ],
   "res://assets/gfx/portraits/rogue_1.png": [
-   32,
-   32
+   64,
+   64
   ],
   "res://assets/gfx/portraits/rogue_2.png": [
-   32,
-   32
+   64,
+   64
+  ],
+  "res://assets/gfx/portraits/rogue_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/portraits/rogue_4.png": [
+   64,
+   64
   ],
   "res://assets/gfx/portraits/npc_merchant.png": [
-   32,
-   32
+   64,
+   64
   ],
   "res://assets/gfx/portraits/npc_innkeeper.png": [
-   32,
-   32
+   64,
+   64
   ],
   "res://assets/gfx/portraits/npc_hermit.png": [
-   32,
-   32
+   64,
+   64
   ],
   "res://assets/gfx/portraits/npc_guard.png": [
-   32,
-   32
+   64,
+   64
   ],
   "res://assets/gfx/portraits/npc_priest.png": [
-   32,
-   32
+   64,
+   64
   ],
   "res://assets/gfx/portraits/npc_signpost.png": [
-   32,
-   32
+   64,
+   64
   ],
   "res://assets/gfx/portraits/npc_ghost.png": [
-   32,
-   32
+   64,
+   64
   ],
   "res://assets/gfx/portraits/npc_chronicler.png": [
-   32,
-   32
+   64,
+   64
   ],
   "res://assets/gfx/portraits/npc_velmor.png": [
-   32,
-   32
+   64,
+   64
   ],
   "res://assets/gfx/portraits/npc_prisoner.png": [
-   32,
-   32
+   64,
+   64
   ],
   "res://assets/gfx/portraits/npc_mayor.png": [
-   32,
-   32
+   64,
+   64
+  ],
+  "res://assets/gfx/portraits/npc_ferryman.png": [
+   64,
+   64
   ],
   "res://assets/gfx/portraits/forest_hermit.png": [
-   32,
-   32
+   64,
+   64
   ],
   "res://assets/gfx/portraits/cellar_innkeeper.png": [
-   32,
-   32
+   64,
+   64
   ],
   "res://assets/gfx/deco/common/chest.png": [
    64,

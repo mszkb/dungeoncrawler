@@ -230,24 +230,26 @@ NPC = {
 }
 for _n, _s in NPC.items():
     r(f"res://assets/gfx/npc/{_n}.png", src=_s)
-    r(f"res://assets/gfx/portraits/npc_{_n}.png", src=_s, portrait=True, bg=36)
 
+# Porträts (KI, #80): 2×2-Bögen, Reihenfolge = Felder oben links, oben rechts, unten links,
+# unten rechts. <klasse>_1/_2 passen zu den Startgruppen (data/classes/presets.json).
+PORTRAIT_SHEETS = {
+    "warrior": ["warrior_2", "warrior_1", "warrior_3", "warrior_4"],
+    "rogue": ["rogue_1", "rogue_2", "rogue_3", "rogue_4"],
+    "cleric": ["cleric_1", "cleric_2", "cleric_3", "cleric_4"],
+    "mage": ["mage_1", "mage_2", "mage_3", "mage_4"],
+    "npc_1": ["npc_innkeeper", "npc_merchant", "npc_guard", "npc_mayor"],
+    "npc_2": ["npc_velmor", "npc_ghost", "npc_chronicler", "npc_hermit"],
+    "npc_3": ["npc_priest", "npc_prisoner", "npc_signpost", "npc_ferryman"],
+}
+for _sheet, _ids in PORTRAIT_SHEETS.items():
+    for _q, _n in enumerate(_ids):
+        r(f"res://assets/gfx/portraits/{_n}.png", sheet=f"elevenlabs:portraits/{_sheet}.png",
+          quadrant=_q, without=[17, 18, 23, 27, 28, 33])  # ohne Gelb, sonst vergilbt die Haut
 r("res://assets/gfx/portraits/forest_hermit.png", src="out:res://assets/gfx/portraits/npc_hermit.png")
 r("res://assets/gfx/portraits/cellar_innkeeper.png",
   src="out:res://assets/gfx/portraits/npc_innkeeper.png")
 
-CLASS_PORTRAITS = {
-    "warrior_1": (MON + "unique/edmund_new.png", 3),
-    "warrior_2": (MON + "deep_dwarf_berserker.png", 3),
-    "mage_1": (MON + "wizard.png", 44),
-    "mage_2": (MON + "deep_elf_mage.png", 44),
-    "cleric_1": (MON + "orc_priest_new.png", 30),
-    "cleric_2": (MON + "deep_elf_high_priest.png", 30),
-    "rogue_1": (MON + "unique/jessica_new.png", 24),
-    "rogue_2": (MON + "spriggan_berserker.png", 24),
-}
-for _n, (_s, _bg) in CLASS_PORTRAITS.items():
-    r(f"res://assets/gfx/portraits/{_n}.png", src=_s, portrait=True, bg=_bg)
 
 # ------------------------------------------------------------------ Deko & Objekte
 D = "res://assets/gfx/deco/"

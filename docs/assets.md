@@ -22,7 +22,7 @@ Maschinenlesbar: `assets/manifest.json` (gleicher Inhalt, wird von
 | Biom-Flächen | `res://assets/gfx/biomes/<biom>/<fläche>.png` | 64×64, kachelbar | über `data/biomes/<biom>.tres` (BiomeTheme) – nicht direkt referenzieren |
 | Gegner | `res://assets/gfx/monsters/<biom>/<id>.png` | 64×64 (Boss 128×128) | Billboard, Fußpunkt unten mittig, Alpha 0/255 |
 | NPC (Billboard) | `res://assets/gfx/npc/<id>.png` | 64×64 | wie Gegner |
-| Portraits | `res://assets/gfx/portraits/<id>.png` | 32×32 | Party-Leiste, Dialog |
+| Portraits | `res://assets/gfx/portraits/<id>.png` | 64×64 | Party-Leiste, Dialog |
 | Deko/Objekte | `res://assets/gfx/deco/<biom\|common>/<id>.png` | 64×64 | Billboard bzw. Wand-Sprite |
 | Item-Icons | `res://assets/gfx/icons/items/<id>.png` | 16×16 | 1 px Outline |
 | Zauber-Icons | `res://assets/gfx/icons/spells/<id>.png` | 16×16 | |
@@ -65,9 +65,10 @@ Beispiel: `res://assets/gfx/monsters/cellar/skeleton.png`.
 
 - NPC-Billboards: `merchant`, `innkeeper`, `hermit`, `guard`, `priest`, `signpost`, `ghost`,
   `chronicler`, `velmor`, `prisoner`, `mayor`
-- Portraits Party: `warrior`, `mage`, `cleric`, `rogue` (je `_1`, `_2`, z. B. `portraits/warrior_1.png`)
-- Portraits NPC: `npc_<id>` für alle NPC-Billboards oben, dazu Aliase `forest_hermit`,
-  `cellar_innkeeper` (von Dialogen genutzt)
+- Portraits Party: `warrior`, `mage`, `cleric`, `rogue` (je `_1` bis `_4`, eins je Volk;
+  Zuordnung in `CREDITS.md`). 64×64, deckend, höchstens 16 Farben; der Party-Slot skaliert auf 32
+- Portraits NPC: `npc_<id>` für alle NPC-Billboards oben, `npc_ferryman` (Fährmann, #81), dazu Aliase `forest_hermit`,
+  `cellar_innkeeper` (von Dialogen genutzt). Test: `tests/graphics/test_portraits.gd`
 
 ## Wald im W7-Stil (`biomes/forest/w7/`, v1.3, additiv)
 
@@ -289,6 +290,7 @@ z. B. Levels `Audio.sfx("door_open")`, Zauber `Audio.play_sfx(spell["sfx"])`.
 
 ![Sprites: Gegner, NPCs, Portraits, Deko](images/assets_sprites.png)
 ![Icons und VFX](images/assets_icons.png)
+![Porträts](images/assets_portraits.png)
 
 Bekannte Lücken / Kandidaten für Eigenproduktion (#9):
 
@@ -300,8 +302,6 @@ Bekannte Lücken / Kandidaten für Eigenproduktion (#9):
 - **KI-Texturen (ElevenLabs):** Wand, Wand 2 und Boden für Keller/Gewölbe sowie Wald-Dickicht
   und -Boden (Rezepte `EL` in `recipes.py`, Credits in `CREDITS.md`). Decken und die
   Wald-Baumwand blieben CC0 (KI-Fassung nach Palettenreduktion zu rot/verrauscht).
-- **Portraits:** Kopfausschnitte aus Dungeon-Crawl-Sprites (32×32, grob); echte
-  Portrait-Grafiken wären schöner.
 - **VFX:** `slash`, `hit`, `lightning`, `arcane`, `holy`, `nature`, `buff` prozedural.
 - **Deko:** Fass, Regal, Hebel, Fackel, Schild, Spinnennetz, Knochen prozedural.
 - **Musik:** `title` und `vault` sind ruhige Ambient-Stücke; ein eigenes Titelthema fehlt.
