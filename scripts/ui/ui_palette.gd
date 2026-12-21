@@ -20,6 +20,8 @@ const BLUE := Color("4d9be6")
 const DARK_BLUE := Color("4d65b4")
 const VIOLET := Color("905ea9")
 const GREY := Color("7f708a")
+## Nebentext auf Stein (Säule): heller als GREY, das dort im Schaft untergeht
+const MUTED := Color("9babb2")
 const TEAL := Color("0eaf9b")
 
 ## Statuseffekt-ID -> [Farbe, Kürzel, Name] (Schema: docs/interfaces.md).

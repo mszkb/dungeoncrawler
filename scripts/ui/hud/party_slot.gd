@@ -106,7 +106,7 @@ func _draw() -> void:
 		name_col
 	)
 	var info := "%s %d" % [UiData.class_name_of(character), int(character.level)]
-	draw_string(font, Vector2(x0, 24), info, HORIZONTAL_ALIGNMENT_LEFT, tw, fs, UiPalette.GREY)
+	draw_string(font, Vector2(x0, 24), info, HORIZONTAL_ALIGNMENT_LEFT, tw, fs, UiPalette.MUTED)
 	var sx := x0
 	var effects: Dictionary = character.get("status") if character.get("status") else {}
 	for effect_id: String in effects:
@@ -151,7 +151,7 @@ static func _slot_texture(tex: Texture2D) -> Texture2D:
 func _value_line(y: float, label: String, v: int, vmax: int) -> void:
 	var font := get_theme_default_font()
 	var fs := UiThemeBuilder.base_size()
-	draw_string(font, Vector2(PAD, y), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiPalette.GREY)
+	draw_string(font, Vector2(PAD, y), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiPalette.MUTED)
 	draw_string(
 		font,
 		Vector2(PAD, y),
