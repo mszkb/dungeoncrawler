@@ -72,6 +72,12 @@ MONSTER_SFX = ["bandit", "bandit_archer", "bandit_leader", "bat", "boar", "culti
                "ghost", "ghoul", "giant_rat", "giant_spider", "ink_shade", "ogre", "rat",
                "rat_king", "rune_golem", "skeleton", "skeleton_archer", "slime", "treant",
                "velmor", "wolf", "wraith", "zombie"]
+# v1.3 (additiv): Wald im W7-Stil – freistehende Sprites/Boden/Panorama (KI, ElevenLabs)
+FOREST_W7 = ([(f"tree_{i}", [128, 192]) for i in range(1, 9)]
+             + [(f"ground_{i}", [128, 128]) for i in range(1, 5)]
+             + [("backdrop", [800, 80])]
+             + [(f"deco_{d}", [64, 64]) for d in
+                ["bush", "fern", "mushrooms", "log", "rock", "grass"]])
 MUSIC = ["forest", "cellar", "vault", "combat", "boss", "title", "town"]
 AMBIENT = BIOMES
 FONTS = ["Pixelzone", "PublicPixel"]
@@ -98,6 +104,8 @@ def entries():
                         ("status", STATUS), ("ui", UI_ICONS)]:
         for i in ids:
             gfx[f"res://assets/gfx/icons/{folder}/{i}.png"] = [16, 16]
+    for name, sz in FOREST_W7:
+        gfx[f"res://assets/gfx/biomes/forest/w7/{name}.png"] = sz
     # VFX: Höhe 64, Breite = Vielfaches von 64 (Frames = Breite / Höhe) -> nur Höhe fix.
     for v in VFX:
         gfx[f"res://assets/gfx/vfx/{v}.png"] = [0, 64]

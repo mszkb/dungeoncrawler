@@ -56,6 +56,41 @@ lighting, no vignette, no text, fills the whole frame.“*
 | `assets/gfx/biomes/forest/wall_2.png` | … Dense impassable forest thicket: thick bushes and leafy shrubs with dark green and moss green leaves, a few twisted brown branches and one thin tree trunk. Leaves in 3 shades of muted green, highlight from top left. … no sky, no flowers … |
 | `assets/gfx/biomes/forest/floor.png` | … ground texture … Forest floor seen from directly above: short dark grass in muted greens with patches of brown dirt, a few fallen leaves and small pebbles. 3 shades of green, 2 shades of brown. … top-down view … |
 
+### KI-generierte Grafik: Wald im W7-Stil (ElevenLabs)
+
+Gleiche Ausnahme und Lizenz wie oben (ElevenLabs-Nutzungsbedingungen, vom Projektinhaber
+beauftragt). Modell **GPT Image 2.5 Sunburst** (`gpt-image-2.5-sunburst`, Qualität „medium“,
+Sprites mit transparentem Hintergrund), **2026-12-21**, eine Variante je Datei.
+Verarbeitung: `tools/assets/pipeline.py` (`ai_sprite`: Alpha hart, premultiplizierter
+Box-Filter, Anker unten mittig; Böden: Box-Filter, Nähte angeglichen; Panorama: Ausschnitt,
+Naht links/rechts), Palette Resurrect 64, Rezepte `W7` in `tools/assets/recipes.py`.
+Alle Prompts beginnen mit *„Early 1990s VGA painted pixel art, 256-color, semi-realistic
+hand-painted look of classic first-person fantasy RPGs.“*; Sprites enden mit *„Isolated on a
+fully transparent background, no ground, no shadow, no text.“*, Böden mit *„Seamless tileable
+left-right and top-bottom, even flat lighting, no vignette, no text, fills the whole frame.“*
+
+| Datei (`assets/gfx/biomes/forest/w7/`) | Prompt (Kern) |
+|---|---|
+| `tree_1.png` | large old oak tree, thick gnarled trunk, visible roots, dense leafy crown |
+| `tree_2.png` | tall dark spruce fir tree, dense layered drooping branches |
+| `tree_3.png` | slender old birch tree, white and black speckled trunk, airy yellow-green crown |
+| `tree_4.png` | dead gnarled leafless tree, hollow twisted trunk, crooked bare branches, hanging moss |
+| `tree_5.png` | massive ancient beech tree, mossy grey trunk with ivy, broad rounded crown |
+| `tree_6.png` | cluster of two tall pine trees, straight reddish-brown trunks |
+| `tree_7.png` | dense impassable thicket: young oak rising out of bushes, brambles and ferns |
+| `tree_8.png` | crooked old willow-like tree, twisted split trunk, drooping leafy curtains |
+| `ground_1.png` | forest floor from above: mossy grass, fallen brown leaves, twigs, pebbles |
+| `ground_2.png` | forest floor from above: thick layer of fallen autumn leaves with moss |
+| `ground_3.png` | forest floor from above: packed earth trail with grass tufts and clover |
+| `ground_4.png` | dark conifer floor from above: pine needles, cones, moss, small ferns |
+| `backdrop.png` | panoramic backdrop: distant tree line silhouette, misty haze, overcast evening sky (Ausschnitt) |
+| `deco_bush.png` | round leafy green bush with small dark berries |
+| `deco_fern.png` | lush clump of large forest ferns |
+| `deco_mushrooms.png` | cluster of forest mushrooms, red caps with white spots, brown toadstools |
+| `deco_log.png` | fallen mossy log with branch stubs and fungus |
+| `deco_rock.png` | large grey boulder partly covered in moss, small ferns at its foot |
+| `deco_grass.png` | wide tuft of tall wild grass and reeds with small white wildflowers |
+
 ## Audio
 
 Alle Dateien mit `tools/assets/audio_build.py` verarbeitet (Stille am Anfang entfernt,

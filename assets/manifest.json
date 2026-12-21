@@ -922,6 +922,82 @@
    16,
    16
   ],
+  "res://assets/gfx/biomes/forest/w7/tree_1.png": [
+   128,
+   192
+  ],
+  "res://assets/gfx/biomes/forest/w7/tree_2.png": [
+   128,
+   192
+  ],
+  "res://assets/gfx/biomes/forest/w7/tree_3.png": [
+   128,
+   192
+  ],
+  "res://assets/gfx/biomes/forest/w7/tree_4.png": [
+   128,
+   192
+  ],
+  "res://assets/gfx/biomes/forest/w7/tree_5.png": [
+   128,
+   192
+  ],
+  "res://assets/gfx/biomes/forest/w7/tree_6.png": [
+   128,
+   192
+  ],
+  "res://assets/gfx/biomes/forest/w7/tree_7.png": [
+   128,
+   192
+  ],
+  "res://assets/gfx/biomes/forest/w7/tree_8.png": [
+   128,
+   192
+  ],
+  "res://assets/gfx/biomes/forest/w7/ground_1.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/forest/w7/ground_2.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/forest/w7/ground_3.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/forest/w7/ground_4.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/forest/w7/backdrop.png": [
+   800,
+   80
+  ],
+  "res://assets/gfx/biomes/forest/w7/deco_bush.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/w7/deco_fern.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/w7/deco_mushrooms.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/w7/deco_log.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/w7/deco_rock.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/biomes/forest/w7/deco_grass.png": [
+   64,
+   64
+  ],
   "res://assets/gfx/vfx/slash.png": [
    0,
    64
@@ -1013,8 +1089,6 @@
   "res://assets/sfx/spell_heal.ogg",
   "res://assets/sfx/spell_buff.ogg",
   "res://assets/sfx/spell_fail.ogg",
-  "res://assets/sfx/spell_poison.ogg",
-  "res://assets/sfx/spell_resurrection.ogg",
   "res://assets/sfx/ui_click.ogg",
   "res://assets/sfx/ui_hover.ogg",
   "res://assets/sfx/ui_confirm.ogg",
