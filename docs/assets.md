@@ -112,7 +112,7 @@ Beispiel: `res://assets/gfx/vfx/fire.png` (z. B. 384×64 = 6 Frames).
 
 **Gegnerlaute** (`res://assets/sfx/monster/<id>.ogg`, v1.2, additiv): ein kurzer Laut
 (0,7–2,5 s, kein Loop) je ID aus `data/monsters/*.json`, z. B.
-`Audio.sfx("monster/wolf")` beim Auftauchen oder Angriff. IDs: `bandit`, `bandit_archer`,
+`Audio.sfx("monster/wolf")`. Der Kampf (`CombatSfx.for_event`) spielt sie bei Tod und Schaden über Zeit, Fallback `monster_die`/`monster_hurt`. IDs: `bandit`, `bandit_archer`,
 `bandit_leader`, `bat`, `boar`, `cultist`, `druid`, `ghost`, `ghoul`, `giant_rat`,
 `giant_spider`, `ink_shade`, `ogre`, `rat`, `rat_king`, `rune_golem`, `skeleton`,
 `skeleton_archer`, `slime`, `treant`, `velmor`, `wolf`, `wraith`, `zombie`. KI-generiert
