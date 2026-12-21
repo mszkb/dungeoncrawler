@@ -100,6 +100,13 @@ WEATHER_GFX = ([("rain_1", [2, 8]), ("rain_2", [2, 12]), ("rain_3", [3, 16])]
 HUD_ICONS = ["time_dawn", "time_day", "time_dusk", "time_night",
              "weather_clear", "weather_wind", "weather_rain", "weather_snow"]
 WEATHER_LOOPS = ["rain_light", "rain_heavy", "wind", "snow", "night_forest"]
+# v1.7 (additiv): Wasser (#81, docs/adr/0003-water.md)
+WATER_GFX = {"water/water_1": [128, 128], "water/water_2": [128, 128],
+             "water/shallow": [128, 128], "water/shore_n": [128, 32],
+             "water/shore_corner": [32, 32], "icons/items/boat": [24, 24]}
+WATER_GFX.update({f"biomes/forest/clutter/{m}_{i}": [64, 64]
+                  for m in ("reeds", "water_stones") for i in range(1, 4)})
+WATER_SFX = ["ambient/water_lake", "splash_1", "splash_2"]
 # v1.4 (additiv): Boden-Clutter je Biom, 3 Varianten pro Motiv (KI, ElevenLabs), 64×64
 CLUTTER = {
     "forest": ["stones", "mushrooms", "leaves", "twigs", "tufts", "roots", "moss"],
@@ -139,6 +146,8 @@ def entries():
     for name, sz in FOREST_W7:
         gfx[f"res://assets/gfx/biomes/forest/w7/{name}.png"] = sz
     gfx.update(SKY)
+    for name, sz in WATER_GFX.items():
+        gfx[f"res://assets/gfx/{name}.png"] = sz
     for name, sz in WEATHER_GFX:
         gfx[f"res://assets/gfx/weather/{name}.png"] = sz
     for i in HUD_ICONS:
@@ -152,6 +161,7 @@ def entries():
     audio += [f"res://assets/sfx/monster/{m}.ogg" for m in MONSTER_SFX]
     audio += [f"res://assets/sfx/random/{a}.ogg" for a in AMBIENT_RANDOM]
     audio += [f"res://assets/sfx/ambient/weather/{w}.ogg" for w in WEATHER_LOOPS]
+    audio += [f"res://assets/sfx/{w}.ogg" for w in WATER_SFX]
     return gfx, audio
 
 

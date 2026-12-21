@@ -152,6 +152,19 @@ Die Wetter-Partikel (`assets/gfx/weather/rain_*`, `snow_*`, `leaf_*`, `dust_1`) 
 HUD-Icons `assets/gfx/icons/ui/time_*`/`weather_*` sind selbst gepixelt
 (`tools/assets/selfmade.py`, CC0, Projekt).
 
+### KI-generierte Grafik: Wasser (ElevenLabs, #81)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, **2026-12-21**,
+Prompt-Rahmen wie oben; Texturen und Ufer in Draufsicht, Clutter von der Seite.
+
+| Datei | Inhalt / Verarbeitung |
+|---|---|
+| `assets/gfx/water/water_{1,2}.png` | tiefes Seewasser, 1:1; Box-Filter 128×128, Nahtangleich, aufgehellt, Resurrect 64 |
+| `assets/gfx/water/shallow.png` | Flachwasser über Kies, 1:1; wie oben, ohne Aufhellen |
+| `assets/gfx/water/shore_n.png`, `shore_corner.png` | Uferstreifen (Schaum, Schlamm, Sand, Gras), 3:1; `shore_strip`, Ecke daraus berechnet (`shore_corner`) |
+| `assets/gfx/biomes/forest/clutter/{reeds,water_stones}_{1,2,3}.png` | je ein 3:1-Bild mit drei Varianten, per `ai_sprite` zerlegt |
+| `assets/gfx/icons/items/boat.png` | Ruderboot, 3:1 mit drei Ansichten, verwendet die linke |
+
 ## Audio
 
 Alle Dateien mit `tools/assets/audio_build.py` verarbeitet (Stille am Anfang entfernt,
@@ -283,6 +296,15 @@ wiederkehrt; nicht verwendet).
 | `assets/sfx/ambient/weather/wind.ogg` | Strong cold wind blowing through a forest, gusts rising and falling, branches swaying and leaves rustling, continuous, bleak and lonely, no music, seamless loop |
 | `assets/sfx/ambient/weather/snow.ogg` | Quiet winter forest during snowfall, soft muffled low wind, very calm and hushed, faint airy whoosh, cold and still, continuous, no music, seamless loop |
 | `assets/sfx/ambient/weather/night_forest.ogg` | Forest at night ambience, crickets chirping steadily, a soft breeze, one distant owl hoot now and then, dark and calm, continuous, no music, seamless loop |
+
+**Wasser (#81)** – gleiche Ausnahme, gleiches Modell, `prompt_influence` 0.6, **2026-12-21**.
+Loop wie die Wetter-Loops verarbeitet, aber −20 LUFS; Platscher auf −7 dBFS.
+
+| Datei | Prompt |
+|---|---|
+| `assets/sfx/ambient/water_lake.ogg` | Calm forest lake shore, small waves lapping gently against mud and stones, soft continuous water movement, constant even intensity, no birds, no sudden events, no music, seamless loop |
+| `assets/sfx/splash_1.ogg` | Single footstep splashing into shallow water, short, close, realistic, no music |
+| `assets/sfx/splash_2.ogg` | Single heavier boot step wading through knee-deep water, short slosh with a few drops, close, realistic, no music |
 
 ## Schriften
 
