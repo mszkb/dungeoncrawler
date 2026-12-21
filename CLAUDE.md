@@ -58,8 +58,10 @@ zeigen sich erst bei `--import`/Testlauf („SCRIPT ERROR“, „Parse Error“ 
 ## Versionen
 
 - Versionsnummer = Git-Tag `vX.Y.Z` auf `main` (MINOR pro Meilenstein, PATCH für Fixes).
-  Die CI schreibt `git describe --tags --always --dirty` nach `build_info.json`; im Spiel
-  über `BuildInfo.display_version()`. Anleitung: `docs/releases.md`.
+  Tag anlegen: Actions → „Release-Tag“ → Run workflow mit `version` (Tag-Pushes aus
+  Agenten-Sessions sind gesperrt). Die CI schreibt `git describe --tags --always --dirty`
+  nach `build_info.json`; im Spiel über `BuildInfo.display_version()`. Anleitung:
+  `docs/releases.md`.
 
 ## Arbeitsweise bei paralleler Entwicklung
 

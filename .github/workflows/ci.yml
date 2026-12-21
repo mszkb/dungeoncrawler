@@ -3,8 +3,12 @@ name: CI
 on:
   push:
     branches: ["**"]
+    # Reine Release-Commits (nur VERSION geändert) baut release-tag.yml – erst nach dem Taggen.
+    paths-ignore: ["VERSION"]
   pull_request:
   workflow_dispatch:
+  # Aufruf aus release-tag.yml nach dem Anlegen des Tags (Export + Deploy mit neuer Version).
+  workflow_call:
 
 env:
   GODOT_VERSION: "4.8"
@@ -31,6 +35,21 @@ jobs:
         run: gdlint scripts tests tools
       - name: gdformat (check)
         run: gdformat --check scripts tests tools
+      - name: Versions-Konsistenz (VERSION / project.godot / Tag)
+        run: |
+          V="$(tr -d '[:space:]' < VERSION)"
+          P="$(sed -nE 's/^config\/version="([^"]+)"/\1/p' project.godot)"
+          BASE="$(git describe --tags --abbrev=0 2>/dev/null | sed -E 's/^v//' || true)"
+          echo "VERSION=$V project.godot=$P letzter-Tag=${BASE:-keiner} describe=$(git describe --tags --always)"
+          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::VERSION '$V' ist kein SemVer X.Y.Z"; exit 1; }
+          [ "$V" = "$P" ] || echo "::warning::project.godot config/version ($P) != VERSION ($V)"
+          if [ -n "$BASE" ] && [ "$BASE" != "$V" ]; then
+            HIGHER="$(printf '%s\n%s\n' "$BASE" "$V" | sort -V | tail -1)"
+            if [ "$HIGHER" = "$BASE" ]; then
+              echo "::error::VERSION $V liegt hinter dem letzten Tag v$BASE"; exit 1
+            fi
+            echo "::warning::Release v$V noch nicht getaggt (letzter Tag v$BASE) – release-tag.yml legt ihn an"
+          fi
 
   test:
     runs-on: ubuntu-latest
@@ -116,7 +135,7 @@ jobs:
     needs: export
     runs-on: ubuntu-latest
     # Nur von main veröffentlichen, sonst überschreibt ein anderer Branch den Build.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     permissions:
       contents: write
     concurrency:

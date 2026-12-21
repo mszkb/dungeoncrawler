@@ -1,0 +1,80 @@
+name: Release-Tag
+
+# Legt den annotierten Tag v<version> auf main an und stößt danach Export + Deploy mit
+# der neuen Version an (ein Tag-Push per GITHUB_TOKEN löst selbst keine Workflows aus).
+# Zwei Wege (siehe docs/releases.md):
+#   1. Actions → "Release-Tag" → "Run workflow" mit Eingabe version (z. B. 0.2.1)
+#   2. Datei VERSION auf main ändern und committen (Push-Trigger unten)
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version ohne v, z. B. 0.2.1 (leer = Inhalt der Datei VERSION)"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths: ["VERSION"]
+
+concurrency:
+  group: release-tag
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      created: ${{ steps.tag.outputs.created }}
+    steps:
+      # Repo nutzt SHA-256-Objekte -> actions/checkout funktioniert nicht, daher git clone
+      # mit voller Historie und Tags (entspricht fetch-depth: 0).
+      - name: Checkout (SHA-256-Repo)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --branch main "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          git fetch --tags --force origin
+          git checkout -q "$GITHUB_SHA"
+      - name: Tag v<version> anlegen (falls neu)
+        id: tag
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          set -euo pipefail
+          V="$(echo "${INPUT_VERSION:-}" | tr -d '[:space:]' | sed -E 's/^v//')"
+          if [ -z "$V" ]; then
+            [ -f VERSION ] || { echo "::error::Keine Version angegeben und keine Datei VERSION"; exit 1; }
+            V="$(tr -d '[:space:]' < VERSION)"
+          fi
+          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::Version '$V' ist kein SemVer X.Y.Z"; exit 1; }
+          P="$(sed -nE 's/^config\/version="([^"]+)"/\1/p' project.godot)"
+          [ "$V" = "$P" ] || echo "::warning::project.godot config/version ($P) != $V – bitte angleichen"
+          LAST="$(git describe --tags --abbrev=0 2>/dev/null | sed -E 's/^v//' || true)"
+          if [ -n "$LAST" ] && [ "$LAST" != "$V" ] && [ "$(printf '%s\n%s\n' "$LAST" "$V" | sort -V | tail -1)" = "$LAST" ]; then
+            echo "::error::Version $V liegt hinter dem letzten Tag v$LAST"; exit 1
+          fi
+          T="v$V"
+          echo "tag=$T" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/$T" >/dev/null; then
+            echo "::notice::Tag $T existiert bereits – nichts zu tun."
+            echo "created=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$T" -m "$T" "$GITHUB_SHA"
+          git push origin "refs/tags/$T"
+          echo "::notice::Tag $T auf $GITHUB_SHA angelegt."
+          echo "created=true" >> "$GITHUB_OUTPUT"
+
+  # Export + deploy-web mit der neuen Version (git describe sieht jetzt den Tag).
+  build:
+    needs: tag
+    if: needs.tag.outputs.created == 'true'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/ci.yml
