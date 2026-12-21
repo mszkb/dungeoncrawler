@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BiomeTheme" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="BiomeTheme" load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/render/biome_theme.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/wall.png" id="2_wall"]
@@ -9,6 +9,9 @@
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/stairs_down.png" id="7_stairs_down"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/pit.png" id="8_pit"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/wall_2.png" id="9_wall_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/w7/tree_1.png" id="10_tree_1"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/w7/ground_1.png" id="11_ground_1"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/w7/backdrop.png" id="12_backdrop"]
 
 [resource]
 script = ExtResource("1_script")
@@ -34,3 +37,6 @@ flicker = 0.0
 music = "res://assets/music/forest.ogg"
 ambient_sound = "res://assets/sfx/ambient/forest.ogg"
 step_sfx = "res://assets/sfx/step_forest.ogg"
+wall_sprites = Array[Texture2D]([ExtResource("10_tree_1")])
+floor_variants = Array[Texture2D]([ExtResource("11_ground_1")])
+backdrop = ExtResource("12_backdrop")

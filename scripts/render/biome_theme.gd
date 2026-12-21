@@ -48,6 +48,45 @@ extends Resource
 ## Schrittgeräusch pro Feld (Bereich Grafik & Audio, z. B. res://assets/sfx/step_cellar.ogg).
 @export_file("*.ogg", "*.wav", "*.mp3") var step_sfx: String = ""
 
+@export_group("Offene Optik (Wald, Wizardry-7-Stil)")
+## Freigestellte Sprites statt Wandwürfeln: massive Zellen am Rand offener Felder bekommen
+## 1–2 Billboards (Bäume/Dickicht, Anker unten mittig, Alpha 0/255). Leer = Würfel wie bisher.
+@export var wall_sprites: Array[Texture2D] = []
+## Breite eines Wand-Sprites in Zellen (Höhe folgt dem Seitenverhältnis); >1 = Nachbarn
+## überlappen, das Raster verschwindet.
+@export_range(0.5, 3.0, 0.05) var wall_sprite_width: float = 1.3
+## Zufälliger Versatz der Sprites innerhalb der Zelle (deterministisch pro Zelle).
+@export_range(0.0, 0.4, 0.01) var wall_sprite_jitter: float = 0.15
+## Bodenvarianten (ersetzen floor_tex), gemischt per Zell-Seed.
+@export var floor_variants: Array[Texture2D] = []
+## Panorama (horizontal nahtlos, Baumlinie unten), springt pro Drehung um ein Viertel.
+@export var backdrop: Texture2D
+## Pixel-Skalierung des Panoramas in der Ansicht (800×80 bei 2 = 1600×160).
+@export_range(1, 4) var backdrop_scale: int = 2
+## Unterkante des Panoramas unter dem Horizont (Bildmitte), in Ansichts-Pixeln.
+@export_range(-60, 60) var backdrop_offset: int = 10
+## Deko-Billboards (Büsche, Farn) am Rand offener Felder; Anteil der Felder mit Deko.
+@export var deco_sprites: Array[Texture2D] = []
+@export_range(0.0, 1.0, 0.05) var deco_chance: float = 0.5
+@export_range(0.1, 1.0, 0.05) var deco_size: float = 0.45
+
+
+## Offene Optik aktiv (Wand-Sprites statt Würfel)?
+func uses_wall_sprites() -> bool:
+	return not wall_sprites.is_empty()
+
+
+## Deterministischer Hash einer Zelle (für Varianten/Versatz), ≥ 0.
+static func cell_hash(cell: Vector2i, salt: int = 0) -> int:
+	return absi(cell.x * 73856093 ^ cell.y * 19349663 ^ (salt + 1) * 83492791)
+
+
+## Bodentextur einer Zelle: mit Varianten nur diese (gemischt), sonst floor_tex.
+func floor_for(cell: Vector2i) -> Texture2D:
+	if floor_variants.is_empty():
+		return floor_tex
+	return floor_variants[cell_hash(cell, 7) % floor_variants.size()]
+
 
 ## Lädt res://data/biomes/<id>.tres; Fallback: "cellar".
 static func load_biome(biome_id: String) -> BiomeTheme:

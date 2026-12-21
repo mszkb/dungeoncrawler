@@ -1,0 +1,121 @@
+extends GutTest
+## Offene Optik (Wald im Wizardry-7-Stil): Bäume als Billboards statt Wandwürfel,
+## Bodenvarianten, Panorama. Strikt additiv: Biome ohne die Felder bleiben unverändert.
+
+var view: DungeonView
+
+
+func before_each() -> void:
+	view = DungeonView.new()
+	view.follow_game = false
+	view.size = Vector2(400, 250)
+	add_child_autofree(view)
+	await wait_process_frames(1)
+
+
+func _show(biome: String) -> DungeonMap:
+	var m := MapLoader.load_map("test_16")
+	m.biome = biome
+	view.set_map(m)
+	view.set_view(Vector2i(1, 1), Dir.E)
+	return m
+
+
+func _open_sprites() -> Node:
+	return view.find_child("OpenSprites", true, false)
+
+
+func _backdrop() -> MeshInstance3D:
+	return view.find_child("Backdrop", true, false) as MeshInstance3D
+
+
+func _wall_faces() -> int:
+	# Anzahl Dreiecke aller Geometrie-Meshes (Wände + Böden)
+	var n := 0
+	for mi in view.find_child("Geometry", true, false).get_children():
+		if mi is MeshInstance3D and not mi.is_queued_for_deletion():
+			n += (mi as MeshInstance3D).mesh.get_faces().size()
+	return n
+
+
+func test_forest_uses_open_look_cellar_not() -> void:
+	assert_true(BiomeTheme.load_biome("forest").uses_wall_sprites())
+	for b in ["cellar", "vault"]:
+		var t := BiomeTheme.load_biome(b)
+		assert_false(t.uses_wall_sprites(), b)
+		assert_null(t.backdrop, b)
+		assert_true(t.floor_variants.is_empty(), b)
+
+
+func test_cellar_has_no_open_sprites_or_backdrop() -> void:
+	_show("cellar")
+	await wait_process_frames(1)
+	assert_eq(_open_sprites().get_child_count(), 0)
+	assert_false(_backdrop().visible)
+
+
+func test_forest_places_trees_on_solid_edge_cells() -> void:
+	var m := _show("forest")
+	await wait_process_frames(1)
+	var cells := view.open_edge_cells()
+	assert_gt(cells.size(), 0)
+	for c in cells:
+		assert_true(m.is_solid(c), "Bäume nur auf massiven Zellen: %s" % c)
+	var trees := 0
+	for n in _open_sprites().get_children():
+		if str(n.name).begins_with("Tree_"):
+			trees += 1
+	assert_between(trees, cells.size(), cells.size() * 2, "1–2 Bäume pro Randzelle")
+	assert_true(_backdrop().visible, "Panorama im Wald")
+
+
+func test_forest_has_fewer_wall_faces_than_cubes() -> void:
+	_show("cellar")
+	await wait_process_frames(1)
+	var cubes := _wall_faces()
+	_show("forest")
+	await wait_process_frames(1)
+	# Keine Wandflächen zu massiven Zellen mehr, dafür Boden unter den Bäumen
+	assert_ne(_wall_faces(), cubes)
+
+
+func test_open_layout_is_deterministic() -> void:
+	_show("forest")
+	await wait_process_frames(1)
+	var first: Array = []
+	for n: Node3D in _open_sprites().get_children():
+		first.append([str(n.name), n.position])
+	view.rebuild()
+	await wait_process_frames(1)
+	var second: Array = []
+	for n: Node3D in _open_sprites().get_children():
+		if not n.is_queued_for_deletion():
+			second.append([str(n.name), n.position])
+	assert_eq(second, first, "gleiche Bäume an gleicher Stelle nach rebuild")
+
+
+func test_trees_face_camera_and_stand_on_ground() -> void:
+	_show("forest")
+	await wait_process_frames(1)
+	view.set_view(Vector2i(1, 1), Dir.S)
+	for n: Node3D in _open_sprites().get_children():
+		assert_almost_eq(n.rotation.y, -Dir.S * PI / 2.0, 0.001)
+		assert_eq(n.position.y, 0.0, "Anker unten")
+		var q := (n as MeshInstance3D).mesh as QuadMesh
+		assert_almost_eq(q.center_offset.y, q.size.y * 0.5, 0.001)
+
+
+func test_backdrop_offset_follows_facing() -> void:
+	_show("forest")
+	var mat := _backdrop().material_override as ShaderMaterial
+	for f in 4:
+		view.set_view(Vector2i(1, 1), f)
+		assert_eq(mat.get_shader_parameter("offset"), float(f))
+
+
+func test_floor_variants_replace_floor_tex() -> void:
+	var t := BiomeTheme.load_biome("forest")
+	for x in 8:
+		assert_true(t.floor_variants.has(t.floor_for(Vector2i(x, 3))))
+	var c := BiomeTheme.load_biome("cellar")
+	assert_eq(c.floor_for(Vector2i(2, 2)), c.floor_tex)

@@ -11,7 +11,12 @@ extends SubViewportContainer
 ##
 ## Mit follow_game = true hört der View selbst auf den Events-Bus (Standard).
 ## Die SubViewport-Auflösung entspricht der Control-Größe in Basis-Pixeln
-## (Projekt läuft in 480x270, Stretch "viewport") -> echte Low-Res-Pixel.
+## (Projekt läuft in 640×360, Stretch "viewport") -> echte Low-Res-Pixel.
+##
+## Offene Optik (Wald, Wizardry-7-Stil): setzt das Biom `wall_sprites`, werden massive
+## Zellen am Rand offener Felder zu freigestellten Billboards (Bäume, Dickicht) statt
+## Wandwürfeln; dazu Bodenvarianten, Deko-Billboards und ein Panorama hinter allem
+## (BiomeTheme, Gruppe „Offene Optik“). Gangbarkeit/Kollision ändern sich nicht.
 
 const CELL := 1.0
 const WALL_H := 1.0
@@ -57,6 +62,8 @@ var _geometry: Node3D
 var _sprites: Node3D  # dynamische Actors (set_actor)
 var _entities: Node3D  # Billboards aus Karten-Entities
 var _wall_deco: Node3D  # Wand-Sprites aus Karten-Entities
+var _open: Node3D  # offene Optik: Baum-/Deko-Billboards
+var _backdrop: MeshInstance3D  # offene Optik: Panorama vor der fernen Clip-Ebene
 var _camera: Camera3D
 var _env: WorldEnvironment
 var _materials: Dictionary = {}  # Texture2D -> ShaderMaterial
@@ -67,6 +74,7 @@ var _light_bonus := 0.0
 
 var _surface_shader: Shader = preload("res://assets/shaders/dungeon_surface.gdshader")
 var _palette_shader: Shader = preload("res://assets/shaders/palette_quantize.gdshader")
+var _backdrop_shader: Shader = preload("res://assets/shaders/backdrop_panorama.gdshader")
 
 
 func _ready() -> void:
@@ -97,11 +105,20 @@ func _ready() -> void:
 	_wall_deco = Node3D.new()
 	_wall_deco.name = "WallDeco"
 	_world.add_child(_wall_deco)
+	_open = Node3D.new()
+	_open.name = "OpenSprites"
+	_world.add_child(_open)
 	_camera = Camera3D.new()
 	_camera.fov = FOV
 	_camera.near = 0.05
 	_camera.current = true
 	_world.add_child(_camera)
+	_backdrop = MeshInstance3D.new()
+	_backdrop.name = "Backdrop"
+	_backdrop.mesh = QuadMesh.new()
+	_backdrop.visible = false
+	_backdrop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_camera.add_child(_backdrop)
 	_env = WorldEnvironment.new()
 	_env.environment = Environment.new()
 	_env.environment.background_mode = Environment.BG_COLOR
@@ -149,6 +166,7 @@ func set_biome(t: BiomeTheme) -> void:
 	if t != null:
 		_env.environment.background_color = t.sky_color if not t.has_ceiling else t.fog_color
 		_camera.far = t.light_radius + 0.6
+	_setup_backdrop()
 	rebuild()
 
 
@@ -162,14 +180,18 @@ func set_view(pos: Vector2i, facing: int) -> void:
 	_camera.position = center - Vector3(fwd.x, 0, fwd.y) * EYE_BACK
 	_camera.rotation = Vector3(0, -facing * PI / 2.0, 0)
 	# Billboards zur Kamera drehen (nur 4 Richtungen -> exakt, ohne Shader).
-	for s: Node3D in _sprites.get_children() + _entities.get_children():
+	for s: Node3D in _sprites.get_children() + _entities.get_children() + _open.get_children():
 		s.rotation.y = _camera.rotation.y
+	_update_backdrop()
 
 
 func rebuild() -> void:
 	if _geometry == null:
 		return
 	for c in _geometry.get_children():
+		c.queue_free()
+	for c in _open.get_children():
+		_open.remove_child(c)  # sofort weg, damit die neuen Billboards ihre Namen bekommen
 		c.queue_free()
 	if map == null or theme_res == null:
 		return
@@ -180,6 +202,12 @@ func rebuild() -> void:
 			if map.is_solid(p):
 				continue
 			_build_cell(p, tools)
+	if theme_res.uses_wall_sprites():
+		# Offene Optik: Boden auch unter den Bäumen (sonst Löcher zwischen den Stämmen)
+		for c in open_edge_cells():
+			var ft := theme_res.floor_for(c)
+			if ft:
+				_add_floor(_tool(tools, ft), c)
 	for tex: Texture2D in tools:
 		var st: SurfaceTool = tools[tex]
 		var mi := MeshInstance3D.new()
@@ -187,6 +215,8 @@ func rebuild() -> void:
 		mi.material_override = _material_for(tex)
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_geometry.add_child(mi)
+	if theme_res.uses_wall_sprites():
+		_build_open_sprites()
 	_rebuild_entities()
 	set_view(view_pos, view_facing)
 
@@ -258,7 +288,7 @@ func get_viewport_texture() -> ViewportTexture:
 func _build_cell(p: Vector2i, tools: Dictionary) -> void:
 	var t := theme_res
 	var cell_type := map.get_cell(p)
-	var floor_tex := t.floor_tex
+	var floor_tex := t.floor_for(p)
 	if cell_type == DungeonMap.Cell.STAIRS_DOWN and t.stairs_down:
 		floor_tex = t.stairs_down
 	elif cell_type == DungeonMap.Cell.PIT and t.pit:
@@ -276,6 +306,9 @@ func _build_cell(p: Vector2i, tools: Dictionary) -> void:
 		var tex: Texture2D = null
 		match face:
 			DungeonMap.Edge.WALL:
+				# Offene Optik: zur massiven Zelle hin keine Wand, dort stehen Bäume
+				if t.uses_wall_sprites() and map.is_solid(p + Dir.vec(d)):
+					continue
 				tex = t.wall_for(p, d)
 			DungeonMap.Edge.DOOR:
 				tex = t.door
@@ -360,6 +393,123 @@ func _material_for(tex: Texture2D) -> ShaderMaterial:
 		_apply_light(mat)
 	_materials[tex] = mat
 	return mat
+
+
+# --- Offene Optik (Wald) ---------------------------------------------------------------------
+
+
+## Massive Zellen, die an ein offenes Feld grenzen (auch diagonal, auch außerhalb der
+## Karte) – dort stehen die Wand-Sprites. Sortiert für deterministische Reihenfolge.
+func open_edge_cells() -> Array[Vector2i]:
+	var seen := {}
+	for y in map.height:
+		for x in map.width:
+			var p := Vector2i(x, y)
+			if map.is_solid(p):
+				continue
+			for oy in range(-1, 2):
+				for ox in range(-1, 2):
+					var n := p + Vector2i(ox, oy)
+					if n != p and map.is_solid(n):
+						seen[n] = true
+	var out: Array[Vector2i] = []
+	out.assign(seen.keys())
+	out.sort_custom(_cell_less)
+	return out
+
+
+static func _cell_less(a: Vector2i, b: Vector2i) -> bool:
+	return a.y < b.y or (a.y == b.y and a.x < b.x)
+
+
+func _build_open_sprites() -> void:
+	var t := theme_res
+	for cell in open_edge_cells():
+		var count := 2 if BiomeTheme.cell_hash(cell, 3) % 3 == 0 else 1
+		for i in count:
+			var hh := BiomeTheme.cell_hash(cell, 11 + i * 5)
+			var tex: Texture2D = t.wall_sprites[hh % t.wall_sprites.size()]
+			var jx := (float(hh % 1000) / 999.0 - 0.5) * 2.0 * t.wall_sprite_jitter
+			var jz := (float((hh / 1000) % 1000) / 999.0 - 0.5) * 2.0 * t.wall_sprite_jitter
+			var factor := 1.0 if i == 0 else 0.8
+			var node := _make_open_billboard(tex, t.wall_sprite_width * factor)
+			node.position = Vector3(cell.x + 0.5 + jx, 0.0, cell.y + 0.5 + jz) * CELL
+			node.name = "Tree_%d_%d_%d" % [cell.x, cell.y, i]
+			_open.add_child(node)
+	if not t.deco_sprites.is_empty():
+		_build_open_deco()
+
+
+## Deko am Rand offener Felder (Richtung einer massiven Nachbarzelle), verdeckt Kanten.
+func _build_open_deco() -> void:
+	var t := theme_res
+	for y in map.height:
+		for x in map.width:
+			var p := Vector2i(x, y)
+			if map.is_solid(p):
+				continue
+			var h := BiomeTheme.cell_hash(p, 23)
+			if float(h % 100) / 100.0 >= t.deco_chance:
+				continue
+			for k in 4:
+				var d := (h + k) % 4
+				if not map.is_solid(p + Dir.vec(d)):
+					continue
+				var tex: Texture2D = t.deco_sprites[(h / 7) % t.deco_sprites.size()]
+				var v := Vector2(Dir.vec(d)) * 0.38
+				var node := _make_open_billboard(tex, t.deco_size)
+				node.position = Vector3(p.x + 0.5 + v.x, 0.0, p.y + 0.5 + v.y) * CELL
+				node.name = "Deco_%d_%d" % [p.x, p.y]
+				_open.add_child(node)
+				break
+
+
+## Billboard mit Anker unten mittig, Breite `width` Zellen (Höhe nach Seitenverhältnis).
+func _make_open_billboard(tex: Texture2D, width: float) -> MeshInstance3D:
+	var aspect := float(tex.get_height()) / maxf(1.0, float(tex.get_width()))
+	var q := QuadMesh.new()
+	q.size = Vector2(width, width * aspect) * CELL
+	q.center_offset = Vector3(0, width * aspect * 0.5 * CELL, 0)
+	var mi := MeshInstance3D.new()
+	mi.mesh = q
+	mi.material_override = _material_for(tex)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.rotation.y = _camera.rotation.y if _camera else 0.0
+	return mi
+
+
+func _setup_backdrop() -> void:
+	var t := theme_res
+	if t == null or t.backdrop == null:
+		_backdrop.visible = false
+		return
+	var mat := ShaderMaterial.new()
+	mat.shader = _backdrop_shader
+	mat.set_shader_parameter("panorama", t.backdrop)
+	mat.set_shader_parameter("tex_size", Vector2(t.backdrop.get_size()))
+	mat.set_shader_parameter("scale", float(t.backdrop_scale))
+	mat.set_shader_parameter("bottom_offset", float(t.backdrop_offset))
+	mat.set_shader_parameter("sky_color", t.sky_color)
+	mat.set_shader_parameter("ground_color", t.fog_color)
+	mat.set_shader_parameter("tint", t.tint)
+	_backdrop.material_override = mat
+	_backdrop.visible = true
+	_update_backdrop()
+
+
+## Panorama vor die ferne Clip-Ebene legen, Größe = Sichtfeld, Versatz = Blickrichtung.
+func _update_backdrop() -> void:
+	if _backdrop == null or not _backdrop.visible:
+		return
+	var vp := Vector2(_viewport.size) if _viewport.size.x > 0 else size
+	vp = vp.max(Vector2.ONE)
+	var d := _camera.far - 0.05
+	var h := 2.0 * d * tan(deg_to_rad(FOV) * 0.5)
+	(_backdrop.mesh as QuadMesh).size = Vector2(h * vp.x / vp.y, h)
+	_backdrop.position = Vector3(0, 0, -d)
+	var mat := _backdrop.material_override as ShaderMaterial
+	mat.set_shader_parameter("view_px", vp)
+	mat.set_shader_parameter("offset", float(posmod(view_facing, 4)))
 
 
 # --- Entities / Billboards ------------------------------------------------------------------
