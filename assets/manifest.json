@@ -1214,6 +1214,14 @@
    64,
    64
   ],
+  "res://assets/gfx/biomes/forest/w7/backdrop_treeline.png": [
+   800,
+   80
+  ],
+  "res://assets/gfx/sky/clouds.png": [
+   800,
+   60
+  ],
   "res://assets/gfx/vfx/slash.png": [
    0,
    64
@@ -1347,7 +1355,16 @@
   "res://assets/sfx/monster/velmor.ogg",
   "res://assets/sfx/monster/wolf.ogg",
   "res://assets/sfx/monster/wraith.ogg",
-  "res://assets/sfx/monster/zombie.ogg"
+  "res://assets/sfx/monster/zombie.ogg",
+  "res://assets/sfx/random/forest_owl.ogg",
+  "res://assets/sfx/random/forest_wolf.ogg",
+  "res://assets/sfx/random/forest_branch.ogg",
+  "res://assets/sfx/random/cellar_drips.ogg",
+  "res://assets/sfx/random/cellar_chains.ogg",
+  "res://assets/sfx/random/cellar_scratch.ogg",
+  "res://assets/sfx/random/vault_scream.ogg",
+  "res://assets/sfx/random/vault_stone.ogg",
+  "res://assets/sfx/random/vault_whispers.ogg"
  ],
  "fonts": [
   "res://assets/fonts/Pixelzone.ttf",
