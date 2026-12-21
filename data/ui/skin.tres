@@ -1,6 +1,32 @@
-[gd_resource type="Resource" script_class="UiSkin" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="UiSkin" load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/ui_skin.gd" id="1_skin"]
+[ext_resource type="Texture2D" path="res://assets/gfx/ui/panel.png" id="2_panel"]
+[ext_resource type="Texture2D" path="res://assets/gfx/ui/window.png" id="3_window"]
+[ext_resource type="Texture2D" path="res://assets/gfx/ui/title_bar.png" id="4_title_bar"]
+[ext_resource type="Texture2D" path="res://assets/gfx/ui/view_frame.png" id="5_view_frame"]
+[ext_resource type="Texture2D" path="res://assets/gfx/ui/dialog_box.png" id="6_dialog_box"]
+[ext_resource type="Texture2D" path="res://assets/gfx/ui/combat_panel.png" id="7_combat_panel"]
+[ext_resource type="Texture2D" path="res://assets/gfx/ui/slot_frame.png" id="8_slot_frame"]
+[ext_resource type="Texture2D" path="res://assets/gfx/ui/portrait_frame.png" id="9_portrait_frame"]
+[ext_resource type="Texture2D" path="res://assets/gfx/ui/button_normal.png" id="10_button_normal"]
+[ext_resource type="Texture2D" path="res://assets/gfx/ui/button_hover.png" id="11_button_hover"]
+[ext_resource type="Texture2D" path="res://assets/gfx/ui/button_pressed.png" id="12_button_pressed"]
+[ext_resource type="Texture2D" path="res://assets/gfx/ui/button_disabled.png" id="13_button_disabled"]
+[ext_resource type="Texture2D" path="res://assets/gfx/ui/line_edit.png" id="14_line_edit"]
 
 [resource]
 script = ExtResource("1_skin")
+panel = ExtResource("2_panel")
+window = ExtResource("3_window")
+title_bar = ExtResource("4_title_bar")
+view_frame = ExtResource("5_view_frame")
+dialog_box = ExtResource("6_dialog_box")
+combat_panel = ExtResource("7_combat_panel")
+slot_frame = ExtResource("8_slot_frame")
+portrait_frame = ExtResource("9_portrait_frame")
+button_normal = ExtResource("10_button_normal")
+button_hover = ExtResource("11_button_hover")
+button_pressed = ExtResource("12_button_pressed")
+button_disabled = ExtResource("13_button_disabled")
+line_edit = ExtResource("14_line_edit")
