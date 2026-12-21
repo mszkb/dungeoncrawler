@@ -86,9 +86,10 @@ Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
 
 ## Credits
 
-Kontostand 17 376 von 203 115. Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon
-eins verworfen), Spielrahmen 98, Icons 588, Monster 588 (ersetzt) und 490, NPC und Deko 392. Dreimal lag der Kontostand ~190 über der Summe der
-Einzelpreise, zuletzt nach dem Spielrahmen (ungeklärt); bei den Porträts stimmte er genau.
+Verbraucht für dieses Projekt: Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon eins
+verworfen), Spielrahmen 98, Icons 588, Monster 588 (ersetzt) und 490, NPC und Deko 392; dazu die
+Serien vor #80. Der Kontostand (21 183 von 203 115) liegt höher, weil auch andere Projekte das
+Konto nutzen. Verbrauch deshalb aus den Einzelpreisen zählen, nicht aus dem Kontostand.
 Schätzung offen: Innenraum ~3 000–3 500.
 
 ## Nächste Schritte
