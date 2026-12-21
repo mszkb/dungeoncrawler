@@ -17,6 +17,19 @@ Bezeichner Englisch.
   Projektinhaber beauftragte ElevenLabs-Assets (Abschnitte „KI-generiert“ in `CREDITS.md`).
 - Datengetrieben: Inhalte unter `data/` (JSON/.tres), nicht hart codiert.
 
+## Grafik bei jeder Planung mitdenken
+
+Grafik ist Teil jeder Feature-/Issue-Planung, nicht Nacharbeit (Wunsch des Projektinhabers
+nach dem Wald-Umbau in v0.4.0):
+
+- Bei jedem Feature/Issue die Grafik-Frage stellen: Welche Sprites, Texturen, VFX braucht
+  es? Alpha/Ebenen (Billboard, Wand-Sprite, Boden, Panorama)? Passt es zum Wizardry-7-Look
+  (`docs/adr/0002-open-biome.md`, `docs/style-guide.md`)?
+- Asset-Bedarf im Issue auflisten (Datei, Größe, Anker, Alpha) und die Assets-Session
+  früh einbinden statt nachträglich (Maße aus dem Renderer mitgeben).
+- Neue Features nach Möglichkeit mit Screenshots aus dem echten Renderer belegen
+  (Issue-/Branch-Notizen, `docs/images`; Werkzeuge siehe unten).
+
 ## Godot installieren (Linux, headless nutzbar)
 
 Version **4.8-stable** (Standard, nicht .NET):
