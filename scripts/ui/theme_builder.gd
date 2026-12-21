@@ -162,11 +162,79 @@ static func apply(t: Theme, high_contrast := false) -> void:
 	t.set_color("font_hovered_color", "TabContainer", acc)
 	t.set_font_size("font_size", "TabContainer", fs)
 
+	_apply_variations(t, high_contrast)
+
 	# Separatoren
 	t.set_constant("separation", "VBoxContainer", 2)
 	t.set_constant("separation", "HBoxContainer", 2)
 	t.set_constant("h_separation", "GridContainer", 2)
 	t.set_constant("v_separation", "GridContainer", 2)
+
+
+## Theme-Typvarianten für Elemente mit eigenem Aussehen (#80). Ohne Skin-Textur sehen
+## sie aus wie vorher (gleiche Farben wie die früheren eigenen StyleBoxen); mit Textur
+## (data/ui/skin.tres) werden sie zu 9-Slice-StyleBoxTexture. Hoher Kontrast: nie Texturen.
+static func _apply_variations(t: Theme, high_contrast: bool) -> void:
+	var skin: UiSkin = null if high_contrast else UiSkin.current()
+	var bg := UiPalette.panel()
+	var border := UiPalette.border()
+	var acc := UiPalette.accent()
+	# [Variante, Basistyp, StyleBox-Name, Skin-Schlüssel, Rückfall]
+	var dialog := box(Color(0.180392, 0.133333, 0.184314, 0.94), Color("977c5f"), 2, 2)
+	var portrait := box(Color("3e3546"), Color("c7b08b"), 2, 1)
+	var specs := [
+		["WindowFrame", "PanelContainer", "panel", "window", box(bg, border, 3)],
+		["TitleBar", "PanelContainer", "panel", "title_bar", StyleBoxEmpty.new()],
+		["ViewFrame", "Panel", "panel", "view_frame", box(bg, border)],
+		["BottomFrame", "Panel", "panel", "panel", box(bg, border)],
+		["LogFrame", "Panel", "panel", "panel", box(bg, border)],
+		["DialogBox", "Panel", "panel", "dialog_box", dialog],
+		["PortraitFrame", "Panel", "panel", "portrait_frame", portrait],
+		["SlotFrame", "Panel", "panel", "slot_frame", box(bg, border)],
+		["CombatPanel", "Panel", "panel", "combat_panel", box(Color("2e222fdd"), Color("3e3546"))],
+		[
+			"CombatPanelSolid",
+			"Panel",
+			"panel",
+			"combat_panel",
+			box(Color("2e222f"), Color("3e3546"))
+		],
+		[
+			"CombatPanelActive",
+			"Panel",
+			"panel",
+			"combat_panel",
+			box(Color("2e222f"), Color("f9c22b"))
+		],
+	]
+	for spec: Array in specs:
+		t.set_type_variation(spec[0], spec[1])
+		var tex_box: StyleBox = skin.style_for(spec[3]) if skin else null
+		t.set_stylebox(spec[2], spec[0], tex_box if tex_box else spec[4])
+	# Buttons und Grund-Panels mit Skin-Texturen (sonst bleiben die Flat-Boxen von oben)
+	if skin:
+		var map := {
+			"normal": "button_normal",
+			"hover": "button_hover",
+			"pressed": "button_pressed",
+			"hover_pressed": "button_pressed",
+			"disabled": "button_disabled",
+		}
+		for state: String in map:
+			var sb := skin.style_for(map[state], 2)
+			if sb:
+				t.set_stylebox(state, "Button", sb)
+				t.set_stylebox(state, "OptionButton", sb)
+		var panel_sb := skin.style_for("panel")
+		if panel_sb:
+			t.set_stylebox("panel", "Panel", panel_sb)
+			t.set_stylebox("panel", "PanelContainer", panel_sb)
+		var le := skin.style_for("line_edit", 2)
+		if le:
+			t.set_stylebox("normal", "LineEdit", le)
+	# Kampf: aktive Einheit mit Akzentrahmen bleibt auch mit Skin erkennbar
+	if t.get_stylebox("panel", "CombatPanelActive") is StyleBoxFlat:
+		(t.get_stylebox("panel", "CombatPanelActive") as StyleBoxFlat).border_color = acc
 
 
 ## 1-px-Rahmen-Stylebox. `margin` = Innenabstand des Inhalts.

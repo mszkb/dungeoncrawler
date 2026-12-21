@@ -149,6 +149,7 @@ static func _find_focusable(node: Node) -> Control:
 func make_window(title: String, rect: Rect2) -> VBoxContainer:
 	var panel := PanelContainer.new()
 	panel.name = "Window"
+	panel.theme_type_variation = &"WindowFrame"
 	panel.position = rect.position
 	panel.size = rect.size
 	panel.custom_minimum_size = rect.size

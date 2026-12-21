@@ -13,7 +13,8 @@ extends Control
 
 signal choice_made(index: int)
 
-const PORTRAIT_SIZE := 48
+## Portrait-Fläche im Dialog (64er-Master, #80); kleinere Bilder ganzzahlig vergrößert.
+const PORTRAIT_SIZE := 64
 const DEMO_DIALOG := "demo"
 const COLOR_CHOICE := Color("e8d5b0")
 const COLOR_SELECTED := Color("f9e27d")

@@ -35,6 +35,7 @@ offset_top = 2.0
 offset_right = 522.0
 offset_bottom = 256.0
 mouse_filter = 2
+theme_type_variation = &"ViewFrame"
 
 [node name="DungeonView" parent="." instance=ExtResource("2_view")]
 layout_mode = 0
@@ -70,6 +71,7 @@ offset_top = 256.0
 offset_right = 638.0
 offset_bottom = 358.0
 mouse_filter = 2
+theme_type_variation = &"BottomFrame"
 
 [node name="Bottom" type="Control" parent="."]
 unique_name_in_owner = true
@@ -110,6 +112,7 @@ offset_top = 4.0
 offset_right = 346.0
 offset_bottom = 94.0
 mouse_filter = 2
+theme_type_variation = &"LogFrame"
 
 [node name="Log" type="RichTextLabel" parent="Bottom/Controls"]
 unique_name_in_owner = true

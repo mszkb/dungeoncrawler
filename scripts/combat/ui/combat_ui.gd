@@ -197,7 +197,7 @@ func _label(parent: Node, pos: Vector2, color: Color) -> Label:
 
 
 func _panel(rect: Rect2, solid := false) -> Panel:
-	return CombatUiWidgets.panel(self, rect, C_PANEL_SOLID if solid else C_PANEL, C_PANEL_LIGHT)
+	return CombatUiWidgets.panel(self, rect, &"CombatPanelSolid" if solid else &"CombatPanel")
 
 
 func _bar(parent: Node, rect: Rect2, color: Color) -> Array[ColorRect]:
@@ -425,9 +425,8 @@ func _update_party() -> void:
 		if not u.is_alive():
 			col = C_DIM
 		n["name"].add_theme_color_override("font_color", col)
-		var sb := (n["panel"] as Panel).get_theme_stylebox("panel") as StyleBoxFlat
-		if sb:
-			sb.border_color = C_GOLD if active else C_PANEL_LIGHT
+		var var_name := &"CombatPanelActive" if active else &"CombatPanelSolid"
+		(n["panel"] as Panel).theme_type_variation = var_name
 
 
 func _command_text(cmd: Dictionary) -> String:

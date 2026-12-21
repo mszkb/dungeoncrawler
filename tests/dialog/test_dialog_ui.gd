@@ -116,7 +116,7 @@ func test_auto_choice_has_no_number() -> void:
 func test_placeholder_portrait() -> void:
 	var tex: Texture2D = box.get_portrait("res://gibt/es/nicht.png", "x")
 	assert_not_null(tex)
-	assert_eq(tex.get_size(), Vector2(48, 48))
+	assert_eq(tex.get_size(), Vector2(64, 64), "Portrait-Fläche 64 px (#80)")
 	assert_same(box.get_portrait("res://gibt/es/nicht.png", "x"), tex, "gecacht")
 
 

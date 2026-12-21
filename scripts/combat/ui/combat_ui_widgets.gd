@@ -13,16 +13,13 @@ static func label(parent: Node, pos: Vector2, color: Color) -> Label:
 	return l
 
 
-## Panel mit eigener StyleBox (Rahmenfarbe lässt sich später pro Panel ändern).
-static func panel(parent: Node, rect: Rect2, bg: Color, border: Color) -> Panel:
+## Panel mit Theme-Typvariante (#80: CombatPanel, CombatPanelSolid, CombatPanelActive);
+## Aussehen kommt aus dem Projekt-Theme bzw. dem UI-Skin.
+static func panel(parent: Node, rect: Rect2, variation: StringName) -> Panel:
 	var p := Panel.new()
 	p.position = rect.position
 	p.size = rect.size
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = bg
-	sb.border_color = border
-	sb.set_border_width_all(1)
-	p.add_theme_stylebox_override("panel", sb)
+	p.theme_type_variation = variation
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(p)
 	return p
