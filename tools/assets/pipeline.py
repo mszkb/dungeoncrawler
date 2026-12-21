@@ -416,6 +416,16 @@ def cloud_band(src_path, w, h, scale=0.28, min_px=10, threshold=160, seed=7):
     return out
 
 
+def alpha_tile(src_path, w, h, threshold=160):
+    """Freigestellte KI-Kachel (z. B. Pfützen) als Ganzes verkleinern: Alpha hart, Box-Filter
+    premultipliziert (kein heller Saum), kein Zuschnitt, damit die Kachel nahtlos bleibt."""
+    a = np.array(Image.open(src_path).convert("RGBA"))
+    a[..., 3] = np.where(a[..., 3] >= threshold, 255, 0)
+    a[a[..., 3] == 0] = 0
+    pm = Image.fromarray(_premul(a).astype(np.uint8), "RGBA").resize((w, h), Image.BOX)
+    return harden_alpha(_unpremul(np.array(pm).astype(np.float32)), 128)
+
+
 def run_recipe(path, r, size):
     """Baut ein Rezept; size aus dem Manifest ([0, h] = Streifen, Breite frei)."""
     if "ai_sprite" in r:  # freigestelltes KI-Bild, Anker unten mittig
@@ -423,6 +433,14 @@ def run_recipe(path, r, size):
         img = quantize(ai_sprite(os.path.join(SRC, pack, "files", rel), size[0], size[1],
                                  part=r.get("part"), parts=r.get("parts", 3),
                                  fill=r.get("fill", 1.0)))
+        out = res_to_fs(path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        img.save(out)
+        return img
+    if "alpha_tile" in r:  # freigestellte Kachel ohne Zuschnitt
+        pack, rel = r["alpha_tile"].split(":", 1)
+        img = alpha_tile(os.path.join(SRC, pack, "files", rel), size[0], size[1])
+        img = quantize(auto_levels(img, r["bright"]) if "bright" in r else img)
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)

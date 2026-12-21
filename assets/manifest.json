@@ -1222,6 +1222,130 @@
    800,
    60
   ],
+  "res://assets/gfx/weather/rain_1.png": [
+   2,
+   8
+  ],
+  "res://assets/gfx/weather/rain_2.png": [
+   2,
+   12
+  ],
+  "res://assets/gfx/weather/rain_3.png": [
+   3,
+   16
+  ],
+  "res://assets/gfx/weather/snow_1.png": [
+   2,
+   2
+  ],
+  "res://assets/gfx/weather/snow_2.png": [
+   2,
+   2
+  ],
+  "res://assets/gfx/weather/snow_3.png": [
+   3,
+   3
+  ],
+  "res://assets/gfx/weather/snow_4.png": [
+   3,
+   3
+  ],
+  "res://assets/gfx/weather/snow_5.png": [
+   5,
+   5
+  ],
+  "res://assets/gfx/weather/snow_6.png": [
+   5,
+   5
+  ],
+  "res://assets/gfx/weather/leaf_1a.png": [
+   6,
+   6
+  ],
+  "res://assets/gfx/weather/leaf_1b.png": [
+   6,
+   6
+  ],
+  "res://assets/gfx/weather/leaf_2a.png": [
+   6,
+   6
+  ],
+  "res://assets/gfx/weather/leaf_2b.png": [
+   6,
+   6
+  ],
+  "res://assets/gfx/weather/leaf_3a.png": [
+   6,
+   6
+  ],
+  "res://assets/gfx/weather/leaf_3b.png": [
+   6,
+   6
+  ],
+  "res://assets/gfx/weather/leaf_4a.png": [
+   6,
+   6
+  ],
+  "res://assets/gfx/weather/leaf_4b.png": [
+   6,
+   6
+  ],
+  "res://assets/gfx/weather/dust_1.png": [
+   2,
+   2
+  ],
+  "res://assets/gfx/weather/puddles.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/weather/snow_cover.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/weather/snow_patch_1.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/weather/snow_patch_2.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/weather/snow_patch_3.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/icons/ui/time_dawn.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/ui/time_day.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/ui/time_dusk.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/ui/time_night.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/ui/weather_clear.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/ui/weather_wind.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/ui/weather_rain.png": [
+   16,
+   16
+  ],
+  "res://assets/gfx/icons/ui/weather_snow.png": [
+   16,
+   16
+  ],
   "res://assets/gfx/vfx/slash.png": [
    0,
    64
@@ -1394,7 +1518,12 @@
   "res://assets/sfx/random/vault_sigh.ogg",
   "res://assets/sfx/random/vault_footsteps.ogg",
   "res://assets/sfx/random/vault_draft.ogg",
-  "res://assets/sfx/random/vault_stonedrop.ogg"
+  "res://assets/sfx/random/vault_stonedrop.ogg",
+  "res://assets/sfx/ambient/weather/rain_light.ogg",
+  "res://assets/sfx/ambient/weather/rain_heavy.ogg",
+  "res://assets/sfx/ambient/weather/wind.ogg",
+  "res://assets/sfx/ambient/weather/snow.ogg",
+  "res://assets/sfx/ambient/weather/night_forest.ogg"
  ],
  "fonts": [
   "res://assets/fonts/Pixelzone.ttf",

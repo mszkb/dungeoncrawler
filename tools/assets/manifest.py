@@ -91,6 +91,15 @@ AMBIENT_RANDOM = [
     "vault_scream", "vault_stone", "vault_whispers", "vault_murmur", "vault_breath",
     "vault_crystal", "vault_rumble", "vault_bones", "vault_toll", "vault_sigh",
     "vault_footsteps", "vault_draft", "vault_stonedrop"]
+# v1.6 (additiv): Wetter (#77) und Tageszeit-Icons (#76)
+WEATHER_GFX = ([("rain_1", [2, 8]), ("rain_2", [2, 12]), ("rain_3", [3, 16])]
+               + [(f"snow_{i}", [s, s]) for i, s in enumerate([2, 2, 3, 3, 5, 5], 1)]
+               + [(f"leaf_{n}{f}", [6, 6]) for n in range(1, 5) for f in "ab"]
+               + [("dust_1", [2, 2]), ("puddles", [128, 128]), ("snow_cover", [128, 128])]
+               + [(f"snow_patch_{i}", [64, 64]) for i in range(1, 4)])
+HUD_ICONS = ["time_dawn", "time_day", "time_dusk", "time_night",
+             "weather_clear", "weather_wind", "weather_rain", "weather_snow"]
+WEATHER_LOOPS = ["rain_light", "rain_heavy", "wind", "snow", "night_forest"]
 # v1.4 (additiv): Boden-Clutter je Biom, 3 Varianten pro Motiv (KI, ElevenLabs), 64×64
 CLUTTER = {
     "forest": ["stones", "mushrooms", "leaves", "twigs", "tufts", "roots", "moss"],
@@ -130,6 +139,10 @@ def entries():
     for name, sz in FOREST_W7:
         gfx[f"res://assets/gfx/biomes/forest/w7/{name}.png"] = sz
     gfx.update(SKY)
+    for name, sz in WEATHER_GFX:
+        gfx[f"res://assets/gfx/weather/{name}.png"] = sz
+    for i in HUD_ICONS:
+        gfx[f"res://assets/gfx/icons/ui/{i}.png"] = [16, 16]
     # VFX: Höhe 64, Breite = Vielfaches von 64 (Frames = Breite / Höhe) -> nur Höhe fix.
     for v in VFX:
         gfx[f"res://assets/gfx/vfx/{v}.png"] = [0, 64]
@@ -138,6 +151,7 @@ def entries():
     audio += [f"res://assets/music/{m}.ogg" for m in MUSIC]
     audio += [f"res://assets/sfx/monster/{m}.ogg" for m in MONSTER_SFX]
     audio += [f"res://assets/sfx/random/{a}.ogg" for a in AMBIENT_RANDOM]
+    audio += [f"res://assets/sfx/ambient/weather/{w}.ogg" for w in WEATHER_LOOPS]
     return gfx, audio
 
 

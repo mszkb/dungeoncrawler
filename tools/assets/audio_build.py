@@ -95,6 +95,11 @@ AMBIENT_RANDOM = {k: (EA + k + ".mp3", {"lufs": -24, "fade_end": 0.3}) for k in 
     "vault_scream", "vault_stone", "vault_whispers", "vault_murmur", "vault_breath",
     "vault_crystal", "vault_rumble", "vault_bones", "vault_toll", "vault_sigh",
     "vault_footsteps", "vault_draft", "vault_stonedrop"]}
+# Wetter- und Nacht-Loops (#77, KI, Sound Effects v3 mit loop=true, 24 s): nahtlos, daher
+# weder Stille entfernt noch ausgeblendet; Lautheit -18 LUFS, mono.
+EW = "elevenlabs:weather/"
+WEATHER_LOOPS = {k: (EW + k + ".mp3", {"lufs": -18, "loop_xfade": 0.05}) for k in [
+    "rain_light", "rain_heavy", "wind", "snow", "night_forest"]}
 AMBIENT = {
     "forest": ("ambient:Forest_Ambience.mp3", {"gain": -4}),
     "cellar": ("ambient:atmosbasement.mp3_.flac", {"gain": -4}),
@@ -124,6 +129,30 @@ def _peak_db(path, af):
     return float(m.group(1)) if m else 0.0
 
 
+def _lufs(path, af):
+    cmd = ["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af",
+           ",".join(af + ["ebur128"]), "-f", "null", "-"]
+    out = subprocess.run(cmd, capture_output=True, text=True, check=True).stderr
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", out)[-1])
+
+
+def _encode_loop(src, out, af, seconds, quality):
+    """Gefiltertes Mono-Signal dekodieren, die ersten `seconds` entfernen und als Überblendung
+    auf das Ende legen (Ende läuft stetig in den neuen Anfang), dann als Ogg kodieren."""
+    import numpy as np  # noqa: PLC0415 (nur für Loops nötig)
+
+    dec = ["ffmpeg", "-v", "error", "-i", src, "-af", ",".join(af), "-ac", "1", "-ar", "44100",
+           "-f", "f32le", "-"]
+    x = np.frombuffer(subprocess.run(dec, capture_output=True, check=True).stdout, np.float32)
+    n = int(seconds * 44100)
+    t = np.linspace(0.0, 1.0, n, dtype=np.float32)
+    y = x[n:].copy()
+    y[-n:] = x[-n:] * np.sqrt(1.0 - t) + x[:n] * np.sqrt(t)  # gleichleistende Überblendung
+    enc = ["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", "44100", "-ac", "1", "-i", "-",
+           "-map_metadata", "-1", "-c:a", "libvorbis", "-q:a", quality, out]
+    subprocess.run(enc, input=np.clip(y, -1, 1).tobytes(), check=True)
+
+
 def build_one(out_res, spec, opts, kind):
     src = _src(spec)
     out = os.path.join(ROOT, out_res.replace("res://", ""))
@@ -144,7 +173,11 @@ def build_one(out_res, spec, opts, kind):
             ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
              src], capture_output=True, text=True, check=True).stdout)
         af.append(f"afade=t=out:st={max(0.0, dur - opts['fade_end']):.2f}:d={opts['fade_end']}")
-    if "lufs" in opts:  # Lautheit statt Spitzenpegel angleichen (Einzelgeräusche)
+    if "lufs" in opts and kind == "ambient":  # Loops: feste Verstärkung, Naht bleibt intakt
+        af.append("pan=mono|c0=0.5*c0+0.5*c1")  # Lautheit am Mono-Ergebnis messen
+        af.append(f"volume={opts['lufs'] - _lufs(src, af):.2f}dB")
+        af.append("alimiter=limit=0.6:level=false:attack=1:release=20")  # Tropfen-Spitzen
+    elif "lufs" in opts:  # Lautheit statt Spitzenpegel angleichen (Einzelgeräusche)
         af.append(f"loudnorm=I={opts['lufs']}:TP=-2:LRA=11")
         af.append("alimiter=limit=0.6:level=false")  # Spitzen unter ~-3 dBTP (nach Vorbis)
     else:
@@ -152,6 +185,9 @@ def build_one(out_res, spec, opts, kind):
         gain = -1.0 - peak + opts.get("gain", 0.0)
         af.append(f"volume={gain:.2f}dB")
     channels, quality = {"sfx": ("1", "4"), "ambient": ("1", "2"), "music": ("2", "3")}[kind]
+    if opts.get("loop_xfade"):  # Naht glätten: Anfang in das Ende überblenden (nahtloser Loop)
+        _encode_loop(src, out, af, opts["loop_xfade"], quality)
+        return
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", src, "-vn",
            "-map_metadata", "-1", "-af", ",".join(af), "-ac", channels, "-ar", "44100",
            "-c:a", "libvorbis", "-q:a", quality, out]
@@ -162,6 +198,8 @@ def main(filters):
     jobs = [(f"res://assets/sfx/{k}.ogg", s, o, "sfx") for k, (s, o) in SFX.items()]
     jobs += [(f"res://assets/sfx/monster/{k}.ogg", s, o, "sfx") for k, (s, o) in MONSTER.items()]
     jobs += [(f"res://assets/sfx/ambient/{k}.ogg", s, o, "ambient") for k, (s, o) in AMBIENT.items()]
+    jobs += [(f"res://assets/sfx/ambient/weather/{k}.ogg", s, o, "ambient")
+             for k, (s, o) in WEATHER_LOOPS.items()]
     jobs += [(f"res://assets/sfx/random/{k}.ogg", s, o, "sfx")
              for k, (s, o) in AMBIENT_RANDOM.items()]
     jobs += [(f"res://assets/music/{k}.ogg", s, o, "music") for k, (s, o) in MUSIC.items()]

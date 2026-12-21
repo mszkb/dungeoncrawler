@@ -137,6 +137,21 @@ Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**
 | `assets/gfx/biomes/forest/w7/backdrop_treeline.png` | ferne Nadelwald-Baumlinie, Himmel transparent; `pipeline.py` `panorama`: 3× wiederholt, Box-Filter auf 800 px, Ränder angeglichen, aufgehellt, Resurrect 64 |
 | `assets/gfx/sky/clouds.png` | lose Wolken; `pipeline.py` `cloud_band`: Wolken einzeln herausgelöst, Maßstab 0,3, mit Lücken aufgereiht (nahtlos), Resurrect 64 |
 
+### KI-generierte Grafik: Wetter (ElevenLabs, #77)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, **2026-12-21**,
+Prompt-Rahmen wie oben (Draufsicht, *„seen straight from above“*).
+
+| Datei | Format / Verarbeitung |
+|---|---|
+| `assets/gfx/weather/puddles.png` | 1:1 transparent; `pipeline.py` `alpha_tile` (ganzes Bild premultipliziert auf 128×128, Alpha hart, Rand frei = nahtlos), aufgehellt, Resurrect 64 |
+| `assets/gfx/weather/snow_cover.png` | 1:1 deckend; Box-Filter 128×128, Nahtangleich, Resurrect 64 |
+| `assets/gfx/weather/snow_patch_{1,2,3}.png` | ein 3:1-Bild mit drei Schneeflecken, per `ai_sprite` zerlegt (64×64, gleicher Maßstab) |
+
+Die Wetter-Partikel (`assets/gfx/weather/rain_*`, `snow_*`, `leaf_*`, `dust_1`) und die
+HUD-Icons `assets/gfx/icons/ui/time_*`/`weather_*` sind selbst gepixelt
+(`tools/assets/selfmade.py`, CC0, Projekt).
+
 ## Audio
 
 Alle Dateien mit `tools/assets/audio_build.py` verarbeitet (Stille am Anfang entfernt,
@@ -254,6 +269,20 @@ Verarbeitung mit `tools/assets/audio_build.py` (`AMBIENT_RANDOM`): Stille am Anf
 | `assets/sfx/random/vault_sigh.ogg` | A long ghostly sigh drifting through an empty stone crypt, breathy and sorrowful, echoing and fading away, eerie, no words, no music | 3.6 |
 | `assets/sfx/random/vault_stonedrop.ogg` | A small stone falling from the vaulted ceiling and clattering on the floor of a vast empty crypt, sharp click then long echo, realistic, no music | 2.5 |
 | `assets/sfx/random/vault_toll.ogg` | A single deep funeral bell toll heard faintly from far above through thick stone, long fading resonance, mournful, crypt atmosphere, no music | 6.0 |
+
+**Wetter- und Nacht-Loops (#77)** – gleiche Ausnahme, gleiches Modell mit `loop=true`, 24 s,
+**2026-12-21**. Verarbeitung mit `audio_build.py` (`WEATHER_LOOPS`): Mono, feste Verstärkung
+auf −18 LUFS, Limiter 0,6, Nahtstelle mit 50 ms Überblendung geglättet, Ogg Vorbis q2.
+`rain_heavy` ist die zweite Fassung (die erste hatte einen Donnerschlag, der im Loop alle 24 s
+wiederkehrt; nicht verwendet).
+
+| Datei | Prompt |
+|---|---|
+| `assets/sfx/ambient/weather/rain_light.ogg` | Steady light rain falling on a forest at night, soft patter on leaves and ground, gentle continuous texture, no thunder, no birds, no music, seamless loop |
+| `assets/sfx/ambient/weather/rain_heavy.ogg` | Heavy steady downpour in a dark forest, dense rain hammering leaves and ground, water dripping and running, constant even intensity from start to end, no thunder, no lightning, no sudden events, no music, seamless loop |
+| `assets/sfx/ambient/weather/wind.ogg` | Strong cold wind blowing through a forest, gusts rising and falling, branches swaying and leaves rustling, continuous, bleak and lonely, no music, seamless loop |
+| `assets/sfx/ambient/weather/snow.ogg` | Quiet winter forest during snowfall, soft muffled low wind, very calm and hushed, faint airy whoosh, cold and still, continuous, no music, seamless loop |
+| `assets/sfx/ambient/weather/night_forest.ogg` | Forest at night ambience, crickets chirping steadily, a soft breeze, one distant owl hoot now and then, dark and calm, continuous, no music, seamless loop |
 
 ## Schriften
 
