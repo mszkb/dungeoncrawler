@@ -148,3 +148,47 @@ func test_forest_deco_on_open_cells() -> void:
 			var c := Vector2i(floori(n.position.x), floori(n.position.z))
 			assert_false(m.is_solid(c), "Deko steht auf offenem Feld")
 	assert_gt(deco, 0)
+
+
+func _clutter_nodes() -> Array[Node3D]:
+	var out: Array[Node3D] = []
+	for n: Node3D in _open_sprites().get_children():
+		if str(n.name).begins_with("Clutter_"):
+			out.append(n)
+	return out
+
+
+func test_forest_clutter_on_free_open_cells() -> void:
+	var m := _show("forest")
+	await wait_process_frames(1)
+	var occupied := {}
+	for e in m.entities:
+		occupied[Vector2i(int(e.get("x", -1)), int(e.get("y", -1)))] = true
+	var nodes := _clutter_nodes()
+	assert_gt(nodes.size(), 0)
+	var t := BiomeTheme.load_biome("forest")
+	for n in nodes:
+		var c := Vector2i(floori(n.position.x), floori(n.position.z))
+		assert_false(m.is_solid(c), "Clutter nur auf offenen Feldern")
+		assert_false(occupied.has(c), "Felder mit Objekten bleiben frei: %s" % c)
+		var q := (n as MeshInstance3D).mesh as QuadMesh
+		assert_almost_eq(q.size.x, t.clutter_size, 0.001)
+
+
+func test_clutter_hidden_in_party_cell() -> void:
+	_show("forest")
+	await wait_process_frames(1)
+	var cell := Vector2i(-1, -1)
+	for n in _clutter_nodes():
+		cell = Vector2i(floori(n.position.x), floori(n.position.z))
+		break
+	view.set_view(cell, Dir.N)
+	for n in _clutter_nodes():
+		var c := Vector2i(floori(n.position.x), floori(n.position.z))
+		assert_eq(n.visible, c != cell, "nur in der Party-Zelle unsichtbar")
+
+
+func test_cellar_has_no_clutter() -> void:
+	_show("cellar")
+	await wait_process_frames(1)
+	assert_eq(_clutter_nodes().size(), 0)

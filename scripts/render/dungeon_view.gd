@@ -64,6 +64,7 @@ var _entities: Node3D  # Billboards aus Karten-Entities
 var _wall_deco: Node3D  # Wand-Sprites aus Karten-Entities
 var _open: Node3D  # offene Optik: Baum-/Deko-Billboards
 var _backdrop: MeshInstance3D  # offene Optik: Panorama vor der fernen Clip-Ebene
+var _clutter_by_cell: Dictionary = {}  # Vector2i -> Array[Node3D] (Boden-Clutter)
 var _camera: Camera3D
 var _env: WorldEnvironment
 var _materials: Dictionary = {}  # Texture2D -> ShaderMaterial
@@ -183,6 +184,7 @@ func set_view(pos: Vector2i, facing: int) -> void:
 	# Billboards zur Kamera drehen (nur 4 Richtungen -> exakt, ohne Shader).
 	for s: Node3D in _sprites.get_children() + _entities.get_children() + _open.get_children():
 		s.rotation.y = _camera.rotation.y
+	_update_clutter_visibility()
 	_update_backdrop()
 
 
@@ -219,8 +221,11 @@ func rebuild() -> void:
 		mi.material_override = _open_floor_material() if tex == blend_base else _material_for(tex)
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_geometry.add_child(mi)
+	_clutter_by_cell.clear()
 	if theme_res.uses_wall_sprites():
 		_build_open_sprites()
+	if not theme_res.clutter_sprites.is_empty():
+		_build_clutter()
 	_rebuild_entities()
 	set_view(view_pos, view_facing)
 
@@ -466,6 +471,46 @@ func _build_open_deco() -> void:
 				node.name = "Deco_%d_%d" % [p.x, p.y]
 				_open.add_child(node)
 				break
+
+
+## Boden-Clutter: 0..clutter_per_cell kleine Billboards je offenem Feld, Position und
+## Motiv per Zell-Seed. In der Zelle der Party ausgeblendet (sonst riesig vor der Kamera),
+## Felder mit Entities bleiben frei.
+func _build_clutter() -> void:
+	var t := theme_res
+	var per := t.clutter_per_cell
+	if per <= 0:
+		return
+	# Felder mit Objekten (Feuer, Truhe, Schild, NPC …) bleiben frei, damit sie lesbar sind
+	var occupied := {}
+	for e in map.entities:
+		occupied[Vector2i(int(e.get("x", -1)), int(e.get("y", -1)))] = true
+	for y in map.height:
+		for x in map.width:
+			var p := Vector2i(x, y)
+			if map.is_solid(p) or occupied.has(p):
+				continue
+			var n := BiomeTheme.cell_hash(p, 41) % (per + 1)
+			var nodes: Array[Node3D] = []
+			for i in n:
+				var h := BiomeTheme.cell_hash(p, 53 + i * 7)
+				var tex: Texture2D = t.clutter_sprites[h % t.clutter_sprites.size()]
+				var ox := (float((h / 7) % 1000) / 999.0 - 0.5) * 0.8
+				var oz := (float((h / 7000) % 1000) / 999.0 - 0.5) * 0.8
+				var node := _make_open_billboard(tex, t.clutter_size)
+				node.position = Vector3(p.x + 0.5 + ox, 0.0, p.y + 0.5 + oz) * CELL
+				node.name = "Clutter_%d_%d_%d" % [p.x, p.y, i]
+				_open.add_child(node)
+				nodes.append(node)
+			if not nodes.is_empty():
+				_clutter_by_cell[p] = nodes
+	_update_clutter_visibility()
+
+
+func _update_clutter_visibility() -> void:
+	for cell: Vector2i in _clutter_by_cell:
+		for node: Node3D in _clutter_by_cell[cell]:
+			node.visible = cell != view_pos
 
 
 ## Billboard mit Anker unten mittig, Breite `width` Zellen (Höhe nach Seitenverhältnis).

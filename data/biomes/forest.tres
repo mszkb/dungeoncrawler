@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BiomeTheme" load_steps=29 format=3]
+[gd_resource type="Resource" script_class="BiomeTheme" load_steps=50 format=3]
 
 [ext_resource type="Script" path="res://scripts/render/biome_theme.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/wall.png" id="2_wall"]
@@ -28,6 +28,27 @@
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/w7/deco_log.png" id="w7_deco_log"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/w7/deco_rock.png" id="w7_deco_rock"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/w7/deco_grass.png" id="w7_deco_grass"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/stones_1.png" id="cl_stones_1"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/stones_2.png" id="cl_stones_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/stones_3.png" id="cl_stones_3"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/mushrooms_1.png" id="cl_mushrooms_1"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/mushrooms_2.png" id="cl_mushrooms_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/mushrooms_3.png" id="cl_mushrooms_3"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/leaves_1.png" id="cl_leaves_1"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/leaves_2.png" id="cl_leaves_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/leaves_3.png" id="cl_leaves_3"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/twigs_1.png" id="cl_twigs_1"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/twigs_2.png" id="cl_twigs_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/twigs_3.png" id="cl_twigs_3"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/tufts_1.png" id="cl_tufts_1"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/tufts_2.png" id="cl_tufts_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/tufts_3.png" id="cl_tufts_3"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/roots_1.png" id="cl_roots_1"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/roots_2.png" id="cl_roots_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/roots_3.png" id="cl_roots_3"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/moss_1.png" id="cl_moss_1"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/moss_2.png" id="cl_moss_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/moss_3.png" id="cl_moss_3"]
 
 [resource]
 script = ExtResource("1_script")
@@ -59,3 +80,5 @@ floor_coverage = Vector3(0.35, 0.3, 0.08)
 backdrop = ExtResource("w7_backdrop")
 deco_sprites = Array[Texture2D]([ExtResource("w7_deco_bush"), ExtResource("w7_deco_fern"), ExtResource("w7_deco_mushrooms"), ExtResource("w7_deco_log"), ExtResource("w7_deco_rock"), ExtResource("w7_deco_grass")])
 deco_chance = 0.55
+clutter_sprites = Array[Texture2D]([ExtResource("cl_stones_1"), ExtResource("cl_stones_2"), ExtResource("cl_stones_3"), ExtResource("cl_mushrooms_1"), ExtResource("cl_mushrooms_2"), ExtResource("cl_mushrooms_3"), ExtResource("cl_leaves_1"), ExtResource("cl_leaves_2"), ExtResource("cl_leaves_3"), ExtResource("cl_twigs_1"), ExtResource("cl_twigs_2"), ExtResource("cl_twigs_3"), ExtResource("cl_tufts_1"), ExtResource("cl_tufts_2"), ExtResource("cl_tufts_3"), ExtResource("cl_roots_1"), ExtResource("cl_roots_2"), ExtResource("cl_roots_3"), ExtResource("cl_moss_1"), ExtResource("cl_moss_2"), ExtResource("cl_moss_3")])
+clutter_size = 0.35

@@ -75,6 +75,12 @@ extends Resource
 @export var deco_sprites: Array[Texture2D] = []
 @export_range(0.0, 1.0, 0.05) var deco_chance: float = 0.5
 @export_range(0.1, 1.0, 0.05) var deco_size: float = 0.45
+## Boden-Clutter (Steine, Pilze, Laub …): kleine Billboards verstreut über offene Felder,
+## 0..clutter_per_cell pro Feld (deterministisch). Unabhängig von wall_sprites nutzbar.
+@export var clutter_sprites: Array[Texture2D] = []
+@export_range(0, 4) var clutter_per_cell: int = 3
+## Breite eines Clutter-Sprites in Zellen (64 px -> 0,5 Zelle; Inhalt darin kleiner).
+@export_range(0.1, 1.0, 0.05) var clutter_size: float = 0.5
 
 
 ## Offene Optik aktiv (Wand-Sprites statt Würfel)?
