@@ -26,7 +26,7 @@ func build() -> void:
 	map_view = UiAutomapView.new()
 	map_view.name = "FullMap"
 	map_view.follow_party = false
-	map_view.custom_minimum_size = Vector2(340, 200)
+	map_view.custom_minimum_size = Vector2(280, 180)
 	map_view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	map_view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	map_view.cell_clicked.connect(_on_cell_clicked)

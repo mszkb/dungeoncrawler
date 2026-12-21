@@ -353,7 +353,7 @@ Signale (lokal am Autoload): `round_ready(round)` (Befehlseingabe erwartet),
 
 ![Sichtbarer Gegner (verfolgt die Party, Billboard über set_actor)](images/combat_roamer.png)
 
-`scenes/combat/combat_ui.tscn` (480×270, transparent) – wird vom UI-Bereich bei
+`scenes/combat/combat_ui.tscn` (bildschirmfüllend, transparent) – wird vom UI-Bereich bei
 `Events.combat_started` eingeblendet, kann aber auch eigenständig gestartet
 werden (startet dann eine Demo-Begegnung mit Mock-Party). Bestandteile:
 Gegner-Sprites über dem Dungeon-Viewport (`view_rect`, Standard 8,8 320×200)
@@ -363,10 +363,12 @@ Pfeiltasten/Enter oder Klick, Rundenanzeige, Kampf-Log und Auto-Kampf-Toggle
 (Taste `T` / Klick auf „Auto“).
 
 Einbindung (Bereich UI): Szene einmal als Kind über das Spiel-Layout legen
-(`scenes/ui/game_layout.tscn`, 480×270). Sie ist unsichtbar, blendet sich bei
+(`scenes/ui/game_layout.tscn`, 640×360). Sie ist unsichtbar, blendet sich bei
 `Events.combat_started` selbst ein, meldet sich als `Combat.presenter` an und
 bei `combat_ended` wieder ab. Die Rechtecke `view_rect`, `party_rect`,
-`log_rect` sind exportiert und an das Layout anpassbar. Ohne eingebundene UI
+`log_rect` und `menu_rect` sind exportiert und an das Layout anpassbar; mit
+`party_rect_for` (Callable(CombatUnit) -> Rect2) legt das Layout die Party-Felder
+einzeln in die Party-Slots (#72: Gegner in der Mitte, Befehle und Log im unteren Rand). Ohne eingebundene UI
 kämpft `Combat` automatisch (Rückfall, Log über `Events.log_message`), damit
 das Spiel nie hängen bleibt.
 
@@ -376,7 +378,7 @@ Log-Zeilen richten sich nach der gemessenen Zeilenhöhe der Theme-Schrift.
 Party-Felder und Log sind deckend, weil sie Party-Leiste und Log des Layouts
 überdecken.
 
-![Kampf-UI im Spiel-Layout](images/combat_layout.png)
+![Kampf-UI im Spiel-Layout](images/ui_combat.png)
 
 Sound: Die Kampf-UI spielt beim Abspielen `Audio.sfx(...)` aus docs/assets.md
 (`hit`, `hit_crit`, `miss`, `block`, `monster_die`, `party_die`, `monster_hurt`,

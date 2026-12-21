@@ -88,6 +88,10 @@ func _run() -> void:
 		layout.dialog_box.call("_finish_typing")
 		await _shot("flavor")
 		Dialog.end()
+	if _wanted("journal") and layout.journal:
+		layout.open_journal()
+		await _shot("journal")
+		layout.journal.call("close")
 	if _wanted("contrast"):
 		UiSettings.set_value("high_contrast", true, true)
 		await _shot("contrast")

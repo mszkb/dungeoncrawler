@@ -1,5 +1,6 @@
 extends Control
-## Quest-Journal (#47). Szene: scenes/dialog/journal.tscn (480×270-Overlay).
+## Quest-Journal (#47). Szene: scenes/dialog/journal.tscn (Overlay; im Spiel in der Mitte
+## des Rahmens, 400×250, siehe docs/ui-layout.md).
 ## Daten: Quests.journal_entries(). Links die Aufgabenliste (Hauptquest oben,
 ## erledigte grau), rechts Beschreibung und Verlauf der gewählten Aufgabe.
 ##

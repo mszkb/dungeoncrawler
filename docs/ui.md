@@ -1,6 +1,6 @@
 # Oberfläche (Bereich UI, #17–#23)
 
-480×270 Pixel, Integer-Skalierung, Theme `ui/theme.tres` (erzeugt von
+640×360 Pixel (seit #72, vorher 480×270), Integer-Skalierung, Theme `ui/theme.tres` (erzeugt von
 `UiThemeBuilder`, neu bauen: `godot --headless -s res://scripts/ui/theme_builder_cli.gd`).
 Farben aus Resurrect 64 (`UiPalette`). Schrift: **Pixelzone** 16 px (Versalhöhe 8 px,
 Zeilenhöhe per `FontVariation` auf 12 px gekürzt) für Fließtext, **PublicPixel** 8 px
@@ -14,14 +14,16 @@ und es erscheint ein weißes Rechteck.
 
 ![Hauptlayout](images/ui_layout.png)
 
+Rahmen im Wizardry-7-Stil (#72), Maße und Modi: [`docs/ui-layout.md`](ui-layout.md).
+
 ## Aufbau
 
 | Datei | Inhalt |
 |---|---|
 | `scenes/main/main.tscn` + `scripts/main/main.gd` | Spielablauf: Titel → Party-Erstellung → Spiel; `Menus`-CanvasLayer mit `UiScreenHost` |
-| `scenes/ui/game_layout.tscn` (`GameLayout`) | HUD: `DungeonView` 320×200 (6,6), Log, Party-Leiste, Mini-Map, Pfeilkreuz/Kampfleiste, Kompass, Aktionsleiste, `OverlayHost`, `Screens` |
+| `scenes/ui/game_layout.tscn` (`GameLayout`) | Rahmen: `DungeonView` 400×250 (120,4) in der Mitte, Party-Panels links/rechts (`UiPartyBar`), unterer Rand `UiBottomBar` (Controls: Mini-Map, Log, Pfeilkreuz/Kampfleiste, Kompass, Aktionsleiste · Text: Dialog-Box), `OverlayHost` (Journal), `Screens` (Fenster in der Mitte) |
 | `scenes/ui/*.tscn` | Fenster (je eine Wurzel + Skript aus `scripts/ui/screens/`) |
-| `scripts/ui/hud/` | Party-Slot/-Leiste, Kompass, Log, Automap-Ansicht, Kartennotizen |
+| `scripts/ui/hud/` | Party-Slot/-Panels, unterer Rand (`bottom_bar.gd`), Kompass, Log, Automap-Ansicht, Kartennotizen |
 | `scripts/ui/widgets/` | `UiScreen`, `UiButton`, `UiTooltip`, `UiTypewriter`, `UiConfirm`, `UiItemSlot`, `UiIcons`, `UiInputHints`, `UiWidgets` |
 | `scripts/ui/ui_data.gd` | Zugriff auf Party/Items/Idle mit Mocks (`scripts/ui/mocks/`) |
 | `scripts/ui/inventory_logic.gd` | Ausrüsten/Ablegen/Benutzen/Verkaufen |
@@ -40,7 +42,7 @@ und es erscheint ein weißes Rechteck.
 | Willkommen zurück (#22) | `Events.idle_report_ready` | `offline_report.tscn` |
 | Pause (#21) | Esc | `pause_menu.tscn` |
 | Optionen, Speicherplätze, Credits (#21) | Pause / Titel | `options_screen.tscn`, `save_slots.tscn`, `credits_screen.tscn` |
-| Textbox (#23) | – (API) | `textbox.tscn` |
+| Textbox (#23, veraltet) | – (API) | `textbox.tscn`; im Spiel stattdessen Text-Modus des unteren Rands |
 | Zauberbuch | B | `spellbook_screen.tscn` (rahmt `scenes/spells/spell_menu.tscn`) |
 | Journal | J / Pausemenü | `scenes/dialog/journal.tscn` (Bereich Dialoge) |
 | Game-Over | `Events.party_wiped` | `game_over_screen.tscn` |
@@ -48,6 +50,8 @@ und es erscheint ein weißes Rechteck.
 Schnellspeichern F5 / Schnellladen F9 (Platz 1), Autosave (Platz 0) beim
 Ebenenwechsel. Offene Fenster setzen `Game.push_input_block("ui_<Name>")`;
 Esc schließt das oberste. Fenster öffnen nur in `EXPLORE`/`IDLE`, Pause immer.
+Im Spiel liegen alle Fenster in der **Mitte** (`UiScreenHost.content_rect` = 400×250,
+`UiScreen.fit_to()`); Party-Panels und unterer Rand bleiben sichtbar (#72).
 
 | Inventar | Charakter | Level-Up |
 |---|---|---|
@@ -56,8 +60,10 @@ Esc schließt das oberste. Fenster öffnen nur in `EXPLORE`/`IDLE`, Pause immer.
 | ![](images/ui_automap.png) | ![](images/ui_idle.png) | ![](images/ui_offline_report.png) |
 | **Titel** | **Pause** | **Optionen** |
 | ![](images/ui_title.png) | ![](images/ui_pause.png) | ![](images/ui_options.png) |
-| **Textbox** | **Hoher Kontrast** | **Kampfmodus (HUD)** |
-| ![](images/ui_textbox.png) | ![](images/ui_contrast.png) | ![](images/ui_combat.png) |
+| **Dialog (Text-Modus)** | **Flavor-Text** | **Kampf** |
+| ![](images/ui_dialog.png) | ![](images/ui_flavor.png) | ![](images/ui_combat.png) |
+| **Journal** | **Hoher Kontrast** | **Zauberbuch** |
+| ![](images/ui_journal.png) | ![](images/ui_contrast.png) | ![](images/ui_spellbook.png) |
 
 ## Spielablauf (#21)
 
@@ -71,11 +77,16 @@ Esc schließt das oberste. Fenster öffnen nur in `EXPLORE`/`IDLE`, Pause immer.
 
 ## Andere Bereiche einhängen
 
-- **Kampf-UI (#38)**: `scenes/combat/combat_ui.tscn` liegt im `FullOverlay`; die UI setzt
-  `view_rect` (Ego-Ansicht), `party_rect` (Party-Leiste) und `log_rect` (Log) passend zum
-  Layout. Sie blendet sich selbst ein; das HUD tauscht das Pfeilkreuz aus.
-- **Dialog-Box & Journal (#46/#47)**: liegen im `FullOverlay` (480×270) und blenden sich
-  selbst ein; nach der Party-Erstellung startet `Events.dialog_requested("intro", "")`.
+- **Kampf-UI (#38)**: `scenes/combat/combat_ui.tscn` liegt im `FullOverlay`; das Layout setzt
+  `view_rect` (Mitte), `menu_rect`/`log_rect` (unterer Rand: Befehle links, Log rechts) und
+  `party_rect_for` (Kampf-Feld unter Portrait/Name im Party-Slot). Der untere Rand wechselt
+  in den Modus `COMBAT`; der handelnde Charakter hat einen goldenen Rahmen.
+- **Dialog-Box (#46)**: hängt im Text-Modus des unteren Rands (`%TextHost`, 632×98);
+  `UiBottomBar` schaltet über `Events.dialog_started`/`dialog_ended` um. Hinweise beim
+  Benutzen (Schild, Truhe, verschlossene Tür) kommen über `Events.flavor_text` →
+  `Dialog.show_text`; Anlaufen und Routine bleiben im Log.
+- **Journal (#47)**: im `OverlayHost` (Mitte); nach der Party-Erstellung startet
+  `Events.dialog_requested("intro", "")`.
 - **Zauberbuch**: `scenes/spells/spell_menu.tscn` (`SpellMenu`), Taste B.
 - **Level-Up**: `Party.character_leveled_up` öffnet den Dialog, sobald wieder erkundet wird.
 - **Auto-Kampf (#39)**: Preset je Charakter im Charakterbogen (`Combat.set_auto_rules`).
@@ -85,7 +96,7 @@ Esc schließt das oberste. Fenster öffnen nur in `EXPLORE`/`IDLE`, Pause immer.
 ## Barrierefreiheit & Optionen (#21, #23)
 
 Lautstärke je Bus (`Audio.set_bus_volume`), Paletten-Filter (`DungeonView.palette_enabled`),
-Fenstergröße 1×–4× / Vollbild, hoher Kontrast (Theme wird zur Laufzeit umgefärbt,
+Fenstergröße 1×–3× (640×360 … 1920×1080) / Vollbild, hoher Kontrast (Theme wird zur Laufzeit umgefärbt,
 eigene Zeichnungen über Gruppe `ui_redraw`), große Schrift (Gruppe `ui_text_size`),
 Textgeschwindigkeit, Sprache (DE; EN vorbereitet), Tastenbelegung.
 Eingabe-Hinweise zeigen Tasten aus der InputMap und wechseln bei Gamepad-Eingabe auf

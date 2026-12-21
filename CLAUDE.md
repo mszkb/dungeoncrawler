@@ -1,7 +1,7 @@
 # CLAUDE.md – Hinweise für Agenten
 
 Projekt: Grid-Dungeon-Crawler mit Idle-Elementen, **Godot 4.8 / GDScript**,
-Renderer *Compatibility*, 480×270 Pixelart. Issues/Epics auf GitHub
+Renderer *Compatibility*, 640×360 Pixelart (Rahmen: `docs/ui-layout.md`). Issues/Epics auf GitHub
 (`mszkb/dungeoncrawler`, #1–#70). Sprache: Doku, Kommentare, Spieltexte **Deutsch**;
 Bezeichner Englisch.
 

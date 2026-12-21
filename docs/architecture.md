@@ -1,7 +1,7 @@
 # Architektur & Konventionen
 
 Godot **4.8** (stabil), GDScript, Renderer **Compatibility** (OpenGL/WebGL2 – Web-Export).
-Interne Auflösung **480×270**, Stretch `viewport` + `integer` (pixelgenau, 1440×810 Fenster).
+Interne Auflösung **640×360** (seit #72), Stretch `viewport` + `integer` (pixelgenau, 1280×720 Fenster). Bildschirmaufteilung: [`docs/ui-layout.md`](ui-layout.md).
 
 ## Verzeichnisse
 

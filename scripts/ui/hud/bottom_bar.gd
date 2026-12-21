@@ -1,22 +1,25 @@
 class_name UiBottomBar
 extends Control
-## Unterer Rand des Spielbildschirms (#72), 632×98, mit genau einem von zwei Modi:
+## Unterer Rand des Spielbildschirms (#72), 632×98, mit genau einem von drei Modi:
 ## - CONTROLS: Mini-Map, Kurz-Log, Pfeilkreuz/Kampfleiste, Kompass, Aktionsleiste
 ##   (Kindknoten `Controls`).
 ## - TEXT: Dialoge, Schilder, Flavor-Text, Hinweise beim Benutzen (Kindknoten `TextHost`,
 ##   dort hängt die Dialog-Box).
+## - COMBAT: beide ausgeblendet; die Kampf-UI legt Befehlsmenü und Kampf-Log darüber
+##   (`set_combat(true)`).
 ## Der Text-Modus bleibt, solange mindestens ein Besitzer ihn hält
 ## (`push_text(owner)` / `pop_text(owner)`); Dialoge melden sich über
 ## Events.dialog_started/dialog_ended an und ab.
 
 signal mode_changed(mode: int)
 
-enum Mode { CONTROLS, TEXT }
+enum Mode { CONTROLS, TEXT, COMBAT }
 
 const DIALOG_OWNER := &"dialog"
 
 var mode: int = Mode.CONTROLS
 var _owners: Array[StringName] = []
+var _combat := false
 
 @onready var controls: Control = $Controls
 @onready var text_host: Control = $TextHost
@@ -48,6 +51,12 @@ func reset_text() -> void:
 	_apply()
 
 
+## Kampf-Modus: Controls und Text weg, die Kampf-UI zeichnet hier Menü und Log.
+func set_combat(on: bool) -> void:
+	_combat = on
+	_apply()
+
+
 func is_text_mode() -> bool:
 	return mode == Mode.TEXT
 
@@ -69,6 +78,8 @@ func show_flavor(text: String, speaker: String = "") -> bool:
 
 func _apply() -> void:
 	var new_mode: int = Mode.TEXT if not _owners.is_empty() else Mode.CONTROLS
+	if _combat:
+		new_mode = Mode.COMBAT
 	if controls:
 		controls.visible = new_mode == Mode.CONTROLS
 		text_host.visible = new_mode == Mode.TEXT

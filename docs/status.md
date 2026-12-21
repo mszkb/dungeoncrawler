@@ -8,7 +8,7 @@ Legende: ✅ erledigt · 🟡 teilweise · ⬜ offen
 
 | # | Issue | Stand | Anmerkung |
 |---|---|---|---|
-| 1 | Godot-Projekt | ✅ | Godot 4.8, Compatibility, 480×270 |
+| 1 | Godot-Projekt | ✅ | Godot 4.8, Compatibility, 640×360 (seit #72) |
 | 2 | Grid-Bewegung | ✅ | ohne Tween, Kollision, Automap-Hook |
 | 3 | Map-Format | ✅ | `docs/map-format.md` |
 | 4 | Level-Editor-Workflow | ✅ | Block-Skizzen + `tools/maps/map_tool.gd` |
@@ -50,6 +50,7 @@ Legende: ✅ erledigt · 🟡 teilweise · ⬜ offen
 | 60 | Test & CI | ✅ | GUT, gdtoolkit, Actions, Exporte, web-build |
 | 61 | MVP-Meilensteine & Board | ⬜ | nicht bearbeitet |
 | 71 | Debug-Werkzeuge für Playtests | ✅ | Truhen-Bug behoben, F3/F4/F1/F6 (Cheats mit `?debug=1`), Pausemenü „Steuerung“/„Bug melden“, Automap-Legende, `docs/controls.md` |
+| 72 | UI-Rahmen im Wizardry-7-Stil | ✅ | 640×360, Party-Panels links/rechts, unterer Rand mit Controls-/Text-/Kampf-Modus, Fenster in der Mitte, `docs/ui-layout.md` |
 
 ## Bekannte Punkte / Empfehlungen
 

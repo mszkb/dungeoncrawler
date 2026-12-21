@@ -30,8 +30,8 @@ skalieren).
 
 Party-Aufteilung: **links = Vorderreihe, rechts = Hinterreihe** (Party max. 6,
 vorne max. 3). So ist die Formation direkt sichtbar. Slot: Portrait 32×32, Name,
-TP/MP-Balken, Status-Kürzel; aktiver Charakter im Kampf mit Akzent-Rahmen
-(`GameLayout.set_active_member(character)`).
+TP/MP-Balken, Status-Kürzel; Hervorhebung per `UiPartyBar.set_active_member(character)`
+(Akzent-Rahmen), im Kampf über das Kampf-Feld (goldener Rahmen).
 
 ## Unterer Rand: zwei Modi
 
@@ -45,6 +45,10 @@ TP/MP-Balken, Status-Kürzel; aktiver Charakter im Kampf mit Akzent-Rahmen
   Während Text angezeigt wird, ist die Bewegung gesperrt (wie bisher bei Dialogen);
   weiter mit Leertaste/F/Enter/Klick, Antworten per Pfeiltasten/Ziffern/Maus.
 
+Hinweise beim Benutzen sendet `DungeonObjects` als `Events.flavor_text`; der untere
+Rand zeigt sie über `Dialog.show_text` (nur beim Erkunden). Routine wie „Die Tür
+öffnet sich“ bleibt im Log, damit nicht jede Tür das Laufen unterbricht.
+
 Moduswechsel: `UiBottomBar.push_text(owner)` / `pop_text(owner)` – der Text-Modus bleibt,
 solange irgendein Besitzer ihn hält (robust gegen verschachtelte Texte). Signal
 `mode_changed(mode)`. Der Dialog-Bereich hängt sich über `Events.dialog_started` /
@@ -57,12 +61,18 @@ Inventar, Charakterbogen, Zauberbuch, Automap, Journal, Optionen, Basis/Idle,
 Level-Up ersetzen die DungeonView in der Mitte (400×250); Party-Panels und
 unterer Rand bleiben sichtbar. Schließen mit Esc oder derselben Taste.
 Pause-, Speicher- und Game-Over-Menü ebenfalls in der Mitte.
+Technik: `UiScreenHost.content_rect` = Mitte; `UiScreen.fit_to(rect)` legt das Fenster
+hinein (große `Window`-Panels füllen die Mitte, kleine werden zentriert, Überstand
+wird abgeschnitten). Das Journal hängt im `OverlayHost` (ebenfalls die Mitte).
 
 ## Kampf
 
-Gegner in der Mitte (über der DungeonView), Befehlsmenü im unteren Rand,
-Party bleibt in den Seiten-Panels mit Hervorhebung des Charakters, der gerade
-seinen Befehl bekommt.
+Gegner in der Mitte (über der DungeonView). Der untere Rand wechselt in den Modus
+`COMBAT`: links das Befehlsmenü (380 px), rechts das Kampf-Log. Die Kampf-Felder der
+Charaktere (Name, TP/MP, gewählter Befehl, Treffer-Flash) liegen in den Party-Slots
+unter Portrait, Name und Klasse (`CombatUI.party_rect_for` → `GameLayout.combat_party_rect`);
+der Charakter, der gerade seinen Befehl bekommt, hat einen goldenen Rahmen.
+Nach dem Kampf kehrt der Controls-Modus zurück.
 
 ## Vollbild außerhalb des Rahmens
 
@@ -76,3 +86,10 @@ selben Stil (Palette, Rahmen, Pixelzone/PublicPixel).
 | A | 640×360, Rahmen, Party-Panels links/rechts, unterer Rand mit Controls/Text, Dialog im Text-Modus |
 | B | Vollbild-Ansichten in der Mitte; Kampf-UI im Layout |
 | C | Screenshots, Doku, Tastenübersicht, Release 0.3.0 |
+
+Tests: `tests/ui/test_bottom_bar.gd` (Moduswechsel, Dialog/Flavor im unteren Rand,
+Rückkehr der Controls), `tests/ui/test_center_views.gd` (Fenster in der Mitte,
+Journal, Kampf im Rahmen), `tests/ui/test_game_layout.gd` (Maße, Party-Aufteilung).
+
+![Rahmen](images/ui_layout.png) ![Dialog](images/ui_dialog.png)
+![Flavor](images/ui_flavor.png) ![Kampf](images/ui_combat.png)

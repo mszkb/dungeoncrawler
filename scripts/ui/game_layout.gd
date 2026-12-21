@@ -13,6 +13,8 @@ const COMBAT_UI := "res://scenes/combat/combat_ui.tscn"
 const DIALOG_BOX := "res://scenes/dialog/dialog_box.tscn"
 const JOURNAL := "res://scenes/dialog/journal.tscn"
 const QUICK_SLOT := 1
+## Breite des Kampf-Befehlsmenüs im unteren Rand (Rest: Kampf-Log).
+const COMBAT_MENU_W := 380
 
 ## [Icon, GridMover.Action, Input-Action, Tooltip]
 const MOVE_BUTTONS := [
@@ -65,6 +67,9 @@ var pending_level_ups: Array = []
 
 func _ready() -> void:
 	UiAutomapNotes.get_instance()
+	# Fenster (Inventar, Charakter, Karte …) ersetzen die Ego-Ansicht in der Mitte;
+	# Party-Panels und unterer Rand bleiben sichtbar (#72)
+	screens.content_rect = Rect2(dungeon_view.position, dungeon_view.size)
 	_build_buttons()
 	party_bar.member_selected.connect(func(i: int) -> void: open_character(i))
 	mini_map.cell_clicked.connect(func(_c: Vector2i, _b: int) -> void: toggle_automap())
@@ -336,10 +341,9 @@ func _on_mode_changed(_old: int, new_mode: int) -> void:
 	move_pad.visible = not in_combat
 	# Eigene Kampfleiste nur ohne Kampf-UI (die hat ein eigenes Befehlsmenü)
 	combat_bar.visible = in_combat and combat_ui == null
-	# Die Kampf-UI zeichnet Party (party_rect) und Log (log_rect) selbst an diesen Stellen
+	# Die Kampf-UI zeichnet Menü und Log in den unteren Rand und Party-Felder über die Slots
 	var combat_overlay := in_combat and combat_ui != null
-	party_bar.visible = not combat_overlay
-	message_log.visible = not combat_overlay
+	bottom.set_combat(combat_overlay)
 	for b in action_bar.get_children():
 		(b as BaseButton).disabled = not (
 			new_mode == Game.Mode.EXPLORE or new_mode == Game.Mode.IDLE
@@ -356,7 +360,18 @@ func _mount_overlays() -> void:
 		if "view_rect" in combat_ui:
 			combat_ui.set("view_rect", Rect2(dungeon_view.position, dungeon_view.size))
 			combat_ui.set("party_rect", Rect2(party_bar.right_rect))
-			combat_ui.set("log_rect", Rect2(bottom.position, bottom.size))
+			# Unterer Rand: links Befehlsmenü, rechts Kampf-Log
+			var b := Rect2(bottom.position, bottom.size)
+			combat_ui.set("menu_rect", Rect2(b.position, Vector2(COMBAT_MENU_W, b.size.y)))
+			combat_ui.set(
+				"log_rect",
+				Rect2(
+					b.position + Vector2(COMBAT_MENU_W + 4, 0),
+					Vector2(b.size.x - COMBAT_MENU_W - 4, b.size.y)
+				)
+			)
+			# Party-Felder liegen über den Party-Slots (links vorne, rechts hinten)
+			combat_ui.set("party_rect_for", combat_party_rect)
 		full_overlay.add_child(combat_ui)
 	# Dialog-Box im Text-Modus des unteren Rands; blendet sich selbst ein/aus (auto_bind)
 	dialog_box = UiData.instantiate_if_exists(DIALOG_BOX)
@@ -366,7 +381,20 @@ func _mount_overlays() -> void:
 	journal = UiData.instantiate_if_exists(JOURNAL)
 	if journal:
 		journal.name = "Journal"
-		full_overlay.add_child(journal)
+		# Journal als Vollbild-Ansicht in der Mitte (Panel 400×224 zentriert)
+		overlay_host.add_child(journal)
+
+
+## Kampf-Feld einer Einheit im Party-Slot (für die Kampf-UI), sonst leer.
+func combat_party_rect(unit: Object) -> Rect2:
+	var c: Object = unit.get("source") if unit else null
+	var slot := party_bar.slot_for(c) if c else null
+	if slot == null:
+		return Rect2()
+	# Unter Portrait/Name/Klasse des Slots (die bleiben sichtbar), über TP/MP
+	var top := UiPartySlot.PAD + UiPartySlot.PORTRAIT + 2
+	var pos := slot.global_position - global_position + Vector2(0, top)
+	return Rect2(pos, Vector2(slot.size.x, slot.size.y - top))
 
 
 func _on_combat_started(_encounter: Dictionary) -> void:

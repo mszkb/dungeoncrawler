@@ -13,7 +13,7 @@ reduziert) – je Biom: Gang, Gitter, Gegner, Deko. Erzeugt mit
 
 | Element | Größe | Hinweis |
 |---|---|---|
-| Interne Auflösung | **480×270** | Stretch `viewport`, Integer-Skalierung (×2 = 960×540, ×3, ×4 = 1080p) |
+| Interne Auflösung | **640×360** | Stretch `viewport`, Integer-Skalierung (×2 = 1280×720, ×3 = 1920×1080); bis v0.2 480×270 |
 | Dungeon-Viewport | ca. **320×200** | Größe legt das UI-Layout fest (#17); 3D rendert exakt in dieser Auflösung |
 | Wand-/Boden-/Decken-Texturen | **64×64**, kachelbar | 32×32 erlaubt (wird 2× gezeichnet), nie größer als 64 |
 | Türen, Gitter, offene Türrahmen | 64×64 mit Alpha | Alpha hart (0 oder 255), Schwellwert 0.5 |
@@ -69,7 +69,7 @@ Neue Biome: `BiomeTheme`-Resource in `data/biomes/<id>.tres` anlegen.
 ## Schrift
 
 Gewählt (#9): **Pixelzone** (GGBotNet, CC0) als UI-Schrift – `font_size` 16 ergibt
-8 px Versalhöhe bei 12 px Zeilenhöhe und schmale Zeichen (viel Text in 480×270);
+8 px Versalhöhe bei 12 px Zeilenhöhe und schmale Zeichen (viel Text auf kleiner Fläche);
 **Public Pixel** (GGBotNet, CC0) mit `font_size` 8 für Überschriften/Zahlen. Beide
 mit Umlauten und ß, Import ohne Antialiasing/Hinting. Verworfen: Kenney Fonts (nur
 Großbuchstaben), m5x7/m6x11 (keine CC0/OFL-Lizenz), Pixel Operator (nicht über

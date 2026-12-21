@@ -245,6 +245,16 @@ func _front_count(exclude := -1) -> int:
 	return n
 
 
+## Spalte in einem Rahmen-Panel (Stil des Projekt-Themes), Breite nach `ratio`.
+func _framed(column: Control, ratio: float) -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.size_flags_stretch_ratio = ratio
+	panel.add_child(column)
+	return panel
+
+
 func _draft_label(d: Dictionary) -> String:
 	var n := str(d["name"]).strip_edges()
 	return n if n != "" else "(ohne Namen)"
@@ -275,15 +285,17 @@ func _build_ui() -> void:
 	var title := Label.new()
 	title.text = "Gruppe zusammenstellen"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_color", Color("#f9c22b"))
 	root.add_child(title)
 
 	var body := HBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 6)
 	root.add_child(body)
-	body.add_child(_build_left())
-	body.add_child(_build_editor())
-	body.add_child(_build_attributes())
+	# Spalten in Rahmen wie im Spiel (#72: gleicher Stil wie der Spielrahmen)
+	body.add_child(_framed(_build_left(), 1.0))
+	body.add_child(_framed(_build_editor(), 1.6))
+	body.add_child(_framed(_build_attributes(), 1.2))
 
 	var bottom := HBoxContainer.new()
 	bottom.add_theme_constant_override("separation", 4)

@@ -222,7 +222,9 @@ static func controls_text() -> String:
 	for c: Array in CONTROLS:
 		if InputMap.has_action(c[0]):
 			lines.append("%-12s %s" % [UiInputHints.key_for(c[0]), c[1]])
-	lines.append("Kampf: Pfeile/Enter oder Maus, T = Auto-Kampf")
+	lines.append("Text unten (Dialog, Schild, Truhe): Leertaste/F/Enter = weiter,")
+	lines.append("  1–9 oder W/S + Enter = Antwort, Maus = Klick")
+	lines.append("Kampf: Befehle unten links, Pfeile/Enter oder Maus, T = Auto-Kampf")
 	return "\n".join(lines)
 
 

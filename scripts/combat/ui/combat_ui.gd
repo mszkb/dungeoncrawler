@@ -1,6 +1,8 @@
 class_name CombatUI
 extends Control
-## Kampf-UI (#38): 480×270-Overlay über Dungeon-Viewport, Party-Leiste und Log.
+## Kampf-UI (#38): Overlay über Dungeon-Viewport, Party-Leiste und Log. Im Spiel (#72)
+## setzt GameLayout die Rechtecke: Gegner in der Mitte, Befehlsmenü und Log im unteren
+## Rand (`menu_rect`, `log_rect`), Party-Felder über den Party-Slots (`party_rect_for`).
 ##
 ## - Gegner-Sprites mit HP-Balken, Treffer-Flash und aufsteigenden
 ##   Schadenszahlen (Frame-Zähler, ganzzahlige Pixelschritte – keine Tweens)
@@ -46,8 +48,13 @@ const C_DARK := Color("2e222f")
 @export var view_rect := Rect2(8, 8, 320, 200)
 @export var party_rect := Rect2(336, 8, 136, 200)
 @export var log_rect := Rect2(4, 212, 472, 54)
+## Befehlsmenü; leer = unten in `view_rect` (eigenständiger Start).
+@export var menu_rect := Rect2()
 ## Demo-Begegnung, wenn die Szene eigenständig gestartet wird.
 @export var demo_group := "cellar_bats"
+## Optional: Rechteck pro Party-Einheit (Callable(CombatUnit) -> Rect2), z. B. die
+## Party-Slots des Layouts. Leeres Rechteck/ungültig = untereinander in `party_rect`.
+var party_rect_for: Callable = Callable()
 
 var phase: int = Phase.HIDDEN
 var engine: CombatEngine = null
@@ -142,15 +149,20 @@ func _build() -> void:
 	_target_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	var mh := _menu_height()
-	_menu_panel = _panel(Rect2(view_rect.position.x, view_rect.end.y - mh, view_rect.size.x, mh))
+	var mr := Rect2(view_rect.position.x, view_rect.end.y - mh, view_rect.size.x, mh)
+	if menu_rect.has_area():
+		mr = menu_rect
+	_menu_panel = _panel(mr, menu_rect.has_area())
+	_menu_panel.name = "MenuPanel"
 	_menu_title = _label(_menu_panel, Vector2(4, 1), C_GOLD)
-	_menu_title.size = Vector2(view_rect.size.x - 8, _lh)
+	_menu_title.size = Vector2(mr.size.x - 8, _lh)
+	var col_w := mini(156, int((mr.size.x - 16) / 2))
 	_menu_title.clip_text = true
 	for i in 8:
 		var col := i / 4
 		var row := i % 4
-		var l := _label(_menu_panel, Vector2(8 + col * 156, 2 + _lh * (row + 1)), C_TEXT)
-		l.size = Vector2(150, _lh)
+		var l := _label(_menu_panel, Vector2(8 + col * col_w, 2 + _lh * (row + 1)), C_TEXT)
+		l.size = Vector2(col_w - 6, _lh)
 		l.clip_text = true
 		l.mouse_filter = Control.MOUSE_FILTER_STOP
 		l.gui_input.connect(_on_menu_label_input.bind(i))
@@ -181,42 +193,15 @@ func _build() -> void:
 
 
 func _label(parent: Node, pos: Vector2, color: Color) -> Label:
-	var l := Label.new()
-	l.position = pos
-	l.add_theme_color_override("font_color", color)
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(l)
-	return l
+	return CombatUiWidgets.label(parent, pos, color)
 
 
 func _panel(rect: Rect2, solid := false) -> Panel:
-	var p := Panel.new()
-	p.position = rect.position
-	p.size = rect.size
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = C_PANEL_SOLID if solid else C_PANEL
-	sb.border_color = C_PANEL_LIGHT
-	sb.set_border_width_all(1)
-	p.add_theme_stylebox_override("panel", sb)
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(p)
-	return p
+	return CombatUiWidgets.panel(self, rect, C_PANEL_SOLID if solid else C_PANEL, C_PANEL_LIGHT)
 
 
 func _bar(parent: Node, rect: Rect2, color: Color) -> Array[ColorRect]:
-	var bg := ColorRect.new()
-	bg.position = rect.position
-	bg.size = rect.size
-	bg.color = C_DARK
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(bg)
-	var fg := ColorRect.new()
-	fg.size = rect.size
-	fg.color = color
-	fg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bg.add_child(fg)
-	var out: Array[ColorRect] = [bg, fg]
-	return out
+	return CombatUiWidgets.bar(parent, rect, color, C_DARK)
 
 
 # --- Kampf binden -----------------------------------------------------------------------------
@@ -311,7 +296,8 @@ func _build_enemies() -> void:
 		var sz := int(mini(base, int(avail / list.size()) - 2))
 		var total := list.size() * (sz + 2)
 		var x0 := int((view_rect.size.x - total) / 2)
-		var front_bottom := int(view_rect.size.y) - _menu_height() - 6
+		var menu_h := 0 if menu_rect.has_area() else _menu_height()
+		var front_bottom := int(view_rect.size.y) - menu_h - 6
 		var bottom := front_bottom - 50 if r == 1 else front_bottom
 		for i in list.size():
 			var e: CombatUnit = list[i]
@@ -348,25 +334,33 @@ func _build_party() -> void:
 	var h := mini(_lh * 4 + 1, int(party_rect.size.y / maxi(1, engine.party.size())))
 	for i in engine.party.size():
 		var u := engine.party[i]
-		var p := _panel(
-			Rect2(party_rect.position + Vector2(0, i * h), Vector2(party_rect.size.x, h - 1)), true
+		var rect := Rect2(
+			party_rect.position + Vector2(0, i * h), Vector2(party_rect.size.x, h - 1)
 		)
+		if party_rect_for.is_valid():
+			var r: Variant = party_rect_for.call(u)
+			if r is Rect2 and (r as Rect2).has_area():
+				rect = r
+		var p := _panel(rect, true)
+		h = int(rect.size.y) + 1
+		var w := rect.size.x
+		var bw := clampi(int(w) - 52, 30, 60)
 		p.mouse_filter = Control.MOUSE_FILTER_STOP
 		p.gui_input.connect(_on_party_input.bind(u.id))
 		var name_l := _label(p, Vector2(3, 0), C_TEXT)
-		name_l.size = Vector2(party_rect.size.x - 40, _lh)
+		name_l.size = Vector2(w - 40, _lh)
 		name_l.clip_text = true
-		var status_l := _label(p, Vector2(party_rect.size.x - 40, 0), C_RED)
+		var status_l := _label(p, Vector2(w - 40, 0), C_RED)
 		status_l.size = Vector2(37, _lh)
 		status_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		var hp_bar := _bar(p, Rect2(3, _lh + 4, 60, 3), C_GREEN)
-		var hp_l := _label(p, Vector2(66, _lh), C_DIM)
-		var mp_bar := _bar(p, Rect2(3, _lh * 2 + 4, 60, 2), C_BLUE)
-		var mp_l := _label(p, Vector2(66, _lh * 2), C_DIM)
+		var hp_bar := _bar(p, Rect2(3, _lh + 4, bw, 3), C_GREEN)
+		var hp_l := _label(p, Vector2(bw + 6, _lh), C_DIM)
+		var mp_bar := _bar(p, Rect2(3, _lh * 2 + 4, bw, 2), C_BLUE)
+		var mp_l := _label(p, Vector2(bw + 6, _lh * 2), C_DIM)
 		# Befehlszeile: eigene Zeile, wenn Platz ist, sonst statt der MP-Zeile.
 		var cmd_shares := h < _lh * 4
 		var cmd_l := _label(p, Vector2(3, _lh * (2 if cmd_shares else 3)), C_GOLD)
-		cmd_l.size = Vector2(party_rect.size.x - 6, _lh)
+		cmd_l.size = Vector2(w - 6, _lh)
 		cmd_l.clip_text = true
 		mp_bar[0].visible = u.mp_max > 0
 		mp_l.visible = u.mp_max > 0
@@ -380,6 +374,7 @@ func _build_party() -> void:
 			"mp": mp_l,
 			"cmd": cmd_l,
 			"cmd_shares": cmd_shares,
+			"bw": bw,
 		}
 	move_child(_fx_layer, -1)
 	_update_party()
@@ -406,10 +401,11 @@ func _update_party() -> void:
 		var hp := int(_shown_hp.get(u.id, u.hp))
 		n["name"].text = u.display_name
 		var ratio := clampf(float(hp) / maxf(1.0, u.hp_max), 0, 1)
-		n["hp_bar"].size.x = roundi(60 * ratio)
+		var bw: int = n.get("bw", 60)
+		n["hp_bar"].size.x = roundi(bw * ratio)
 		n["hp_bar"].color = C_GREEN if ratio > 0.3 else C_RED
 		n["hp"].text = "%d/%d" % [hp, u.hp_max]
-		n["mp_bar"].size.x = roundi(60 * clampf(float(u.mp) / maxf(1.0, u.mp_max), 0, 1))
+		n["mp_bar"].size.x = roundi(bw * clampf(float(u.mp) / maxf(1.0, u.mp_max), 0, 1))
 		n["mp"].text = "%d/%d" % [u.mp, u.mp_max]
 		var icons := ""
 		for sid in u.status:
@@ -427,6 +423,9 @@ func _update_party() -> void:
 		if not u.is_alive():
 			col = C_DIM
 		n["name"].add_theme_color_override("font_color", col)
+		var sb := (n["panel"] as Panel).get_theme_stylebox("panel") as StyleBoxFlat
+		if sb:
+			sb.border_color = C_GOLD if active else C_PANEL_LIGHT
 
 
 func _command_text(cmd: Dictionary) -> String:

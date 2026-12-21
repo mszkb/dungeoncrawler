@@ -190,7 +190,7 @@ enthalten. `use.effect`: `heal`, `restore_mp`, `cure` (`status: [...]`), `revive
 `Inventory`: zusätzlich `has(id, n)`, `list_ids(type)`, `total_weight()`, Signal `changed(id, count)`.
 
 **Charakter-Generator (#31):** Szene `scenes/party/character_creation.tscn`
-(Control, 480×270). Signale `party_created(members: Array[Character])` und
+(Control, 640×360). Signale `party_created(members: Array[Character])` und
 `cancelled`. Mit `commit_to_party = true` (Standard) ruft die Szene vorher
 `Party.start_new_party(members)` auf; `start_preset` = Start-Preset (`"classic"`).
 Der UI-Bereich instanziiert sie aus dem Hauptmenü und wechselt nach
@@ -321,10 +321,28 @@ und nutzt Mocks (`scripts/ui/mocks/`) nur noch, wenn ein Vertrag nicht erfüllt 
 | Rasten | `Party.rest()` (→ `{ok, text}`), danach `Spells.rest()` | Taste R / Aktionsleiste |
 | Level-Up | `Party.character_leveled_up(c, level)` | öffnet `level_up_dialog` (nach dem Kampf, nacheinander); nutzt `spend_attribute_point`/`learn_skill` |
 | Game-Over | `Events.party_wiped` | `scenes/ui/game_over_screen.tscn` (letzten Stand laden / Hauptmenü) |
-| Dialog | `scenes/dialog/dialog_box.tscn`, `scenes/dialog/journal.tscn` | im `GameLayout/FullOverlay` (480×270), selbstverwaltet; Journal auch im Pausemenü; nach der Party-Erstellung `Events.dialog_requested("intro", "")` |
+| Dialog | `scenes/dialog/dialog_box.tscn`, `scenes/dialog/journal.tscn` | Dialog-Box im Text-Modus des unteren Rands (`GameLayout/%TextHost`, 632×98), Journal in der Mitte (`%OverlayHost`), selbstverwaltet; Journal auch im Pausemenü; nach der Party-Erstellung `Events.dialog_requested("intro", "")` |
 | Idle (echt) | `Idle.engine.upgrade_order/upgrade_defs/upgrade_level`, `upgrade_cost`, `can_buy_upgrade`, `buy_upgrade`, `start_auto_explore`/`can_auto_explore`, Bericht `lines` | Basis-Screen, „Willkommen zurück“ |
 
 Wiederverwendbar für andere Bereiche: `UiConfirm.ask(parent, text)` (await `answered`),
 `UiTextbox` (`UiScreenHost.open("textbox").show_message(text, speaker)`),
 `UiTypewriter`, `UiTooltip.build(bbcode)`, `UiInputHints.hint(action, text)`,
 `UiScreen` (modale Fenster mit Input-Sperre). Details: [`docs/ui.md`](ui.md).
+
+## Rahmen & Text-Modus (Besitz: UI) – Nachtrag #72
+
+Bildschirm 640×360, Aufteilung in [`docs/ui-layout.md`](ui-layout.md). Additiv:
+
+- **`Events.flavor_text(text, speaker)`**: Text für den Text-Modus des unteren Rands.
+  `DungeonObjects` sendet beim Benutzen alles Gesagte gesammelt (Schild, Truhe,
+  verschlossene Tür, Hebel-/Platten-Text); Routine (`_say(…, "info", false)`) und
+  Anlaufen bleiben nur im Log. Die UI zeigt den Text über `Dialog.show_text`, aber
+  nur im Modus `EXPLORE` und wenn kein Dialog läuft.
+- **`UiBottomBar`** (`GameLayout.bottom`): `push_text(owner)` / `pop_text(owner)` /
+  `reset_text()`, `set_combat(on)`, `show_flavor(text, speaker)`, Signal
+  `mode_changed(mode)` mit `Mode.CONTROLS | TEXT | COMBAT`. Dialoge schalten über
+  `Events.dialog_started`/`dialog_ended` selbst um.
+- **Kampf-UI**: zusätzlich `menu_rect` (Befehlsmenü) und `party_rect_for`
+  (Callable(CombatUnit) -> Rect2); ohne sie bleibt das alte Verhalten.
+- **Fenster**: `UiScreenHost.content_rect` (im Spiel die Mitte 400×250),
+  `UiScreen.fit_to(rect)` / `layout_for(rect)`.

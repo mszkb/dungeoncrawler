@@ -19,6 +19,18 @@
 | F5 / F9 | Schnellspeichern / Schnellladen |
 | T | Kampf: Auto-Kampf an/aus |
 
+Bildschirm (#72, [`ui-layout.md`](ui-layout.md)): Ego-Ansicht in der Mitte, Party
+links (vorne) und rechts (hinten), unten ein gemeinsamer Rand. Dort stehen beim
+Erkunden Karte, Log, Pfeilkreuz und Aktionen; bei Dialogen, Schildern und Hinweisen
+(Truhe, verschlossene Tür) erscheint dort stattdessen der Text:
+
+| Taste | Text-Modus (unten) |
+|---|---|
+| Leertaste / F / Enter / Klick | Text ganz zeigen bzw. weiter |
+| 1–9, W/S bzw. ↑/↓ + Enter | Antwort wählen |
+
+Im Kampf zeigt der untere Rand links die Befehle, rechts das Kampf-Log.
+
 Läuft man gegen etwas, erklärt das Log, was im Weg ist und welche Taste hilft
 (z. B. „Eine geschlossene Tür. [Leertaste] Öffnen.“, „Eine verschlossene Tür …“).
 

@@ -37,6 +37,34 @@ func _ready() -> void:
 	build()
 
 
+## Legt das Fenster in einen Bildschirmbereich (#72: Mitte des Spielrahmens, 400×250).
+## Große Fenster ("Window") füllen den Bereich, kleine werden darin zentriert; was
+## übersteht, wird abgeschnitten. Unterklassen können `layout_for(rect)` überschreiben.
+func fit_to(rect: Rect2) -> void:
+	set_anchors_preset(Control.PRESET_TOP_LEFT)
+	# Szenen-Wurzeln wachsen sonst in beide Richtungen (size verschiebt position)
+	grow_horizontal = Control.GROW_DIRECTION_END
+	grow_vertical = Control.GROW_DIRECTION_END
+	size = rect.size
+	position = rect.position
+	clip_contents = true
+	var win := get_node_or_null("Window") as Control
+	if win:
+		var big := win.size.x > rect.size.x * 0.75 or win.size.y > rect.size.y * 0.75
+		if big:
+			win.custom_minimum_size = Vector2.ZERO
+			win.position = Vector2.ZERO
+			win.size = rect.size
+		else:
+			win.position = ((rect.size - win.size) / 2.0).floor()
+	layout_for(rect)
+
+
+## Feinanpassung nach `fit_to()` (Standard: nichts).
+func layout_for(_rect: Rect2) -> void:
+	pass
+
+
 ## Unterklassen bauen hier ihre Nodes (einmalig).
 func build() -> void:
 	pass

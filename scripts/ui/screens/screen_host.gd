@@ -29,6 +29,9 @@ const STACKABLE := [
 	"level_up", "offline_report", "options", "save_slots", "credits", "idle", "textbox"
 ]
 
+## Bereich für die Fenster (#72: Mitte des Spielrahmens); leer = ganzer Bildschirm.
+var content_rect := Rect2()
+
 var _screens: Dictionary = {}
 
 
@@ -47,6 +50,8 @@ func get_screen(screen_name: String) -> UiScreen:
 	var s := (load(path) as PackedScene).instantiate() as UiScreen
 	s.name = screen_name.to_pascal_case()
 	add_child(s)
+	if content_rect.has_area():
+		s.fit_to(content_rect)
 	s.closed.connect(func() -> void: screen_closed.emit(screen_name))
 	_screens[screen_name] = s
 	return s
