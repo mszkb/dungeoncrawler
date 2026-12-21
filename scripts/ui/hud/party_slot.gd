@@ -10,6 +10,9 @@ const BAR_H := 4
 const PAD := 4.0
 const SIZE := Vector2(112, 80)
 
+## 64er-Porträts auf Slotgröße gemittelt (Nearest würde jedes zweite Pixel verwerfen).
+static var _small: Dictionary = {}
+
 var index := -1
 var character: Object = null
 var highlighted := false
@@ -70,7 +73,9 @@ func _draw() -> void:
 		else character.get("portrait")
 	)
 	if tex:
-		draw_texture_rect(tex, pr, false, Color.WHITE if alive else Color(0.4, 0.4, 0.4))
+		draw_texture_rect(
+			_slot_texture(tex), pr, false, Color.WHITE if alive else Color(0.4, 0.4, 0.4)
+		)
 	else:
 		var col := UiWidgets.class_color(str(character.class_id))
 		draw_rect(pr, col if alive else UiPalette.DARK)
@@ -101,7 +106,7 @@ func _draw() -> void:
 		name_col
 	)
 	var info := "%s %d" % [UiData.class_name_of(character), int(character.level)]
-	draw_string(font, Vector2(x0, 24), info, HORIZONTAL_ALIGNMENT_LEFT, tw, fs, UiPalette.GREY)
+	draw_string(font, Vector2(x0, 24), info, HORIZONTAL_ALIGNMENT_LEFT, tw, fs, UiPalette.MUTED)
 	var sx := x0
 	var effects: Dictionary = character.get("status") if character.get("status") else {}
 	for effect_id: String in effects:
@@ -131,10 +136,22 @@ func _draw() -> void:
 		_bar(Vector2(PAD, 69), bw, int(character.mp), int(character.mp_max), UiPalette.BLUE)
 
 
+static func _slot_texture(tex: Texture2D) -> Texture2D:
+	if tex.get_width() != PORTRAIT * 2 or tex.get_height() != PORTRAIT * 2:
+		return tex
+	if not _small.has(tex):
+		var img := tex.get_image()
+		if img == null or img.is_compressed():
+			return tex
+		img.shrink_x2()
+		_small[tex] = ImageTexture.create_from_image(img)
+	return _small[tex]
+
+
 func _value_line(y: float, label: String, v: int, vmax: int) -> void:
 	var font := get_theme_default_font()
 	var fs := UiThemeBuilder.base_size()
-	draw_string(font, Vector2(PAD, y), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiPalette.GREY)
+	draw_string(font, Vector2(PAD, y), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiPalette.MUTED)
 	draw_string(
 		font,
 		Vector2(PAD, y),
