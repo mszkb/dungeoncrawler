@@ -33,6 +33,12 @@ static var _cached: UiSkin = null
 @export var portrait_frame: Texture2D
 @export var portrait_frame_margin := 4
 
+@export_group("Spielrahmen")
+## Kachelbarer Steingrund hinter Rahmen, Text und Fenstern
+@export var frame_ground: Texture2D
+## Säule hinter einer Party-Spalte (112×250), rechts gespiegelt
+@export var frame_pillar: Texture2D
+
 @export_group("Buttons & Eingaben")
 @export var button_normal: Texture2D
 @export var button_hover: Texture2D

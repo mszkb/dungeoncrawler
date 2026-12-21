@@ -218,7 +218,18 @@ static func _apply_variations(t: Theme, high_contrast: bool) -> void:
 		t.set_stylebox(spec[2], spec[0], tex_box if tex_box else fallback)
 	# Durchgehender Grund hinter dem Spielrahmen (UiGameFrame), ohne eigenen Rand
 	t.set_type_variation("FrameGround", "Panel")
-	t.set_stylebox("panel", "FrameGround", box(UiPalette.bg(), UiPalette.bg(), 0, 0))
+	t.set_stylebox("panel", "FrameGround", _ground_box(skin))
+	# Felder im Spielrahmen ohne eigenen Rand; aktives Feld mit weichem Goldschimmer
+	var inset := StyleBoxEmpty.new()
+	inset.set_content_margin_all(5)
+	inset.content_margin_top = 3
+	inset.content_margin_bottom = 3
+	t.set_type_variation("FrameInset", "PanelContainer")
+	t.set_stylebox("panel", "FrameInset", inset)
+	t.set_type_variation("FieldInset", "Panel")
+	t.set_stylebox("panel", "FieldInset", inset)
+	t.set_type_variation("FieldActive", "Panel")
+	t.set_stylebox("panel", "FieldActive", _glow_box(acc, high_contrast))
 	# Buttons und Grund-Panels mit Skin-Texturen (sonst bleiben die Flat-Boxen von oben)
 	if skin:
 		var map := {
@@ -246,6 +257,33 @@ static func _apply_variations(t: Theme, high_contrast: bool) -> void:
 	# Kampf: aktive Einheit mit Akzentrahmen bleibt auch mit Skin erkennbar
 	if t.get_stylebox("panel", "CombatPanelActive") is StyleBoxFlat:
 		(t.get_stylebox("panel", "CombatPanelActive") as StyleBoxFlat).border_color = acc
+
+
+## Steingrund: gekachelte Textur oder einfarbig.
+static func _ground_box(skin: UiSkin) -> StyleBox:
+	if skin == null or skin.frame_ground == null:
+		return box(UiPalette.bg(), UiPalette.bg(), 0, 0)
+	var s := StyleBoxTexture.new()
+	s.texture = skin.frame_ground
+	s.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+	s.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+	return s
+
+
+## Aktives Feld: Schimmer, der zu den Seiten ausläuft (Hoher Kontrast: klarer Rahmen).
+static func _glow_box(col: Color, high_contrast: bool) -> StyleBox:
+	if high_contrast:
+		return box(UiPalette.bg(), col, 0)
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+	g.colors = PackedColorArray([Color(col, 0.0), Color(col, 0.28), Color(col, 0.0)])
+	var tex := GradientTexture2D.new()
+	tex.gradient = g
+	tex.width = 112
+	tex.height = 1
+	var s := StyleBoxTexture.new()
+	s.texture = tex
+	return s
 
 
 ## Aktive Kampf-Einheit: eigene Textur oder die normale, goldgetönt; null ohne Skin-Textur.

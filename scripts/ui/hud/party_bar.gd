@@ -93,6 +93,12 @@ func set_active_member(c: Object) -> void:
 			s.queue_redraw()
 
 
+## TP/MP im Slot zeigen (aus, solange die Kampf-UI sie darüber zeichnet).
+func set_bars_visible(on: bool) -> void:
+	for s in slots:
+		s.bars_visible = on
+
+
 func _process(_delta: float) -> void:
 	# Blinkende Balken bei niedrigen TP
 	for s in slots:

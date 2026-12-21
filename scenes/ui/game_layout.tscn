@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/game_layout.gd" id="1_layout"]
 [ext_resource type="PackedScene" path="res://scenes/dungeon/dungeon_view.tscn" id="2_view"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/ui/screens/screen_host.gd" id="7_host"]
 [ext_resource type="Script" path="res://scripts/ui/hud/bottom_bar.gd" id="8_bottom"]
 [ext_resource type="Script" path="res://scripts/ui/hud/game_frame.gd" id="9_frame"]
+[ext_resource type="Script" path="res://scripts/ui/hud/game_ground.gd" id="10_ground"]
 
 [node name="GameLayout" type="Control"]
 layout_mode = 3
@@ -19,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_layout")
 
-[node name="Background" type="Panel" parent="."]
+[node name="Background" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,7 +28,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_type_variation = &"FrameGround"
+script = ExtResource("10_ground")
 
 [node name="DungeonView" parent="." instance=ExtResource("2_view")]
 layout_mode = 0

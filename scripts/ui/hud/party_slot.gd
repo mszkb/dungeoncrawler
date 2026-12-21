@@ -13,6 +13,11 @@ const SIZE := Vector2(112, 80)
 var index := -1
 var character: Object = null
 var highlighted := false
+## Im Kampf zeigt die Kampf-UI TP/MP über dem Slot; der Slot lässt sie dann weg.
+var bars_visible := true:
+	set(value):
+		bars_visible = value
+		queue_redraw()
 
 
 func _init() -> void:
@@ -50,23 +55,10 @@ func _notification(what: int) -> void:
 func _draw() -> void:
 	var font := get_theme_default_font()
 	var fs := UiThemeBuilder.base_size()
-	var frame := UiPalette.accent() if has_focus() or highlighted else UiPalette.border()
-	# Kein eigener Rahmen: der Slot ist ein Feld im gemeinsamen Rahmen (UiGameFrame)
-	draw_rect(Rect2(Vector2.ZERO, size), UiPalette.bg())
+	# Kein eigener Rahmen und Grund: die Säule dahinter (UiGameGround) läuft durch
 	if has_focus() or highlighted:
-		draw_rect(Rect2(Vector2(2.5, 2.5), size - Vector2(5, 5)), frame, false, 1.0)
-	if highlighted:
-		draw_rect(Rect2(Vector2(3.5, 3.5), size - Vector2(7, 7)), frame, false, 1.0)
+		draw_style_box(get_theme_stylebox("panel", &"FieldActive"), Rect2(Vector2.ZERO, size))
 	if character == null:
-		draw_string(
-			font,
-			Vector2(0, size.y / 2.0 + 4),
-			"– frei –",
-			HORIZONTAL_ALIGNMENT_CENTER,
-			size.x,
-			fs,
-			UiPalette.GREY
-		)
 		return
 	var alive: bool = character.is_alive()
 	# Portrait
@@ -128,6 +120,8 @@ func _draw() -> void:
 			fs,
 			UiPalette.GOLD
 		)
+	if not bars_visible:
+		return
 	# TP/MP: Zahl über dem Balken
 	var bw := size.x - 2.0 * PAD
 	_value_line(48, "TP", int(character.hp), int(character.hp_max))

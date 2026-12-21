@@ -14,13 +14,14 @@ const COL_L := 116
 const COL_R := 520
 const ROW := 254
 const GAP := 4
-## Fugen zwischen den Party-Slots (5 px)
-const SLOT_ROWS: Array[int] = [84, 169]
 ## Teilung unten: Log | Bewegung/Kompass, darin Pfeile / Kompass
 const PAD_X := 432
 const PAD_ROW := 303
 ## Kampf: Befehle | Kampf-Log
 const COMBAT_X := 340
+
+## Höhe des Auslaufs am unteren Bildrand im Text-Modus
+const FADE_H := 20
 
 const OUTLINE := Color("2e222f")
 const STONE_LIGHT := Color("7f708a")
@@ -44,10 +45,8 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	# Nebenstege zuerst, die Hauptstege laufen darüber durch
-	for y in SLOT_ROWS:
-		_minor(Rect2i(GAP, y, COL_L - GAP, 5), false)
-		_minor(Rect2i(COL_R + GAP, y, COL_L - GAP, 5), false)
+	# Nebenstege zuerst, die Hauptstege laufen darüber durch. Zwischen den Party-Slots
+	# gibt es bewusst keine Stege.
 	var bottom_y := ROW + GAP
 	var bottom_h := H - GAP - bottom_y
 	if mode == UiBottomBar.Mode.CONTROLS:
@@ -59,9 +58,23 @@ func _draw() -> void:
 	var col_h := H if mode == UiBottomBar.Mode.CONTROLS else ROW + GAP
 	for x: int in [COL_L, COL_R]:
 		_major(Rect2i(x - OVERLAP, 0, GAP + 2 * OVERLAP, col_h), true)
-	_major(Rect2i(0, ROW - OVERLAP, W, GAP + 2 * OVERLAP), false)
+	if mode == UiBottomBar.Mode.TEXT:
+		_fade()
+	else:
+		_major(Rect2i(0, ROW - OVERLAP, W, GAP + 2 * OVERLAP), false)
 	_outer()
 	_knots()
+
+
+## Text-Modus: keine Kante zwischen Ansicht und Text, die Ansicht läuft ins Dunkel aus.
+func _fade() -> void:
+	if UiPalette.high_contrast:
+		return
+	var x := COL_L + GAP + OVERLAP
+	var w := COL_R - OVERLAP - x
+	for i in FADE_H / 2:
+		var a := pow(float(i + 1) / (FADE_H / 2.0), 1.5)
+		draw_rect(Rect2i(x, ROW - FADE_H + 2 * i, w, 2), Color(OUTLINE, a))
 
 
 ## Hauptsteg, 8 px: Bronzelippe, Stein mit Mittelrille, Bronzelippe.
@@ -118,14 +131,11 @@ func _knots() -> void:
 		_knot(Vector2i(x, 4), 5)
 		if mode == UiBottomBar.Mode.CONTROLS:
 			_knot(Vector2i(x, H - 4), 5)
-		for y in SLOT_ROWS:
-			_knot(Vector2i(x, y + 2), 4)
 	for x: int in [4, W - 4]:
-		_knot(Vector2i(x, row), 5)
+		if mode != UiBottomBar.Mode.TEXT:
+			_knot(Vector2i(x, row), 5)
 		for y: int in [4, H - 4]:
 			_knot(Vector2i(x, y), 5)
-		for y in SLOT_ROWS:
-			_knot(Vector2i(x, y + 2), 3)
 	if mode == UiBottomBar.Mode.CONTROLS:
 		_knot(Vector2i(PAD_X + mid, row), 5)
 		_knot(Vector2i(PAD_X + mid, PAD_ROW + mid), 3)

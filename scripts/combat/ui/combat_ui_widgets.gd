@@ -18,6 +18,8 @@ static func label(parent: Node, pos: Vector2, color: Color) -> Label:
 static func inset_for(parent: Node) -> Vector2:
 	if not parent is Panel:
 		return Vector2.ZERO
+	if str((parent as Panel).theme_type_variation).begins_with("Field"):
+		return Vector2(3, 3)
 	if not str((parent as Panel).theme_type_variation).begins_with("CombatPanel"):
 		return Vector2.ZERO
 	if UiPalette.high_contrast or UiSkin.current().combat_panel == null:
@@ -52,3 +54,21 @@ static func bar(parent: Node, rect: Rect2, color: Color, dark: Color) -> Array[C
 	bg.add_child(fg)
 	var out: Array[ColorRect] = [bg, fg]
 	return out
+
+
+## Dunkle Kontur, damit Texte über hellem Himmel lesbar bleiben.
+static func outline(labels: Array[Label], color: Color) -> void:
+	for l in labels:
+		l.add_theme_color_override("font_outline_color", color)
+		l.add_theme_constant_override("outline_size", 4)
+
+
+## Kopfzeile eines Party-Felds im Spielrahmen: Der Name steht schon im Slot, die Zeile
+## zeigt stattdessen Zug, Ziel oder den gewählten Befehl.
+static func frameless_row(node: Dictionary, active: bool, targeted: bool) -> void:
+	var row: Label = node["name"]
+	var cmd: Label = node["cmd"]
+	cmd.visible = false
+	row.text = "Am Zug" if active else ("Ziel" if targeted else cmd.text)
+	if not active and not targeted:
+		row.add_theme_color_override("font_color", UiPalette.accent())

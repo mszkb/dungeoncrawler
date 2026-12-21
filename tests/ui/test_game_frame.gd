@@ -47,3 +47,21 @@ func test_bottom_columns_align_with_top() -> void:
 	var act := layout.action_bar.get_global_rect()
 	assert_true(act.position.x >= right.position.x and act.end.x <= right.end.x, "Aktionen")
 	assert_true(layout.bottom.get_global_rect().encloses(act), "Aktionen im unteren Rand")
+
+
+func test_windows_use_ground_without_own_frame() -> void:
+	for screen_name: String in ["inventory", "pause"]:
+		layout.screens.open(screen_name, 0 if screen_name == "inventory" else null)
+		var s := layout.screens.get_screen(screen_name)
+		assert_eq((s.get_node("Ground") as Panel).theme_type_variation, &"FrameGround")
+		for child in s.get_children():
+			if child is PanelContainer:
+				assert_eq(child.theme_type_variation, &"FrameInset", screen_name)
+		layout.screens.close_all()
+
+
+func test_combat_hides_slot_bars() -> void:
+	Game.mode = Game.Mode.COMBAT
+	assert_false(layout.party_bar.slots[0].bars_visible)
+	Game.mode = Game.Mode.EXPLORE
+	assert_true(layout.party_bar.slots[0].bars_visible)

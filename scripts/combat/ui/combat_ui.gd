@@ -52,6 +52,8 @@ const C_DARK := Color("2e222f")
 @export var menu_rect := Rect2()
 ## Demo-Begegnung, wenn die Szene eigenständig gestartet wird.
 @export var demo_group := "cellar_bats"
+## Im Spielrahmen (GameLayout): Felder ohne eigene Rahmen, Name steht schon im Slot.
+var frameless := false
 ## Optional: Rechteck pro Party-Einheit (Callable(CombatUnit) -> Rect2), z. B. die
 ## Party-Slots des Layouts. Leeres Rechteck/ungültig = untereinander in `party_rect`.
 var party_rect_for: Callable = Callable()
@@ -143,7 +145,7 @@ func _build() -> void:
 	_auto_label.size = Vector2(120, _lh)
 	_auto_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_auto_label.mouse_filter = Control.MOUSE_FILTER_STOP
-	_auto_label.gui_input.connect(_on_auto_label_input)
+	CombatUiWidgets.outline([_round_label, _auto_label], C_DARK)
 	_target_label = _label(self, view_rect.position + Vector2(0, 2 + _lh), C_GOLD)
 	_target_label.size = Vector2(view_rect.size.x, _lh)
 	_target_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -197,7 +199,8 @@ func _label(parent: Node, pos: Vector2, color: Color) -> Label:
 
 
 func _panel(rect: Rect2, solid := false) -> Panel:
-	return CombatUiWidgets.panel(self, rect, &"CombatPanelSolid" if solid else &"CombatPanel")
+	var variation := &"CombatPanelSolid" if solid else &"CombatPanel"
+	return CombatUiWidgets.panel(self, rect, &"FieldInset" if frameless else variation)
 
 
 func _bar(parent: Node, rect: Rect2, color: Color) -> Array[ColorRect]:
@@ -353,7 +356,7 @@ func _build_party() -> void:
 		name_l.size = Vector2(w - 40, _lh)
 		name_l.clip_text = true
 		var status_l := _label(p, Vector2(w - 40, 0), C_RED)
-		status_l.size = Vector2(37, _lh)
+		status_l.size = Vector2(37 - 2 * CombatUiWidgets.inset_for(p).x, _lh)
 		status_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		var hp_bar := _bar(p, Rect2(3, _lh + 4, bw, 3), C_GREEN)
 		var hp_l := _label(p, Vector2(bw + 6, _lh), C_DIM)
@@ -426,6 +429,9 @@ func _update_party() -> void:
 			col = C_DIM
 		n["name"].add_theme_color_override("font_color", col)
 		var var_name := &"CombatPanelActive" if active else &"CombatPanelSolid"
+		if frameless:
+			CombatUiWidgets.frameless_row(n, active, targeted)
+			var_name = &"FieldActive" if active else &"FieldInset"
 		(n["panel"] as Panel).theme_type_variation = var_name
 
 

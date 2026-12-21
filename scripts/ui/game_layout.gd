@@ -349,6 +349,7 @@ func _on_mode_changed(_old: int, new_mode: int) -> void:
 	# Die Kampf-UI zeichnet Menü und Log in den unteren Rand und Party-Felder über die Slots
 	var combat_overlay := in_combat and combat_ui != null
 	bottom.set_combat(combat_overlay)
+	party_bar.set_bars_visible(not combat_overlay)
 	for b in action_bar.get_children():
 		(b as BaseButton).disabled = not (
 			new_mode == Game.Mode.EXPLORE or new_mode == Game.Mode.IDLE
@@ -363,6 +364,7 @@ func _mount_overlays() -> void:
 	if combat_ui:
 		combat_ui.name = "CombatUI"
 		if "view_rect" in combat_ui:
+			combat_ui.set("frameless", true)
 			combat_ui.set("view_rect", Rect2(dungeon_view.position, dungeon_view.size))
 			combat_ui.set("party_rect", Rect2(party_bar.right_rect))
 			# Unterer Rand: links Befehlsmenü, rechts Kampf-Log
@@ -383,6 +385,9 @@ func _mount_overlays() -> void:
 	if dialog_box:
 		dialog_box.name = "DialogBox"
 		text_host.add_child(dialog_box)
+		# Dialog ohne eigene Kästchen, direkt auf dem Steingrund
+		(dialog_box.get_node("Box") as Panel).theme_type_variation = &"FieldInset"
+		(dialog_box.get_node("Box/PortraitFrame") as Panel).theme_type_variation = &"FieldInset"
 	weather_overlay = WeatherOverlay.new()
 	weather_overlay.name = "WeatherOverlay"
 	weather_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -392,6 +397,9 @@ func _mount_overlays() -> void:
 		journal.name = "Journal"
 		# Journal als Vollbild-Ansicht in der Mitte (Panel 400×224 zentriert)
 		overlay_host.add_child(journal)
+		var page := journal.get_node("Panel") as Panel
+		page.theme_type_variation = &"FrameGround"
+		page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 
 ## Kampf-Feld einer Einheit im Party-Slot (für die Kampf-UI), sonst leer.

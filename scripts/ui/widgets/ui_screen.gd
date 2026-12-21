@@ -48,6 +48,7 @@ func fit_to(rect: Rect2) -> void:
 	size = rect.size
 	position = rect.position
 	clip_contents = true
+	_use_frame_ground()
 	var win := get_node_or_null("Window") as Control
 	if win:
 		var big := win.size.x > rect.size.x * 0.75 or win.size.y > rect.size.y * 0.75
@@ -58,6 +59,29 @@ func fit_to(rect: Rect2) -> void:
 		else:
 			win.position = ((rect.size - win.size) / 2.0).floor()
 	layout_for(rect)
+
+
+## Im Spielrahmen: Steingrund über die ganze Mitte statt Abdunklung, Fenster ohne
+## eigenen Rand (der gemeinsame Rahmen UiGameFrame liegt darüber).
+func _use_frame_ground() -> void:
+	if _dim:
+		_dim.visible = false
+	var ground := Panel.new()
+	ground.name = "Ground"
+	ground.theme_type_variation = &"FrameGround"
+	ground.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ground.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(ground)
+	move_child(ground, 0)
+	for child in get_children():
+		var panel := child as PanelContainer
+		if panel == null:
+			continue
+		panel.remove_theme_stylebox_override("panel")
+		panel.theme_type_variation = &"FrameInset"
+		if panel.name != &"Window":
+			var psize := panel.get_combined_minimum_size()
+			panel.position = ((size - psize) / 2.0).floor().max(Vector2.ZERO)
 
 
 ## Feinanpassung nach `fit_to()` (Standard: nichts).

@@ -31,9 +31,9 @@ skalieren).
 Party-Aufteilung: **links = Vorderreihe, rechts = Hinterreihe** (Party max. 6,
 vorne max. 3). So ist die Formation direkt sichtbar. Slot: Portrait 32×32, Name,
 TP/MP-Balken, Status-Kürzel; Hervorhebung per `UiPartyBar.set_active_member(character)`
-(Akzent-Rahmen), im Kampf über das Kampf-Feld (goldener Rahmen).
+(Goldschimmer), im Kampf über das Kampf-Feld (ebenso).
 
-## Gemeinsamer Rahmen (Entwurf, Branch `claude/ui-frame`)
+## Gemeinsamer Rahmen
 
 `UiGameFrame` (`scripts/ui/hud/game_frame.gd`) zeichnet ein durchgehendes Gitter aus
 Stegen (Stein mit Bronzelippe) und Knoten über alle Bereiche. Die Rechtecke der Tabelle
@@ -42,7 +42,14 @@ entfallen Einzelrahmen von Ansicht, Slots und Log. Die Teilung unten hängt am M
 
 - Controls: Karte unter der linken Party-Spalte, Log und Bewegung/Kompass unter der
   Ansicht, Aktionen unter der rechten Spalte. Die senkrechten Hauptstege laufen durch.
-- Text: ein Feld über die ganze Breite. Kampf: Befehle | Kampf-Log.
+- Text: ein Feld über die ganze Breite, ohne Steg zur Ansicht (sie läuft ins Dunkel aus). Kampf: Befehle | Kampf-Log.
+
+Zwischen den Party-Slots gibt es keine Trennlinien. Dahinter liegt `UiGameGround`:
+Steingrund (`UiSkin.frame_ground`, 128×128 gekachelt) und je Spalte eine Säule
+(`UiSkin.frame_pillar`, 112×250, rechts gespiegelt); ohne Textur einfarbig.
+Fenster in der Mitte (`UiScreen.fit_to`), Journal, Dialog und Kampf-Felder haben im
+Rahmen keinen eigenen Rand (`FrameInset`, `FieldInset`), sondern den Steingrund
+(`FrameGround`). Aktiver oder fokussierter Slot: weicher Goldschimmer (`FieldActive`).
 
 ## Unterer Rand: zwei Modi
 
@@ -79,10 +86,10 @@ wird abgeschnitten). Das Journal hängt im `OverlayHost` (ebenfalls die Mitte).
 ## Kampf
 
 Gegner in der Mitte (über der DungeonView). Der untere Rand wechselt in den Modus
-`COMBAT`: links das Befehlsmenü (380 px), rechts das Kampf-Log. Die Kampf-Felder der
+`COMBAT`: links das Befehlsmenü (336 px), rechts das Kampf-Log. Die Kampf-Felder der
 Charaktere (Name, TP/MP, gewählter Befehl, Treffer-Flash) liegen in den Party-Slots
 unter Portrait, Name und Klasse (`CombatUI.party_rect_for` → `GameLayout.combat_party_rect`);
-der Charakter, der gerade seinen Befehl bekommt, hat einen goldenen Rahmen.
+der Charakter, der gerade seinen Befehl bekommt, hat einen Goldschimmer.
 Nach dem Kampf kehrt der Controls-Modus zurück.
 
 ## Vollbild außerhalb des Rahmens
