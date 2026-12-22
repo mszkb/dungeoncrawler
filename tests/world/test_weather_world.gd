@@ -15,7 +15,7 @@ func after_each() -> void:
 
 
 func test_states_and_files() -> void:
-	for id: String in ["clear", "wind", "rain", "snow"]:
+	for id: String in ["clear", "wind", "rain", "snow", "fog"]:
 		var w: Dictionary = World.weather_data(id)
 		assert_false(w.is_empty(), id)
 		assert_true(ResourceLoader.exists(w["icon"]), id)

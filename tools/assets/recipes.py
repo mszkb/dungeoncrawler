@@ -377,6 +377,7 @@ for _i, _n in enumerate(["time_dawn", "time_day", "time_dusk", "time_night",
                          "weather_clear", "weather_wind", "weather_rain", "weather_snow"]):
     r(I16 + f"ui/{_n}.png", dark_icon="elevenlabs:vfx/hud_1.png", cell=_i,
       look={"bright": 0.8})
+r(I16 + "ui/weather_fog.png", fog_icon=I16 + "ui/weather_rain.png")  # Wolke, darunter Schwaden
 
 # ------------------------------------------------------------------ Effekte (VFX)
 # 4×4-Bögen: Zeile = Effekt, vier Bilder von links nach rechts

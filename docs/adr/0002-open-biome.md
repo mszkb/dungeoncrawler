@@ -55,3 +55,16 @@ Panorama: 360° ≈ 1600 px, z. B. 800×80 bei Skalierung 2.
   (`thicket_base_sprites`) schließt die Lücken am Stammfuß, dahinter steht eine zweite Reihe.
   Geprüft: leere Fläche in 0 von 1124 Ansichten der Waldkarte (vorher 874).
   Vorher/nachher: `docs/images/forest_edge.png`.
+
+## Nachtrag 2026-12-22: Fernsicht (`FarView`)
+
+Anlass: Der Hintergrund wirkte verwaschen, und ein heller Baum im Panorama kam nie näher.
+
+- Das Panorama ist nur noch eine Silhouette ohne einzelnes Motiv.
+- Bäume 5 bis 9 Felder voraus stehen als Umriss in der Ferne und wachsen mit jedem Schritt. Es sind
+  die Bäume der Karte. Der Projektinhaber hat diese Ausnahme von „Sichtweite max. 5 Felder“ gewählt;
+  Gegner, Gegenstände, Boden und Deko enden weiterhin bei 5 Feldern. Ohne Fackel im Dunkeln entfallen
+  die Umrisse.
+- Nebel gibt es nur bei passendem Wetter (`mist` in `data/world/weather.json`).
+- Seeufer sind unregelmäßig (`shore_wobble`, `water.gdshader`): Die Böschung ragt nur optisch ins
+  Wasserfeld, Laufwege bleiben gleich.

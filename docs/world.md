@@ -27,7 +27,7 @@ Autoload **`World`** (`scripts/core/world.gd`), Daten in `data/world/`.
   - Sterne
 - Renderer: Biome mit `day_night = true` (nur der Wald) übernehmen diese Werte bei jedem
   `Events.world_time_changed` sofort, ohne Tween. Bei 2 Minuten pro Schritt wirkt das weich.
-  Der Wald nutzt die freigestellte Baumlinie (`forest/w7/backdrop_treeline.png`). Dahinter
+  Der Wald nutzt eine Baumsilhouette (`forest/w7/far_silhouette.png`, `FarView`). Dahinter
   zeichnet `backdrop_panorama.gdshader` den Himmelsverlauf sowie prozedurale Sterne und
   Mond, darüber liegt das Wolkenband `sky/clouds.png` (`BiomeTheme.clouds`, getönt). Ist
   ein Panorama deckend, wird es nur getönt.
@@ -64,7 +64,7 @@ Tests: `tests/graphics/test_ambient_random.gd`.
 
 ## Wetter (#77)
 
-- **Zustände:** `clear`, `wind`, `rain`, `snow`, definiert in `data/world/weather.json`.
+- **Zustände:** `clear`, `wind`, `rain`, `snow`, `fog` (Nebel), definiert in `data/world/weather.json`.
 - **Wechsel:** je Biom gewichtet (`biomes`), Dauer `duration_min`–`duration_max` Spielminuten.
   Der Wechsel geschieht beim Zeitfortschritt und folgt einem Seed (`weather_seed`, im
   Speicherstand), ist also deterministisch. Biome ohne Eintrag (Keller, Gewölbe) haben immer
@@ -75,6 +75,8 @@ Tests: `tests/graphics/test_ambient_random.gd`.
     Schneeflocken sowie Blätter und Staub bei Wind.
   - `DungeonView.with_weather()` dunkelt ab (`darken`) und mischt Nebel und Himmel zur
     Wetterfarbe (`fog_mix`, `fog_color`).
+  - Bodennebel in der Ferne (`mist` 0..1, `FarView`): bei klarem Himmel und Wind keiner, Regen und
+    Schnee etwas, voll nur bei Nebelwetter.
   - Der Boden (`open_floor.gdshader`) wird nass (`wet`) und bekommt Pfützen- bzw.
     Schneeflecken (`puddles`, `snow`).
 - **Audio:** Wetter-Loop (`loop`) auf dem Ambient-Bus zusätzlich zum Biom-Ambient, nachts im
@@ -88,7 +90,10 @@ Tests: `tests/graphics/test_ambient_random.gd`.
 
 Regen bei Nacht: ![](images/forest_weather_rain_night_e.png)
 
-Tests: `tests/world/test_weather_world.gd`.
+Fernsicht bei Sonne, Dämmerung, Nebel, Regen, Schnee und Nacht:
+![](images/wald_fernsicht.png)
+
+Tests: `tests/world/test_weather_world.gd`, `tests/graphics/test_far_view.gd`.
 
 ## Kampf bei Wetter und Tageszeit (#78)
 

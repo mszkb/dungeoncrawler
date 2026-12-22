@@ -141,7 +141,9 @@ Test: `tests/graphics/test_clutter.gd` (Größe, harter Alpha, Anker, Varianten 
 | `biomes/forest/w7/backdrop_treeline.png` | 800×80 | Baumlinie, Himmel Alpha 0, Bäume bis zur Unterkante, horizontal nahtlos, hell (Tönung im Shader) |
 | `sky/clouds.png` | 800×60 | lose Wolken, Alpha hart, an der Naht frei (nahtlos), neutral grau zum Tönen |
 
-`backdrop.png` bleibt als Rückfall. Sterne und Mond macht der Renderer prozedural.
+`backdrop.png` und `backdrop_treeline.png` bleiben als Rückfall. Im Einsatz ist seit der neuen
+Fernsicht `far_silhouette.png` (1600×160, 1×): nur Umrisse, Rot = Reihe (dunkel = nah), Farbe macht
+der Shader; erzeugt mit `tools/assets/far_forest.py`, nicht im Manifest, weil keine Palettenfarben. Sterne und Mond macht der Renderer prozedural.
 
 ## Zufällige Umgebungsgeräusche (`sfx/random/<biom>_<name>.ogg`, #75)
 

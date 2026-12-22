@@ -24,6 +24,7 @@ const ICONS := [
 	"weather_wind",
 	"weather_rain",
 	"weather_snow",
+	"weather_fog",
 ]
 const LOOPS := ["rain_light", "rain_heavy", "wind", "snow", "night_forest"]
 

@@ -93,12 +93,20 @@ extends Resource
 @export var backdrop: Texture2D
 ## Wolkenband oben im Himmel (horizontal nahtlos, Alpha, neutral zum Tönen); optional.
 @export var clouds: Texture2D
+@export_range(1, 4) var clouds_scale: int = 2
 ## Pixel-Skalierung des Panoramas in der Ansicht (800×80 bei 2 = 1600×160).
 @export_range(1, 4) var backdrop_scale: int = 2
 ## Unterkante des Panoramas unter dem Horizont (Bildmitte), in Ansichts-Pixeln.
 @export_range(-60, 60) var backdrop_offset: int = 10
 ## Dunst über dem Panorama (Anteil fog_color): gleicht ferne Bäume und Baumlinie an (#87).
 @export_range(0.0, 1.0, 0.05) var backdrop_haze: float = 0.0
+## Fernsicht (FarView): Panorama nur als einfarbige Silhouette. Das Bild gibt mit
+## Rot die Reihe an (dunkel = nah), die Farben kommen aus Himmel und Nebel der Tageszeit.
+@export var far_silhouette: bool = false
+## Höhe des Nebelbands bei Nebelwetter über der Unterkante des Panoramas, in Ansichts-Pixeln.
+@export_range(0, 80) var far_mist_height: int = 46
+## So viele Felder jenseits der Sichtweite stehen Bäume als Umriss (0 = keine).
+@export_range(0.0, 6.0, 0.5) var far_trees: float = 0.0
 ## Deko-Billboards (Büsche, Farn) am Rand offener Felder; Anteil der Felder mit Deko.
 @export var deco_sprites: Array[Texture2D] = []
 @export_range(0.0, 1.0, 0.05) var deco_chance: float = 0.5
@@ -121,6 +129,8 @@ extends Resource
 @export var shore_edge: Texture2D
 ## Uferecke (32×32, Wasser oben links) für Land, das Wasser nur diagonal berührt.
 @export var shore_corner: Texture2D
+## Unregelmäßiges Ufer: Land greift in Buchten ins Wasserfeld, 0 = gerade Kante.
+@export_range(0.0, 0.5, 0.05) var shore_wobble: float = 0.0
 ## Clutter am Ufer im Wasser (Schilf, Steine); 64×64 wie clutter_sprites.
 @export var water_clutter: Array[Texture2D] = []
 @export_range(0, 4) var water_clutter_per_cell: int = 2

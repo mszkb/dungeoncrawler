@@ -1,5 +1,5 @@
 {
-  "comment": "Wetter (#77). Dauer in Spielminuten (zufällig zwischen min und max, deterministisch per Seed). Biome ohne Eintrag haben immer 'clear'. Optik: darken (0..1, Abdunklung), fog_mix (Nebel zur Wetterfarbe), fog_color, wet (Boden dunkler), puddles/snow (Bodenanteil 0..1). particles: Sprite-Gruppe, Anzahl, Richtung/Geschwindigkeit in Ansichts-Pixeln/s. loop: Ambient-Loop.",
+  "comment": "Wetter (#77). Dauer in Spielminuten (zufällig zwischen min und max, deterministisch per Seed). Biome ohne Eintrag haben immer 'clear'. Optik: darken (0..1, Abdunklung), fog_mix (Nebel zur Wetterfarbe), fog_color, wet (Boden dunkler), puddles/snow (Bodenanteil 0..1), mist (Bodennebel in der Ferne 0..1). particles: Sprite-Gruppe, Anzahl, Richtung/Geschwindigkeit in Ansichts-Pixeln/s. loop: Ambient-Loop.",
   "start": "clear",
   "duration_min": 90,
   "duration_max": 360,
@@ -8,7 +8,8 @@
       "clear": 5,
       "wind": 2,
       "rain": 2,
-      "snow": 1
+      "snow": 1,
+      "fog": 1
     }
   },
   "states": {
@@ -59,6 +60,7 @@
       "fog_mix": 0.35,
       "fog_color": "#3a4650",
       "wet": 0.35,
+      "mist": 0.35,
       "puddles": 0.35,
       "particles": [
         {
@@ -85,6 +87,7 @@
       "fog_mix": 0.4,
       "fog_color": "#9aa6b8",
       "snow": 0.7,
+      "mist": 0.3,
       "particles": [
         {
           "sprites": [
@@ -102,6 +105,14 @@
           "lifetime": 7.0
         }
       ]
+    },
+    "fog": {
+      "name": "Nebel",
+      "icon": "res://assets/gfx/icons/ui/weather_fog.png",
+      "darken": 0.06,
+      "fog_mix": 0.55,
+      "fog_color": "#7c8a90",
+      "mist": 1.0
     }
   }
 }

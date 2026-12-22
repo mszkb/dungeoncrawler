@@ -114,7 +114,7 @@ WEATHER_GFX = ([("rain_1", [2, 8]), ("rain_2", [2, 12]), ("rain_3", [3, 16])]
                + [("dust_1", [2, 2]), ("puddles", [128, 128]), ("snow_cover", [128, 128])]
                + [(f"snow_patch_{i}", [64, 64]) for i in range(1, 4)])
 HUD_ICONS = ["time_dawn", "time_day", "time_dusk", "time_night",
-             "weather_clear", "weather_wind", "weather_rain", "weather_snow"]
+             "weather_clear", "weather_wind", "weather_rain", "weather_snow", "weather_fog"]
 WEATHER_LOOPS = ["rain_light", "rain_heavy", "wind", "snow", "night_forest"]
 # v1.7 (additiv): Wasser (#81, docs/adr/0003-water.md)
 WATER_GFX = {"water/water_1": [128, 128], "water/water_2": [128, 128],

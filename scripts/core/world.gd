@@ -8,7 +8,7 @@ extends Node
 ##   datengetriebene Regeln (Kampf #78, Skills/Items #79, Umgebungsgeräusche #75),
 ##   z. B. ["time:night"].
 ## - `atmosphere()` = zyklisch interpolierte Farben/Werte für den Renderer.
-## - Wetter: `weather()` = "clear" | "wind" | "rain" | "snow" (data/world/weather.json), je
+## - Wetter: `weather()` = "clear" | "wind" | "rain" | "snow" | "fog" (data/world/weather.json), je
 ##   Biom gewichtet, Dauer zufällig per Seed (deterministisch), Wechsel beim Zeitfortschritt.
 ##   Tags: "weather:<id>". Signal Events.weather_changed(old, new).
 ## - Speicherstand über SaveSystem ("world").

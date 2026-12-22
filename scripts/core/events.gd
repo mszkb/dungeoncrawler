@@ -73,7 +73,7 @@ signal flavor_text(text: String, speaker: String)
 # --- Welt: Zeit & Wetter (#74) ------------------------------------------------------
 ## Spielzeit geändert (Minuten seit Spielbeginn, Phase dawn/day/dusk/night).
 signal world_time_changed(minutes: int, phase: String)
-## Wetter gewechselt (#77): "clear" | "wind" | "rain" | "snow".
+## Wetter gewechselt (#77): "clear" | "wind" | "rain" | "snow" | "fog".
 signal weather_changed(old_weather: String, new_weather: String)
 
 # --- Überleben (Paket D) --------------------------------------------------------------

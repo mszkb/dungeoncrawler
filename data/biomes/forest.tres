@@ -49,13 +49,11 @@
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/moss_1.png" id="cl_moss_1"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/moss_2.png" id="cl_moss_2"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/moss_3.png" id="cl_moss_3"]
-[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/w7/backdrop_treeline.png" id="w7_treeline"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/w7/far_silhouette.png" id="w7_treeline"]
 [ext_resource type="Texture2D" path="res://assets/gfx/sky/clouds.png" id="sky_clouds"]
 [ext_resource type="Texture2D" path="res://assets/gfx/water/water_1.png" id="wt_water_1"]
 [ext_resource type="Texture2D" path="res://assets/gfx/water/water_2.png" id="wt_water_2"]
 [ext_resource type="Texture2D" path="res://assets/gfx/water/shallow.png" id="wt_shallow"]
-[ext_resource type="Texture2D" path="res://assets/gfx/water/shore_n.png" id="wt_shore"]
-[ext_resource type="Texture2D" path="res://assets/gfx/water/shore_corner.png" id="wt_corner"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/reeds_1.png" id="wc_reeds_1"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/reeds_2.png" id="wc_reeds_2"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/reeds_3.png" id="wc_reeds_3"]
@@ -94,7 +92,9 @@ floor_variants = Array[Texture2D]([ExtResource("w7_ground_1"), ExtResource("w7_g
 floor_coverage = Vector3(0.35, 0.3, 0.08)
 backdrop = ExtResource("w7_treeline")
 backdrop_offset = 20
-backdrop_haze = 0.4
+backdrop_scale = 1
+far_silhouette = true
+far_trees = 4.0
 clouds = ExtResource("sky_clouds")
 deco_sprites = Array[Texture2D]([ExtResource("w7_deco_bush"), ExtResource("w7_deco_fern"), ExtResource("w7_deco_mushrooms"), ExtResource("w7_deco_log"), ExtResource("w7_deco_rock"), ExtResource("w7_deco_grass")])
 deco_chance = 0.55
@@ -105,7 +105,7 @@ water_tex = ExtResource("wt_water_1")
 water_tex_2 = ExtResource("wt_water_2")
 water_shallow_tex = ExtResource("wt_shallow")
 shallow_ground_mix = 0.0
-shore_edge = ExtResource("wt_shore")
-shore_corner = ExtResource("wt_corner")
+shore_wobble = 0.35
+water_clutter_per_cell = 4
 water_clutter = Array[Texture2D]([ExtResource("wc_reeds_1"), ExtResource("wc_reeds_2"), ExtResource("wc_reeds_3"), ExtResource("wc_water_stones_1"), ExtResource("wc_water_stones_2"), ExtResource("wc_water_stones_3")])
 water_loop = "res://assets/sfx/ambient/water_lake.ogg"

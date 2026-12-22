@@ -865,6 +865,15 @@ def run_recipe(path, r, size):
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)
         return img
+    if "fog_icon" in r:  # Wolke des Regensymbols, statt Tropfen drei Nebelstreifen
+        img = Image.open(res_to_fs(r["fog_icon"])).convert("RGBA")
+        a = np.array(img)
+        a[9:] = 0
+        for y, x0, x1, tone in [(10, 1, 12, 176), (12, 4, 15, 146), (14, 2, 11, 118)]:
+            a[y, x0:x1] = [tone - 12, tone, tone + 6, 255]
+        img = quantize(Image.fromarray(a, "RGBA"), dark_palette("ui-dark"))
+        img.save(_mk(path))
+        return img
     if "effect" in r:  # Zauber- und Treffereffekt, ein Streifen
         pack, rel = r["effect"].split(":", 1)
         img = quantize(effect_strip(os.path.join(SRC, pack, "files", rel), r["row"], size[1],

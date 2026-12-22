@@ -30,7 +30,18 @@ uniform float moon_alpha = 0.0;
 uniform sampler2D clouds_tex : source_color, filter_nearest, repeat_enable;
 uniform bool has_clouds = false;
 uniform vec2 clouds_size = vec2(800.0, 60.0);
+uniform float clouds_scale = 2.0;
 uniform vec4 clouds_tint : source_color = vec4(1.0);
+
+// Fernsicht: Rot des Panoramas = Reihe, Farbe von dunkler Silhouette zum Himmel; bei Nebel
+// (mist_amount 0..1) heller, dazu ein Nebelband über dem Boden
+uniform bool silhouette_mode = false;
+uniform vec4 silhouette : source_color = vec4(0.1, 0.14, 0.16, 1.0);
+uniform vec4 mist : source_color = vec4(0.4, 0.45, 0.45, 1.0);
+uniform float mist_px = 0.0;
+uniform float mist_amount = 0.0;
+
+const float BAYER[16] = {0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0};
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
@@ -71,8 +82,8 @@ void fragment() {
 	float horizon = view_px.y * 0.5;
 	vec2 pan_px = vec2(mod(offset * w * 0.25 + px.x, w), px.y);
 	vec3 col = sky(pan_px, px.y, horizon);
-	if (has_clouds && px.y < clouds_size.y * scale) {
-		vec2 cuv = vec2(pan_px.x / (clouds_size.x * scale), px.y / (clouds_size.y * scale));
+	if (has_clouds && px.y < clouds_size.y * clouds_scale) {
+		vec2 cuv = vec2(pan_px.x / (clouds_size.x * clouds_scale), px.y / (clouds_size.y * clouds_scale));
 		vec4 cc = texture(clouds_tex, cuv);
 		if (cc.a >= 0.5) {
 			col = cc.rgb * clouds_tint.rgb;
@@ -85,8 +96,28 @@ void fragment() {
 		float v = (px.y - y_top) / h;
 		vec4 c = texture(panorama, vec2(u, v));
 		if (c.a >= 0.5) {
-			col = mix(c.rgb * tint.rgb, ground_color.rgb, haze);
+			if (silhouette_mode) {
+				vec3 air = mix(mix(mist.rgb, sky_top.rgb, 0.5), mix(mist.rgb, sky_color.rgb, 0.4), mist_amount);
+				col = mix(silhouette.rgb, air, c.r * mix(0.42, 0.75, mist_amount));
+				// Waldboden zwischen Sichtgrenze und Bäumen: gerastert in den Schatten
+				float g = clamp((px.y - horizon - 6.0) / (y_bottom - horizon - 6.0), 0.0, 1.0);
+				ivec2 q = ivec2(px) % 4;
+				if (g * 0.9 > (BAYER[q.y * 4 + q.x] + 0.5) / 16.0) {
+					col = mix(silhouette.rgb, ground_color.rgb, 0.7);
+				}
+			} else {
+				col = mix(c.rgb * tint.rgb, ground_color.rgb, haze);
+			}
 		}
+	}
+	if (silhouette_mode && mist_amount > 0.0) {
+		ivec2 p = ivec2(px) % 4;
+		float d = (BAYER[p.y * 4 + p.x] + 0.5) / 16.0 - 0.5;
+		// leicht wellige Oberkante, im Panorama-Raum
+		float wave = sin(pan_px.x * 0.031) * 4.0 + sin(pan_px.x * 0.013 + 1.7) * 5.0;
+		float m = clamp(1.0 - (y_bottom - px.y) / (mist_px * (0.4 + 0.6 * mist_amount) + wave), 0.0, 1.0) * mist_amount;
+		m = floor(m * 6.0 + d + 0.5) / 6.0;
+		col = mix(col, mist.rgb, clamp(m, 0.0, 1.0));
 	}
 	ALBEDO = col;
 }

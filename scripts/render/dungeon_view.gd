@@ -85,6 +85,7 @@ var _camera: Camera3D
 var _env: WorldEnvironment
 var _materials: Dictionary = {}  # Texture2D -> ShaderMaterial
 var _actors: Dictionary = {}  # id -> MeshInstance3D
+var _far := FarView.new()  # Panorama und Baum-Umrisse in der Ferne
 var _thicket := OpenThicket.new()  # Unterholz und Dickicht auf Kanten (#87)
 var _quad_mesh: QuadMesh
 var _time := 0.0
@@ -92,7 +93,6 @@ var _light_bonus := 0.0
 
 var _surface_shader: Shader = preload("res://assets/shaders/dungeon_surface.gdshader")
 var _palette_shader: Shader = preload("res://assets/shaders/palette_quantize.gdshader")
-var _backdrop_shader: Shader = preload("res://assets/shaders/backdrop_panorama.gdshader")
 var _open_floor_shader: Shader = preload("res://assets/shaders/open_floor.gdshader")
 var _water_shader: Shader = preload("res://assets/shaders/water.gdshader")
 
@@ -190,7 +190,7 @@ func set_biome(t: BiomeTheme) -> void:
 	if t != null:
 		_env.environment.background_color = t.sky_color if not t.has_ceiling else _fog()
 		_camera.far = t.light_radius + 0.6
-	_setup_backdrop()
+	_far.setup(self)
 	rebuild()
 
 
@@ -208,7 +208,7 @@ func set_view(pos: Vector2i, facing: int) -> void:
 		s.rotation.y = _camera.rotation.y
 	_update_clutter_visibility()
 	_thicket.update(view_pos, view_facing)
-	_update_backdrop()
+	_far.update(view_pos, view_facing)
 
 
 func rebuild() -> void:
@@ -317,6 +317,7 @@ func _apply_light(mat: ShaderMaterial) -> void:
 		full = minf(full, radius * 0.25)
 	mat.set_shader_parameter("light_radius", radius)
 	mat.set_shader_parameter("light_full", full)
+	_far.apply_mist(mat)
 	mat.set_shader_parameter("ambient", clampf(theme_res.ambient + _light_bonus * 0.05, 0.0, 0.5))
 
 
@@ -583,6 +584,8 @@ func _build_open_sprites() -> void:
 		_build_open_deco()
 	if not t.thicket_sprites.is_empty():
 		_thicket.build(self, _open)
+	if t.far_trees > 0.0:
+		_far.build_trees()
 
 
 ## Deko am Rand offener Felder (Richtung einer massiven Nachbarzelle), verdeckt Kanten.
@@ -710,6 +713,15 @@ func _water_material(key: StringName) -> ShaderMaterial:
 	mat.set_shader_parameter("pixel_steps", float(tex.get_width()))
 	mat.set_shader_parameter("water_mask", _water_mask())
 	mat.set_shader_parameter("map_size", Vector2(map.width, map.height))
+	mat.set_shader_parameter("wobble", t.shore_wobble)
+	mat.set_shader_parameter("bank_tex", t.floor_for(Vector2i.ZERO))
+	if t.uses_floor_blend():  # Flecken des Waldbodens laufen in die Böschung weiter
+		mat.set_shader_parameter("bank_blend_scale", t.floor_blend_scale)
+		var cover := Vector3.ZERO
+		for i in range(1, mini(4, t.floor_variants.size())):
+			mat.set_shader_parameter("bank_tex_%d" % i, t.floor_variants[i])
+			cover[i - 1] = t.floor_coverage[i - 1]
+		mat.set_shader_parameter("bank_coverage", cover)
 	var ground := t.floor_for(Vector2i.ZERO)
 	if shallow and ground:
 		mat.set_shader_parameter("ground_tex", ground)
@@ -731,47 +743,10 @@ func _apply_water_weather(mat: ShaderMaterial) -> void:
 	var sky: Color = _atmo.get("sky_bottom", theme_res.sky_color)
 	mat.set_shader_parameter("sky_color", sky)
 	mat.set_shader_parameter("rain", float(_atmo.get("wet", 0.0)))
-
-
-func _setup_backdrop() -> void:
-	var t := theme_res
-	if t == null or t.backdrop == null:
-		_backdrop.visible = false
-		return
-	var mat := ShaderMaterial.new()
-	mat.shader = _backdrop_shader
-	mat.set_shader_parameter("panorama", t.backdrop)
-	mat.set_shader_parameter("tex_size", Vector2(t.backdrop.get_size()))
-	mat.set_shader_parameter("scale", float(t.backdrop_scale))
-	mat.set_shader_parameter("bottom_offset", float(t.backdrop_offset))
-	mat.set_shader_parameter("haze", t.backdrop_haze)
-	mat.set_shader_parameter("sky_color", t.sky_color)
-	mat.set_shader_parameter("sky_top", t.sky_color)
-	mat.set_shader_parameter("ground_color", t.fog_color)
-	mat.set_shader_parameter("tint", t.tint)
-	mat.set_shader_parameter("has_clouds", t.clouds != null)
-	if t.clouds:
-		mat.set_shader_parameter("clouds_tex", t.clouds)
-		mat.set_shader_parameter("clouds_size", Vector2(t.clouds.get_size()))
-	_backdrop.material_override = mat
-	_backdrop.visible = true
-	_update_backdrop()
-	_apply_backdrop_atmosphere()
-
-
-## Panorama vor die ferne Clip-Ebene legen, Größe = Sichtfeld, Versatz = Blickrichtung.
-func _update_backdrop() -> void:
-	if _backdrop == null or not _backdrop.visible:
-		return
-	var vp := Vector2(_viewport.size) if _viewport.size.x > 0 else size
-	vp = vp.max(Vector2.ONE)
-	var d := _camera.far - 0.05
-	var h := 2.0 * d * tan(deg_to_rad(fov) * 0.5)
-	(_backdrop.mesh as QuadMesh).size = Vector2(h * vp.x / vp.y, h)
-	_backdrop.position = Vector3(0, 0, -d)
-	var mat := _backdrop.material_override as ShaderMaterial
-	mat.set_shader_parameter("view_px", vp)
-	mat.set_shader_parameter("offset", float(posmod(view_facing, 4)))
+	var snow := float(_atmo.get("snow", 0.0))
+	mat.set_shader_parameter("snow_amount", snow)
+	if snow > 0.0 and ResourceLoader.exists(SNOW_TEX):
+		mat.set_shader_parameter("snow_tex", load(SNOW_TEX))
 
 
 # --- Tageszeit (#76) --------------------------------------------------------------------------
@@ -808,6 +783,7 @@ static func with_weather(atmo: Dictionary, w: Dictionary) -> Dictionary:
 			if atmo.has(key):
 				out[key] = (atmo[key] as Color).lerp(wc, mix)
 	out["wet"] = float(w.get("wet", 0.0))
+	out["mist"] = float(w.get("mist", 0.0))
 	out["puddles"] = float(w.get("puddles", 0.0))
 	out["snow"] = float(w.get("snow", 0.0))
 	return out
@@ -839,7 +815,7 @@ func apply_atmosphere() -> void:
 	for key: StringName in [&"water_deep", &"water_shallow"]:
 		if _materials.has(key):
 			_apply_water_weather(_materials[key])
-	_apply_backdrop_atmosphere()
+	_far.apply()
 
 
 ## Boden bei Wetter: nass (dunkler), Pfützen-Flecken, Schnee-Flecken (open_floor.gdshader).
@@ -853,33 +829,6 @@ func _apply_floor_weather(mat: ShaderMaterial) -> void:
 		mat.set_shader_parameter("puddle_tex", load(PUDDLES_TEX))
 	if snow > 0.0 and ResourceLoader.exists(SNOW_TEX):
 		mat.set_shader_parameter("snow_tex", load(SNOW_TEX))
-
-
-func _apply_backdrop_atmosphere() -> void:
-	if _backdrop == null or not _backdrop.visible:
-		return
-	var mat := _backdrop.material_override as ShaderMaterial
-	var t := theme_res
-	if _atmo.is_empty():
-		return
-	mat.set_shader_parameter("sky_top", _atmo.get("sky_top", t.sky_color))
-	mat.set_shader_parameter("sky_color", _atmo.get("sky_bottom", t.sky_color))
-	mat.set_shader_parameter("ground_color", _fog())
-	var bt := t.tint * (_atmo.get("backdrop_tint", Color.WHITE) as Color)
-	mat.set_shader_parameter("tint", bt)
-	# Wolken: Mischung aus Panorama-Tönung und Himmel unten (nachts dunkel, abends warm)
-	var sky_bottom: Color = _atmo.get("sky_bottom", t.sky_color)
-	mat.set_shader_parameter("clouds_tint", bt.lerp(sky_bottom.lightened(0.3), 0.35))
-	var stars := float(_atmo.get("stars", 0.0))
-	mat.set_shader_parameter("stars", stars)
-	mat.set_shader_parameter("moon_alpha", clampf(stars * 1.2, 0.0, 1.0))
-	# Mond wandert über die Nacht von Osten nach Westen (Panorama-Raum: N=0, O=0.25 …)
-	var world := get_node_or_null("/root/World")
-	var hour := float(world.call("hour")) if world else 0.0
-	var night_t := fposmod(hour - 20.0, 24.0) / 10.0
-	mat.set_shader_parameter("moon_u", fposmod(0.25 + clampf(night_t, 0.0, 1.0) * 0.5, 1.0))
-	mat.set_shader_parameter("moon_height", 60.0 + sin(clampf(night_t, 0.0, 1.0) * PI) * 40.0)
-	_env.environment.background_color = _atmo.get("sky_top", t.sky_color)
 
 
 # --- Entities / Billboards ------------------------------------------------------------------

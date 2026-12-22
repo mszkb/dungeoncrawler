@@ -80,6 +80,9 @@ left-right and top-bottom, even flat lighting, no vignette, no text, fills the w
 | `deco_rock.png` | large grey boulder partly covered in moss, small ferns at its foot |
 | `deco_grass.png` | wide tuft of tall wild grass and reeds with small white wildflowers |
 
+`assets/gfx/biomes/forest/w7/far_silhouette.png` (Fernsicht): keine neue Generierung, Umrisse der
+Bäume oben, zusammengesetzt mit `tools/assets/far_forest.py`.
+
 ### KI-generierte Grafik: Boden-Clutter (ElevenLabs)
 
 Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**
