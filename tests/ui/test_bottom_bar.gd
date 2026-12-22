@@ -91,7 +91,46 @@ func test_dialog_box_fits_bottom_area() -> void:
 	await wait_process_frames(1)
 	var box: Control = layout.dialog_box.get_node("%Box")
 	var r := box.get_global_rect()
-	assert_eq(r, Rect2(4, 258, 632, 98), "Box füllt den unteren Rand")
+	assert_eq(r, Rect2(120, 206, 400, 150), "Box in der Mitte unten (#84)")
+	assert_eq(r.get_center().x, layout.dungeon_view.get_global_rect().get_center().x)
+
+
+## Alle ausgelieferten Dialogtexte passen ungekürzt in die Box, Antworten bleiben sichtbar.
+func test_all_dialog_texts_fit() -> void:
+	var box: Control = layout.dialog_box
+	bar.push_text(&"t")
+	var label: Label = box.get_node("%TextLabel")
+	var scroll: Control = box.get_node("%Choices").get_parent()
+	var count := 0
+	for file in DirAccess.get_files_at("res://data/dialogs"):
+		if not file.ends_with(".json"):
+			continue
+		var data: Variant = JSON.parse_string(
+			FileAccess.get_file_as_string("res://data/dialogs/" + file)
+		)
+		for text: String in _texts(data):
+			box.call("show_node", {"speaker": "A", "text": text, "choices": []})
+			count += 1
+			assert_true(
+				label.get_visible_line_count() >= label.get_line_count(), file + ": " + text
+			)
+			assert_true(scroll.size.y >= 24.0, "Platz für Antworten")
+	assert_gt(count, 100)
+	box.call("close")
+	bar.pop_text(&"t")
+
+
+func _texts(v: Variant) -> Array[String]:
+	var out: Array[String] = []
+	if v is Dictionary:
+		if v.get("text") is String:
+			out.append(v["text"])
+		for k: Variant in v:
+			out.append_array(_texts(v[k]))
+	elif v is Array:
+		for e: Variant in v:
+			out.append_array(_texts(e))
+	return out
 
 
 func test_no_floating_dialog_window() -> void:

@@ -2,8 +2,8 @@ class_name GameLayout
 extends Control
 ## Hauptlayout im Spiel (#17, #72), Wizardry-7-artig (640×360, docs/ui-layout.md):
 ## Mitte Ego-Ansicht (DungeonView 400×250), links/rechts Party-Panels (vorne/hinten),
-## unten ein gemeinsamer Rand (`UiBottomBar`) mit Controls-Modus (Mini-Map, Log,
-## Pfeilkreuz/Kampfleiste, Kompass, Aktionsleiste) oder Text-Modus (Dialog-Box).
+## unten Karte und Kompass außen, dazwischen (`UiBottomBar`) Controls-Modus (Log,
+## Aktionen, Pfeilkreuz) oder Text-Modus (Dialog-Box).
 ## Fenster (Inventar, Charakter, Karte, Basis, Pause) liegen im `Screens`-Host.
 
 signal main_menu_requested

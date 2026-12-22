@@ -14,10 +14,14 @@ skalieren).
      | Slot 2  |   |   bzw. Vollbild-Ansicht   |   | Slot 5  |
      | Slot 3  |   |   (Inventar, Karte …)     |   | Slot 6  |
      +---------+   +---------------------------+   +---------+    254
-     +-----------------------------------------------------------+ 258
-     | Unterer Rand 632×98: Controls-Modus ODER Text-Modus       |
-     +-----------------------------------------------------------+ 356
+     +---------+   +---------------------------+   +---------+    258
+     | Karte   |   | Log, Aktionen + Pfeilkreuz|   | Kompass |
+     | (immer) |   | ODER Text ODER Kampf      |   | (immer) |
+     +---------+   +---------------------------+   +---------+    356
 ```
+
+**Alles, was man liest oder bedient, liegt in der Mitte** unter bzw. in der Ansicht (#84):
+Dialog, Steuerung und Kampfmenü. Außen stehen nur Anzeigen (Party, Karte, Kompass).
 
 ## Bereiche (Basis-Pixel)
 
@@ -26,7 +30,10 @@ skalieren).
 | Party links | 4, 4, 112, 250 | Vorderreihe (row 0), bis 3 Slots à 112×80 |
 | Mitte | 120, 4, 400, 250 | `DungeonView` (Ego-Ansicht, 400×250 echte Pixel) bzw. Vollbild-Ansicht |
 | Party rechts | 524, 4, 112, 250 | Hinterreihe (row 1), bis 3 Slots à 112×80 |
-| Unterer Rand | 4, 258, 632, 98 | Controls- oder Text-Modus |
+| Unterer Rand | 4, 258, 632, 98 | drei Spalten wie oben |
+| – links | 4, 258, 112, 98 | Mini-Map, in jedem Modus |
+| – Mitte | 120, 258, 400, 98 | Controls oder Kampf; Text ragt bis y 206 in die Ansicht (400×150) |
+| – rechts | 524, 258, 112, 98 | Kompass, Ort, Uhrzeit, in jedem Modus |
 
 Party-Aufteilung: **links = Vorderreihe, rechts = Hinterreihe** (Party max. 6,
 vorne max. 3). So ist die Formation direkt sichtbar. Slot: Portrait 32×32, Name,
@@ -40,9 +47,10 @@ Stegen (Stein mit Bronzelippe) und Knoten über alle Bereiche. Die Rechtecke der
 oben bleiben gleich; der Rahmen füllt die Fugen und überdeckt die Ränder um 2 px, damit
 entfallen Einzelrahmen von Ansicht, Slots und Log. Die Teilung unten hängt am Modus:
 
-- Controls: Karte unter der linken Party-Spalte, Log und Bewegung/Kompass unter der
-  Ansicht, Aktionen unter der rechten Spalte. Die senkrechten Hauptstege laufen durch.
-- Text: ein Feld über die ganze Breite, ohne Steg zur Ansicht (sie läuft ins Dunkel aus). Kampf: Befehle | Kampf-Log.
+- Die senkrechten Hauptstege laufen in jedem Modus durch, die Außenspalten ändern sich nie.
+- Controls: Querleiste zwischen Log und Tasten (`LOG_ROW`).
+- Kampf: Querleiste zwischen Kampf-Log und Befehlen (`COMBAT_ROW`).
+- Text: Die Oberkante der Mitte rückt nach oben in die Ansicht (`TEXT_ROW`).
 
 Zwischen den Party-Slots gibt es keine Trennlinien. Dahinter liegt `UiGameGround`:
 Steingrund (`UiSkin.frame_ground`, 128×128 gekachelt) und je Spalte eine Säule
@@ -52,13 +60,15 @@ Rahmen keinen eigenen Rand (`FrameInset`, `FieldInset`), sondern den Steingrund
 (`FrameGround`). Aktiver oder fokussierter Slot: weicher Goldschimmer (`FieldActive`).
 Die Gruppenerstellung nutzt denselben Grund mit reinem Außenrahmen (`UiGameFrame.outer_only`).
 
-## Unterer Rand: zwei Modi
+## Unterer Rand: Modi
 
 `UiBottomBar` (`scripts/ui/hud/bottom_bar.gd`) zeigt genau einen Modus:
 
-- **Controls** (Standard): Mini-Map 90×90 · Kurz-Log · Pfeilkreuz + Kompass ·
-  Aktionsleiste (Benutzen, Inventar, Charakter, Zauber, Karte, Rasten, Journal, Basis).
-- **Text**: Portrait + Name + Text (Schreibmaschine) + Antwortauswahl rechts.
+- **Controls** (Standard): oben das Kurz-Log (3 Zeilen), darunter das Pfeilkreuz genau
+  in der Mitte, links davon Benutzen, Inventar, Charakter, Zauber (`action_bar`), rechts
+  Karte, Rasten, Journal, Basis (`action_bar_right`).
+- **Text**: Portrait links, daneben untereinander Name, Text (Schreibmaschine), Antworten
+  und Stichwort-Feld. Lange Texte bekommen mehr Höhe, die Antworten scrollen dann.
   Quellen: Dialoge (`Dialog`), Flavor-Text/Schilder (`Dialog.show_text`),
   Meldungen beim Benutzen (verschlossene Tür, Truhe …), Bestätigungen.
   Während Text angezeigt wird, ist die Bewegung gesperrt (wie bisher bei Dialogen);
@@ -87,7 +97,7 @@ wird abgeschnitten). Das Journal hängt im `OverlayHost` (ebenfalls die Mitte).
 ## Kampf
 
 Gegner in der Mitte (über der DungeonView). Der untere Rand wechselt in den Modus
-`COMBAT`: links das Befehlsmenü (336 px), rechts das Kampf-Log. Die Kampf-Felder der
+`COMBAT`: in der Mitte oben das Kampf-Log, darunter das Befehlsmenü (zentriert, 3 Zeilen je Spalte). Die Kampf-Felder der
 Charaktere (Name, TP/MP, gewählter Befehl, Treffer-Flash) liegen in den Party-Slots
 unter Portrait, Name und Klasse (`CombatUI.party_rect_for` → `GameLayout.combat_party_rect`);
 der Charakter, der gerade seinen Befehl bekommt, hat einen Goldschimmer.

@@ -779,47 +779,14 @@ func _standalone_restart(_res: Dictionary) -> void:
 
 
 func _spawn_number(unit_id: String, hit: Dictionary) -> void:
-	var kind := str(hit["kind"])
-	var text := ""
-	var col := C_TEXT
-	match kind:
-		"damage":
-			text = str(int(hit["amount"]))
-			col = C_GOLD if hit.get("crit", false) else C_TEXT
-		"heal":
-			text = "+%d" % int(hit["amount"])
-			col = C_GREEN
-		"mana":
-			text = "+%d MP" % int(hit["amount"])
-			col = C_BLUE
-		"miss":
-			text = "Verfehlt"
-			col = C_DIM
-		"block":
-			text = "Block"
-			col = C_DIM
-		"immune":
-			text = "Immun"
-			col = C_DIM
-		"resist":
-			text = "Widersteht"
-			col = C_DIM
-		"status":
-			text = CombatStatus.display_name(str(hit.get("status", "")))
-			col = C_BLUE
-		"cure":
-			text = "Geheilt"
-			col = C_GREEN
-		"revive":
-			text = "Lebt!"
-			col = C_GREEN
-		_:
-			return
+	var spec := CombatUiWidgets.hit_label(hit)
+	if spec.is_empty():
+		return
 	var pos := _anchor_for(unit_id)
 	if pos == Vector2(-1, -1):
 		return
-	var l := _label(_fx_layer, pos, col)
-	l.text = text
+	var l := _label(_fx_layer, pos, spec[1])
+	l.text = spec[0]
 	l.add_theme_color_override("font_outline_color", C_DARK)
 	l.add_theme_constant_override("outline_size", 2)
 	l.size = Vector2(80, _lh)

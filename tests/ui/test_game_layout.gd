@@ -28,7 +28,8 @@ func test_layout_structure() -> void:
 	assert_eq(layout.dungeon_view.size, Vector2(400, 250))
 	assert_eq(layout.dungeon_view.position, Vector2(120, 4))
 	assert_eq(layout.move_pad.get_child_count(), 6)
-	assert_eq(layout.action_bar.get_child_count(), GameLayout.ACTION_BUTTONS.size())
+	var buttons := layout.action_bar.get_child_count() + layout.action_bar_right.get_child_count()
+	assert_eq(buttons, GameLayout.ACTION_BUTTONS.size())
 	assert_true(layout.dungeon_view.get_rect().end.x <= 640)
 	assert_eq(layout.bottom.get_rect(), Rect2(4, 258, 632, 98), "unterer Rand")
 

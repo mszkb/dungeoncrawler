@@ -39,14 +39,26 @@ func test_frame_follows_bottom_mode() -> void:
 func test_bottom_columns_align_with_top() -> void:
 	var left := layout.party_bar.left_rect
 	var right := layout.party_bar.right_rect
+	var compass: Control = layout.get_node("%Compass")
 	var view := layout.dungeon_view.get_global_rect()
 	var map := layout.mini_map.get_global_rect()
 	assert_eq([map.position.x, map.end.x], [left.position.x, left.end.x], "Karte = Spalte links")
 	var log_r := layout.message_log.get_global_rect()
 	assert_true(log_r.position.x >= view.position.x and log_r.end.x <= view.end.x, "Log")
+	var comp := compass.get_global_rect()
+	assert_true(comp.position.x >= right.position.x and comp.end.x <= right.end.x, "Kompass")
+	# Bedienung in der Mitte (#84): Aktionen links und rechts vom Pfeilkreuz, symmetrisch
 	var act := layout.action_bar.get_global_rect()
-	assert_true(act.position.x >= right.position.x and act.end.x <= right.end.x, "Aktionen")
-	assert_true(layout.bottom.get_global_rect().encloses(act), "Aktionen im unteren Rand")
+	var act_r := layout.action_bar_right.get_global_rect()
+	var pad := layout.move_pad.get_global_rect()
+	assert_true(act.position.x >= view.position.x and act_r.end.x <= view.end.x, "Aktionen")
+	assert_true(act.end.x < pad.position.x and pad.end.x < act_r.position.x, "Reihenfolge")
+	var mid := view.get_center().x
+	assert_almost_eq(pad.get_center().x, mid, 1.0, "Pfeilkreuz mittig")
+	assert_almost_eq((act.position.x + act_r.end.x) / 2.0, mid, 1.0, "Aktionen mittig")
+	for r: Rect2 in [log_r, act, act_r, pad, comp]:
+		assert_true(layout.bottom.get_global_rect().encloses(r), "im unteren Rand")
+	assert_false(log_r.intersects(act) or log_r.intersects(pad), "Log über den Tasten")
 
 
 func test_windows_use_ground_without_own_frame() -> void:
