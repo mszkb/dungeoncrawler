@@ -91,23 +91,23 @@
       }
     },
     {
-      "id": "monster_spawn_16_4",
-      "type": "monster_spawn",
-      "x": 16,
-      "y": 4,
-      "props": {
-        "group": "cellar_skeletons",
-        "sprite": "res://assets/gfx/monsters/cellar/skeleton.png",
-        "blocks": true
-      }
-    },
-    {
       "id": "deco_10_5",
       "type": "deco",
       "x": 10,
       "y": 5,
       "props": {
         "sprite": "res://assets/gfx/deco/cellar/barrel.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "monster_spawn_14_8",
+      "type": "monster_spawn",
+      "x": 14,
+      "y": 8,
+      "props": {
+        "group": "cellar_skeletons",
+        "sprite": "res://assets/gfx/monsters/cellar/skeleton.png",
         "blocks": true
       }
     },
@@ -122,6 +122,17 @@
         ],
         "once": true,
         "text": "Klick. Irgendwo im Osten schabt Stein über Stein."
+      }
+    },
+    {
+      "id": "monster_spawn_4_10",
+      "type": "monster_spawn",
+      "x": 4,
+      "y": 10,
+      "props": {
+        "group": "cellar_cultists",
+        "sprite": "res://assets/gfx/monsters/cellar/cultist.png",
+        "blocks": true
       }
     },
     {
@@ -168,17 +179,6 @@
       "props": {
         "group": "cellar_bats",
         "sprite": "res://assets/gfx/monsters/cellar/bat.png",
-        "blocks": true
-      }
-    },
-    {
-      "id": "monster_spawn_4_14",
-      "type": "monster_spawn",
-      "x": 4,
-      "y": 14,
-      "props": {
-        "group": "cellar_cultists",
-        "sprite": "res://assets/gfx/monsters/cellar/cultist.png",
         "blocks": true
       }
     },

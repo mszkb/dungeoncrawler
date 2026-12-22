@@ -112,9 +112,9 @@
       }
     },
     {
-      "id": "monster_spawn_14_3",
+      "id": "monster_spawn_8_3",
       "type": "monster_spawn",
-      "x": 14,
+      "x": 8,
       "y": 3,
       "props": {
         "group": "cellar_rats",
@@ -232,6 +232,17 @@
       }
     },
     {
+      "id": "monster_spawn_7_15",
+      "type": "monster_spawn",
+      "x": 7,
+      "y": 15,
+      "props": {
+        "group": "cellar_slimes",
+        "sprite": "res://assets/gfx/monsters/cellar/slime.png",
+        "blocks": true
+      }
+    },
+    {
       "id": "item_9_15",
       "type": "item",
       "x": 9,
@@ -253,17 +264,6 @@
         "locked": true,
         "key": "cellar_key",
         "locked_text": "Eine eisenbeschlagene Tür. Das Schlüsselloch ist rostig, aber intakt."
-      }
-    },
-    {
-      "id": "monster_spawn_3_17",
-      "type": "monster_spawn",
-      "x": 3,
-      "y": 17,
-      "props": {
-        "group": "cellar_slimes",
-        "sprite": "res://assets/gfx/monsters/cellar/slime.png",
-        "blocks": true
       }
     },
     {

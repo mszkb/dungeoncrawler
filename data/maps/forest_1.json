@@ -114,17 +114,6 @@
       }
     },
     {
-      "id": "monster_spawn_3_2",
-      "type": "monster_spawn",
-      "x": 3,
-      "y": 2,
-      "props": {
-        "group": "forest_bandits",
-        "sprite": "res://assets/gfx/monsters/forest/bandit.png",
-        "blocks": true
-      }
-    },
-    {
       "id": "monster_spawn_5_3",
       "type": "monster_spawn",
       "x": 5,
@@ -161,6 +150,17 @@
       }
     },
     {
+      "id": "monster_spawn_1_6",
+      "type": "monster_spawn",
+      "x": 1,
+      "y": 6,
+      "props": {
+        "group": "forest_bandits",
+        "sprite": "res://assets/gfx/monsters/forest/bandit.png",
+        "blocks": true
+      }
+    },
+    {
       "id": "chest_ruin",
       "type": "chest",
       "x": 22,
@@ -176,6 +176,17 @@
       }
     },
     {
+      "id": "monster_spawn_12_7",
+      "type": "monster_spawn",
+      "x": 12,
+      "y": 7,
+      "props": {
+        "group": "forest_wolves",
+        "sprite": "res://assets/gfx/monsters/forest/wolf.png",
+        "blocks": true
+      }
+    },
+    {
       "id": "sign_9_9",
       "type": "sign",
       "x": 9,
@@ -187,24 +198,13 @@
       }
     },
     {
-      "id": "monster_spawn_20_10",
+      "id": "monster_spawn_16_11",
       "type": "monster_spawn",
-      "x": 20,
-      "y": 10,
+      "x": 16,
+      "y": 11,
       "props": {
         "group": "forest_boars",
         "sprite": "res://assets/gfx/monsters/forest/boar.png",
-        "blocks": true
-      }
-    },
-    {
-      "id": "monster_spawn_12_11",
-      "type": "monster_spawn",
-      "x": 12,
-      "y": 11,
-      "props": {
-        "group": "forest_wolves",
-        "sprite": "res://assets/gfx/monsters/forest/wolf.png",
         "blocks": true
       }
     },
@@ -245,6 +245,17 @@
       }
     },
     {
+      "id": "monster_spawn_11_16",
+      "type": "monster_spawn",
+      "x": 11,
+      "y": 16,
+      "props": {
+        "group": "forest_wolves",
+        "sprite": "res://assets/gfx/monsters/forest/wolf.png",
+        "blocks": true
+      }
+    },
+    {
       "id": "chest_island",
       "type": "chest",
       "x": 19,
@@ -280,17 +291,6 @@
       "props": {
         "dialog": "forest_signpost",
         "sprite": "res://assets/gfx/deco/forest/signpost.png",
-        "blocks": true
-      }
-    },
-    {
-      "id": "monster_spawn_10_19",
-      "type": "monster_spawn",
-      "x": 10,
-      "y": 19,
-      "props": {
-        "group": "forest_wolves",
-        "sprite": "res://assets/gfx/monsters/forest/wolf.png",
         "blocks": true
       }
     },

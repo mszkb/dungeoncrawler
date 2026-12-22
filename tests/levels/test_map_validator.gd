@@ -27,6 +27,23 @@ const LOCKED := {
 		}
 	],
 }
+## Sichtbare Gegner, die einen Weg versperren (#83): [Feld des Gegners, Feld dahinter].
+const BLOCKERS := {
+	"forest_1":
+	[
+		[Vector2i(1, 6), Vector2i(1, 2)],
+		[Vector2i(12, 7), Vector2i(20, 2)],
+		[Vector2i(16, 11), Vector2i(20, 12)],
+	],
+	"cellar_1": [[Vector2i(8, 3), Vector2i(13, 8)], [Vector2i(7, 15), Vector2i(3, 16)]],
+	"cellar_2": [[Vector2i(14, 8), Vector2i(9, 12)], [Vector2i(4, 10), Vector2i(3, 13)]],
+	"vault_1":
+	[
+		[Vector2i(8, 10), Vector2i(14, 15)],
+		[Vector2i(8, 18), Vector2i(3, 18)],
+		[Vector2i(15, 21), Vector2i(12, 23)],
+	],
+}
 
 
 func _locked_map(loot: Array) -> DungeonMap:
@@ -233,3 +250,37 @@ func test_stairs_targets_walkable() -> void:
 			# Ankunft nicht direkt auf einer Treppe (sonst Ping-Pong)
 			for te in target.get_entities_at(cell):
 				assert_ne(te.get("type"), "stairs", "%s.%s landet auf Treppe" % [id, e["id"]])
+
+
+func test_visible_enemies_block_the_way() -> void:
+	for id: String in BLOCKERS:
+		var m := MapLoader.load_map(id)
+		for pair: Array in BLOCKERS[id]:
+			var cell: Vector2i = pair[0]
+			var types := m.get_entities_at(cell).map(
+				func(e: Dictionary) -> String: return e["type"]
+			)
+			assert_has(types, "monster_spawn", "%s %s" % [id, cell])
+			assert_true(_reachable(m, Vector2i(-1, -1)).has(pair[1]), "%s: Weg frei nach Sieg" % id)
+			assert_false(_reachable(m, cell).has(pair[1]), "%s %s umgehbar" % [id, cell])
+
+
+## Felder ab Start, alle Türen offen, Teleporter inklusive, `banned` gesperrt.
+func _reachable(m: DungeonMap, banned: Vector2i) -> Dictionary:
+	var seen := {m.start_pos: true}
+	var queue: Array[Vector2i] = [m.start_pos]
+	while not queue.is_empty():
+		var c: Vector2i = queue.pop_front()
+		var next: Array[Vector2i] = []
+		for d in 4:
+			if m.get_edge(c, d) != DungeonMap.Edge.WALL:
+				next.append(c + Dir.vec(d))
+		for e in m.get_entities_at(c):
+			var p: Dictionary = e.get("props", {})
+			if e["type"] == "teleporter" and not p.has("target_map"):
+				next.append(Vector2i(int(p["target_x"]), int(p["target_y"])))
+		for n in next:
+			if n != banned and m.is_walkable(n) and not seen.has(n):
+				seen[n] = true
+				queue.append(n)
+	return seen

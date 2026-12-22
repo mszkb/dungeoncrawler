@@ -295,6 +295,17 @@
       }
     },
     {
+      "id": "monster_spawn_8_18",
+      "type": "monster_spawn",
+      "x": 8,
+      "y": 18,
+      "props": {
+        "group": "vault_ghosts",
+        "sprite": "res://assets/gfx/monsters/vault/ghost.png",
+        "blocks": true
+      }
+    },
+    {
       "id": "deco_13_18",
       "type": "deco",
       "x": 13,
@@ -315,13 +326,13 @@
       }
     },
     {
-      "id": "monster_spawn_4_19",
+      "id": "monster_spawn_15_21",
       "type": "monster_spawn",
-      "x": 4,
-      "y": 19,
+      "x": 15,
+      "y": 21,
       "props": {
-        "group": "vault_ghosts",
-        "sprite": "res://assets/gfx/monsters/vault/ghost.png",
+        "group": "vault_golems",
+        "sprite": "res://assets/gfx/monsters/vault/rune_golem.png",
         "blocks": true
       }
     },
@@ -333,17 +344,6 @@
       "facing": "N",
       "props": {
         "text": "Ein Gitter aus goldenem Metall. Drei Runen leuchten schwach an der Westwand."
-      }
-    },
-    {
-      "id": "monster_spawn_18_23",
-      "type": "monster_spawn",
-      "x": 18,
-      "y": 23,
-      "props": {
-        "group": "vault_golems",
-        "sprite": "res://assets/gfx/monsters/vault/rune_golem.png",
-        "blocks": true
       }
     },
     {

@@ -111,6 +111,32 @@ rot: Gegner/Start, dunkelgrün: Rastplatz) erzeugt
   (`meta.clear_on_flag`). Dahinter der Altar (Text, Flag). Das Outro startet der
   Dialog-Bereich selbst.
 
+## Gegner als Wegsperren (#83)
+
+Sichtbare Gegner stehen an Engstellen: Wer dahinter will, muss kämpfen. Jede Sperre ist
+schon im Gang davor zu sehen, nie hinter einer geschlossenen Tür. Flucht hilft nicht
+vorbei, der Gegner bleibt stehen. Ein Test hält das fest
+(`tests/levels/test_map_validator.gd`, `BLOCKERS`).
+
+| Karte | Gegner (Feld) | versperrt |
+|---|---|---|
+| Wald | Banditen (1, 6) | Banditenlager mit Gefangenem und Waldschlüssel |
+| Wald | Wölfe (12, 7) | Weg zur Ruine und zum Keller |
+| Wald | Wildschweine (16, 11) | Wiese mit Gatter-Hebel |
+| Wald | Spinnen (21, 18) | Furt (Kontakt beim Vorbeigehen) |
+| Wald | Wölfe (11, 16) | einen von zwei Wegen nach Norden |
+| Keller | Ratten (8, 3) | Gang vom Eingang in den übrigen Keller |
+| Keller | Schleime (7, 15) | Zisterne mit Ulf |
+| Kanäle | Skelette (14, 8) | Gang aus der Eingangshalle |
+| Kanäle | Kultisten (4, 10) | Tür zum Weinkeller |
+| Gewölbe | Zombies (8, 10) | Gang vom Eingang zur Halle |
+| Gewölbe | Geister (8, 18) | Sonnenflügel |
+| Gewölbe | Golems (15, 21) | Sternenhalle |
+
+![Gegner im Weg](images/levels/blockers.png)
+
+Frei stehend und umgehbar bleiben die übrigen Gegner sowie Oger und Rattenkönig.
+
 ## Annahmen über IDs anderer Bereiche
 
 Die Karten verwenden IDs, die parallel entstehen. Abweichungen bitte melden – die
