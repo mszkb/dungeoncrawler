@@ -38,6 +38,7 @@ func _assert_forest_updated_with_progress() -> void:
 	assert_eq(m.get_edge(Vector2i(1, 9), Dir.E), DungeonMap.Edge.SECRET)
 	for e in MapLoader.load_map("forest_1").get_entities_of_type("stairs"):
 		assert_false(m.get_entity(e["id"]).is_empty(), str(e["id"]))
+	assert_eq(str(m.get_entity("deco_1_22")["type"]), "campfire", "altes Feuer ist Rastplatz")
 	# Fortschritt bleibt
 	assert_eq(m.get_edge(Vector2i(3, 15), Dir.E), DungeonMap.Edge.OPEN, "Geheimgang offen")
 	assert_eq(m.get_edge(Vector2i(1, 4), Dir.S), DungeonMap.Edge.DOOR_OPEN, "Tor offen")
