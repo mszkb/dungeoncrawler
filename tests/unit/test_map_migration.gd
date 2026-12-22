@@ -125,6 +125,25 @@ func test_changed_map_size_starts_map_fresh() -> void:
 	assert_eq(Marshalls.base64_to_raw(out["explored"]).size(), 3)
 
 
+## Stand aus v0.10.1, in dem der Fährmann schon abgefahren ist: Der später ergänzte Kahn
+## taucht nicht auf, neue Grafiken kommen trotzdem an.
+func test_barge_stays_away_when_ferryman_is_gone() -> void:
+	_load_fixture("0.10.1")
+	await wait_process_frames(2)
+	_assert_forest_updated_with_progress()
+	assert_true(Game.get_flag("ferryman_gone"))
+	assert_true(Game.map.get_entity("npc_ferryman").is_empty())
+	assert_true(Game.map.get_entity("deco_barge").is_empty(), "kein Kahn ohne Fährmann")
+	assert_string_contains(Game.map.get_entity("note_jorun")["props"]["sprite"], "deco/common/note")
+
+
+func test_barge_arrives_in_old_save_with_ferryman() -> void:
+	_load_fixture("0.9.5")
+	await wait_process_frames(2)
+	assert_false(Game.map.get_entity("npc_ferryman").is_empty())
+	assert_false(Game.map.get_entity("deco_barge").is_empty())
+
+
 ## Alle neuen Objekte (Paket A und B) kommen auf beiden schon besuchten Karten an.
 func test_all_new_entities_arrive_in_old_save() -> void:
 	_load_fixture("0.9.5")

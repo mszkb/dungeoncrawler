@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.10.2 | 2026-12-22 | Grafik: Steintor und Treppe im Wald, Kahn am Ufer, Grenzsteine, Tafeln und Zettel, Elfenporträts |
 | v0.10.1 | 2026-12-22 | Wald: Dickicht direkt neben der Gruppe, wo es seitlich nicht weitergeht; Pixelklotz am Geheimgang weg (#87) |
 | v0.10.0 | 2026-12-22 | Gruft im Wald, Story „Das Graue Jahr“ mit Fährmann und drei Nebenquests, Fackeln/Proviant/Rasten mit sicheren Lagerfeuern, düstere Porträts und Icons, Bögen und Säulen; alte Spielstände übernehmen neue Karteninhalte |
 | v0.9.5 | 2026-12-22 | Waldrand bis zum Boden dicht, keine leere Fläche mehr hinter den Bäumen (#87) |
