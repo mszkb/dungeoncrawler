@@ -1,6 +1,6 @@
 # Übergabe: Integrations-Session (Engine/Renderer/UI/Welt)
 
-Stand: 2026-12-22. Veröffentlicht ist **v0.8.4**. Ab v0.3.0 kommen
+Stand: 2026-12-22. Veröffentlicht ist **v0.9.0**. Ab v0.3.0 kommen
 die Releases aus dieser Session.
 
 ## Releases (alle auf `main`, Tag automatisch per `release-tag.yml`)
@@ -18,6 +18,7 @@ die Releases aus dieser Session.
 | 0.8.2 | #80 düstere Monster in echter Größe, Kampfaufstellung |
 | 0.8.3 | #80 düstere NPCs, Deko, Keller und Gewölbe; Gegner-Animation im Kampf |
 | 0.8.4 | Kampfposen für die letzten vier Gegner |
+| 0.9.0 | Schritte höchstens alle 250 ms (#82), Zufallskämpfe ab dem Keller (#83), Bedienung in der Mitte (#84) |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 
@@ -64,7 +65,12 @@ Inhalt von `claude/ui-skin-assets` (#80, basiert auf `claude/assets-ui-wired` f3
 2. Zurückgestellt:
    - #79 (Fähigkeiten und Items mit Wetter-Affinität);
    - Keller-Clutter und Innenraum-Renderer (wartet auf die Entscheidung des Users).
-3. Issues: #74 (Epic) mit #75–#79, #80 UI, #81 Wasser. Nicht selbst schließen.
+3. Vercel: `vercel.json` lässt nur noch `web-build` deployen. Diese Deployments laufen als
+   Preview; damit Releases automatisch live gehen, muss der User in Vercel den Production
+   Branch auf `web-build` stellen.
+4. #83: Nur 2 von 19 sichtbaren Gegnern versperren wirklich den Weg (Furt im Wald, Zombies
+   im Gewölbe). Weitere an Engstellen setzen, sobald der User zustimmt.
+5. Issues: #74 (Epic) mit #75–#79, #80 UI, #81 Wasser. Nicht selbst schließen.
 
 ## Regeln und Entscheidungen des Users
 
