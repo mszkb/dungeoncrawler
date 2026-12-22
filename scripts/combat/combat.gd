@@ -195,8 +195,10 @@ func finish() -> void:
 	var members: Array = []
 	for u in e.party:
 		members.append(u.source)
-	if result["result"] == "victory" and not party_awards_rewards():
-		apply_rewards(result, members)
+	if result["result"] == "victory":
+		if not party_awards_rewards():
+			apply_rewards(result, members)
+		# Immer, egal wer die Belohnung vergibt (#85)
 		_on_entity_defeated(str(result.get("entity_id", "")))
 	elif result["result"] == "fled":
 		director.pause(str(result.get("entity_id", "")))
