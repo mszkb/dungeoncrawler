@@ -61,7 +61,8 @@ func test_light_bonus_and_group() -> void:
 	assert_not_null(view)
 	Game.set_light_bonus(2.0)
 	var mat: ShaderMaterial = view._materials.values()[0]
-	assert_almost_eq(float(mat.get_shader_parameter("light_full")), 2.8, 0.01)
+	var expected := view.theme_res.light_full * view.light_mul + 2.0
+	assert_almost_eq(float(mat.get_shader_parameter("light_full")), expected, 0.01)
 	Game.set_light_bonus(0.0)
 
 
