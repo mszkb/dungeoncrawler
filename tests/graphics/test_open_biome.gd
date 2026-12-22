@@ -50,7 +50,8 @@ func test_forest_uses_open_look_cellar_not() -> void:
 func test_cellar_has_no_open_sprites_or_backdrop() -> void:
 	_show("cellar")
 	await wait_process_frames(1)
-	assert_eq(_open_sprites().get_child_count(), 0)
+	for node in _open_sprites().get_children():  # nur Säulen (InteriorSupports), keine Bäume
+		assert_string_starts_with(node.name, "Pillar_")
 	assert_false(_backdrop().visible)
 
 

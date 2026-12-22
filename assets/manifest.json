@@ -114,6 +114,22 @@
    128,
    128
   ],
+  "res://assets/gfx/biomes/cellar/arch.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/cellar/pillar.png": [
+   48,
+   128
+  ],
+  "res://assets/gfx/biomes/vault/arch.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/vault/pillar.png": [
+   40,
+   128
+  ],
   "res://assets/gfx/monsters/forest/wolf.png": [
    80,
    80
@@ -839,18 +855,6 @@
    24
   ],
   "res://assets/gfx/icons/items/chain_mail.png": [
-   24,
-   24
-  ],
-  "res://assets/gfx/icons/items/crypt_key.png": [
-   24,
-   24
-  ],
-  "res://assets/gfx/icons/items/crypt_mace.png": [
-   24,
-   24
-  ],
-  "res://assets/gfx/icons/items/crypt_ring.png": [
    24,
    24
   ],
@@ -1587,6 +1591,18 @@
    32
   ],
   "res://assets/gfx/icons/items/boat.png": [
+   24,
+   24
+  ],
+  "res://assets/gfx/icons/items/crypt_mace.png": [
+   24,
+   24
+  ],
+  "res://assets/gfx/icons/items/crypt_key.png": [
+   24,
+   24
+  ],
+  "res://assets/gfx/icons/items/crypt_ring.png": [
    24,
    24
   ],

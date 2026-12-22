@@ -225,9 +225,8 @@ func rebuild() -> void:
 	for y in map.height:
 		for x in map.width:
 			var p := Vector2i(x, y)
-			if map.is_solid(p):
-				continue
-			_build_cell(p, tools)
+			if not map.is_solid(p):
+				_build_cell(p, tools)
 	InteriorSupports.build(self, tools, _open)
 	var tree_cells: Array[Vector2i] = []
 	if theme_res.uses_wall_sprites():

@@ -110,8 +110,7 @@ for _m in ("reeds", "water_stones"):
     for _i in range(3):
         r(B + f"forest/clutter/{_m}_{_i + 1}.png", ai_sprite=WA + f"{_m}.png", part=_i, parts=3,
           bright=0.4)
-r("res://assets/gfx/icons/items/boat.png", ai_sprite=WA + "boat.png", part=0, parts=3,
-  bright=0.5)
+r("res://assets/gfx/icons/items/boat.png", dark_icon=WA + "boat.png", cell=0, look={"grid": 3})
 
 # ------------------------------------------------------------------ UI-Skin (#80, KI)
 # Ränder = <feld>_margin in data/ui/skin.tres (UiSkin); Ecken müssen in den Rand passen.
@@ -231,6 +230,13 @@ for _biome, _cells_of, _parts in [
             interior=IN + "dark_test.png", part=IN + _s + ".png", part_cell=_c, grid=_g,
             size=127 if "door" in _n else 116, stands="door" in _n, opening=_n == "door_open",
             **({"cell": _cells_of[_on], "bright": _bright[_on]} if _on else {}))
+    _s, _c, _g = _parts["door_open"]
+    INTERIOR[f"{_biome}/arch"] = dict(interior=IN + "dark_test.png", cell=_cells_of["wall"],
+                                      bright=0.235, part=IN + _s + ".png", part_cell=_c, grid=_g,
+                                      wide=True)
+    INTERIOR[f"{_biome}/pillar"] = dict(
+        interior=IN + "dark_test.png", cell=_cells_of["wall"], bright=0.235,
+        pillar={"w": 48} if _biome == "cellar" else {"w": 40, "facets": 5})
 for _id, _spec in INTERIOR.items():
     r(B + _id + ".png", **_spec)
 r("res://assets/gfx/deco/vault/niche.png", painted=IN + "dark_2.png", cell=3, grid=2,
@@ -277,7 +283,6 @@ r("res://assets/gfx/npc/velmor.png", painted="elevenlabs:monsters/dark_4.png", c
 
 # Porträts (KI, #80): 2×2-Bögen, Reihenfolge = Felder oben links, oben rechts, unten links,
 # unten rechts. <klasse>_1/_2 passen zu den Startgruppen (data/classes/presets.json).
-PORTRAIT_BRIGHT = 0.2
 PORTRAIT_SHEETS = {
     "warrior": ["warrior_2", "warrior_1", "warrior_3", "warrior_4"],
     "rogue": ["rogue_1", "rogue_2", "rogue_3", "rogue_4"],
@@ -289,11 +294,11 @@ PORTRAIT_SHEETS = {
 }
 for _sheet, _ids in PORTRAIT_SHEETS.items():
     for _q, _n in enumerate(_ids):
-        r(f"res://assets/gfx/portraits/{_n}.png", cell=_q, bright=PORTRAIT_BRIGHT,
-          dark_portrait=f"elevenlabs:portraits/dark_{_sheet}.png")
-r("res://assets/gfx/portraits/forest_hermit.png", src="out:res://assets/gfx/portraits/npc_hermit.png")
-r("res://assets/gfx/portraits/cellar_innkeeper.png",
-  src="out:res://assets/gfx/portraits/npc_innkeeper.png")
+        r(f"res://assets/gfx/portraits/{_n}.png", cell=_q,
+          dark_portrait=f"elevenlabs:portraits/{_sheet}.png")
+for _n, _sheet, _q in [("forest_hermit", "npc_2", 3), ("cellar_innkeeper", "npc_1", 0)]:
+    r(f"res://assets/gfx/portraits/{_n}.png", cell=_q,
+      dark_portrait=f"elevenlabs:portraits/{_sheet}.png")  # gleiches Bild, zweiter Name
 
 
 # ------------------------------------------------------------------ Icons (#80, KI)
@@ -345,11 +350,17 @@ ICON_SAME = {
     "status/regen": "spells/regen",
     "ui/gold": "items/gold", "ui/defend": "items/iron_shield",
 }
-ICON_BRIGHT = 0.62
 ICON_CELLS = {_id: (_s, _i) for _s, _ids in ICON_SHEETS.items() for _i, _id in enumerate(_ids)}
 for _id in [*ICON_CELLS, *ICON_SAME]:
     _s, _i = ICON_CELLS[ICON_SAME.get(_id, _id)]
-    r(I16 + _id + ".png", dark_icon=f"elevenlabs:icons/dark_{_s}.png", cell=_i, bright=ICON_BRIGHT)
+    r(I16 + _id + ".png", dark_icon=f"elevenlabs:icons/{_s}.png", cell=_i)
+# Gruft: vorhandene Motive in Grünspan und Bronze
+PATINA = ["040606", "12393a", "2f7a70", "8fd0b8"]
+for _n, _from, _ramp in [("crypt_mace", "items/mace", PATINA), ("crypt_ring", "items/ring_vigor", PATINA),
+                         ("crypt_key", "items/rusty_key", ["060403", "4a3114", "8f6a2c", "d8b767"])]:
+    _s, _i = ICON_CELLS[_from]
+    r(I16 + f"items/{_n}.png", dark_icon=f"elevenlabs:icons/{_s}.png", cell=_i,
+      look={"ramp": _ramp})
 
 # Tageszeit und Wetter (selbst gezeichnet) nur abgedunkelt und auf dieselbe Palette gebracht
 for _n in ["time_dawn", "time_day", "time_dusk", "time_night",

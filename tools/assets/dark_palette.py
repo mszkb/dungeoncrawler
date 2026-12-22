@@ -46,11 +46,18 @@ def main(name):
                 src = os.path.join(pipeline.SRC, "elevenlabs", "files", spec[kind].split(":")[1])
                 make, n = ((pipeline.dark_portrait, 64) if kind == "dark_portrait"
                            else (pipeline.dark_icon, 24))
-                a = np.array(make(src, spec["cell"], n, spec["bright"]))
+                a = np.array(make(src, spec["cell"], n, **spec.get("look", {})))
                 seen.append(np.unique(a[a[..., 3] > 0][:, :3] // 6 * 6, axis=0))
     rng = np.random.default_rng(3)
     # jede Figur zählt gleich viel, egal wie groß sie ist
-    px = np.concatenate([s[rng.choice(len(s), min(700, len(s)), replace=False)] for s in seen])
+    def pick(s):
+        if name != "ui-dark":
+            return s[rng.choice(len(s), min(700, len(s)), replace=False)]
+        # Porträts und Icons: kräftige Farben häufiger ziehen, sonst wird Violett zu Grau
+        w = 1.0 + (np.ptp(s.astype(np.float32), axis=1) / 12) ** 2
+        return s[rng.choice(len(s), min(400, len(s)), p=w / w.sum(), replace=False)]
+
+    px = np.concatenate([pick(s) for s in seen])
     px = px.astype(np.float32)
     mid = px[rng.choice(len(px), COLORS - 1, replace=False)]
     for _ in range(30):

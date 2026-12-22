@@ -1,6 +1,7 @@
 extends GutTest
 ## Porträts (#80): je Klasse vier Motive (eins je Volk) und die NPCs, 64×64, deckend,
-## höchstens 16 Farben, keine Dubletten; alle in data/ genannten Porträts existieren.
+## Palette ui-dark (test_palette),
+## überwiegend dunkel, keine Dubletten; alle in data/ genannten Porträts existieren.
 
 const DIR := "res://assets/gfx/portraits/"
 const CLASSES := ["warrior", "rogue", "cleric", "mage"]
@@ -19,7 +20,6 @@ const NPCS := [
 	"signpost",
 	"ferryman",
 ]
-const MAX_COLORS := 16
 
 
 func _ids() -> Array[String]:
@@ -46,14 +46,17 @@ func test_portraits_are_opaque_pixel_art() -> void:
 		assert_eq(img.get_size(), Vector2i(64, 64), id)
 		var colors := {}
 		var see_through := 0
+		var dark := 0
 		for y in img.get_height():
 			for x in img.get_width():
 				var c := img.get_pixel(x, y)
 				colors[c.to_rgba32()] = true
+				dark += int(c.get_luminance() < 0.2)
 				if c.a8 != 255:
 					see_through += 1
 		assert_eq(see_through, 0, "%s: deckend" % id)
-		assert_between(colors.size(), 6, MAX_COLORS, "%s: Farbzahl" % id)
+		assert_gt(colors.size(), 12, "%s: gemalt" % id)
+		assert_gt(dark, 64 * 64 / 2, "%s: düster" % id)
 
 
 func test_portraits_are_distinct() -> void:

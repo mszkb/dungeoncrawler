@@ -117,7 +117,8 @@ WEATHER_LOOPS = ["rain_light", "rain_heavy", "wind", "snow", "night_forest"]
 # v1.7 (additiv): Wasser (#81, docs/adr/0003-water.md)
 WATER_GFX = {"water/water_1": [128, 128], "water/water_2": [128, 128],
              "water/shallow": [128, 128], "water/shore_n": [128, 32],
-             "water/shore_corner": [32, 32], "icons/items/boat": [24, 24]}
+             "water/shore_corner": [32, 32], "icons/items/boat": [24, 24],
+             **{f"icons/items/crypt_{i}": [24, 24] for i in ("mace", "key", "ring")}}
 WATER_GFX.update({f"biomes/forest/clutter/{m}_{i}": [64, 64]
                   for m in ("reeds", "water_stones") for i in range(1, 4)})
 WATER_SFX = ["ambient/water_lake", "splash_1", "splash_2"]
@@ -147,6 +148,9 @@ def entries():
             if s not in NO_CEILING.get(b, []):
                 n = 64 if b == "forest" else 128  # v1.12 (#80): Keller, Gewölbe gemalt
                 gfx[f"res://assets/gfx/biomes/{b}/{s}.png"] = [n, n]
+    for b, w in (("cellar", 48), ("vault", 40)):  # Paket E: Bögen und Säulen
+        gfx[f"res://assets/gfx/biomes/{b}/arch.png"] = [128, 128]
+        gfx[f"res://assets/gfx/biomes/{b}/pillar.png"] = [w, 128]
     for b, ids in MONSTERS.items():
         for m in ids:
             n = MONSTER_SIZE.get(m, 96)

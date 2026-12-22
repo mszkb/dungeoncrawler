@@ -47,6 +47,11 @@ Keller und Gewölbe sind düster gemalt (v1.12, #80): 128×128, Palette `interio
 Türrahmen sitzen auf `wall.png`, Treppe und Grube auf `floor.png`, die Luke auf `ceiling.png`,
 deshalb gehen die Fugen ins Nachbarfeld weiter. Das Gitter ist freigestellt.
 
+Dazu (Paket E) `arch.png` (128×128, Mitte transparent) und `pillar.png` (48×128 bzw. 40×128),
+`BiomeTheme`-Felder `arch`, `arch_spacing`, `pillar`, `pillar_spacing`. Der Renderer setzt sie selbst
+(`InteriorSupports`): Bögen am Übergang vom Gang in einen Raum und im Gang alle drei Felder, Säulen
+an Ecken, an denen vier offene Felder zusammenstoßen. Sie blockieren nichts, die Karten bleiben gleich.
+
 ![Keller und Gewölbe im Renderer](images/assets_interior_dark.png)
 
 **Offene Optik (Wald, Wizardry-7-Stil)** unter `assets/gfx/biomes/forest/w7/`: Bäume und
@@ -88,8 +93,9 @@ Abschaltbar: Optionen → Text → „Gegner bewegen sich im Kampf“ (`UiSettin
 
 - NPC-Billboards: `merchant`, `innkeeper`, `hermit`, `guard`, `priest`, `signpost`, `ghost`,
   `chronicler`, `velmor`, `prisoner`, `mayor`, neu `ferryman` (Fährmann, #81). 96×96, passend zu den Porträts
+- Seit Paket E düster: fast schwarzer Grund, Palette `ui-dark.hex`, dieselben Köpfe wie zuvor
 - Portraits Party: `warrior`, `mage`, `cleric`, `rogue` (je `_1` bis `_4`, eins je Volk;
-  Zuordnung in `CREDITS.md`). 64×64, deckend, höchstens 16 Farben; der Party-Slot skaliert auf 32
+  Zuordnung in `CREDITS.md`). 64×64, deckend; der Party-Slot skaliert auf 32
 - Portraits NPC: `npc_<id>` für alle NPC-Billboards oben, `npc_ferryman` (Fährmann, #81), dazu Aliase `forest_hermit`,
   `cellar_innkeeper` (von Dialogen genutzt). Test: `tests/graphics/test_portraits.gd`
 
@@ -215,6 +221,8 @@ Seit v1.11 (#80) gemalt, 96×96, Stil und Palette wie die NPC-Figuren (`docs/sty
 | vault | `altar`, `statue`, `bones`, `crystal`, `portal`, `sarcophagus`, `niche` (Knochennische, Wand-Sprite) |
 
 ## Icons
+
+Seit Paket E düster, Palette `ui-dark.hex` (wie die Porträts), Größen unverändert.
 
 Seit v1.9 (#80) KI-Icons aus 4×4-Bögen: Items, Zauber und Schulen 24×24, Status und UI 16×16.
 Allgemeine IDs (`sword`, `key` …) zeigen dasselbe Motiv wie die passende Item-ID

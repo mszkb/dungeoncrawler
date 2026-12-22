@@ -47,7 +47,7 @@ Figuren, Quests und Notizen gehören Paket B.
 | Bedarf | Quelle |
 |---|---|
 | Nische, Sarkophag, Statue, Knochen, Wände, Gegner | vorhanden, unverändert |
-| 3 Item-Icons, 24×24, harter Alpha | Umfärbungen vorhandener Icons (`tools/assets/crypt_icons.py`), in `CREDITS.md` |
+| 3 Item-Icons, 24×24, harter Alpha | Umfärbungen vorhandener Icons (Rezepte mit `ramp` in `tools/assets/recipes.py`), in `CREDITS.md` |
 | Licht | `meta.ambience`: etwas dunkler und grünlicher als das Gewölbe |
 
 ## Annahmen

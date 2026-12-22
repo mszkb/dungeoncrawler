@@ -158,14 +158,9 @@ Prompt-Rahmen wie oben; Texturen und Ufer in Draufsicht, Clutter von der Seite.
 
 ### Umfärbungen: Icons der Gruft (Paket A)
 
-Bearbeitung der oben genannten KI-Icons (gleiche Ausnahme und Lizenz), keine neue Generierung.
-Skript: `tools/assets/crypt_icons.py`, Farben aus Resurrect 64.
-
-| Datei | Vorlage |
-|---|---|
-| `assets/gfx/icons/items/crypt_mace.png` | `icons/items/mace.png` |
-| `assets/gfx/icons/items/crypt_key.png` | `icons/items/rusty_key.png` |
-| `assets/gfx/icons/items/crypt_ring.png` | `icons/items/ring_vigor.png` |
+Bearbeitung der KI-Icons (gleiche Ausnahme und Lizenz), keine neue Generierung: `crypt_mace.png`
+aus dem Motiv `mace`, `crypt_ring.png` aus `ring_vigor` (Grünspan), `crypt_key.png` aus `rusty_key`
+(Bronze). Rezepte mit `ramp` in `tools/assets/recipes.py`.
 
 ### KI-generierte Grafik: UI-Skin (ElevenLabs, #80)
 
@@ -228,6 +223,7 @@ orthographic, no perspective … muted dirty colors, deep blacks, no black outli
 | `assets/gfx/biomes/vault/{wall,wall_2,floor,ceiling}.png` | precise cold blue-black ashlar with fine cracks · one block with a dim angular rune · polished slabs · dark stone slabs |
 | `assets/gfx/biomes/cellar/{door,door_open,grate,stairs_down,stairs_up,pit}.png` | round-arched stone frame with oak door · same, empty · rusted iron lattice · stairwell opening · oak ceiling hatch with ladder · collapsed hole |
 | `assets/gfx/biomes/vault/{door,door_open,grate,stairs_down,stairs_up,pit}.png` | pointed-arch frame with closed metal double door · same, empty · bronze lattice · carved stairwell · ceiling shaft with bronze ladder · broken slabs |
+| `assets/gfx/biomes/{cellar,vault}/{arch,pillar}.png` | keine neue Generierung: Bogen aus dem leeren Türrahmen (`wide_arch`), Säule aus dem Mauerwerk (`pillar`) |
 | `assets/gfx/deco/vault/niche.png` | burial niche filled with stacked skulls and bones |
 
 ### KI-generierte Grafik: NPC-Figuren und Deko (ElevenLabs, #80)
@@ -251,8 +247,9 @@ art icon sheet for an early 1990s DOS dungeon crawler inventory. Exactly 16 sepa
 a strict 4 by 4 grid … Each icon is only 24 by 24 pixels, enlarged with nearest neighbor …
 Only 5 to 8 flat colors per icon, no gradients … one bold thick simple readable silhouette,
 black outline, light from the upper left … Gritty, worn, grim dark-fantasy mood … no text, no
-letters, original designs.“* `pipeline.py` `icon_cell`: Feld ausschneiden, aufhellen, Median
-auf 24×24 bzw. 16×16, Resurrect 64.
+letters, original designs.“* Seit Paket E (**2026-12-22**) düster bearbeitet, ohne neue
+Generierung: `pipeline.py` `dark_icon` dunkelt ab, dämpft die Farben und beleuchtet von oben links,
+24×24 bzw. 16×16, Palette `assets/palettes/ui-dark.hex` (128 Farben, aus den Bildern gewonnen).
 
 Alle Dateien in `assets/gfx/icons/{items,spells,schools,status}/` (außer `items/boat.png`, siehe
 Wasser) und `assets/gfx/icons/ui/` (außer `time_*`, `weather_*`, siehe Wetter). Welches Motiv aus
@@ -267,8 +264,9 @@ nearest neighbor … Only 12 to 16 flat colors per portrait, no gradients, no sm
 no realism … stiff head and shoulders, face straight to the viewer … harsh light from the
 left with the right half of the face in deep shadow, solid flat very dark background … crude,
 characterful, a bit grotesque, dry humor … Original designs, not from any film or existing
-game, … no noble or heroic look, no text, no frame.“* `pipeline.py` `portrait_tile`: Median
-auf 64×64, Resurrect 64 ohne Grün- und Gelbstiche, höchstens 16 Farben je Porträt.
+game, … no noble or heroic look, no text, no frame.“* Seit Paket E
+(**2026-12-22**) düster bearbeitet, ohne neue Generierung: `pipeline.py` `dark_portrait`, 64×64,
+fast schwarzer Grund, Palette `assets/palettes/ui-dark.hex`.
 
 | Bild | Dateien (`assets/gfx/portraits/`), oben links, oben rechts, unten links, unten rechts |
 |---|---|

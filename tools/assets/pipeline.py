@@ -601,27 +601,91 @@ def painted_cell(src_path, cell, n, grid=2, fill=None, wide=None, top=None, left
     return img
 
 
-def dark_portrait(src_path, quadrant, n, bright):
-    """Feld 0..3 eines gemalten 2×2-Porträtbogens -> n×n, deckend, weich verkleinert;
-    mittlere Helligkeit `bright`. Noch ohne Palette."""
+LUM = np.array([0.3, 0.59, 0.11], np.float32)
+
+
+def _moody(rgb, lum, sat):
+    """Bild mit neuer Helligkeit `lum`, Farbe um `sat` gedämpft, rote Kante unten rechts."""
+    n = len(rgb)
+    y, x = np.mgrid[0:n, 0:n] / n
+    old = rgb @ LUM
+    out = lum[..., None] + (rgb - old[..., None]) * (lum / np.maximum(old, 1))[..., None] * sat
+    rim = np.clip(x + y - 1.1, 0, 1) * np.clip(lum / 60, 0, 1)
+    return np.clip(out + rim[..., None] * np.array([32, 4, 1], np.float32), 0, 255)
+
+
+def dark_portrait(src_path, quadrant, n, bright=0.15):
+    """Feld 0..3 eines 2×2-Porträtbogens -> n×n, deckend, düster (#80): Hintergrund fast
+    schwarz, tiefere Schatten, kaltes Licht von oben links. Noch ohne Palette."""
     img = Image.open(src_path).convert("RGB")
     h = img.width / 2
     x, y = quadrant % 2 * h + 3, quadrant // 2 * h + 3  # 3 px Rand: Nachbarfeld nicht anschneiden
     img = img.resize((n, n), Image.LANCZOS, box=(x, y, x + h - 6, y + h - 6))
-    return _graded(np.asarray(img).astype(np.float32), bright)
+    a = np.asarray(img).astype(np.float32)
+    ground = np.median(np.concatenate([a[:6, :6], a[:6, -6:]]).reshape(-1, 3), axis=0)
+    lum = 255 * (a @ LUM / 255) ** 1.5
+    lum *= 1 - 0.75 * np.clip(1 - np.abs(a - ground).sum(axis=-1) / 70, 0, 1)
+    y, x = np.mgrid[0:n, 0:n] / n
+    lum *= np.clip(1.25 - 0.56 * x - 0.34 * y, 0.35, 1.1)
+    lum = np.minimum(lum * bright * 255 / lum.mean(), 235)
+    return Image.fromarray(_moody(a, lum, 1.15).astype(np.uint8), "RGB").convert("RGBA")
 
 
-def dark_icon(src_path, cell, n, bright, grid=4):
-    """Gemaltes Icon (Feld eines Bogens) -> n×n, mittig; die hellen Stellen (90. Perzentil)
-    kommen auf `bright`, damit jedes Motiv auf dunklem Grund lesbar bleibt. Ohne Palette."""
+def dark_icon(src_path, cell, n, bright=0.6, grid=4, ramp=None):
+    """Icon (Feld eines Bogens) -> n×n, mittig, düster wie `dark_portrait`; die hellen Stellen
+    kommen auf `bright`, damit jedes Motiv auf dunklem Grund lesbar bleibt. `ramp` = Farben
+    dunkel -> hell statt der eigenen (Grünspan, Bronze). Noch ohne Palette."""
     img = painted_cell(src_path, cell, n, grid)
     box = img.getbbox()
-    img = ImageChops.offset(img, 0, -((n - (box[3] - box[1])) // 2))
-    a = np.array(img).astype(np.float32)
-    on = a[..., 3] > 0
-    top = np.percentile(a[on][:, :3] @ np.array([0.3, 0.59, 0.11], np.float32), 90)
-    a[..., :3] *= np.clip(bright * 255 / top, 0.6, 2.2)
-    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+    a = np.array(ImageChops.offset(img, 0, -((n - (box[3] - box[1])) // 2))).astype(np.float32)
+    on, rgb = a[..., 3] > 0, a[..., :3]
+    lum = 255 * (rgb @ LUM / 255) ** 1.35
+    y, x = np.mgrid[0:n, 0:n] / n
+    lum *= np.clip(1.3 - 0.48 * (x + y), 0.45, 1.2)
+    lum = np.clip(lum * bright * 255 / np.percentile(lum[on], 92), 0, 225)
+    if ramp:
+        cols = np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in ramp], np.float32)
+        t = np.clip(lum / (bright * 255), 0, 1) * (len(ramp) - 1)
+        rgb = np.stack([np.interp(t, range(len(ramp)), cols[:, c]) for c in range(3)], axis=-1)
+        lum = rgb @ LUM
+    a[..., :3] = np.where(on[..., None], _moody(rgb, lum, 0.6 if not ramp else 1.0), 0)
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
+def wide_arch(surface, src_path, cell, n, grid):
+    """Bogen quer im Gang: gemalter Türrahmen auf volle Breite gezogen, darüber Mauerwerk."""
+    piece = painted_cell(src_path, cell, 2 * n, grid)
+    piece = piece.crop(piece.getbbox()).resize((n + 8, n - 4), Image.LANCZOS)
+    layer = Image.new("RGBA", (n, n))
+    layer.paste(harden_alpha(piece).crop((4, 0, n + 4, n - 4)), (0, 4))
+    return _cut_opening(surface, layer)
+
+
+def pillar(surface, n, w, facets=0):
+    """Säule w×n aus dem Mauerwerk `surface`: rund schattiert oder mit `facets` Kanten, dazu
+    Sockel und Kapitell. Transparent neben dem Schaft."""
+    wall = np.asarray(surface).astype(np.float32)[..., :3]
+    out = np.zeros((n, w, 4), np.float32)
+
+    def block(y0, y1, half, gain):
+        for x in range(round(w / 2 - half), round(w / 2 + half)):
+            t = (x + 0.5 - w / 2) / half  # -1..1 über die Breite
+            if facets:
+                t = (np.floor((t + 1) / 2 * facets) + 0.5) / facets * 2 - 1
+            u = int(np.arcsin(np.clip((x + 0.5 - w / 2) / half, -1, 1)) / np.pi * w * 1.5) % n
+            shade = np.clip(1.25 - 0.95 * (t + 0.35) ** 2, 0.12, 1.25)
+            out[y0:y1, x, :3] = wall[y0:y1, u] * shade * gain
+            out[y0:y1, x, 3] = 255
+        out[y0, :, :3] *= 1.5  # Lichtkante oben, Fuge unten
+        out[y1 - 1, :, :3] *= 0.25
+
+    shaft = w * 0.36
+    drums = [16, 48, 80, 112] if not facets else [16, 112]
+    for y0, y1 in zip(drums, drums[1:]):
+        block(y0 * n // 128, y1 * n // 128, shaft, 1.15)
+    for y0, y1, half in [(0, 7, 0.5), (7, 16, 0.43), (112, 120, 0.43), (120, 128, 0.5)]:
+        block(y0 * n // 128, y1 * n // 128, w * half, 1.25)
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
 
 
 def surface_tile(src_path, cell, n, bright, grid=3, wrap=12):
@@ -660,19 +724,25 @@ def built_in(surface, src_path, cell, n, grid, size, stands=False, opening=False
         piece = ImageChops.offset(piece, 0, -((n - (box[3] - box[1])) // 2))
     img = surface.copy()
     img.alpha_composite(piece)
-    if opening:
-        solid = np.array(piece)[..., 3] > 0
-        hole = np.zeros_like(solid)
-        stack = [(n - 1, n // 2)]
-        while stack:
-            y, x = stack.pop()
-            if 0 <= y < n and 0 <= x < n and not solid[y, x] and not hole[y, x]:
-                hole[y, x] = True
-                stack += [(y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)]
-        a = np.array(img)
-        a[hole] = 0
-        img = Image.fromarray(a, "RGBA")
-    return img
+    return _cut_opening(surface, piece) if opening else img
+
+
+def _cut_opening(surface, piece):
+    """`piece` auf `surface`, die leere Öffnung von der Mitte unten her ausgestanzt."""
+    n = piece.width
+    img = surface.copy()
+    img.alpha_composite(piece)
+    solid = np.array(piece)[..., 3] > 0
+    hole = np.zeros_like(solid)
+    stack = [(n - 1, n // 2)]
+    while stack:
+        y, x = stack.pop()
+        if 0 <= y < n and 0 <= x < n and not solid[y, x] and not hole[y, x]:
+            hole[y, x] = True
+            stack += [(y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)]
+    a = np.array(img)
+    a[hole] = 0
+    return Image.fromarray(a, "RGBA")
 
 
 def interior(r, n):
@@ -682,8 +752,12 @@ def interior(r, n):
         return os.path.join(SRC, pack, "files", rel)
 
     base = surface_tile(path(r["interior"]), r["cell"], n, r["bright"]) if "bright" in r else None
+    if "pillar" in r:
+        return pillar(base, n, **r["pillar"])
     if "part" not in r:
         return base
+    if r.get("wide"):
+        return wide_arch(base, path(r["part"]), r["part_cell"], n, r["grid"])
     return built_in(base, path(r["part"]), r["part_cell"], n, r["grid"], r.get("size", n),
                     r.get("stands", False), r.get("opening", False))
 
@@ -756,7 +830,7 @@ def run_recipe(path, r, size):
         return img
     if "interior" in r or "pose" in r:
         if "interior" in r:  # Keller und Gewölbe
-            img = quantize(interior(r, size[0]), dark_palette("interior-dark"))
+            img = quantize(interior(r, size[1]), dark_palette("interior-dark"))
         else:  # weitere Pose eines Monsters
             pack, rel = r["pose"].split(":", 1)
             base = Image.open(res_to_fs(r["base"])).convert("RGBA")
@@ -790,7 +864,8 @@ def run_recipe(path, r, size):
             kind = "dark_portrait" if "dark_portrait" in r else "dark_icon"
             pack, rel = r[kind].split(":", 1)
             make = dark_portrait if kind == "dark_portrait" else dark_icon
-            img = make(os.path.join(SRC, pack, "files", rel), r["cell"], size[0], r["bright"])
+            img = make(os.path.join(SRC, pack, "files", rel), r["cell"], size[0],
+                       **r.get("look", {}))
         img = quantize(img, dark_palette("ui-dark"))
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)

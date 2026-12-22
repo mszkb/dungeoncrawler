@@ -1,11 +1,13 @@
 extends GutTest
 ## Alle Projektgrafiken nutzen nur Resurrect-64-Farben und harte Alpha (0/255). Monster,
-## NPC-Figuren, Deko und Innenräume haben eigene, dunkle Paletten (docs/style-study-monsters.md).
+## NPC-Figuren, Deko, Innenräume, Porträts und Icons
+## haben eigene, dunkle Paletten (docs/style-study-monsters.md).
 
 const MANIFEST := "res://assets/manifest.json"
 const PALETTE := "res://assets/palettes/resurrect-64.hex"
 const MONSTER_PALETTE := "res://assets/palettes/monster-dark.hex"
 const DECO_PALETTE := "res://assets/palettes/deco-dark.hex"
+const UI_PALETTE := "res://assets/palettes/ui-dark.hex"
 const INTERIOR_PALETTE := "res://assets/palettes/interior-dark.hex"
 ## Der erste passende Pfad gilt; Boden-Clutter bleibt bei Resurrect 64.
 const DARK := {
@@ -15,6 +17,8 @@ const DARK := {
 	"res://assets/gfx/biomes/vault/": INTERIOR_PALETTE,
 	"res://assets/gfx/deco/vault/niche.png": INTERIOR_PALETTE,
 	"res://assets/gfx/monsters/": MONSTER_PALETTE,
+	"res://assets/gfx/portraits/": UI_PALETTE,
+	"res://assets/gfx/icons/": UI_PALETTE,
 	"res://assets/gfx/npc/": DECO_PALETTE,
 	"res://assets/gfx/deco/": DECO_PALETTE,
 }
@@ -27,7 +31,7 @@ var _dark := {}  # Palettenpfad -> Farben
 
 func before_all() -> void:
 	_colors = _read(PALETTE)
-	for path: String in [MONSTER_PALETTE, DECO_PALETTE, INTERIOR_PALETTE]:
+	for path: String in [MONSTER_PALETTE, DECO_PALETTE, INTERIOR_PALETTE, UI_PALETTE]:
 		_dark[path] = _read(path)
 
 
