@@ -225,3 +225,47 @@ func test_night_darkens_forest_not_cellar() -> void:
 	view.apply_atmosphere()
 	assert_eq(cmat.get_shader_parameter("tint"), before, "Keller ohne Tageszeit")
 	World.reset()
+
+
+func test_forest_thicket_closes_gaps_behind_trees() -> void:
+	_show("forest")
+	await wait_process_frames(1)
+	for c in view.open_edge_cells():
+		var node := _open_sprites().get_node_or_null("Thicket_%d_%d" % [c.x, c.y]) as MeshInstance3D
+		assert_not_null(node, "Unterholz in jeder Baum-Zelle: %s" % c)
+		if node == null:
+			continue
+		assert_lt((node.mesh as QuadMesh).center_offset.z, 0.0, "hinter den Stämmen")
+		# Blick nach Osten von x=1: Unterholz neben und hinter der Gruppe ausgeblendet
+		assert_eq(node.visible, c.x > 1, str(c))
+
+
+## #87: Der Geheimgang neben dem Startweg war eine flache grüne Kachel.
+func test_forest_secret_edge_is_thicket_beyond_the_edge() -> void:
+	var m := MapLoader.load_map("forest_1")
+	view.set_map(m)
+	assert_eq(m.get_edge(Vector2i(3, 15), Dir.E), DungeonMap.Edge.SECRET)
+	view.set_view(Vector2i(3, 15), Dir.E)
+	var hedge := _open_sprites().get_node_or_null("Hedge_3_15_E") as Node3D
+	assert_not_null(hedge)
+	assert_gt(hedge.position.x, 4.0, "steht hinter der Kante")
+	view.set_view(Vector2i(4, 15), Dir.W)
+	assert_lt(hedge.position.x, 4.0, "von der anderen Seite ebenso")
+	var geo := view.find_child("Geometry", true, false)
+	for mi: MeshInstance3D in geo.get_children():
+		var tex: Variant = (mi.material_override as ShaderMaterial).get_shader_parameter(
+			"albedo_tex"
+		)
+		if tex is Texture2D and not mi.is_queued_for_deletion():
+			assert_false((tex as Texture2D).resource_path.contains("forest/wall"), "keine Kachel")
+	m.set_edge(Vector2i(3, 15), Dir.E, DungeonMap.Edge.DOOR_OPEN)
+	view.rebuild()
+	assert_null(_open_sprites().get_node_or_null("Hedge_3_15_E"), "entdeckt: Dickicht weg")
+
+
+func test_thicket_stays_darker_after_time_change() -> void:
+	_show("forest")
+	view.apply_atmosphere()
+	var tree := _open_sprites().get_node("Thicket_0_0") as MeshInstance3D
+	var c: Color = (tree.material_override as ShaderMaterial).get_shader_parameter("tint")
+	assert_almost_eq(c.r, view._tint().r * view.theme_res.thicket_tint.r, 0.001)

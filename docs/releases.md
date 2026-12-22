@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.9.4 | 2026-12-22 | Wald dichter, Geheimgänge als Dickicht statt grüner Wand (#87) |
 | v0.9.3 | 2026-12-22 | Fix: besiegte sichtbare Gegner verschwinden und geben den Weg frei (#85) |
 | v0.9.2 | 2026-12-22 | Sichtbare Gegner stehen an Engstellen und versperren den Weg: 11 von 19 statt 2 (#83), `docs/level-design.md` |
 | v0.9.1 | 2026-12-22 | Balken über der Spielansicht mit Kompass, Ort, Uhrzeit und Wetter (Platz für spätere Gruppen-Anzeigen), Ansicht dafür 218 px hoch, Feld unten rechts frei (#84) |

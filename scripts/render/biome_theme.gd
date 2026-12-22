@@ -57,6 +57,13 @@ extends Resource
 @export_range(0.5, 3.0, 0.05) var wall_sprite_width: float = 1.3
 ## Zufälliger Versatz der Sprites innerhalb der Zelle (deterministisch pro Zelle).
 @export_range(0.0, 0.4, 0.01) var wall_sprite_jitter: float = 0.15
+## Dickicht (#87): dichtes Unterholz hinter den Stämmen jeder Baum-Zelle, schließt die
+## Lücken zur fernen Baumlinie. Dieselben Sprites stehen auf Wänden/Geheimgängen zwischen
+## zwei offenen Feldern (statt der flachen Wandkachel). Leer = kein Dickicht.
+@export var thicket_sprites: Array[Texture2D] = []
+@export_range(0.5, 3.0, 0.05) var thicket_width: float = 1.5
+## Tönung des Unterholzes (dunkler = tiefer im Wald).
+@export var thicket_tint: Color = Color(0.6, 0.62, 0.65)
 ## Bodenvarianten (ersetzen floor_tex). Mit floor_blend: [0] = Basis, [1..3] werden in
 ## großen Flecken weich darüber gelegt (kein Zellraster); sonst Wechsel pro Zelle.
 @export var floor_variants: Array[Texture2D] = []

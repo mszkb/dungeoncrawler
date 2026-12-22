@@ -18,12 +18,13 @@ Additiv im `DungeonView`, nur für Biome, die die neuen `BiomeTheme`-Felder setz
 | Feld | Wirkung |
 |---|---|
 | `wall_sprites` | Massive Zellen, die (auch diagonal) an ein offenes Feld grenzen, bekommen 1–2 Billboards statt Wandflächen. Deren Breite ist `wall_sprite_width` Zellen (Standard 1,3, die Nachbarn überlappen). Der Anker sitzt unten mittig, die Bäume drehen zur Kamera. Variante und Versatz (`wall_sprite_jitter`) hängen deterministisch vom Zell-Hash ab. |
+| `thicket_sprites` | Dickicht (#87, `OpenThicket`): dunkles, breites Unterholz (`thicket_width`, `thicket_tint`) hinter den Stämmen jeder Baum-Zelle. Lücken im Waldrand gibt es damit nur, wo ein Weg ist. Wände und unentdeckte Geheimgänge zwischen zwei offenen Feldern sind ebenfalls Dickicht (immer `[0]`, heller) statt einer flachen Kachel. |
 | `floor_variants` | Ersetzen `floor_tex`. Mit `floor_blend` (Standard) ist `[0]` die Basis, `[1..3]` liegen in großen, unregelmäßigen Flecken darüber (`open_floor.gdshader`, Rauschmaske in Weltkoordinaten, Ränder auf 1/16 Zelle gerastert, Anteile `floor_coverage`, Fleckgröße `floor_blend_scale`). So entsteht kein Zellraster, Herbstlaub bleibt sparsam. Ohne `floor_blend` wechselt die Textur pro Zelle. Boden liegt auch unter den Bäumen. |
 | `backdrop` | Panorama, horizontal nahtlos, mit der Baumlinie unten. Ein Quad liegt vor der fernen Clip-Ebene der Kamera (`backdrop_panorama.gdshader`). Pro 90°-Drehung springt es um ein Viertel, ohne Überblendung. Darüber steht `sky_color`, darunter `fog_color`. Steuerung über `backdrop_scale` (Standard 2) und `backdrop_offset` (Unterkante relativ zum Horizont). |
 | `deco_sprites` | Kleine Billboards (Büsche, Farn) am Rand offener Felder, Anteil `deco_chance`, Größe `deco_size`. |
 | `clutter_sprites` | Boden-Clutter (Steine, Pilze, Laub, Zweige, Gras, Wurzeln, Moos): 0..`clutter_per_cell` kleine Billboards je offenem Feld, Breite `clutter_size` (Wald 0,35), Position und Motiv per Zell-Seed. Felder mit Entities bleiben frei; in der Zelle der Party ist Clutter ausgeblendet (sonst riesig vor der Kamera). Unabhängig von `wall_sprites` nutzbar (z. B. später Keller/Gewölbe). |
 
-Wände zwischen zwei offenen Feldern, Türen, Gitter und Geheimtüren bleiben Flächen.
+Türen und Gitter bleiben Flächen.
 Licht und Nebel macht weiter `dungeon_surface.gdshader`; Assets kommen deshalb hell und
 ohne Nebel. Alpha ist hart (Schwelle 0,5), deshalb gibt es keine Sortierprobleme.
 
@@ -42,3 +43,4 @@ Panorama: 360° ≈ 1600 px, z. B. 800×80 bei Skalierung 2.
   (~9 ms mit Spielrahmen). Web: siehe Bericht zum Branch.
 - Bilder: `docs/images/forest_before_*.png` und `forest_w7_*.png`
   (`tools/forest_shots.tscn`).
+- Dickicht vorher/nachher: `docs/images/forest_thicket.png` (Bildzeit rund +4 %).

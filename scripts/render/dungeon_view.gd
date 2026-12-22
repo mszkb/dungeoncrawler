@@ -85,6 +85,7 @@ var _camera: Camera3D
 var _env: WorldEnvironment
 var _materials: Dictionary = {}  # Texture2D -> ShaderMaterial
 var _actors: Dictionary = {}  # id -> MeshInstance3D
+var _thicket := OpenThicket.new()  # Unterholz und Dickicht auf Kanten (#87)
 var _quad_mesh: QuadMesh
 var _time := 0.0
 var _light_bonus := 0.0
@@ -205,6 +206,7 @@ func set_view(pos: Vector2i, facing: int) -> void:
 	for s: Node3D in _sprites.get_children() + _entities.get_children() + _open.get_children():
 		s.rotation.y = _camera.rotation.y
 	_update_clutter_visibility()
+	_thicket.update(view_pos, view_facing)
 	_update_backdrop()
 
 
@@ -250,6 +252,7 @@ func rebuild() -> void:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_geometry.add_child(mi)
 	_clutter_by_cell.clear()
+	_thicket.clear()
 	if theme_res.uses_wall_sprites():
 		_build_open_sprites()
 	if not theme_res.clutter_sprites.is_empty():
@@ -364,8 +367,10 @@ func _build_cell(p: Vector2i, tools: Dictionary) -> void:
 		match face:
 			DungeonMap.Edge.WALL:
 				# Offene Optik: zur massiven Zelle hin keine Wand, dort stehen Bäume
-				if t.uses_wall_sprites() and map.is_solid(p + Dir.vec(d)):
-					continue
+				# (und zwischen offenen Feldern Dickicht, siehe OpenThicket)
+				if t.uses_wall_sprites():
+					if map.is_solid(p + Dir.vec(d)) or not t.thicket_sprites.is_empty():
+						continue
 				tex = t.wall_for(p, d)
 			DungeonMap.Edge.DOOR:
 				tex = t.door
@@ -551,25 +556,7 @@ func _material_for(tex: Texture2D) -> ShaderMaterial:
 ## Massive Zellen, die an ein offenes Feld grenzen (auch diagonal, auch außerhalb der
 ## Karte) – dort stehen die Wand-Sprites. Sortiert für deterministische Reihenfolge.
 func open_edge_cells() -> Array[Vector2i]:
-	var seen := {}
-	for y in map.height:
-		for x in map.width:
-			var p := Vector2i(x, y)
-			if map.is_solid(p):
-				continue
-			for oy in range(-1, 2):
-				for ox in range(-1, 2):
-					var n := p + Vector2i(ox, oy)
-					if n != p and map.is_solid(n):
-						seen[n] = true
-	var out: Array[Vector2i] = []
-	out.assign(seen.keys())
-	out.sort_custom(_cell_less)
-	return out
-
-
-static func _cell_less(a: Vector2i, b: Vector2i) -> bool:
-	return a.y < b.y or (a.y == b.y and a.x < b.x)
+	return OpenThicket.edge_cells(map)
 
 
 func _build_open_sprites() -> void:
@@ -586,6 +573,8 @@ func _build_open_sprites() -> void:
 			node.position = Vector3(cell.x + 0.5 + jx, 0.0, cell.y + 0.5 + jz) * CELL
 			node.name = "Tree_%d_%d_%d" % [cell.x, cell.y, i]
 			_open.add_child(node)
+	if not t.thicket_sprites.is_empty():
+		_thicket.build(self, _open)
 	if not t.deco_sprites.is_empty():
 		_build_open_deco()
 
@@ -833,7 +822,9 @@ func apply_atmosphere() -> void:
 		return
 	_atmo = _world_atmosphere()
 	for mat: ShaderMaterial in _materials.values():
-		mat.set_shader_parameter("tint", _tint())
+		mat.set_shader_parameter(
+			"tint", _tint() * (mat.get_meta(&"tint_mul", Color.WHITE) as Color)
+		)
 		mat.set_shader_parameter("fog_color", _fog())
 		_apply_light(mat)
 	if _materials.has(&"open_floor"):
