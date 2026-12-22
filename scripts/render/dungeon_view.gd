@@ -156,6 +156,7 @@ func _ready() -> void:
 		Events.light_bonus_changed.connect(set_light_bonus)
 		Events.world_time_changed.connect(func(_m: int, _p: String) -> void: apply_atmosphere())
 		Events.weather_changed.connect(func(_o: String, _n: String) -> void: apply_atmosphere())
+		Events.sight_limit_changed.connect(func(_t: float) -> void: set_light_bonus(_light_bonus))
 		_light_bonus = Game.light_bonus
 		if Game.map != null:
 			set_map(Game.map)
@@ -309,7 +310,12 @@ func _apply_light(mat: ShaderMaterial) -> void:
 	if theme_res == null:
 		return
 	var light_mul := float(_atmo.get("light_scale", 1.0))
-	var full := minf(theme_res.light_full * light_mul + _light_bonus, theme_res.light_radius - 0.5)
+	# Im Dunkeln ohne Fackel kleinere Sichtweite (Survival), das Licht fällt sofort ab
+	var radius := minf(theme_res.light_radius, Game.sight_limit if follow_game else 5.0)
+	var full := minf(theme_res.light_full * light_mul + _light_bonus, radius - 0.5)
+	if radius < theme_res.light_radius:
+		full = minf(full, radius * 0.25)
+	mat.set_shader_parameter("light_radius", radius)
 	mat.set_shader_parameter("light_full", full)
 	mat.set_shader_parameter("ambient", clampf(theme_res.ambient + _light_bonus * 0.05, 0.0, 0.5))
 

@@ -31,6 +31,7 @@ ui/                  Themes, Fonts-Ressourcen (Bereich UI)
 | `Dialog` | `scripts/dialog/dialog.gd` | Dialog-Engine | Dialoge |
 | `Quests` | `scripts/dialog/quests.gd` | Quests, Journal | Dialoge |
 | `Idle` | `scripts/idle/idle.gd` | Ressourcen, Tick, Offline | Idle |
+| `Survival` | `scripts/survival/survival.gd` | Fackeln, Dunkelheit, Proviant, Rasten ([`survival.md`](survival.md)) | Überleben |
 
 Bereichs-Autoloads sind in M0 **Stubs** (registriert, leer). Der zuständige
 Bereich füllt sie. Neue Autoloads nur, wenn unvermeidbar – dann in

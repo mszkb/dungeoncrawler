@@ -355,6 +355,21 @@ Signal `Events.world_time_changed(minutes, phase)`. Andere Bereiche lesen nur un
 fragen Bedingungen ausschließlich über `World.tags()` ab.
 
 
+## Überleben: Fackeln, Proviant, Rasten – Nachtrag Paket D
+
+Regeln: [`docs/survival.md`](survival.md). Autoload `Survival` (`scripts/survival/`).
+- `Survival.rest()` ist der Einstieg fürs Rasten (Risiko, Überfall); `rest_info()` liefert die
+  Vorschau. `Party.rest(options)` bleibt als Baustein ohne Risiko (`cost`, `cap`, `hours`);
+  der Bericht hat zusätzlich `minutes`.
+- `toggle_torch()`, `torch_lit`, `torch_left`, `torch_count()`, `food_count()`,
+  `hunger_state()`, Signal `changed`. Lichtquelle in `Game.light_sources`: `party_torch`.
+- `Game.sight_limit` / `Game.set_sight_limit(tiles)` → `Events.sight_limit_changed(tiles)`:
+  Sicht im Dunkeln, höchstens 5. Gilt für Renderer und Automap.
+- Überfall: `encounter_triggered` mit `"source": "rest"`.
+- **Neue Karten/Biome:** dunkel, sobald das Biom eine Decke hat (`meta.dark` übersteuert).
+  Überfalltabelle je Biom oder Karte in `data/survival/survival.json` eintragen
+  (`rest.biomes` / `rest.maps`), Rastplätze wie bisher als `safe_zone`.
+
 ## Wasser (Besitz: Engine/Grafik) – Nachtrag #81
 
 Siehe ADR 0003 (Wasser). Zellen `DungeonMap.Cell.WATER_DEEP` (`~`) und `WATER_SHALLOW` (`;`).

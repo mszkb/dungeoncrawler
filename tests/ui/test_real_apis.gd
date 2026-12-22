@@ -124,6 +124,12 @@ func test_rest_uses_party_and_spells() -> void:
 	var layout: GameLayout = main.get_node("GameLayout")
 	warrior.hp = 1
 	layout.rest()
+	assert_true(layout.screens.is_open("rest"), "erst das Rast-Fenster")
+	assert_eq(warrior.hp, 1)
+	Survival.rng.seed = 1
+	Game.set_flag("debug_no_combat")  # kein Überfall
+	layout.rest()
+	assert_false(layout.screens.is_open("rest"))
 	assert_gt(warrior.hp, 1)
 
 

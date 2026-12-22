@@ -11,7 +11,7 @@ Autoload **`World`** (`scripts/core/world.gd`), Daten in `data/world/`.
   |---|---|
   | Schritt | `minutes_per_step` (2) |
   | Drehen | `minutes_per_turn` (0) |
-  | Rasten | `rest_minutes` (8 h) |
+  | Rasten | `rest_minutes` (8 h), bei Überfall bis zum Aufwachen |
   | Kampf | 1 Minute pro Runde, mindestens 3 |
   | Idle-Abwesenheit | 1:1 |
 

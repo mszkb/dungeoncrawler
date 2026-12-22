@@ -8,6 +8,8 @@ extends Node
 enum Mode { MENU, EXPLORE, COMBAT, DIALOG, IDLE, CUTSCENE }
 
 const SAVE_KEY := "game"
+## Harte Sichtgrenze in Tiles (Spieldesign).
+const MAX_SIGHT := 5.0
 
 var mode: int = Mode.MENU:
 	set = set_mode
@@ -23,6 +25,8 @@ var playtime_seconds: float = 0.0
 var light_bonus: float = 0.0
 ## Aktive Lichtquellen: source -> Bonus in Tiles (z. B. "torch", "spell").
 var light_sources: Dictionary = {}
+## Aktuelle Sichtweite in Tiles; im Dunkeln ohne Licht kleiner (Autoload Survival).
+var sight_limit: float = MAX_SIGHT
 var rng := RandomNumberGenerator.new()
 
 var _input_blocks: Dictionary = {}
@@ -73,6 +77,10 @@ func reset() -> void:
 	var world := get_node_or_null("/root/World")
 	if world:
 		world.call("reset")
+	# Fackel, Hunger und Sichtweite (Autoload Survival, Paket D)
+	var survival := get_node_or_null("/root/Survival")
+	if survival:
+		survival.call("reset")
 
 
 # --- Karten -------------------------------------------------------------------------
@@ -126,6 +134,16 @@ func set_light_bonus(bonus: float, source: String = "default") -> void:
 		best = maxf(best, v)
 	light_bonus = best
 	Events.light_bonus_changed.emit(light_bonus)
+
+
+## Sichtweite für Renderer und Automap (höchstens MAX_SIGHT).
+func set_sight_limit(tiles: float) -> void:
+	var v := clampf(tiles, 1.0, MAX_SIGHT)
+	if is_equal_approx(v, sight_limit):
+		return
+	sight_limit = v
+	mover.sight_depth = floori(v)
+	Events.sight_limit_changed.emit(v)
 
 
 # --- Input-Sperre ----------------------------------------------------------------------

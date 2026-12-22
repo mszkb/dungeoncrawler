@@ -22,6 +22,7 @@ const CONTROLS := [
 	["open_spellbook", "Zauberbuch"],
 	["open_journal", "Journal"],
 	["rest", "Rasten"],
+	["toggle_torch", "Fackel anzünden / löschen"],
 	["pause", "Pause / Menü"],
 	["quick_save", "Schnellspeichern"],
 	["quick_load", "Schnellladen"],
