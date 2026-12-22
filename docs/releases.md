@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.8.4 | 2026-12-22 | Kampfposen für Velmor, Runengolem, Skelettschütze und Tintenschatten; damit haben alle 24 Gegner Ruhe- und Angriffsbilder |
 | v0.8.3 | 2026-12-22 | Düstere Grafik komplett (#80): NPCs, Truhen und Deko in 96×96, Keller und Gewölbe mit Türen, Gittern, Treppen und Gruben in 128×128, Licht dort angepasst; Gegner bewegen sich im Kampf (`CombatAnim`: Ruhe- und Angriffsposen für 20 Gegner, abschaltbar in den Optionen); eigene Figuren für Gefangenen, Ulf und Selene |
 | v0.8.2 | 2026-12-21 | Monster (#80): düster gemalte Serie mit eigener Palette, Größe nach Körpergröße (Ratte 48 bis Oger 160 px) in Kampf und Dungeon-Ansicht; Kampf mit abgedunkeltem Hintergrund und neuer Aufstellung (`CombatStage`); richtige Monsterbilder auf den Karten |
 | v0.8.1 | 2026-12-21 | Neue Icon-Serie (#80): Items, Zauber und Schulen in 24×24, Status und UI in 16×16; Inventarfelder und Zauberbuch vergrößert, Icons unskaliert; eigene Icons für Schweben, Rückruf, Geheimnisse aufspüren, Zersetzung, Wiederbeleben |

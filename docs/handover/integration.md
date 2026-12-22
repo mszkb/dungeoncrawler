@@ -1,6 +1,6 @@
 # Übergabe: Integrations-Session (Engine/Renderer/UI/Welt)
 
-Stand: 2026-12-22. Veröffentlicht ist **v0.8.3**. Ab v0.3.0 kommen
+Stand: 2026-12-22. Veröffentlicht ist **v0.8.4**. Ab v0.3.0 kommen
 die Releases aus dieser Session.
 
 ## Releases (alle auf `main`, Tag automatisch per `release-tag.yml`)
@@ -17,6 +17,7 @@ die Releases aus dieser Session.
 | 0.8.1 | #80 Icon-Serie in 24 px, Inventar und Zauberbuch angepasst |
 | 0.8.2 | #80 düstere Monster in echter Größe, Kampfaufstellung |
 | 0.8.3 | #80 düstere NPCs, Deko, Keller und Gewölbe; Gegner-Animation im Kampf |
+| 0.8.4 | Kampfposen für die letzten vier Gegner |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 
