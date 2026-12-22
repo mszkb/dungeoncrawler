@@ -81,6 +81,7 @@ func _ready() -> void:
 	mini_map.cell_clicked.connect(func(_c: Vector2i, _b: int) -> void: toggle_automap())
 	_mount_overlays()
 	Events.game_mode_changed.connect(_on_mode_changed)
+	Events.rest_requested.connect(rest)
 	Events.combat_started.connect(_on_combat_started)
 	Events.combat_ended.connect(_on_combat_ended)
 	Events.party_wiped.connect(show_game_over)

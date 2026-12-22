@@ -41,6 +41,21 @@ func _draw() -> void:
 	for i in RINGS:
 		var r := 22.0 + i * 17.0 + roundf(flick * 6.0)
 		draw_circle(center, r, Color(GLOW, 0.055))
+	if not _shows_fire():
+		return
 	var origin := Vector2(center.x - fire_size.x / 2.0, size.y - fire_size.y - 2.0)
 	var tone := 0.9 + flick * 0.2
 	draw_texture(FIRE, origin.floor(), Color(tone, tone, tone))
+
+
+## Kein zweites Feuer malen, wenn die Ansicht schon eins zeigt, und keins im Gasthaus.
+func _shows_fire() -> bool:
+	if Game.map == null:
+		return true
+	var zone := LevelRules.safe_zone_at(Game.map, Game.mover.pos)
+	if str(zone.get("props", {}).get("kind", "")) == "inn":
+		return false
+	var ahead := Game.mover.pos + Dir.vec(Game.mover.facing)
+	return not Game.map.get_entities_at(ahead).any(
+		func(e: Dictionary) -> bool: return e.get("type") == "campfire"
+	)

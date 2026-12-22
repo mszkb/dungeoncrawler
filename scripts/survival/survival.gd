@@ -126,7 +126,7 @@ func use_torch_item() -> Dictionary:
 	if torch_lit:
 		return {"ok": false, "text": "Es brennt schon eine Fackel."}
 	if in_safe_zone():
-		return {"ok": false, "text": "Am Rastplatz braucht ihr keine Fackel."}
+		return {"ok": false, "text": "Hier brennt schon Licht, die Fackel könnt ihr sparen."}
 	if not torch_useful():
 		return {"ok": false, "text": "Hier ist es hell genug."}
 	var fresh := torch_left <= 0
@@ -316,6 +316,16 @@ func rest_block_reason() -> String:
 ## Dauer einer ungestörten Rast in Spielstunden.
 func rest_hours() -> int:
 	return int(ClassRegistry.progression().get("rest", {}).get("hours", 8))
+
+
+## Warum man hier sicher ist, sonst wo man sicher rasten könnte. Steht immer im
+## Rast-Fenster, damit es auch nach einer Spielpause niemand wissen muss.
+func safety_text() -> String:
+	var text := LevelRules.safe_text(Game.map, Game.mover.pos)
+	if text != "":
+		return text
+	var texts: Dictionary = _cfg("rest").get("texts", {})
+	return str(texts.get("unsafe" if float(_ambush_spot()["chance"]) > 0.0 else "cleared", ""))
 
 
 ## Vorschau für das Rast-Fenster: {"chance", "risk", "table", "have", "need", "cap"}.

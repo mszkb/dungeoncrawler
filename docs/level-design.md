@@ -27,7 +27,8 @@ die Spalte „Party-Level“ ist das Ziel (Karten-`meta.recommended_party_level`
 Idle-Integration (#56–#59): Farmen ist an den `encounter_zone`s sinnvoll
 (wiederholbar, Rastplatz in der Nähe): Waldlichtung/Wiese (`forest_paths`),
 Kellergang (`cellar_halls`), Kanäle (`cellar_sewers`), Gewölbe-Halle
-(`vault_crypt`). Rastplätze (`safe_zone`) liegen am Start jeder Hauptebene.
+(`vault_crypt`). Rastplätze (`safe_zone`) liegen am Start jeder Hauptebene, dazu
+Lagerfeuerstellen in geschützten Nischen (Liste: [`survival.md`](survival.md#sichere-orte)).
 
 ## Die Ebenen
 

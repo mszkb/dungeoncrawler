@@ -42,7 +42,7 @@
     },
     "shop": {"shop": "innkeeper", "next": "menu"},
     "rest": {
-      "text": "Ein Strohsack, eine Decke, ein Krug Dünnbier. Ihr schlaft wie Steine und wacht ein bisschen weniger tot auf.",
+      "text": "Ein eigenes Zimmer, ein Riegel an der Tür, ein Krug Dünnbier. Im Gasthaus greift euch nie jemand an. Ihr schlaft wie Steine und wacht ein bisschen weniger tot auf.",
       "effects": [{"take_gold": 10}, {"heal_party": true}],
       "next": "menu"
     },
@@ -107,6 +107,6 @@
     ]},
     "bed_home": {"text": "Line schläft. Sie ist barfuß aus dem Wald gekommen und redet noch nicht viel. Ihr erstes Wort war „Knurrhahn“. Nachts lasse ich jetzt eine Kerze brennen. Zwei.", "next": "after_win"},
     "shop_after": {"shop": "innkeeper", "next": "after_win"},
-    "rest_free": {"text": "Für euch umsonst! Und Knurrhahn bewacht eure Stiefel.", "next": "after_win"}
+    "rest_free": {"text": "Für euch umsonst! Euer Zimmer hat einen Riegel, und Knurrhahn bewacht eure Stiefel. Hier greift euch nie jemand an.", "next": "after_win"}
   }
 }

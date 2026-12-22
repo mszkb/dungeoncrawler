@@ -26,7 +26,7 @@
     "+ + + + + + + + + + + + + + + + + + + + +",
     " # # # # # # # # # # # # # # . # # # # # ",
     "+ + + + + + + + + + + + + + + + + + + + +",
-    " # # # # # # # # # # # # # # . # # # # # ",
+    " # # # # # # # # # # # # . . . # # # # # ",
     "+ + + + + + + + + + + + + + + + + + + + +",
     " # # # # # # # # # # # # # # . # # # # # ",
     "+ + + + + + + + + + + + + + + + + + + + +",
@@ -42,7 +42,7 @@
     "+ + + + + + + + + + + + + + + + + + + + +",
     " # . . . . . . # # . # # # . . . . . . # ",
     "+ + + + + + + + + + + + + + + + + + + + +",
-    " # . . . . . . # # . # # # . . . . . . # ",
+    " # . . . . . . # # . . . # . . . . . . # ",
     "+ + + + + + + + + + + + + + + + +S+ + + +",
     " # . . . . . . # # . # # # # # # . # # # ",
     "+ + + + + + + + + +D+ + + + + + + + + + +",
@@ -337,6 +337,50 @@
       "props": {
         "text": "Vermummte Gestalten murmeln vor einem Altar aus Fässern!",
         "category": "warning"
+      }
+    },
+    {
+      "id": "camp_north",
+      "type": "safe_zone",
+      "x": 12,
+      "y": 7,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Ein trockener Winkel mit Feuerstelle. Im Wasser der Kanäle hört ihr jeden Schritt, lange bevor jemand da ist. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_north",
+      "type": "campfire",
+      "x": 12,
+      "y": 7,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "camp_gate",
+      "type": "safe_zone",
+      "x": 10,
+      "y": 15,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Ein Wachfeuer in einer Mauernische. Drei Wände, ein Zugang: Von hinten kommt hier niemand. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_gate",
+      "type": "campfire",
+      "x": 11,
+      "y": 15,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
       }
     }
   ],

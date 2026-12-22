@@ -366,6 +366,9 @@ Regeln: [`docs/survival.md`](survival.md). Autoload `Survival` (`scripts/surviva
 - `Game.sight_limit` / `Game.set_sight_limit(tiles)` → `Events.sight_limit_changed(tiles)`:
   Sicht im Dunkeln, höchstens 5. Gilt für Renderer und Automap.
 - Überfall: `encounter_triggered` mit `"source": "rest"`.
+- Sichere Orte: `LevelRules.safe_zone_at/safe_text/is_safe`, `Survival.safety_text()`;
+  `Events.rest_requested` öffnet das Rast-Fenster (Lagerfeuer benutzt). Neue Karten brauchen
+  mindestens zwei sichere Orte (`tests/survival/test_survival.gd` in die Liste aufnehmen).
 - **Neue Karten/Biome:** dunkel, sobald das Biom eine Decke hat (`meta.dark` übersteuert).
   Überfalltabelle je Biom oder Karte in `data/survival/survival.json` eintragen
   (`rest.biomes` / `rest.maps`), Rastplätze wie bisher als `safe_zone`.

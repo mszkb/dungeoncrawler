@@ -33,6 +33,7 @@ func build() -> void:
 	body.add_child(map_view)
 	var side := VBoxContainer.new()
 	side.custom_minimum_size = Vector2(96, 0)
+	side.add_theme_constant_override("separation", 1)
 	body.add_child(side)
 	side.add_child(UiWidgets.label("Legende", UiPalette.accent()))
 	for entry: Array in [
@@ -42,12 +43,14 @@ func build() -> void:
 		[UiAutomapView.COL_DOOR, "Tür"],
 		[UiAutomapView.COL_GRATE, "Gitter"],
 		[UiAutomapView.COL_STAIRS, "Treppe"],
+		[UiAutomapView.COL_SAFE, "Sicherer Ort"],
+		[UiAutomapView.MARKERS.campfire, "Lagerfeuer"],
 		[UiAutomapView.MARKERS.chest, "Truhe"],
 		[UiAutomapView.MARKERS.lever, "Hebel"],
 		[UiAutomapView.MARKERS.sign, "Schild"],
 		[UiAutomapView.MARKERS.npc, "Person"],
 		[UiAutomapView.MARKERS.teleporter, "Teleporter"],
-		[UiAutomapView.COL_NOTE, "Notiz"],
+		[UiAutomapView.COL_NOTE, "Notiz (Klick)"],
 	]:
 		side.add_child(_legend_row(entry[0], entry[1]))
 	side.add_child(UiWidgets.spacer())
@@ -60,8 +63,6 @@ func build() -> void:
 		UiWidgets.button("+", func() -> void: set_zoom(map_view.cell_px + 1), "Vergrößern")
 	)
 	zoom.add_child(UiWidgets.button("Fit", fit_zoom, "Ganze Karte"))
-	var hint := UiWidgets.label("Klick auf Feld:\nNotiz setzen", UiPalette.MUTED)
-	side.add_child(hint)
 	_note_box = HBoxContainer.new()
 	_note_box.visible = false
 	root.add_child(_note_box)

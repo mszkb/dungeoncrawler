@@ -33,6 +33,10 @@
     "maps": {
       "crypt_1": {"chance": 0.25, "table": "crypt_random"}
     },
+    "texts": {
+      "unsafe": "Hier könnt ihr im Schlaf überfallen werden. Sicher rastet ihr nur im Gasthaus und an Lagerfeuern in geschützten Winkeln.",
+      "cleared": "Hier streift nichts mehr umher. Hier könnt ihr sicher rasten."
+    },
     "risk_labels": [
       {"up_to": 0.0, "text": "sicher"},
       {"up_to": 0.2, "text": "gering"},

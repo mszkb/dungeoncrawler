@@ -242,7 +242,7 @@
     "###.#########.##########",
     "###D#########.##########",
     "#.....#######t##########",
-    "#.....#######.##########",
+    "#.....#######...########",
     "#m....#..#..#p##########",
     "#.....S..#7.=.##########",
     "#.....#.0#..#.##########",
@@ -250,7 +250,7 @@
     "#############.#####....#",
     "#U.....s.k........L....#",
     "#.....#############....#",
-    "#.....#############....#",
+    "#.....###########......#",
     "#.....##############J###",
     "#.P..8#########.......R#",
     "###############...K....#",
@@ -422,7 +422,9 @@
       "y": 8,
       "props": {
         "w": 5,
-        "h": 5
+        "h": 5,
+        "kind": "camp",
+        "text": "Ein Lagerfeuer im alten Vorratsraum. Dicke Mauern und nur eine Tür: Hier überrascht euch niemand. Hier könnt ihr sicher rasten."
       }
     },
     {
@@ -445,6 +447,72 @@
       "props": {
         "text": "Ein fetter, gekrönter Rattenleib erhebt sich aus dem Unrat!",
         "category": "warning"
+      }
+    },
+    {
+      "id": "camp_corridor",
+      "type": "safe_zone",
+      "x": 14,
+      "y": 9,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Eine Feuerstelle in einer Mauernische. Drei Wände, ein Zugang: Eine Wache genügt. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_corridor",
+      "type": "campfire",
+      "x": 15,
+      "y": 9,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "camp_levers",
+      "type": "safe_zone",
+      "x": 17,
+      "y": 17,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Ein altes Wachfeuer in einer engen Nische. Hier kommt immer nur einer durch, überraschen kann euch keiner. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_levers",
+      "type": "campfire",
+      "x": 17,
+      "y": 17,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "safe_inn",
+      "type": "safe_zone",
+      "x": 1,
+      "y": 1,
+      "props": {
+        "w": 5,
+        "h": 5,
+        "kind": "inn",
+        "text": "Der Krumme Krug, Bertas Gasthaus. Die Wirtin lässt nichts Böses über die Schwelle, hier greift euch nie jemand an. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_merchant",
+      "type": "campfire",
+      "x": 1,
+      "y": 12,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
       }
     }
   ],

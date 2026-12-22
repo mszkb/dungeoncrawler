@@ -52,7 +52,7 @@ Proviant und erwartete Erholung. Erst die Bestätigung (Enter oder nochmal R) ra
 
 | Ort | Grundrisiko | Tabelle |
 |---|---|---|
-| Rast-Zone, befriedete Karte (`clear_on_flag`) | 0 % | – |
+| Gasthaus, Lagerfeuerstelle, befriedete Karte (`clear_on_flag`) | 0 % | – |
 | Wald | 15 % | `forest_random` |
 | Keller | 25 % | `cellar_random` |
 | Gewölbe | 35 % | `vault_random` |
@@ -62,6 +62,41 @@ Nacht im Freien ×1,5. Kartengegner in höchstens 4 Feldern (auch hinter Wänden
 Höchstens 60 %. Unbekannte Biome: 25 % mit der Tabelle der Begegnungszone; gibt es
 keine, ist es dort sicher. Eigene Werte je Karte unter `rest.maps`.
 Das Fenster nennt das Risiko in Worten: sicher, gering, mittel, hoch.
+
+### Sichere Orte
+
+Wunsch des Projektinhabers: Rasten soll nicht frustrieren, und niemand soll die Regel
+auswendig kennen müssen, auch nicht nach einer langen Spielpause.
+
+- **Gasthaus:** Bertas Schankraum im alten Keller. Wer bei ihr ein Zimmer nimmt, wird nie
+  angegriffen; Rasten mit eigenem Proviant (R) ist dort ebenso sicher.
+- **Lagerfeuerstellen:** gut zu verteidigende Winkel, meist eine Nische mit nur einem Zugang.
+  Jedes Gebiet hat mindestens zwei, eine davon vor dem schwersten Gegner oder einem Tor.
+- Dort gibt es weder Überfälle noch Zufallskämpfe, und umherziehende Gegner bleiben draußen.
+- **Der Text sagt es jedes Mal:** beim Vorbeigehen („Feuerschein fällt aus …“), bei jedem
+  Betreten, nach dem Laden und im Rast-Fenster, immer mit „… könnt ihr sicher rasten“.
+  An unsicheren Stellen nennt das Fenster, wo man sicher rastet.
+- Benutzen (Leertaste) am Feuer öffnet das Rast-Fenster. Die Karte färbt sichere Orte grün
+  und zeigt Lagerfeuer; beides steht in der Legende.
+
+| Karte | Sichere Orte |
+|---|---|
+| Wald | Startlager, (11, 6) am Weg zur Ruine, (17, 13) an der Ostwiese |
+| Keller | Gasthaus, Vorratsraum des Händlers, (14, 9) in der Fallenflur, (18, 17) am Hebelraum |
+| Kanäle | (13, 7) im Gang nach der Eingangshalle, (10, 15) vor dem Gewölbetor |
+| Gruft | (8, 14) am Eingang, (10, 6) vor dem Gruftwächter |
+| Gewölbe | Eingang, (11, 13) an der Halle, (21, 22) an der Sternenhalle, (16, 9) vor Velmor |
+
+Grafik: `campfire.png` als selbstleuchtendes Billboard mit Lichtschein an Wand und Boden
+(`CampfireSprite`, `campfire.gdshader`), auch ohne Fackel bis 5 Felder weit zu sehen.
+
+| Schein verrät die Nische im Gang | Feuerstelle im Gewölbe |
+|---|---|
+| ![](images/survival_camp_cellar_corridor.png) | ![](images/survival_camp_enter.png) |
+
+| Rast-Fenster an der Feuerstelle | Karte mit sicheren Orten |
+|---|---|
+| ![](images/survival_camp_rest.png) | ![](images/survival_automap.png) |
 
 ## Anzeige und Grafik
 

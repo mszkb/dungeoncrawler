@@ -275,11 +275,11 @@
     "###S####.######.#######........#",
     "##...###.######.#######......4.#",
     "##.0.###.######.#######.......Y#",
-    "##...###.######.################",
+    "##...###.######...##############",
     "########z######.################",
     "########.######X################",
     "########.###.....n..############",
-    "########.###.o....o.############",
+    "########.#...o....o.############",
     "########.###........####..T#####",
     "########..................U#####",
     "#.....######........####..V#####",
@@ -288,7 +288,7 @@
     "#.....######........############",
     "#.....#########.################",
     "#.....#########G################",
-    "###J######...........###.......#",
+    "###J######.............#.......#",
     "#.....####...........###.......#",
     "#.....####.....f.....###....h..#",
     "#..1..####..t........###.......#",
@@ -439,7 +439,9 @@
       "y": 1,
       "props": {
         "w": 5,
-        "h": 5
+        "h": 5,
+        "kind": "camp",
+        "text": "Ein Lagerfeuer im Torraum. Alles liegt offen vor euch, die Treppe im Rücken: Hier überrascht euch niemand. Hier könnt ihr sicher rasten."
       }
     },
     {
@@ -473,6 +475,82 @@
       "y": 22,
       "props": {
         "text": "Der Boden dieser Halle ist mit seltsamen Platten ausgelegt. Vorsicht!"
+      }
+    },
+    {
+      "id": "camp_hub",
+      "type": "safe_zone",
+      "x": 10,
+      "y": 13,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Eine Feuerstelle in einer tiefen Nische. Drei Wände aus Stein, ein Zugang: Eine Wache genügt. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_hub",
+      "type": "campfire",
+      "x": 10,
+      "y": 13,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "camp_star",
+      "type": "safe_zone",
+      "x": 21,
+      "y": 22,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Ein Winkel mit Feuerstelle neben der Sternenhalle. Wer zu euch will, muss erst über die knirschenden Platten. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_star",
+      "type": "campfire",
+      "x": 22,
+      "y": 22,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "camp_seals",
+      "type": "safe_zone",
+      "x": 16,
+      "y": 9,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Ein letztes Wachfeuer vor dem Ende des Gangs. Die Nische ist so schmal, dass euch niemand überrumpeln kann. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_seals",
+      "type": "campfire",
+      "x": 17,
+      "y": 9,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "campfire_entry",
+      "type": "campfire",
+      "x": 1,
+      "y": 5,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
       }
     }
   ],

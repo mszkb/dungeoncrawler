@@ -74,6 +74,17 @@ func test_rest_screen_shows_info_and_can_be_cancelled() -> void:
 	assert_eq(Party.inventory.count("ration"), 8)
 
 
+func test_campfire_opens_rest_window_with_reason() -> void:
+	Game.load_map("cellar_1", Vector2i(14, 9), Dir.E)
+	add_child_autofree(DungeonObjects.new())
+	Events.interact_requested.emit(Vector2i(15, 9), Dir.E)
+	var s := layout.screens.get_screen("rest") as UiRestScreen
+	assert_true(s.is_open)
+	assert_string_contains(s._why.text, "sicher rasten")
+	assert_string_contains(s._values["Überfall"].text, "sicher")
+	assert_true(layout.dungeon_view.entity_nodes.has("campfire_corridor"))
+
+
 func test_ambush_starts_real_combat() -> void:
 	Survival.config["rest"]["biomes"]["cellar"]["chance"] = 1.0
 	Survival.config["rest"]["chance_max"] = 1.0

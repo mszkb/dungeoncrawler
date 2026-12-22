@@ -24,7 +24,7 @@
     "+ +D+ + + + + + + + + + + + + + + + + + + + + + +",
     " # . # # # # # # # # # # . # # # # . . . . . . # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
-    " # . # # # # # # # # # # . # # # # . . . . . . # ",
+    " # . # # # # # # # # . . . # # # # . . . . . . # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
     " # . # . . > . # # # # # . # # # # # # # # # # # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
@@ -38,7 +38,7 @@
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
     " # . . . . . . . . . . . . . . # # # . . . . . # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
-    " # # # . # # # # # . . . . . . # # # . . . . . # ",
+    " # # # . # # # # # . . . . . . # . . . . . . . # ",
     "+ + + + + + + + + + + + + + + + + + + + +G+ + + +",
     " # # # . # . . . # . . . . . . # # # # # . # # # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
@@ -338,7 +338,7 @@
     },
     {
       "id": "deco_1_22",
-      "type": "deco",
+      "type": "campfire",
       "x": 1,
       "y": 22,
       "props": {
@@ -455,7 +455,9 @@
       "y": 18,
       "props": {
         "w": 5,
-        "h": 5
+        "h": 5,
+        "kind": "camp",
+        "text": "Euer Lagerfeuer am Wegrand. Dichtes Dickicht im Rücken, freie Sicht nach vorn: Anschleichen kann sich hier niemand. Hier könnt ihr sicher rasten."
       }
     },
     {
@@ -561,6 +563,50 @@
       "props": {
         "text": "Ein verwilderter Friedhof. Die Statue hat kein Gesicht mehr, und jemand hat alle Namen abgekratzt.",
         "set_flag": "forest_crypt_found"
+      }
+    },
+    {
+      "id": "camp_ruin",
+      "type": "safe_zone",
+      "x": 10,
+      "y": 6,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Eine Feuerstelle zwischen dicken Stämmen. Nur ein schmaler Zugang, und den behält eure Wache im Blick. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_ruin",
+      "type": "campfire",
+      "x": 10,
+      "y": 6,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "camp_meadow",
+      "type": "safe_zone",
+      "x": 16,
+      "y": 13,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Ein Hirtenfeuer mitten in der Dornenhecke. Wer zu euch will, muss an eurer Wache vorbei. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_meadow",
+      "type": "campfire",
+      "x": 16,
+      "y": 13,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
       }
     }
   ],

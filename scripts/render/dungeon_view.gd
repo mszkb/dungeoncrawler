@@ -956,6 +956,8 @@ func _rebuild_entities() -> void:
 			"billboard":
 				var size := sprite_size_for(tex, props)
 				node = _make_billboard(tex, size)
+				if str(e.get("type", "")) == "campfire":
+					CampfireSprite.light_up(node, tex, map, cell)
 				node.position = Vector3(cell.x + 0.5, size * 0.5, cell.y + 0.5) * CELL
 				node.rotation.y = _camera.rotation.y
 				_entities.add_child(node)

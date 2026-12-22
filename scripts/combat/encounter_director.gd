@@ -181,7 +181,7 @@ func _move_roamer(e: Dictionary, player: Vector2i) -> bool:
 
 func _can_step(from: Vector2i, v: Vector2i, player: Vector2i) -> bool:
 	var to := from + v
-	if to == player or not map.is_walkable(to):
+	if to == player or not map.is_walkable(to) or LevelRules.is_safe(map, to):
 		return false
 	if map.edge_blocks_movement(from, _dir_of(v)):
 		return false
@@ -226,7 +226,7 @@ func tension() -> float:
 
 ## Zufallsquelle für ein Feld: {table, chance (0..1), entity_id, level?} oder {}.
 func random_source_at(cell: Vector2i, tags: PackedStringArray = PackedStringArray()) -> Dictionary:
-	if map == null or _near_npc(cell):
+	if map == null or _near_npc(cell) or LevelRules.is_safe(map, cell):
 		return {}
 	var area: Dictionary = rules.get("areas", {}).get(map.id, {})
 	var source := {}

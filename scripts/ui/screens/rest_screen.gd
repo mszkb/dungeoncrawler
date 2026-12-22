@@ -13,6 +13,7 @@ const LABEL_WIDTH := 84
 
 var _values: Dictionary = {}
 var _yes: Button
+var _why: Label
 
 
 func build() -> void:
@@ -20,9 +21,14 @@ func build() -> void:
 	body.add_theme_constant_override("separation", 5)
 	var picture := UiCampPicture.new()
 	picture.name = "Picture"
-	picture.custom_minimum_size = Vector2(0, 128)
+	picture.custom_minimum_size = Vector2(0, 112)
 	picture.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_child(picture)
+	_why = UiWidgets.label("")
+	_why.name = "Why"
+	_why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_why.custom_minimum_size = Vector2(0, 26)
+	body.add_child(_why)
 	for key: String in ["Überfall", "Proviant", "Erholung"]:
 		var row := HBoxContainer.new()
 		var name_label := UiWidgets.label(key, UiPalette.MUTED)
@@ -53,6 +59,7 @@ func refresh() -> void:
 	_set_value("Überfall", "Risiko %s" % risk, RISK_COLORS.get(risk, UiPalette.text()))
 	if float(info["chance"]) <= 0.0:
 		_set_value("Überfall", "Hier seid ihr sicher.", UiPalette.GREEN)
+	_why.text = Survival.safety_text()
 	var enough: bool = info["have"] >= info["need"]
 	_set_value(
 		"Proviant",

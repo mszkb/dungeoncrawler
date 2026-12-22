@@ -302,6 +302,71 @@ func test_cleared_map_is_safe() -> void:
 	assert_eq(float(Survival.rest_info()["chance"]), 0.0)
 
 
+## Jede Rast-Zone jeder Karte: kein Überfall, und der Text sagt es ohne Vorwissen.
+func test_every_safe_place_is_safe_and_says_why() -> void:
+	add_child_autofree(DungeonObjects.new())
+	for id: String in ["forest_1", "cellar_1", "cellar_2", "crypt_1", "vault_1"]:
+		var zones := MapLoader.load_map(id).get_entities_of_type("safe_zone")
+		assert_gte(zones.size(), 2, "%s: mehrere sichere Orte" % id)
+		for z in zones:
+			var pos := Vector2i(int(z["x"]), int(z["y"]))
+			_log.clear()
+			_enter(id, pos)
+			World.set_time_of_day(23.0)
+			assert_eq(float(Survival.rest_info()["chance"]), 0.0, z["id"])
+			assert_true(Combat.director.random_source_at(pos).is_empty(), z["id"])
+			assert_string_contains(Survival.safety_text(), "sicher rasten")
+			assert_eq(Survival.safety_text(), str(z["props"]["text"]))
+			assert_has(_log, Survival.safety_text(), "%s beim Betreten" % z["id"])
+
+
+## Lagerfeuer stehen in Rast-Zonen, sind sichtbar und haben ein freies Feld daneben.
+func test_campfires_stand_in_safe_zones() -> void:
+	for id: String in ["forest_1", "cellar_1", "cellar_2", "crypt_1", "vault_1"]:
+		var m := MapLoader.load_map(id)
+		var reach: Dictionary = MapValidator.check(m)["reachable"]
+		var fires := m.get_entities_of_type("campfire")
+		assert_gte(fires.size(), 2, id)
+		for f in fires:
+			var c := Vector2i(int(f["x"]), int(f["y"]))
+			assert_true(LevelRules.is_safe(m, c), f["id"])
+			var free := range(4).filter(
+				func(d: int) -> bool:
+					var n := c + Dir.vec(d)
+					return reach.has(n) and LevelRules.is_safe(m, n)
+			)
+			assert_gt(free.size(), 0, "%s erreichbar" % f["id"])
+
+
+func test_text_repeats_on_every_visit_and_unsafe_rest_explains() -> void:
+	add_child_autofree(DungeonObjects.new())
+	_enter("vault_1", Vector2i(12, 13))
+	assert_string_contains(Survival.safety_text(), "Gasthaus")
+	for i in 2:
+		_log.clear()
+		Game.mover.place(Vector2i(12, 13), Dir.W)
+		Events.cell_entered.emit(Vector2i(12, 13))
+		Game.mover.perform(GridMover.Action.FORWARD)
+		assert_eq(Game.mover.pos, Vector2i(11, 13))
+		assert_eq(_log.count(Survival.safety_text()), 1)
+
+
+func test_passing_a_camp_gives_a_hint() -> void:
+	add_child_autofree(DungeonObjects.new())
+	_enter("cellar_1", Vector2i(13, 10))
+	Game.mover.place(Vector2i(13, 10), Dir.N)
+	_log.clear()
+	Game.mover.perform(GridMover.Action.FORWARD)
+	assert_eq(Game.mover.pos, Vector2i(13, 9))
+	assert_eq(_log.filter(func(t: String) -> bool: return "Feuerschein" in t).size(), 1)
+
+
+func test_inn_is_safe() -> void:
+	_enter("cellar_1", Vector2i(3, 3))
+	assert_eq(float(Survival.rest_info()["chance"]), 0.0)
+	assert_string_contains(Survival.safety_text(), "Gasthaus")
+
+
 func test_ambush_tables_exist() -> void:
 	for biome: String in Survival.config["rest"]["biomes"]:
 		var table := str(Survival.config["rest"]["biomes"][biome]["table"])

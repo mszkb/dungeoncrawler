@@ -24,7 +24,7 @@
     "+ + + + + + + + + + + + + + + + +",
     " # . . . # . . . . . # # # . # # ",
     "+ + +G+ + + + + + + + + + + + + +",
-    " # # . # # . . . . . # # # . # # ",
+    " # # . # # . . . . . . . # . # # ",
     "+ + + + + + + +D+ + + + + + + + +",
     " # # . # # # # . # # # # # . # # ",
     "+ + +G+ + + + + + + + + + +S+ + +",
@@ -40,7 +40,7 @@
     "+ + + + + + + + + + + + + + + + +",
     " # # # # # # # . # # # # # # # # ",
     "+ + + + + + + + + + + + + + + + +",
-    " # # # # # # # . # # # # # # # # ",
+    " # # # # # # # . . . # # # # # # ",
     "+ + + + + + + + + + + + + + + + +",
     " # # # # # # # < # # # # # # # # ",
     "+ + + + + + + + + + + + + + + + +",
@@ -432,6 +432,50 @@
       "props": {
         "text": "Hinter dem Wächter liegt die Waffenkammer der Totenwache. Endlich ist es still.",
         "set_flag": "forest_crypt_cleared"
+      }
+    },
+    {
+      "id": "camp_entry",
+      "type": "safe_zone",
+      "x": 8,
+      "y": 14,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Das Wachfeuer der Totenwache brennt noch. Um diesen Lichtkreis machen die Toten einen Bogen. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_entry",
+      "type": "campfire",
+      "x": 9,
+      "y": 14,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "camp_burial",
+      "type": "safe_zone",
+      "x": 10,
+      "y": 6,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Eine Nische mit Wachfeuer. Ein einziger schmaler Zugang, und die Toten meiden die Flammen. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_burial",
+      "type": "campfire",
+      "x": 11,
+      "y": 6,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
       }
     }
   ],

@@ -103,6 +103,8 @@ Reservierte Typen (Semantik liefert der jeweilige Bereich):
 | `encounter_zone` | Kampf | `table`, `chance` |
 | `deco` | Grafik | reine Deko |
 | `light` | Levels | Lichtquelle (später) |
+| `safe_zone` | Levels | Rast-Zone `w`,`h`: kein Überfall. `kind` (`camp`/`inn`), `text` = warum es sicher ist, endet mit „… könnt ihr sicher rasten.“ |
+| `campfire` | Grafik/Überleben | leuchtendes Lagerfeuer (`sprite`, `blocks`), Benutzen öffnet das Rast-Fenster; steht immer in einer `safe_zone` |
 | `trigger` | Levels/Dialoge | `on_enter`: Aktion/Event |
 
 ## Laufzeit & Savegames

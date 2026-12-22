@@ -3,6 +3,19 @@ extends Node
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 \
 ##       res://tools/survival_shots.tscn -- --out=docs/images
 
+const CAMPS := [
+	# [Name, Karte, Feld, Blick]
+	["forest_ruin", "forest_1", Vector2i(12, 6), Dir.W],
+	["forest_meadow", "forest_1", Vector2i(20, 13), Dir.W],
+	["cellar_corridor", "cellar_1", Vector2i(13, 10), Dir.N],
+	["cellar_levers", "cellar_1", Vector2i(20, 17), Dir.W],
+	["merchant", "cellar_1", Vector2i(3, 9), Dir.S],
+	["sewers", "cellar_2", Vector2i(14, 7), Dir.W],
+	["crypt", "crypt_1", Vector2i(8, 6), Dir.E],
+	["vault_hub", "vault_1", Vector2i(14, 13), Dir.W],
+	["vault_entry", "vault_1", Vector2i(3, 2), Dir.S],
+]
+
 var out_dir := "docs/images"
 var layout: GameLayout
 
@@ -56,6 +69,27 @@ func _run() -> void:
 	Survival.changed.emit()
 	layout.rest()
 	await _shot("rest_forest")
+	layout.screens.close_all()
+	Party.inventory.add_item("ration", 7)
+	Survival.hunger_minutes = 0
+	World.set_time_of_day(12.0)
+	Game.set_flag("debug_no_combat", true)
+	for spot: Array in CAMPS:
+		Game.load_map(spot[1], spot[2], spot[3])
+		Events.cell_entered.emit(spot[2])
+		await _shot("camp_" + spot[0])
+	Game.load_map("vault_1", Vector2i(12, 13), Dir.W)
+	Game.mover.perform(GridMover.Action.FORWARD)
+	await _shot("camp_enter")
+	layout.rest()
+	await _shot("camp_rest")
+	layout.screens.close_all()
+	Game.load_map("cellar_1", Vector2i(2, 3), Dir.E)
+	layout.rest()
+	await _shot("inn_rest")
+	layout.screens.close_all()
+	layout.toggle_automap()
+	await _shot("automap")
 
 
 func _settle() -> void:
