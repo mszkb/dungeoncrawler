@@ -139,11 +139,11 @@ func _run() -> void:
 			await _shot("party_setup")
 
 
-## Bildfolge: erst Ruhe, dann verteidigt sich die Gruppe und die Gegner greifen an.
+## Bildfolge: erst Ruhe, dann verteidigt sich die Gruppe jede Runde und die Gegner greifen an.
 func _record_combat() -> void:
 	var ui := layout.combat_ui as CombatUI
 	for i in anim_frames:
-		if i == anim_frames / 3:
+		if i >= anim_frames / 6:
 			while ui.phase == CombatUI.Phase.INPUT:
 				ui._choose(1)
 		await RenderingServer.frame_post_draw
