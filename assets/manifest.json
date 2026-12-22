@@ -346,6 +346,14 @@
    128,
    128
   ],
+  "res://assets/gfx/monsters/vault/lich_idle.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/monsters/vault/lich_attack.png": [
+   150,
+   150
+  ],
   "res://assets/gfx/monsters/vault/skeleton.png": [
    96,
    96
@@ -362,9 +370,25 @@
    104,
    104
   ],
+  "res://assets/gfx/monsters/vault/skeleton_archer_idle.png": [
+   104,
+   104
+  ],
+  "res://assets/gfx/monsters/vault/skeleton_archer_attack.png": [
+   110,
+   110
+  ],
   "res://assets/gfx/monsters/vault/rune_golem.png": [
    144,
    144
+  ],
+  "res://assets/gfx/monsters/vault/rune_golem_idle.png": [
+   144,
+   144
+  ],
+  "res://assets/gfx/monsters/vault/rune_golem_attack.png": [
+   152,
+   152
   ],
   "res://assets/gfx/monsters/vault/wraith.png": [
    104,
@@ -379,6 +403,14 @@
    106
   ],
   "res://assets/gfx/monsters/vault/ink_shade.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/monsters/vault/ink_shade_idle.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/monsters/vault/ink_shade_attack.png": [
    96,
    96
   ],

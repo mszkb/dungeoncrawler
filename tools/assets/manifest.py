@@ -35,7 +35,8 @@ MONSTER_SIZE = {"rat": 48, "bat": 64, "giant_rat": 64, "slime": 72, "wolf": 80,
 POSES = {"bandit": 100, "bandit_archer": 100, "bandit_leader": 108, "bat": 64, "boar": 96,
          "cultist": 100, "druid": 100, "ghost": 96, "ghoul": 118, "giant_rat": 68,
          "giant_spider": 88, "ogre": 180, "rat": 58, "rat_king": 128, "skeleton": 108,
-         "slime": 72, "treant": 156, "wolf": 80, "wraith": 106, "zombie": 96}
+         "slime": 72, "treant": 156, "wolf": 80, "wraith": 106, "zombie": 96,
+         "ink_shade": 96, "rune_golem": 152, "skeleton_archer": 110, "lich": 150}
 NPCS = ["merchant", "innkeeper", "hermit", "guard", "priest",
         "signpost", "ghost", "chronicler", "velmor", "prisoner", "mayor"]
 NPC_FIGURES = NPCS + ["ferryman"]  # v1.11 (#80): 96×96, gemalt; Fährmann neu (#81)
