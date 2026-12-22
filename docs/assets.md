@@ -79,8 +79,8 @@ optional, neben `<id>.png`: `<id>_idle.png` wechselt etwa alle 0,75 s hart mit d
 `<id>_attack.png` steht rund 0,3 s beim Angriff und darf größer sein. Quadratisch, gleicher
 Maßstab wie das Grundbild, Füße unten mittig, Alpha 0/255. Die Aufstellung richtet sich nach dem
 Grundbild. Fehlt ein Bild, bewegt der Code das Grundbild.
-Bilder gibt es für alle Gegner außer `ink_shade`, `rune_golem`, `skeleton_archer` und `lich`
-(Velmor); `cellar/skeleton` hat keine, weil der Kampf `vault/skeleton` nutzt. Kantenlänge der
+Bilder gibt es für alle 24 Gegner; `cellar/skeleton` hat keine, weil der Kampf
+`vault/skeleton` nutzt. Kantenlänge der
 Angriffsbilder: `POSES` in `tools/assets/manifest.py`.
 Abschaltbar: Optionen → Text → „Gegner bewegen sich im Kampf“ (`UiSettings` `enemy_anim`).
 

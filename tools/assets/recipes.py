@@ -194,6 +194,7 @@ POSE_SHEETS = {
     "dark_1_attack": (3, [_m + "_attack" for _m in MONSTER_SHEETS["dark_1"][1]]),
     "dark_2": (3, [_m + _p for _m in MONSTER_SHEETS["dark_2"][1] for _p in ("_idle", "_attack")]),
     "dark_3": (3, [_m + _p for _m in MONSTER_SHEETS["dark_3"][1] for _p in ("_idle", "_attack")]),
+    "dark_4": (3, [_m + _p for _m in MONSTER_SHEETS["dark_4"][1] for _p in ("_idle", "_attack")]),
     "rat_king": (2, ["cellar/rat_king_idle", "cellar/rat_king_attack"]),
 }
 MONSTER_POSES = [_id for _g, _ids in POSE_SHEETS.values() for _id in _ids]

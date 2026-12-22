@@ -191,7 +191,7 @@ Alle Dateien in `assets/gfx/monsters/`; Zuordnung zu den Bögen in `tools/assets
 ### KI-generierte Grafik: Kampfposen der Monster (ElevenLabs, #80)
 
 Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst** (Bildbearbeitung), 1:1,
-transparent, **2026-12-22**, sechs Bögen. Vorlage war jeweils der eigene Monster-Bogen oben, damit die
+transparent, **2026-12-22**, sieben Bögen. Vorlage war jeweils der eigene Monster-Bogen oben, damit die
 Figur dieselbe bleibt. Prompt-Rahmen: *„Animation frames for the … creatures of the reference image.
 Every creature stays exactly identical … same light from above left with dull red rim light on the
 right, same painted low-resolution style … Only the pose changes … in a second idle pose, … ; the

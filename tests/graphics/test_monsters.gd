@@ -56,4 +56,4 @@ func test_poses_match_base_sprite() -> void:
 			assert_eq(_img(id + "_idle").get_size(), base.get_size(), id)
 			assert_true(ResourceLoader.exists(DIR + id + "_attack.png"), "%s: Angriff" % id)
 			assert_gte(_img(id + "_attack").get_width(), base.get_width(), "%s: Angriff" % id)
-	assert_gte(count, 20)
+	assert_gte(count, 24)
