@@ -164,6 +164,39 @@
   ],
   "entities": [
     {
+      "id": "note_line",
+      "type": "trigger",
+      "x": 4,
+      "y": 15,
+      "props": {
+        "dialog": "note_line",
+        "sprite": "res://assets/gfx/icons/items/scroll.png",
+        "sprite_size": 0.4
+      }
+    },
+    {
+      "id": "note_oda",
+      "type": "trigger",
+      "x": 18,
+      "y": 14,
+      "props": {
+        "dialog": "note_oda",
+        "sprite": "res://assets/gfx/icons/items/scroll.png",
+        "sprite_size": 0.4
+      }
+    },
+    {
+      "id": "sign_cult",
+      "type": "sign",
+      "x": 1,
+      "y": 12,
+      "facing": "W",
+      "props": {
+        "text": "Mit Kreide über den Fässern: „Wer nichts mehr heißt, dem fehlt auch niemand. Gebt ab. Es tut nicht weh. Es tut nie wieder weh.“",
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
+      }
+    },
+    {
       "id": "stairs_up_cellar",
       "type": "stairs",
       "x": 1,

@@ -697,6 +697,9 @@ func _fire_trigger(e: Dictionary, forced: bool) -> void:
 	var need := str(p.get("requires_flag", ""))
 	if not forced and not need.is_empty() and not Game.get_flag(need):
 		return
+	# Zufallskampf auf demselben Schritt: Dialog (z. B. Notiz) bleibt für später liegen.
+	if p.has("dialog") and Game.mode == Game.Mode.COMBAT:
+		return
 	p["fired"] = true
 	e["props"] = p
 	if p.has("text"):

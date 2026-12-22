@@ -1,0 +1,127 @@
+{
+  "id": "forest_ferryman",
+  "start": "root",
+  "speaker": "ferryman",
+  "speakers": {
+    "ferryman": {"name": "Der Fährmann", "portrait": "res://assets/gfx/portraits/npc_ferryman.png"},
+    "narrator": {"name": ""}
+  },
+  "keywords": {
+    "name|wer|fährmann": "who",
+    "fluss|wasser|kahn|boot|überfahrt|pfand": "passage",
+    "schemen|ufer|drei": "bank",
+    "graues jahr|das graue jahr|fieber": "grey",
+    "velmor|magister|wendelin": "velmor",
+    "moos|bruder moos|mönch|aurel": "monk",
+    "tod": "death",
+    "jorun|jorun aschenbrandt": "call_jorun",
+    "hemmo|hemmo traut": "call_hemmo",
+    "oda|oda sommerlicht": "call_oda"
+  },
+  "nodes": {
+    "root": {"branch": [
+      {"if": {"quest": "forest_ferryman", "state": "done"}, "node": "farewell"},
+      {"if": {"quest": "forest_ferryman"}, "node": "waiting"},
+      {"if": {"seen": "look"}, "node": "menu"},
+      {"node": "look"}
+    ]},
+    "look": {"speaker": "narrator", "text": "Am Ufer steht einer mit einer langen Stange, den Hut tief im Gesicht. Irgendwo im Schilf liegt sein Kahn. Das Wasser spiegelt den Kahn, aber nicht ihn.", "next": "hello"},
+    "hello": {"text": "Ihr seid zu früh. Oder ihr habt euch verlaufen. Die meisten behaupten das Zweite.", "effects": [{"set_flag": "met_ferryman"}], "next": "menu"},
+    "menu": {
+      "text": "Der Fluss hat Zeit. Ich auch.",
+      "choices": [
+        {"text": "Worauf wartest du?", "next": "bank"},
+        {"text": "Bring uns übers Wasser.", "next": "passage"},
+        {"text": "Wer bist du?", "next": "who"},
+        {"text": "Was war das Graue Jahr?", "next": "grey"},
+        {"text": "Wir gehen.", "next": "end"}
+      ]
+    },
+    "who": {"text": "Ein Mann mit einem Kahn. Ich hatte einmal einen Namen. Es hat ihn lange niemand gerufen, da ist er von allein gegangen.", "next": "menu"},
+    "death": {"text": "Der Tod? Nein. Der liest nur vor. Ich bin der, der danach nasse Füße bekommt.", "next": "menu"},
+    "grey": {"text": "Das Fieberjahr. Ich hatte die Liste, der Kahn lag bereit. Dann fehlte ein Name. Dann fehlten hundert. Jemand war mit der Feder schneller als das Fieber.", "next": "menu"},
+    "velmor": {"text": "Sein Platz im Kahn ist seit hundert Jahren bezahlt. Er kommt nicht. Er hat sich selbst gestrichen, ordentlich, mit Lineal.", "next": "menu"},
+    "monk": {"branch": [
+      {"if": {"flag": "hermit_told"}, "node": "monk_came"},
+      {"node": "monk_waits"}
+    ]},
+    "monk_waits": {"text": "Der mit den Pilzen? Der steht auch auf keiner Liste mehr. Fragt ihn einmal, wie alt er ist. Aber fragt ihn sitzend.", "next": "menu"},
+    "monk_came": {"text": "Er kam zu Fuß, mit einem Korb. Er hat gefragt, ob es drüben Pilze gibt. Ich habe Ja gesagt. Ich hoffe, es stimmt.", "next": "menu"},
+    "bank": {"branch": [
+      {"if": {"quest": "forest_ferryman"}, "node": "waiting"},
+      {"if": {"quest": "forest_ferryman", "state": "done"}, "node": "farewell"},
+      {"node": "offer"}
+    ]},
+    "offer": {
+      "text": "Auf drei. Sie stehen hinter euch, seit hundert Jahren. Dreht euch nicht um, das macht sie traurig. Ich darf nur übersetzen, wen ich beim Namen rufe. Und ihre hat man gestrichen.",
+      "choices": [
+        {"text": "Wir finden ihre Namen.", "effects": [{"quest_start": "forest_ferryman"}], "next": "hints"},
+        {"text": "Das ist nicht unsere Sache.", "next": "refuse"}
+      ]
+    },
+    "refuse": {"text": "Nein. Das hat damals auch jeder gesagt.", "next": "menu"},
+    "hints": {"text": "Die Erste hat Ruß an den Händen. Wo ihre Mutter schrieb, lagern heute Räuber. Der Zweite riecht nach Hopfen. Die Dritte singt unter der Erde, wo das Wasser im Dunkeln läuft. Papier vergisst langsamer als Menschen.", "next": "waiting"},
+    "waiting": {
+      "text": "Das Ufer ist noch voll. Habt ihr einen Namen für mich?",
+      "choices": [
+        {"text": "(Rufen) Jorun Aschenbrandt!", "if": [{"item": "note_jorun"}, {"not": {"flag": "ferry_jorun"}}], "next": "call_jorun"},
+        {"text": "(Rufen) Hemmo Traut!", "if": [{"item": "note_hemmo"}, {"not": {"flag": "ferry_hemmo"}}], "next": "call_hemmo"},
+        {"text": "(Rufen) Oda Sommerlicht!", "if": [{"item": "note_oda"}, {"not": {"flag": "ferry_oda"}}], "next": "call_oda"},
+        {"text": "Wo sollen wir suchen?", "next": "hints"},
+        {"text": "Etwas anderes.", "next": "menu"},
+        {"text": "Noch nicht.", "next": "end"}
+      ]
+    },
+    "call_jorun": {"branch": [
+      {"if": {"quest": "forest_ferryman", "state": "done"}, "node": "farewell"},
+      {"if": {"not": {"quest": "forest_ferryman"}}, "node": "call_early"},
+      {"if": {"flag": "ferry_jorun"}, "node": "call_again"},
+      {"node": "jorun_comes"}
+    ]},
+    "call_hemmo": {"branch": [
+      {"if": {"quest": "forest_ferryman", "state": "done"}, "node": "farewell"},
+      {"if": {"not": {"quest": "forest_ferryman"}}, "node": "call_early"},
+      {"if": {"flag": "ferry_hemmo"}, "node": "call_again"},
+      {"node": "hemmo_comes"}
+    ]},
+    "call_oda": {"branch": [
+      {"if": {"quest": "forest_ferryman", "state": "done"}, "node": "farewell"},
+      {"if": {"not": {"quest": "forest_ferryman"}}, "node": "call_early"},
+      {"if": {"flag": "ferry_oda"}, "node": "call_again"},
+      {"node": "oda_comes"}
+    ]},
+    "call_early": {"text": "Leise! Ruft hier keine Namen, ohne zu wissen, wer sich umdreht. Fragt mich erst, worauf ich warte.", "next": "menu"},
+    "call_again": {"text": "Sitzt schon. Einmal rufen genügt, wenn es der richtige ist.", "next": "waiting"},
+    "jorun_comes": {"speaker": "narrator", "text": "Hinter euch atmet jemand aus. Rußige Fußspuren laufen an euch vorbei ins Wasser, kleine Füße, eilig. Der Kahn sinkt eine Handbreit tiefer.", "effects": [{"set_flag": "ferry_jorun"}, {"quest_advance": "forest_ferryman"}], "next": "count"},
+    "hemmo_comes": {"speaker": "narrator", "text": "Es riecht nach frischem Bier. Jemand lacht, kurz und erschrocken, als hätte er vergessen, wie das geht. Der Kahn schaukelt.", "effects": [{"set_flag": "ferry_hemmo"}, {"quest_advance": "forest_ferryman"}], "next": "count"},
+    "oda_comes": {"speaker": "narrator", "text": "Eine Mädchenstimme singt drei Töne, sehr leise. Der vierte kommt schon aus dem Kahn.", "effects": [{"set_flag": "ferry_oda"}, {"quest_advance": "forest_ferryman"}], "next": "count"},
+    "count": {"branch": [
+      {"if": {"quest": "forest_ferryman", "state": "done"}, "node": "thanks"},
+      {"node": "waiting"}
+    ]},
+    "thanks": {"text": "Drei. Hundert Jahre habe ich ihnen Platz gelassen. Nehmt diese Rolle. Wenn einer von euch fällt, sehe ich weg. Einmal.", "next": "settle"},
+    "settle": {"branch": [
+      {"if": {"flag": "ferryman_has_name"}, "node": "name_back"},
+      {"node": "farewell"}
+    ]},
+    "name_back": {"text": "Und hier ist euer Pfand. Ein guter Name. Ich habe ihn nur einmal ausgesprochen, nachts, um zu hören, wie das klingt.", "effects": [{"clear_flag": "ferryman_has_name"}], "next": "farewell"},
+    "farewell": {
+      "text": "Das Wasser trägt euch von heute an. Irgendwann trage ich euch. Beeilt euch nicht.",
+      "choices": [{"text": "(Dem Kahn nachsehen)", "effects": [{"set_flag": "ferryman_gone"}], "next": "end"}]
+    },
+    "passage": {"branch": [
+      {"if": {"flag": "traverse_water"}, "node": "passage_have"},
+      {"node": "passage_offer"}
+    ]},
+    "passage_have": {"text": "Das Wasser kennt euch. Geht einfach. Und schaut nicht nach unten, es schaut zurück.", "next": "menu"},
+    "passage_offer": {
+      "text": "Lebende trägt der Fluss nur gegen Pfand. Kein Gold. Einen Namen, einen von euren. Ihr behaltet ihn. Ich habe ihn dann nur auch.",
+      "choices": [
+        {"text": "(Einen Namen ins Wasser flüstern)", "effects": [{"set_flag": "ferryman_has_name"}, {"set_flag": "traverse_water"}], "next": "pledge"},
+        {"text": "Unsere Namen behalten wir.", "next": "keep"}
+      ]
+    },
+    "pledge": {"text": "Gut. Das Wasser kennt euch jetzt und trägt euch. Sagt ihn trotzdem nicht so laut. Unter dem Krummen Krug sitzt einer, der mitschreibt.", "next": "menu"},
+    "keep": {"text": "Klug. Die drei hinter euch hat man auch nicht gefragt.", "next": "menu"}
+  }
+}

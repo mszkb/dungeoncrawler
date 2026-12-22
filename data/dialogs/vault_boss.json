@@ -1,6 +1,6 @@
 {
   "id": "vault_boss",
-  "start": "hello",
+  "start": "root",
   "speaker": "velmor",
   "speakers": {
     "velmor": {"name": "Magister Velmor", "portrait": "res://assets/gfx/portraits/npc_velmor.png"}
@@ -8,9 +8,16 @@
   "keywords": {
     "wendelin|krötenfuß|wendelin krötenfuß": "true_name",
     "name|wer|velmor": "who",
-    "buch|namensbuch|register": "why"
+    "buch|namensbuch|register": "why",
+    "graues jahr|das graue jahr|fieber|korvin": "grey",
+    "selene": "selene"
   },
   "nodes": {
+    "root": {"branch": [
+      {"if": {"flag": "ferryman_has_name"}, "node": "hello_named"},
+      {"node": "hello"}
+    ]},
+    "hello_named": {"text": "Ah. Einer von euch wurde mir bereits vorgestellt. Der Fährmann führt sein Buch nachlässig, ich lese es gern gegen. Ein hübscher Name. Ich habe ihm schon eine Zeile freigehalten.", "next": "menu"},
     "hello": {
       "text": "Ah. Besuch. Ungebeten, ungewaschen und, wie ich sehe, ungenannt. Ich bin Magister Velmor, Hüter des Registers. Ihr steht auf meinem Teppich.",
       "next": "menu"
@@ -20,12 +27,15 @@
       "choices": [
         {"text": "Gib die Namen zurück!", "next": "refuse"},
         {"text": "Warum tust du das?", "next": "why"},
+        {"text": "Im Grauen Jahr hast du die Kranken gestrichen.", "if": {"any": [{"flag": "knows_grey_year"}, {"item": "note_abbot"}]}, "next": "grey"},
         {"text": "Wendelin.", "if": {"flag": "knows_true_name"}, "next": "true_name"},
         {"text": "(Angreifen)", "next": "fight"}
       ]
     },
     "refuse": {"text": "„Gebt die Namen zurück, bitte, Magister.“ So heißt das korrekt. Und nein.", "next": "menu"},
     "why": {"text": "Weil man sich an mich erinnern soll! Nur an mich. Hundert Jahre habe ich katalogisiert, und wer kennt meinen Namen? Niemand! Bald kennen alle nur noch einen einzigen Namen, nämlich meinen.", "next": "menu"},
+    "grey": {"text": "Gerettet habe ich sie! Kein Einziger ist gestorben. Dass sie seitdem auch nicht leben, steht auf einem anderen Blatt. Ich habe es abgeheftet.", "next": "menu"},
+    "selene": {"text": "Sie hat mir die Namen diktiert, wisst ihr. Hundertzwölf Stück, ohne einen einzigen Versprecher. Beneidenswerte Diktion. Hat sie das nicht erwähnt?", "next": "menu"},
     "who": {"text": "Magister Velmor! Archivar, Kalligraph, Kerzenloser. Merkt es euch. Ihr werdet es ohnehin bald als Einziges wissen.", "next": "menu"},
     "true_name": {
       "text": "W-wie habt ihr mich genannt? Diesen Namen habe ich gestrichen! Durchgestrichen, ausradiert, mit Löschsand bestreut! Das ist … das ist grammatikalisch unzulässig!",

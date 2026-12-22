@@ -1,0 +1,10 @@
+{
+  "id": "hermit_name",
+  "title": "Wer Moos war",
+  "description": "Bruder Moos war Novize einer Abtei, die seit hundert Jahren leer steht.",
+  "stages": [
+    "Bruder Moos hat nachgezählt und ist erschrocken. Im Gewölbe der Abtei muss es eine Novizenliste geben. Darauf steht, wer er war."
+  ],
+  "done_text": "Bruder Moos hat seine Antwort. Ob es die Wahrheit war, wissen nur wir.",
+  "rewards": {"xp": 120}
+}

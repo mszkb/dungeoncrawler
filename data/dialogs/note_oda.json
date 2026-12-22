@@ -1,0 +1,13 @@
+{
+  "id": "note_oda",
+  "start": "read",
+  "speaker": "narrator",
+  "speakers": {"narrator": {"name": ""}},
+  "nodes": {
+    "read": {
+      "text": "Ein feuchtes Blatt, immer derselbe Satz: „Ich bin Oda Sommerlicht. Ich bin Oda Sommerlicht. Ich bin Oda Sommer. Ich bin Oda. Ich bin.“ Die letzten Zeilen sind leer, aber die Feder hat Rillen hinterlassen.",
+      "effects": [{"give_item": "note_oda"}, {"remove_entity": "note_oda"}],
+      "choices": [{"text": "(Einstecken)", "next": "end"}]
+    }
+  }
+}

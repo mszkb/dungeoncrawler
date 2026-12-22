@@ -1,0 +1,12 @@
+{
+  "id": "forest_ferryman",
+  "title": "Drei am Ufer",
+  "description": "Der Fährmann darf nur übersetzen, wen er beim Namen rufen kann.",
+  "stages": [
+    "Am Fluss warten drei Gestrichene aus dem Grauen Jahr. Der Fährmann braucht ihre Namen. Spuren: das Lager der Räuber im Wald, das alte Braugewölbe unter dem Krummen Krug, die dunklen Kanäle darunter.",
+    "Einer sitzt im Kahn. Zwei Namen fehlen noch: im Räuberlager, im Braugewölbe oder in den Kanälen.",
+    "Zwei sitzen im Kahn. Ein Name fehlt noch: im Räuberlager, im Braugewölbe oder in den Kanälen."
+  ],
+  "done_text": "Jorun, Hemmo und Oda sind gerufen worden, nach hundert Jahren. Das Wasser trägt uns jetzt.",
+  "rewards": {"xp": 150, "items": [{"id": "scroll_revive", "count": 1}], "flags": {"traverse_water": true}}
+}

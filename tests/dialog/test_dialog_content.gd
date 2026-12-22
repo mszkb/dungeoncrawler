@@ -15,9 +15,23 @@ const REQUIRED_DIALOGS := [
 	"intro",
 	"outro",
 	"demo",
+	"forest_ferryman",
+	"note_jorun",
+	"note_hemmo",
+	"note_oda",
+	"note_line",
+	"note_novices",
+	"note_abbot",
 ]
 const REQUIRED_QUESTS := [
-	"main_names", "forest_herbs", "forest_prisoner", "cellar_ghost", "cellar_guard"
+	"main_names",
+	"forest_herbs",
+	"forest_prisoner",
+	"cellar_ghost",
+	"cellar_guard",
+	"forest_ferryman",
+	"hermit_name",
+	"cellar_empty_bed",
 ]
 
 
