@@ -171,7 +171,7 @@
       "props": {
         "dialog": "note_line",
         "sprite": "res://assets/gfx/icons/items/scroll.png",
-        "sprite_size": 0.4
+        "sprite_size": 0.25
       }
     },
     {
@@ -182,7 +182,7 @@
       "props": {
         "dialog": "note_oda",
         "sprite": "res://assets/gfx/icons/items/scroll.png",
-        "sprite_size": 0.4
+        "sprite_size": 0.25
       }
     },
     {
