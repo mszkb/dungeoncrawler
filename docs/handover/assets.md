@@ -16,7 +16,7 @@ Regeln stehen in `CLAUDE.md`, Verträge in `docs/assets.md`, `docs/ui-skins.md` 
 | 3 Monster (#80) | zweite Serie, düster gemalt, vom User gewählt, Größen nach Körpergröße; mit v0.8.2 auf `main` |
 | 3 NPC-Figuren, Deko (#80) | Serie fertig im selben Stil, vom User gewählt; in `claude/ui-npc`, noch nicht auf `main` |
 | Innenräume Keller/Gewölbe (#80) | Serie fertig, noch nicht auf `main` |
-| Kampfposen (#80) | 20 Gegner fertig, es fehlen `ink_shade`, `rune_golem`, `skeleton_archer`, `lich`; noch nicht auf `main` |
+| Kampfposen (#80) | alle 24 Gegner fertig; noch nicht auf `main` |
 
 ## Offene Branches
 
@@ -91,15 +91,13 @@ Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
 
 Verbraucht für dieses Projekt: Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon eins
 verworfen), Spielrahmen 98, Icons 588, Monster 588 (ersetzt) und 490, NPC und Deko 392,
-Innenräume 294 (3 Bilder), Kampfposen 2 046 (6 Bearbeitungen); dazu die
+Innenräume 294 (3 Bilder), Kampfposen 2 387 (7 Bearbeitungen); dazu die
 Serien vor #80. Der Zähler im Konto
-(23 523 von 203 115 verbraucht, 2026-12-22) liegt höher, weil auch andere Projekte das Konto
+(23 864 von 203 115 verbraucht, 2026-12-22) liegt höher, weil auch andere Projekte das Konto
 nutzen. Verbrauch deshalb aus den Einzelpreisen zählen.
 
 ## Nächste Schritte
 
-1. Kampfposen für `ink_shade`, `rune_golem`, `skeleton_archer`, `lich`: eine Bearbeitung des Bogens
-   `dark_4` (Knoten `GfrV7mZIzyjt7uk03QEa`, 3×3-Raster, 341 Credits), Freigabe des Users nötig.
-2. Alles nach `main`, nur mit ausdrücklicher Freigabe des Users.
-3. `deco/vault/niche.png` liegt bereit, steht aber noch auf keiner Karte.
-4. Offen: Porträts und Icons im düsteren Stil?
+1. Alles nach `main`, nur mit ausdrücklicher Freigabe des Users.
+2. `deco/vault/niche.png` liegt bereit, steht aber noch auf keiner Karte.
+3. Offen: Porträts und Icons im düsteren Stil?
