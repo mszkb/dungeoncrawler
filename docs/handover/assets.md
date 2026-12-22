@@ -29,7 +29,7 @@ UI, Spielrahmen, Porträts und Wasser sind mit v0.8.0 auf `main`.
 | `claude/assets-npc-dark` | `13317ec` | NPC-Figuren und Deko, in `claude/ui-npc` enthalten |
 | `claude/assets-interior-w7-spike` | `03384d0` | Wand, Bogen, Leuchte je Biom, Mock-Ansicht (überholt) |
 
-Offen: `npc_ferryman` hat noch keinen Dialog.
+`npc_ferryman` hat seit Paket B einen Dialog (`forest_ferryman`, `docs/story.md`). Wünsche für Notizen und Inschriften: `docs/story-paket-b.md`, Abschnitt „Grafik“.
 
 ## Erzeugen mit ElevenLabs
 

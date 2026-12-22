@@ -93,6 +93,11 @@ static func localize(value: Variant) -> String:
 	return str(value)
 
 
+## Anzeigename eines Items, sonst die ID.
+static func item_name(item_id: String) -> String:
+	return localize(ItemDB.get_item(item_id).get("name", item_id))
+
+
 # --- Validierung ---------------------------------------------------------------
 
 

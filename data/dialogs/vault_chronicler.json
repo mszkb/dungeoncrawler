@@ -9,7 +9,11 @@
     "name|wer|selene": "who",
     "velmor|magister": "who_velmor",
     "wendelin|krötenfuß|schwäche": "weakness",
-    "buch|namensbuch|register": "book"
+    "buch|namensbuch|register": "book",
+    "graues jahr|das graue jahr|fieber|korvin|abt": "grey",
+    "moos|aurel|novize|novizenliste": "novices",
+    "oda|oda sommerlicht": "oda",
+    "fährmann": "ferryman"
   },
   "nodes": {
     "root": {"branch": [
@@ -24,6 +28,7 @@
         {"text": "Wer ist Velmor?", "next": "who_velmor"},
         {"text": "Wie besiegen wir ihn?", "next": "weakness"},
         {"text": "Was ist das Namensbuch?", "next": "book"},
+        {"text": "Was geschah im Grauen Jahr?", "next": "grey"},
         {"text": "Wir gehen.", "next": "end"}
       ]
     },
@@ -34,6 +39,11 @@
       "next": "menu"
     },
     "book": {"text": "Das Namensbuch der Mark verzeichnet jeden Namen, der hier je geboren wurde. Velmor schreibt sie ab und tilgt sie aus dem Original. Wer gestrichen ist, wird zum Schemen. Holt das Buch zurück, dann kehren die Namen heim.", "next": "menu"},
+    "grey": {"text": "Das Fieber kam. Der Abt glaubte, der Tod lese aus unserem Buch vor. Also ließ er die Kranken streichen. Sie starben nicht. Sie hörten nur auf, jemand zu sein. Die ersten Schemen hat das Mitleid gemacht.", "next": "grey_guilt"},
+    "grey_guilt": {"text": "Velmor führte die Feder. Aber jemand musste ihm die Namen vorlesen, hundertzwölf an einem Abend. Ich habe eine klare Stimme, hieß es immer. Fragt nicht, wer es war.", "effects": [{"set_flag": "knows_grey_year"}], "next": "menu"},
+    "novices": {"text": "Die Novizenliste lag im Westflügel, bei der Sonne. Einen fanden wir immer schlafend im Gras. Ich habe seinen Namen vorgelesen wie die anderen.", "next": "menu"},
+    "oda": {"text": "Sie sang im Chor, zweite Reihe. Nach dem Streichen sang sie weiter, aber niemand drehte sich mehr um. Irgendwann ging sie hinunter in die Kanäle, wegen des Echos.", "next": "menu"},
+    "ferryman": {"text": "Er steht noch da? Dann wartet er auf uns alle. Sagt ihm, ich komme, sobald hier Ordnung ist.", "next": "menu"},
     "who": {"text": "Selene. Ich habe vierzig Jahre lang die Chronik geführt. Jede Hochzeit, jede Missernte, jedes entlaufene Schwein.", "next": "menu"},
     "after": {
       "text": "Die Namen sind zurück. Ich kann sie hören wie Regen auf dem Dach. Danke. Jetzt kann auch ich ruhen.",

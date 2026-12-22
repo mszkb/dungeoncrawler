@@ -1,0 +1,13 @@
+{
+  "id": "note_jorun",
+  "start": "read",
+  "speaker": "narrator",
+  "speakers": {"narrator": {"name": ""}},
+  "nodes": {
+    "read": {
+      "text": "Ein Brief, an den Rändern verkohlt: „Hochwürdiger Abt! Meine Tochter Jorun Aschenbrandt hustet seit drei Tagen. Man sagt, Ihr könnt machen, dass der Tod sie nicht findet. Tut es. Ich frage nicht, wie.“",
+      "effects": [{"give_item": "note_jorun"}, {"remove_entity": "note_jorun"}],
+      "choices": [{"text": "(Einstecken)", "next": "end"}]
+    }
+  }
+}

@@ -122,7 +122,8 @@ func test_story_npcs_placed() -> void:
 		"forest_1":
 		{
 			"npc_forest_signpost": ["forest_signpost", {}],
-			"npc_forest_hermit": ["forest_hermit", {}],
+			"npc_forest_hermit": ["forest_hermit", {"hidden_flag": "hermit_gone"}],
+			"npc_ferryman": ["forest_ferryman", {"hidden_flag": "ferryman_gone"}],
 			"npc_forest_prisoner": ["forest_prisoner", {"hidden_flag": "prisoner_freed"}],
 		},
 		"cellar_1":

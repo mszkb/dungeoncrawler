@@ -1,0 +1,13 @@
+{
+  "id": "note_hemmo",
+  "start": "read",
+  "speaker": "narrator",
+  "speakers": {"narrator": {"name": ""}},
+  "nodes": {
+    "read": {
+      "text": "Eine Seite aus einem alten Braubuch: „Lehrling Hemmo Traut. Lohn gestrichen, denn der Abt hat den Namen gestrichen. Er kommt trotzdem jeden Morgen. Ich stelle ihm einen Krug hin. Er trinkt nicht. Er schaut nur.“",
+      "effects": [{"give_item": "note_hemmo"}, {"remove_entity": "note_hemmo"}],
+      "choices": [{"text": "(Einstecken)", "next": "end"}]
+    }
+  }
+}

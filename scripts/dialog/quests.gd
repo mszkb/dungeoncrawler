@@ -165,7 +165,7 @@ func _grant_rewards(rewards: Dictionary) -> void:
 		var item_id := str(it.get("id", "")) if it is Dictionary else str(it)
 		var n := int(it.get("count", 1)) if it is Dictionary else 1
 		if DialogPartyAccess.add_item(p, item_id, n):
-			Events.log_message("Ihr erhaltet: %s ×%d" % [item_id, n], "loot")
+			Events.log_message("Ihr erhaltet: %s ×%d" % [DialogData.item_name(item_id), n], "loot")
 	var xp := int(rewards.get("xp", 0))
 	if xp > 0:
 		DialogPartyAccess.give_xp(p, xp)
