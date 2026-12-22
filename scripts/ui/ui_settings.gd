@@ -16,6 +16,7 @@ const DEFAULTS := {
 	"fullscreen": false,
 	"high_contrast": false,
 	"large_text": false,
+	"enemy_anim": true,
 	"text_speed": 60.0,
 	"locale": "de",
 }

@@ -67,6 +67,12 @@ Spinne, Keiler und Ghul 88, Menschengröße 96 bis 104, Rattenkönig und Velmor 
 Baumwächter 152, Oger 160 (`MONSTER_SIZE` in `tools/assets/manifest.py`). Der Kampf zeichnet die
 Sprites deshalb 1:1, Füße auf einer Linie (`CombatStage`). Test: `tests/graphics/test_monsters.gd`.
 
+**Animation im Kampf** (`CombatAnim`): läuft per Code für alle Gegner, harte Posen ohne Tween
+(Zucken etwa jede Sekunde, starrer Sprung mit Aufblitzen beim Angriff). Zusatzbilder sind
+optional: `<id>_idle.png` (Zucken) und `<id>_attack.png` (Sprung) neben `<id>.png`, gleiche
+Bildgröße, Fußpunkt an derselben Stelle, Alpha 0/255. Fehlt eines, nimmt der Kampf das Ruhebild.
+Abschaltbar: Optionen → Text → „Gegner bewegen sich im Kampf“ (`UiSettings` `enemy_anim`).
+
 ## NPCs & Portraits
 
 - NPC-Billboards: `merchant`, `innkeeper`, `hermit`, `guard`, `priest`, `signpost`, `ghost`,

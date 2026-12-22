@@ -79,7 +79,7 @@ Inhalt von `claude/ui-skin-assets` (#80, basiert auf `claude/assets-ui-wired` f3
 - Downloads aus ElevenLabs brauchen eine Freigabe im Chat.
 - Keine Modell-IDs in Commits. Commit-Trailer `Co-Authored-By` plus `Claude-Session`.
 - Spieltexte, Doku und Kommentare Deutsch.
-- Bewegung ohne Tween.
+- Bewegung ohne Tween. Gegner im Kampf zucken und springen in harten Posen (`CombatAnim`), vom User gewünscht.
 - Wasser-Animation im Shader ist erlaubt (wie Fackel-Flackern).
 
 ## Stolperfallen
@@ -91,6 +91,7 @@ Inhalt von `claude/ui-skin-assets` (#80, basiert auf `claude/assets-ui-wired` f3
 - Screenshots:
   - Szene: `xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 res://tools/forest_shots.tscn -- --out=<dir> --prefix=x --pos=20,15 --dirs=s --hour=19.5 --weather=rain`
   - UI: `scenes/ui/dev/ui_screenshots.tscn`
+  - Kampfanimation als Bildfolge: `--fixed-fps 20` vor der Szene, dazu `--only=combat --group=<id> --anim=<Bilder>`; GIF mit ffmpeg.
 - Web-Messung (CI-Artefakte sind blockiert):
   1. Branch `web-build` als Basis entpacken.
   2. `index.pck` per `godot --headless --export-pack "Web"` ersetzen.

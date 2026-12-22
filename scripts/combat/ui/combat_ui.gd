@@ -62,6 +62,7 @@ var engine: CombatEngine = null
 var _enemy_layer: Control
 var _fx_layer: Control
 var _enemy_nodes: Dictionary = {}
+var _anim := CombatAnim.new()
 var _party_nodes: Dictionary = {}
 var _shown_hp: Dictionary = {}
 var _menu_panel: Panel
@@ -267,6 +268,7 @@ func _hide() -> void:
 		c["panel"].queue_free()
 	_party_nodes.clear()
 	_enemy_nodes.clear()
+	_anim.clear()
 
 
 func _enemy_summary() -> String:
@@ -287,6 +289,7 @@ func _build_enemies() -> void:
 	for n in _enemy_layer.get_children():
 		n.queue_free()
 	_enemy_nodes.clear()
+	_anim.clear()
 	var units: Array = [[], []]
 	var sizes: Array = [[], []]
 	for e in engine.enemies:
@@ -324,6 +327,7 @@ func _add_enemy_node(e: CombatUnit, rect: Rect2, bar_on_top := false) -> void:
 	var base_col := Color(tint) if not tint.is_empty() else Color.WHITE
 	spr.modulate = base_col
 	root.add_child(spr)
+	_anim.add(e, spr)
 	var bar_y := -4.0 if bar_on_top else rect.size.y + 1
 	var bar := _bar(root, Rect2(4, bar_y, rect.size.x - 8, 2), C_RED)
 	_enemy_nodes[e.id] = {"root": root, "sprite": spr, "bar": bar[1], "color": base_col}
@@ -667,6 +671,7 @@ func _process(delta: float) -> void:
 		return
 	_blink = (_blink + 1) % 40
 	_animate_fx()
+	_anim.step(delta)
 	_update_marker()
 	if phase != Phase.PLAYBACK:
 		return
@@ -687,6 +692,7 @@ func _play_event(ev: Dictionary) -> void:
 		if not ev.get("logged", false):
 			Events.log_message(text, "combat")
 	_play_sfx(ev)
+	_anim.on_event(ev)
 	for hit: Dictionary in ev.get("hits", []):
 		var tid := str(hit["target"])
 		_shown_hp[tid] = int(hit["hp"])

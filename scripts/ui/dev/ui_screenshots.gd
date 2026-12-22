@@ -16,6 +16,8 @@ var layout: GameLayout
 
 ## Gegnergruppe für das Kampfbild (z. B. --group=forest_ogre)
 var group := "forest_wolves"
+## Bildfolge der Kampfanimation (mit `--fixed-fps 20` vor der Szene), z. B. --anim=120
+var anim_frames := 0
 
 
 func _ready() -> void:
@@ -28,6 +30,8 @@ func _ready() -> void:
 			weather = arg.substr(10)
 		elif arg.begins_with("--group="):
 			group = arg.substr(8)
+		elif arg.begins_with("--anim="):
+			anim_frames = int(arg.substr(7))
 		elif arg.begins_with("--hour="):
 			hour = float(arg.substr(7))
 	if (
@@ -121,6 +125,8 @@ func _run() -> void:
 		else:
 			Game.mode = Game.Mode.COMBAT
 		await _shot("combat")
+		if anim_frames > 0:
+			await _record_combat()
 		var combat := UiData.autoload("Combat")
 		if combat and combat.has_method("in_combat") and combat.call("in_combat"):
 			combat.call("finish")
@@ -131,6 +137,18 @@ func _run() -> void:
 		if _wanted("party_setup"):
 			main.call("begin_new_game")
 			await _shot("party_setup")
+
+
+## Bildfolge: erst Ruhe, dann verteidigt sich die Gruppe und die Gegner greifen an.
+func _record_combat() -> void:
+	var ui := layout.combat_ui as CombatUI
+	for i in anim_frames:
+		if i == anim_frames / 3:
+			while ui.phase == CombatUI.Phase.INPUT:
+				ui._choose(1)
+		await RenderingServer.frame_post_draw
+		var img := get_viewport().get_texture().get_image()
+		img.save_png(out_dir.path_join("anim_%03d.png" % i))
 
 
 ## Etwas Abwechslung für die Bilder: Schaden, Status, freie Punkte, Lager.
