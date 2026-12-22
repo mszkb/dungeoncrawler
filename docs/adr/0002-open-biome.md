@@ -68,3 +68,5 @@ Anlass: Der Hintergrund wirkte verwaschen, und ein heller Baum im Panorama kam n
 - Nebel gibt es nur bei passendem Wetter (`mist` in `data/world/weather.json`).
 - Seeufer sind unregelmäßig (`shore_wobble`, `water.gdshader`): Die Böschung ragt nur optisch ins
   Wasserfeld, Laufwege bleiben gleich.
+- Leistung im Web-Build (Chromium, SwiftShader ohne Grafikkarte, Mittel aus je zwei Läufen): etwa
+  30,6 statt 28,1 ms pro Bild (+9 %), pro Schritt 2,3 statt 1,3 ms.

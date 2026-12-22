@@ -56,6 +56,10 @@ Regeln:
 
 Neue Biome: `BiomeTheme`-Resource in `data/biomes/<id>.tres` anlegen.
 
+**Ferne im Wald:** Alles endet nach 5 Feldern. Einzige Ausnahme sind Baum-Umrisse 5 bis 9 Felder
+voraus (`FarView`), einfarbig und ohne Details. Gegner, Gegenstände, NPCs und Deko erscheinen dort nie.
+Das Panorama zeigt kein einzelnes Motiv, das man erreichen könnte.
+
 ## Pixel-Regeln
 
 - **Outline:** Sprites (Gegner, Items, Icons) mit 1 px Outline in der dunkelsten

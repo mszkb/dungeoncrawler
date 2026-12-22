@@ -12,7 +12,8 @@ Bezeichner Englisch.
 ## Harte Regeln (Design)
 
 - Bewegung **ohne Animation/Tween** – Position/Blick wechseln in einem Frame.
-- Sichtweite **max. 5 Tiles** + Seitensicht; Renderer = Low-Res-3D + Billboards.
+- Sichtweite **max. 5 Tiles** + Seitensicht (Ausnahme Wald: Baum-Umrisse 5–9 Tiles voraus,
+  nur Bäume, siehe `docs/adr/0002-open-biome.md`); Renderer = Low-Res-3D + Billboards.
 - Assets nur **CC0/CC-BY**, jede Datei in `CREDITS.md`. Einzige Ausnahme: vom
   Projektinhaber beauftragte ElevenLabs-Assets (Abschnitte „KI-generiert“ in `CREDITS.md`).
 - Datengetrieben: Inhalte unter `data/` (JSON/.tres), nicht hart codiert.
