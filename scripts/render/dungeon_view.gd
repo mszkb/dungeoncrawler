@@ -738,6 +738,7 @@ func _setup_backdrop() -> void:
 	mat.set_shader_parameter("tex_size", Vector2(t.backdrop.get_size()))
 	mat.set_shader_parameter("scale", float(t.backdrop_scale))
 	mat.set_shader_parameter("bottom_offset", float(t.backdrop_offset))
+	mat.set_shader_parameter("haze", t.backdrop_haze)
 	mat.set_shader_parameter("sky_color", t.sky_color)
 	mat.set_shader_parameter("sky_top", t.sky_color)
 	mat.set_shader_parameter("ground_color", t.fog_color)

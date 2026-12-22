@@ -84,6 +84,8 @@ extends Resource
 @export_range(1, 4) var backdrop_scale: int = 2
 ## Unterkante des Panoramas unter dem Horizont (Bildmitte), in Ansichts-Pixeln.
 @export_range(-60, 60) var backdrop_offset: int = 10
+## Dunst über dem Panorama (Anteil fog_color): gleicht ferne Bäume und Baumlinie an (#87).
+@export_range(0.0, 1.0, 0.05) var backdrop_haze: float = 0.0
 ## Deko-Billboards (Büsche, Farn) am Rand offener Felder; Anteil der Felder mit Deko.
 @export var deco_sprites: Array[Texture2D] = []
 @export_range(0.0, 1.0, 0.05) var deco_chance: float = 0.5

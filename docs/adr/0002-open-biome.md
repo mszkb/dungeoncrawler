@@ -44,3 +44,6 @@ Panorama: 360° ≈ 1600 px, z. B. 800×80 bei Skalierung 2.
 - Bilder: `docs/images/forest_before_*.png` und `forest_w7_*.png`
   (`tools/forest_shots.tscn`).
 - Dickicht vorher/nachher: `docs/images/forest_thicket.png` (Bildzeit rund +4 %).
+- Ferne Bäume (#87): `ambient` 0,3 lässt ihnen Zeichnung statt einfarbiger Schatten.
+  `backdrop_offset` 20 zieht die Baumlinie bis zum Bodenende (sonst glatter grüner Streifen),
+  `backdrop_haze` mischt Dunst über das Panorama. Vorher/nachher: `docs/images/forest_horizon.png`.

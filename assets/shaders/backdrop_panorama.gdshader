@@ -19,6 +19,8 @@ uniform vec4 sky_color : source_color = vec4(0.1, 0.17, 0.15, 1.0);
 uniform vec4 sky_top : source_color = vec4(0.1, 0.17, 0.15, 1.0);
 uniform vec4 ground_color : source_color = vec4(0.1, 0.17, 0.15, 1.0);
 uniform vec4 tint : source_color = vec4(1.0);
+// Anteil Bodenfarbe (Dunst) über dem Panorama
+uniform float haze = 0.0;
 uniform float stars = 0.0;
 // Mond: Position im Panorama (0..1 horizontal) und Höhe über dem Horizont in Pixeln
 uniform float moon_u = 0.3;
@@ -83,7 +85,7 @@ void fragment() {
 		float v = (px.y - y_top) / h;
 		vec4 c = texture(panorama, vec2(u, v));
 		if (c.a >= 0.5) {
-			col = c.rgb * tint.rgb;
+			col = mix(c.rgb * tint.rgb, ground_color.rgb, haze);
 		}
 	}
 	ALBEDO = col;

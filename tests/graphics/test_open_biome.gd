@@ -269,3 +269,13 @@ func test_thicket_stays_darker_after_time_change() -> void:
 	var tree := _open_sprites().get_node("Thicket_0_0") as MeshInstance3D
 	var c: Color = (tree.material_override as ShaderMaterial).get_shader_parameter("tint")
 	assert_almost_eq(c.r, view._tint().r * view.theme_res.thicket_tint.r, 0.001)
+
+
+## #87: Panorama reicht bis zum Ende des Bodens, ferne Bäume behalten Zeichnung.
+func test_forest_has_no_flat_band_at_the_horizon() -> void:
+	_show("forest")
+	var t := view.theme_res
+	var px_per_cell := view.size.y * 0.5 / tan(deg_to_rad(view.fov) * 0.5)
+	var floor_end := DungeonView.EYE_HEIGHT / (t.light_radius + 0.6) * px_per_cell
+	assert_gt(float(t.backdrop_offset), floor_end - 1.0, "keine Lücke unter der Baumlinie")
+	assert_gt(t.ambient, 0.2)
