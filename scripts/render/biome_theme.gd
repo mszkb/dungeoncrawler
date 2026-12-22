@@ -22,6 +22,16 @@ extends Resource
 @export var stairs_up: Texture2D
 @export var pit: Texture2D
 
+@export_group("Bögen & Säulen (Innenräume)")
+## Bogen quer im Gang (1 Zelle breit und hoch, Mitte transparent); leer = keine.
+@export var arch: Texture2D
+## Im Gang alle so viele Felder ein Bogen, dazu immer am Übergang zu einem Raum.
+@export_range(1, 8) var arch_spacing: int = 3
+## Säule in Räumen (hochkant, Anker unten mittig, reicht bis zur Decke); leer = keine.
+@export var pillar: Texture2D
+## Säulen nur an Zellecken, deren x und y durch diesen Wert teilbar sind.
+@export_range(1, 8) var pillar_spacing: int = 2
+
 @export_group("Licht & Atmosphäre")
 ## Ohne Decke (Wald): Hintergrund = sky_color.
 @export var has_ceiling: bool = true

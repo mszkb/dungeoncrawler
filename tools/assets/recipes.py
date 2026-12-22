@@ -277,6 +277,7 @@ r("res://assets/gfx/npc/velmor.png", painted="elevenlabs:monsters/dark_4.png", c
 
 # Porträts (KI, #80): 2×2-Bögen, Reihenfolge = Felder oben links, oben rechts, unten links,
 # unten rechts. <klasse>_1/_2 passen zu den Startgruppen (data/classes/presets.json).
+PORTRAIT_BRIGHT = 0.2
 PORTRAIT_SHEETS = {
     "warrior": ["warrior_2", "warrior_1", "warrior_3", "warrior_4"],
     "rogue": ["rogue_1", "rogue_2", "rogue_3", "rogue_4"],
@@ -288,8 +289,8 @@ PORTRAIT_SHEETS = {
 }
 for _sheet, _ids in PORTRAIT_SHEETS.items():
     for _q, _n in enumerate(_ids):
-        r(f"res://assets/gfx/portraits/{_n}.png", sheet=f"elevenlabs:portraits/{_sheet}.png",
-          quadrant=_q, without=[17, 18, 23, 27, 28, 33])  # ohne Gelb, sonst vergilbt die Haut
+        r(f"res://assets/gfx/portraits/{_n}.png", cell=_q, bright=PORTRAIT_BRIGHT,
+          dark_portrait=f"elevenlabs:portraits/dark_{_sheet}.png")
 r("res://assets/gfx/portraits/forest_hermit.png", src="out:res://assets/gfx/portraits/npc_hermit.png")
 r("res://assets/gfx/portraits/cellar_innkeeper.png",
   src="out:res://assets/gfx/portraits/npc_innkeeper.png")
@@ -344,14 +345,16 @@ ICON_SAME = {
     "status/regen": "spells/regen",
     "ui/gold": "items/gold", "ui/defend": "items/iron_shield",
 }
-ICON_THIN = {"items/" + n for n in ["long_bow", "short_bow", "bow", "sling", "spear", "staff",
-                                     "mace", "lockpick", "crowbar", "cage_key", "cellar_key",
-                                     "key", "amulet", "amulet_wisdom"]}
-_cells = {_id: (_s, _i) for _s, _ids in ICON_SHEETS.items() for _i, _id in enumerate(_ids) if _id}
-for _id in [*_cells, *ICON_SAME]:
-    _s, _i = _cells[ICON_SAME.get(_id, _id)]
-    r(I16 + _id + ".png", icon=f"elevenlabs:icons/{_s}.png", cell=_i, thin=_id in ICON_THIN,
-      without=[17, 25, 37, 38, 42, 43])  # Oliv- und Blassgrüntöne, in die Grau und Braun kippen
+ICON_BRIGHT = 0.62
+ICON_CELLS = {_id: (_s, _i) for _s, _ids in ICON_SHEETS.items() for _i, _id in enumerate(_ids)}
+for _id in [*ICON_CELLS, *ICON_SAME]:
+    _s, _i = ICON_CELLS[ICON_SAME.get(_id, _id)]
+    r(I16 + _id + ".png", dark_icon=f"elevenlabs:icons/dark_{_s}.png", cell=_i, bright=ICON_BRIGHT)
+
+# Tageszeit und Wetter (selbst gezeichnet) nur abgedunkelt und auf dieselbe Palette gebracht
+for _n in ["time_dawn", "time_day", "time_dusk", "time_night",
+           "weather_clear", "weather_wind", "weather_rain", "weather_snow"]:
+    r(I16 + f"ui/{_n}.png", dimmed=f"self:{I16}ui/{_n}.png", gain=0.75)
 
 # ------------------------------------------------------------------ Effekte (VFX)
 E = "dcss:effect/"

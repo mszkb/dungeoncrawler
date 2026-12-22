@@ -227,6 +227,7 @@ func rebuild() -> void:
 			if map.is_solid(p):
 				continue
 			_build_cell(p, tools)
+	InteriorSupports.build(self, tools, _open)
 	var tree_cells: Array[Vector2i] = []
 	if theme_res.uses_wall_sprites():
 		tree_cells = open_edge_cells()

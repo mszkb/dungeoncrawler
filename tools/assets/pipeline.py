@@ -601,6 +601,29 @@ def painted_cell(src_path, cell, n, grid=2, fill=None, wide=None, top=None, left
     return img
 
 
+def dark_portrait(src_path, quadrant, n, bright):
+    """Feld 0..3 eines gemalten 2×2-Porträtbogens -> n×n, deckend, weich verkleinert;
+    mittlere Helligkeit `bright`. Noch ohne Palette."""
+    img = Image.open(src_path).convert("RGB")
+    h = img.width / 2
+    x, y = quadrant % 2 * h + 3, quadrant // 2 * h + 3  # 3 px Rand: Nachbarfeld nicht anschneiden
+    img = img.resize((n, n), Image.LANCZOS, box=(x, y, x + h - 6, y + h - 6))
+    return _graded(np.asarray(img).astype(np.float32), bright)
+
+
+def dark_icon(src_path, cell, n, bright, grid=4):
+    """Gemaltes Icon (Feld eines Bogens) -> n×n, mittig; die hellen Stellen (90. Perzentil)
+    kommen auf `bright`, damit jedes Motiv auf dunklem Grund lesbar bleibt. Ohne Palette."""
+    img = painted_cell(src_path, cell, n, grid)
+    box = img.getbbox()
+    img = ImageChops.offset(img, 0, -((n - (box[3] - box[1])) // 2))
+    a = np.array(img).astype(np.float32)
+    on = a[..., 3] > 0
+    top = np.percentile(a[on][:, :3] @ np.array([0.3, 0.59, 0.11], np.float32), 90)
+    a[..., :3] *= np.clip(bright * 255 / top, 0.6, 2.2)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+
+
 def surface_tile(src_path, cell, n, bright, grid=3, wrap=12):
     """Gemalte Wand-/Bodenfläche (Feld eines Bogens ohne Lücken) -> n×n, kachelbar: `wrap` px
     Überlappung blenden die Ränder ineinander; mittlere Helligkeit `bright`."""
@@ -754,6 +777,21 @@ def run_recipe(path, r, size):
             img = img.transpose(Image.FLIP_TOP_BOTTOM)
             img = ImageChops.offset(img, 0, r["flip"])
         img = quantize(img, dark_palette(r["pal"]))
+        out = res_to_fs(path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        img.save(out)
+        return img
+    if "dark_portrait" in r or "dark_icon" in r or "dimmed" in r:  # Palette ui-dark
+        if "dimmed" in r:  # vorhandenes Bild abdunkeln und einfärben
+            a = np.array(load_src(r["dimmed"])).astype(np.float32)
+            a[..., :3] *= r["gain"]
+            img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+        else:
+            kind = "dark_portrait" if "dark_portrait" in r else "dark_icon"
+            pack, rel = r[kind].split(":", 1)
+            make = dark_portrait if kind == "dark_portrait" else dark_icon
+            img = make(os.path.join(SRC, pack, "files", rel), r["cell"], size[0], r["bright"])
+        img = quantize(img, dark_palette("ui-dark"))
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)
