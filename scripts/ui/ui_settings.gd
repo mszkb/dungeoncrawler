@@ -42,6 +42,7 @@ const REBINDABLE := {
 	"open_character": "Charakter",
 	"open_spellbook": "Zauberbuch",
 	"rest": "Rasten",
+	"toggle_torch": "Fackel an/aus",
 	"quick_save": "Schnellspeichern",
 	"quick_load": "Schnellladen",
 }

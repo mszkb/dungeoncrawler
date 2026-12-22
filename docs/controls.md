@@ -14,7 +14,8 @@
 | C | Charakterbogen |
 | B | Zauberbuch |
 | J | Journal |
-| R | rasten |
+| R | rasten: Fenster öffnen, nochmal R oder Enter bestätigt |
+| L | Fackel anzünden / löschen |
 | Esc | Pause / Menü |
 | F5 / F9 | Schnellspeichern / Schnellladen |
 | T | Kampf: Auto-Kampf an/aus |

@@ -44,7 +44,10 @@ func _ready() -> void:
 	var party := get_node_or_null("/root/Party")
 	if party and party.has_signal("rested"):
 		party.connect(
-			"rested", func(_r: Dictionary) -> void: advance(int(config.get("rest_minutes", 480)))
+			"rested",
+			func(r: Dictionary) -> void:
+				# Abgebrochene Rast (Überfall) meldet ihre Dauer selbst
+				advance(int(r.get("minutes", config.get("rest_minutes", 480))))
 		)
 
 

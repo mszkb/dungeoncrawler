@@ -154,6 +154,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		open_spellbook()
 	elif event.is_action_pressed(&"rest"):
 		rest()
+	elif event.is_action_pressed(&"toggle_torch"):
+		Survival.toggle_torch()
 	elif event.is_action_pressed(&"quick_save"):
 		quick_save()
 	elif event.is_action_pressed(&"quick_load"):
@@ -250,9 +252,20 @@ func open_journal() -> void:
 		journal.call("open")
 
 
-## Rasten: Party (TP, Proviant, Status) und Spells (beschleunigte Mana-Regeneration).
+## Rasten (Paket D): öffnet das Rast-Fenster mit Risiko und Proviant, ein zweiter
+## Aufruf (Taste R) bestätigt. Ohne echte Party rastet der Mock sofort.
 func rest() -> void:
 	if not can_open_screens():
+		return
+	if UiData.has_real_party():
+		if screens.is_open("rest"):
+			(screens.get_screen("rest") as UiRestScreen).confirm()
+			return
+		var reason: String = Survival.rest_block_reason()
+		if reason.is_empty():
+			screens.open("rest")
+		else:
+			Events.log_message(reason, "warning")
 		return
 	var p := UiData.party()
 	if p == null or not p.has_method("rest"):
@@ -262,9 +275,6 @@ func rest() -> void:
 	if res is Dictionary and not res.get("ok", true):
 		Events.log_message(str(res.get("text", "Rasten nicht möglich.")), "warning")
 		return
-	var spells := UiData.autoload("Spells")
-	if UiData.has_real_party() and spells and spells.has_method("rest"):
-		spells.call("rest")
 	party_bar.refresh()
 
 

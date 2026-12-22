@@ -17,7 +17,7 @@ nicht nervig** sein. Deshalb gilt überall:
 |---|---|
 | Brenndauer | 240 Schritte (8 Spielstunden), je Kampfrunde 1 Schritt |
 | Licht | +1,5 Felder; in den letzten 24 Schritten nur noch +0,7 und eine Warnung |
-| Dunkel ohne Licht | Sicht 2,3 statt 5 Felder, auch die Karte zeichnet nur noch so weit mit |
+| Dunkel ohne Licht | Sicht 2,9 statt 5 Felder, auch die Karte zeichnet nur noch so weit mit |
 | Startvorrat | 4 Fackeln, Nachschub bei Wirtin und Händler (5 Gold) |
 
 - **Dunkel** ist jede Karte, deren Biom eine Decke hat (Keller, Gewölbe, künftig Gruft).
@@ -57,7 +57,7 @@ Proviant und erwartete Erholung. Erst die Bestätigung (Enter oder nochmal R) ra
 | Keller | 25 % | `cellar_random` |
 | Gewölbe | 35 % | `vault_random` |
 
-Nacht im Freien ×1,5. Sichtbarer Gegner in höchstens 4 Feldern: +25 Prozentpunkte.
+Nacht im Freien ×1,5. Kartengegner in höchstens 4 Feldern (auch hinter Wänden): +25 Prozentpunkte.
 Höchstens 60 %. Unbekannte Biome: 25 % mit der Tabelle der Begegnungszone; gibt es
 keine, ist es dort sicher. Eigene Werte je Karte unter `rest.maps`.
 Das Fenster nennt das Risiko in Worten: sicher, gering, mittel, hoch.
@@ -80,3 +80,17 @@ Im Balken über der Ansicht (#84), also im Blickfeld:
 
 Eigener Abschnitt `survival`. Fehlt er (Stand vor Paket D), beginnt die Gruppe satt und
 bekommt einmalig 4 Fackeln, damit sie im Keller nicht im Dunkeln steht.
+
+## Bilder
+
+Aus dem echten Spielrahmen, erzeugt mit `tools/survival_shots.tscn`.
+
+| Mit Fackel | Ohne Licht |
+|---|---|
+| ![](images/survival_torch.png) | ![](images/survival_dark.png) |
+
+| Rasten im Keller | Wald bei Nacht mit Fackel |
+|---|---|
+| ![](images/survival_rest_cellar.png) | ![](images/survival_forest_night.png) |
+
+Tests: `tests/survival/`.

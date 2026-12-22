@@ -22,7 +22,7 @@
 		"bonus_roll": {"dice": 4, "sides": 4, "plus": 2},
 		"point_buy": 12
 	},
-	"party": {"min_start": 4, "max": 6, "front_max": 3, "start_gold": 100, "start_rations": 2},
+	"party": {"min_start": 4, "max": 6, "front_max": 3, "start_gold": 100, "start_rations": 2, "start_torches": 4},
 	"derived": {
 		"attack": {"base": 1, "str": 0.5, "dex": 0.25, "level": 0.5},
 		"defense": {"base": 0, "dex": 0.25, "con": 0.25, "level": 0.25},

@@ -30,7 +30,7 @@ sitzt im Balken über der Ansicht. Das Feld unten rechts bleibt vorerst leer.
 |---|---|---|
 | Party links | 4, 4, 112, 250 | Vorderreihe (row 0), bis 3 Slots à 112×80 |
 | Mitte | 120, 4, 400, 250 | Balken und Ansicht bzw. ein Fenster, das beides überdeckt |
-| – Balken | 120, 4, 400, 28 | `UiTopBar`: Kompass in der Mitte, links und rechts je 96 px frei für spätere Anzeigen (z. B. Stärkungen der Gruppe); darunter 4 px Steg |
+| – Balken | 120, 4, 400, 28 | `UiTopBar`: Kompass in der Mitte, links Fackel, rechts Proviant (`UiSurvivalStatus`, je 96 px); darunter 4 px Steg |
 | – Ansicht | 120, 36, 400, 218 | `DungeonView` (Ego-Ansicht in echten Pixeln); Blickwinkel 53,4° statt 60°, damit die Sprites ihren Maßstab behalten |
 | Party rechts | 524, 4, 112, 250 | Hinterreihe (row 1), bis 3 Slots à 112×80 |
 | Unterer Rand | 4, 258, 632, 98 | drei Spalten wie oben |
