@@ -22,8 +22,7 @@ Datei/Ordner · Autor · Quelle · Lizenz · Änderungen.
 | Datei | Autor | Quelle | Lizenz | Änderungen |
 |---|---|---|---|---|
 | `assets/gfx/placeholder/*` | Projekt (generiert) | `tools/gen_placeholders.py`, `tools/gen_water_placeholder.py` | CC0 | Platzhalter (nur noch von Testkarten genutzt) |
-| `assets/gfx/vfx/{fire,ice,poison,debuff,death,heal}.png` | Dungeon-Crawl-Stone-Soup-Tile-Künstler, gesammelt von MedicineStorm | https://opengameart.org/content/dungeon-crawl-32x32-tiles | CC0 | 32→64 px skaliert (Nearest), Farbton/Sättigung/Helligkeit angepasst, auf Resurrect 64 reduziert (Rezepte: `tools/assets/recipes.py`) |
-| übrige Dateien unter `assets/gfx/` (Waldwand, Zeit- und Wetter-Icons, VFX `slash`, `hit`, `lightning`, `arcane`, `holy`, `nature`, `buff`) | Projekt (prozedural) | `tools/assets/selfmade.py` | CC0 | – |
+| übrige Dateien unter `assets/gfx/` (Waldwand, Regen, Schnee, Laub, Staub) | Projekt (prozedural) | `tools/assets/selfmade.py` | CC0 | – |
 | `icon.svg` | Projekt | – | CC0 | – |
 
 ### KI-generierte Grafik (ElevenLabs)
@@ -139,7 +138,7 @@ Prompt-Rahmen wie oben (Draufsicht, *„seen straight from above“*).
 | `assets/gfx/weather/snow_patch_{1,2,3}.png` | ein 3:1-Bild mit drei Schneeflecken, per `ai_sprite` zerlegt (64×64, gleicher Maßstab) |
 
 Die Wetter-Partikel (`assets/gfx/weather/rain_*`, `snow_*`, `leaf_*`, `dust_1`) und die
-HUD-Icons `assets/gfx/icons/ui/time_*`/`weather_*` sind selbst gepixelt
+HUD-Icons `time_*`/`weather_*`: siehe Effekte. Tropfen, Laub, Staub: selbst gepixelt
 (`tools/assets/selfmade.py`, CC0, Projekt).
 
 ### KI-generierte Grafik: Wasser (ElevenLabs, #81)
@@ -251,6 +250,19 @@ Dateien: `assets/gfx/deco/forest/{border_stone,flood_stone,well_slab,barge}.png`
 `assets/gfx/biomes/forest/{door,door_open,grate,stairs_down,pit}.png`: keine neue Generierung,
 Bauteile aus dem Keller-Bogen (siehe Innenräume), Treppe und Grube auf dem Waldboden.
 
+### KI-generierte Grafik: Effekte, Zeit- und Wettersymbole (ElevenLabs)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, 1:1, transparent,
+**2026-12-22**, vier Bögen mit 4×4 Feldern, je Zeile ein Effekt in vier Bildern. Prompt-Rahmen:
+*„Spell effect animation sheet for a very dark early 1990s first-person dungeon crawler, hand-painted
+VGA pixel art … frame 1 starts small, frame 2 grows, frame 3 is the violent peak filling the cell,
+frame 4 breaks apart and dies. Bodies fully opaque with ragged hard edges … no soft transparent
+glow …“*, ohne Referenzbilder. `pipeline.py` `effect_strip`, Palette `vfx-dark.hex` (128 Farben, aus
+den Bildern gewonnen); Symbole mit `dark_icon`, Palette `ui-dark.hex`.
+
+Dateien: alle in `assets/gfx/vfx/`, dazu `assets/gfx/icons/ui/{time,weather}_*.png`. Zuordnung:
+`VFX_SHEETS` in `tools/assets/recipes.py`.
+
 ### KI-generierte Grafik: Icons (ElevenLabs, #80)
 
 Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, 1:1, transparent,
@@ -264,7 +276,7 @@ Generierung: `pipeline.py` `dark_icon` dunkelt ab, dämpft die Farben und beleuc
 24×24 bzw. 16×16, Palette `assets/palettes/ui-dark.hex` (128 Farben, aus den Bildern gewonnen).
 
 Alle Dateien in `assets/gfx/icons/{items,spells,schools,status}/` (außer `items/boat.png`, siehe
-Wasser) und `assets/gfx/icons/ui/` (außer `time_*`, `weather_*`, siehe Wetter). Welches Motiv aus
+Wasser) und `assets/gfx/icons/ui/` (`time_*`, `weather_*`: siehe Effekte). Welches Motiv aus
 welchem Bogen stammt, steht in `tools/assets/recipes.py` (`ICON_SHEETS`, `ICON_SAME`).
 
 ### KI-generierte Grafik: Porträts (ElevenLabs, #80)

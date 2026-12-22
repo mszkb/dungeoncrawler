@@ -8,6 +8,7 @@ const PALETTE := "res://assets/palettes/resurrect-64.hex"
 const MONSTER_PALETTE := "res://assets/palettes/monster-dark.hex"
 const DECO_PALETTE := "res://assets/palettes/deco-dark.hex"
 const UI_PALETTE := "res://assets/palettes/ui-dark.hex"
+const VFX_PALETTE := "res://assets/palettes/vfx-dark.hex"
 const INTERIOR_PALETTE := "res://assets/palettes/interior-dark.hex"
 ## Der erste passende Pfad gilt; Boden-Clutter bleibt bei Resurrect 64.
 const DARK := {
@@ -19,6 +20,7 @@ const DARK := {
 	"res://assets/gfx/monsters/": MONSTER_PALETTE,
 	"res://assets/gfx/portraits/": UI_PALETTE,
 	"res://assets/gfx/icons/": UI_PALETTE,
+	"res://assets/gfx/vfx/": VFX_PALETTE,
 	"res://assets/gfx/npc/": DECO_PALETTE,
 	"res://assets/gfx/deco/": DECO_PALETTE,
 }
@@ -39,7 +41,7 @@ var _dark := {}  # Palettenpfad -> Farben
 
 func before_all() -> void:
 	_colors = _read(PALETTE)
-	for path: String in [MONSTER_PALETTE, DECO_PALETTE, INTERIOR_PALETTE, UI_PALETTE]:
+	for path: String in [MONSTER_PALETTE, DECO_PALETTE, INTERIOR_PALETTE, UI_PALETTE, VFX_PALETTE]:
 		_dark[path] = _read(path)
 
 

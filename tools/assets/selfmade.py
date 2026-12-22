@@ -95,137 +95,9 @@ def _foliage_top(img, seed):
 
 # ------------------------------------------------------------------ Deko (Billboards, 64x64)
 
-def _wood_plate(d, box):
-    x0, y0, x1, y1 = box
-    d.rectangle(box, fill=c(21))
-    d.rectangle(box, outline=c(0))
-    d.line([(x0 + 1, y0 + 1), (x1 - 1, y0 + 1)], fill=c(22))
-    for y in range(y0 + 5, y1, 5):
-        d.line([(x0 + 1, y), (x1 - 1, y)], fill=c(20))
-
-
 # ------------------------------------------------------------------ Icons (16x16)
 
-def _icon():
-    return new(16, 16)
-
-
 # ------------------------------------------------------------------ VFX (64er-Frames)
-
-def _strip(frames):
-    img = new(64 * len(frames), 64)
-    for i, f in enumerate(frames):
-        img.alpha_composite(f, (i * 64, 0))
-    return img
-
-
-def vfx_slash():
-    frames = []
-    for i in range(4):
-        f = new()
-        d = ImageDraw.Draw(f)
-        a0, a1 = -150 + i * 35, -60 + i * 35
-        d.arc([8, 8, 56, 56], a0, a1, fill=c(9), width=4 - i)
-        d.arc([12, 12, 52, 52], a0 + 10, a1 - 5, fill=c(8), width=2)
-        frames.append(f)
-    return _strip(frames)
-
-
-def vfx_hit():
-    frames = []
-    for i, r in enumerate((8, 16, 22)):
-        f = new()
-        d = ImageDraw.Draw(f)
-        pts = []
-        for k in range(16):
-            rr = r if k % 2 == 0 else r * 0.45
-            a = math.radians(k * 22.5 + i * 10)
-            pts.append((32 + rr * math.cos(a), 32 + rr * math.sin(a)))
-        d.polygon(pts, fill=c(18 if i < 2 else 16))
-        d.ellipse([32 - r // 3, 32 - r // 3, 32 + r // 3, 32 + r // 3], fill=c(9 if i < 2 else 28))
-        frames.append(f)
-    return _strip(frames)
-
-
-def _particles(colors, n, seed, rise):
-    frames = []
-    rnd = random.Random(seed)
-    parts = [(rnd.randrange(12, 52), rnd.randrange(30, 60), rnd.choice(colors)) for _ in range(n)]
-    for i in range(4):
-        f = new()
-        d = ImageDraw.Draw(f)
-        for x, y, col in parts:
-            yy = y - i * rise
-            xx = x + int(3 * math.sin(i + x))
-            if 0 <= yy < 64:
-                d.rectangle([xx, yy, xx + 1, yy + 1], fill=c(col))
-                if (x + i) % 3 == 0:
-                    d.point((xx, yy - 2), fill=c(col))
-        frames.append(f)
-    return _strip(frames)
-
-
-def vfx_nature():
-    return _particles((30, 31, 32, 33), 26, 4, 7)
-
-
-def vfx_buff():
-    return _particles((18, 23, 28, 42), 22, 9, 8)
-
-
-def vfx_lightning():
-    frames = []
-    rnd = random.Random(7)
-    for i in range(3):
-        f = new()
-        d = ImageDraw.Draw(f)
-        x, pts = 32 + rnd.randrange(-6, 7), []
-        for y in range(0, 65, 8):
-            pts.append((x, y))
-            x += rnd.randrange(-7, 8)
-        d.line(pts, fill=c(47), width=5)
-        d.line(pts, fill=c(48), width=3)
-        d.line(pts, fill=c(9), width=1)
-        frames.append(f)
-    return _strip(frames)
-
-
-def _ring(colors, seed):
-    frames = []
-    rnd = random.Random(seed)
-    for i in range(4):
-        f = new()
-        d = ImageDraw.Draw(f)
-        r = 8 + i * 7
-        for k in range(14):
-            a = math.radians(k * 360 / 14 + i * 12)
-            x, y = 32 + r * math.cos(a), 32 + r * math.sin(a) * 0.8
-            col = colors[(k + i) % len(colors)]
-            s = 2 if rnd.random() < 0.6 else 1
-            d.rectangle([x - s, y - s, x + s, y + s], fill=c(col))
-        d.ellipse([28 - i, 28 - i, 36 + i, 36 + i], outline=c(colors[0]))
-        frames.append(f)
-    return _strip(frames)
-
-
-def vfx_arcane():
-    return _ring((52, 51, 53, 9), 3)
-
-
-def vfx_holy():
-    frames = []
-    for i in range(4):
-        f = new()
-        d = ImageDraw.Draw(f)
-        w = 6 + i * 4
-        d.rectangle([32 - w // 2, 0, 32 + w // 2, 63], fill=c(23))
-        d.rectangle([32 - w // 4, 0, 32 + w // 4, 63], fill=c(28))
-        for k in range(6):
-            y = (k * 11 + i * 5) % 64
-            d.point((32 - w + (k * 7) % (2 * w), y), fill=c(9))
-        frames.append(f)
-    return _strip(frames)
-
 
 # ------------------------------------------------------------------ Register
 
@@ -299,118 +171,15 @@ def dust():
     return img
 
 
-def _sun(d, cx, cy, r, body, rays):
-    for a in range(0, 360, 45):
-        x = cx + round(math.cos(math.radians(a)) * (r + 2))
-        y = cy + round(math.sin(math.radians(a)) * (r + 2))
-        d.point((x, y), fill=c(rays))
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=c(body))
-
-
-def _horizon_sun(body, rim, sky):
-    img = _icon()
-    d = ImageDraw.Draw(img)
-    d.rectangle([1, 6, 14, 10], fill=c(sky))
-    d.pieslice([3, 4, 12, 13], 180, 360, fill=c(body))
-    d.line([(1, 11), (14, 11)], fill=c(rim))
-    d.line([(3, 13), (12, 13)], fill=c(rim))
-    return img
-
-
-def icon_time_dawn():
-    return _horizon_sun(17, 21, 62)
-
-
-def icon_time_dusk():
-    return _horizon_sun(12, 19, 55)
-
-
-def icon_time_day():
-    img = _icon()
-    _sun(ImageDraw.Draw(img), 8, 8, 3, 18, 23)
-    return img
-
-
-def icon_time_night():
-    img = _icon()
-    d = ImageDraw.Draw(img)
-    d.ellipse([3, 3, 12, 12], fill=c(8))
-    d.ellipse([6, 2, 14, 10], fill=(0, 0, 0, 0))
-    for pt in ((12, 12), (13, 4)):
-        d.point(pt, fill=c(28))
-    return img
-
-
-def _cloud(d, y=3, col=7, dark=6):
-    d.ellipse([2, y + 2, 8, y + 7], fill=c(col))
-    d.ellipse([5, y, 12, y + 7], fill=c(col))
-    d.ellipse([9, y + 3, 14, y + 7], fill=c(col))
-    d.line([(3, y + 7), (13, y + 7)], fill=c(dark))
-
-
-def icon_weather_clear():
-    img = _icon()
-    d = ImageDraw.Draw(img)
-    _sun(d, 8, 8, 4, 18, 17)
-    d.point((7, 7), fill=c(28))
-    return img
-
-
-def icon_weather_wind():
-    img = _icon()
-    d = ImageDraw.Draw(img)
-    for y, x1, curl in ((4, 11, True), (8, 14, True), (12, 9, False)):
-        d.line([(1, y), (x1, y)], fill=c(8))
-        if curl:
-            d.point((x1 + 1, y - 1), fill=c(8))
-            d.point((x1, y - 2), fill=c(7))
-    return img
-
-
-def icon_weather_rain():
-    img = _icon()
-    d = ImageDraw.Draw(img)
-    _cloud(d, 1)
-    for x in (4, 8, 12):
-        d.line([(x, 11), (x - 1, 14)], fill=c(47))
-    return img
-
-
-def icon_weather_snow():
-    img = _icon()
-    d = ImageDraw.Draw(img)
-    _cloud(d, 1)
-    for x, y in ((4, 12), (8, 14), (12, 12)):
-        d.point((x, y), fill=c(9))
-        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            d.point((x + dx, y + dy), fill=c(8))
-    return img
-
-
 NAMED = {
     "forest_wall": forest_wall, "forest_wall_2": forest_wall_2,
 }
 G = "res://assets/gfx/"
 BY_PATH = {
-    G + "vfx/slash.png": vfx_slash,
-    G + "vfx/hit.png": vfx_hit,
-    G + "vfx/nature.png": vfx_nature,
-    G + "vfx/buff.png": vfx_buff,
-    G + "vfx/lightning.png": vfx_lightning,
-    G + "vfx/arcane.png": vfx_arcane,
-    G + "vfx/holy.png": vfx_holy,
     G + "weather/rain_1.png": lambda: rain(2, 8),
     G + "weather/rain_2.png": lambda: rain(2, 12),
     G + "weather/rain_3.png": lambda: rain(3, 16),
     G + "weather/dust_1.png": dust,
-    G + "icons/ui/time_dawn.png": icon_time_dawn,
-    G + "icons/ui/time_day.png": icon_time_day,
-    G + "icons/ui/time_dusk.png": icon_time_dusk,
-    G + "icons/ui/time_night.png": icon_time_night,
-    G + "icons/ui/weather_clear.png": icon_weather_clear,
-    G + "icons/ui/weather_wind.png": icon_weather_wind,
-    G + "icons/ui/weather_rain.png": icon_weather_rain,
-    G + "icons/ui/weather_snow.png": icon_weather_snow,
 }
 for _i, (_sz, _v) in enumerate([(2, 0), (2, 1), (3, 0), (3, 1), (5, 0), (5, 1)], 1):
     BY_PATH[G + f"weather/snow_{_i}.png"] = (lambda sz=_sz, v=_v: snow(sz, v))

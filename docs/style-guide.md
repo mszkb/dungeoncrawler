@@ -37,8 +37,8 @@ Biome plus kräftige Akzente (Feuer, Magie, Blut, Gold) bietet.
 
 Regeln:
 
-- Eigene Assets nur mit Palettenfarben. Ausnahme Monster, NPC-Figuren, Deko, Innenräume, Porträts und Icons (#80):
-  düster gemalt, ohne Umriss, Paletten `assets/palettes/{monster,deco,interior,ui}-dark.hex` (`docs/style-study-monsters.md`).
+- Eigene Assets nur mit Palettenfarben. Ausnahme Monster, NPC-Figuren, Deko, Innenräume, Porträts, Icons und Effekte (#80):
+  düster gemalt, ohne Umriss, Paletten `assets/palettes/{monster,deco,interior,ui,vfx}-dark.hex` (`docs/style-study-monsters.md`).
 - Fremd-Assets: per Skript auf die Palette reduzieren (Asset-Pipeline #10) **oder**
   zur Laufzeit `DungeonView.palette_enabled = true` (Shader
   `assets/shaders/palette_quantize.gdshader`, optional leichtes Bayer-Dithering).

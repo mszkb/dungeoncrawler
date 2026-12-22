@@ -656,6 +656,37 @@ def dark_icon(src_path, cell, n, bright=0.6, grid=4, ramp=None):
     return Image.fromarray(a.astype(np.uint8), "RGBA")
 
 
+def effect_strip(src_path, row, n, grid=4, gain=1.0):
+    """Zeile `row` eines grid×grid-Bogens -> Streifen mit grid Bildern n×n, alle im selben
+    Maßstab und um die Feldmitte ausgerichtet, damit der Effekt nicht springt; `gain` hellt dunkle
+    Effekte auf. Ohne Palette."""
+    sheet, label, cells = _icon_sheet(src_path, grid)
+    c = sheet.shape[1] // grid
+    wide = np.pad(sheet, ((c, c), (c, c), (0, 0)))
+    lab = np.pad(label, c)
+    tiles, half = [], 1
+    for i in range(grid):
+        y, x = row * c, i * c  # im gepolsterten Bild: Fenster 3c×3c um das Feld
+        a = wide[y:y + 3 * c, x:x + 3 * c].astype(np.float32)
+        a[cells[lab[y:y + 3 * c, x:x + 3 * c]] != row * grid + i] = 0
+        ys, xs = np.nonzero(a[..., 3] > 128)
+        half = max(half, np.abs(ys - 1.5 * c).max(), np.abs(xs - 1.5 * c).max())
+        tiles.append(a)
+    lo, hi = int(1.5 * c - half) - 1, int(1.5 * c + half) + 2
+    out = Image.new("RGBA", (n * grid, n))
+    for i, a in enumerate(tiles):
+        a = a[lo:hi, lo:hi]
+        a[..., :3] *= a[..., 3:] / 255  # vormultipliziert, sonst franst der Rand aus
+        ch = np.stack([np.array(Image.fromarray(a[..., k]).resize((n, n), Image.LANCZOS))
+                       for k in range(4)], axis=-1)
+        rgb = np.clip(ch[..., :3] / np.clip(ch[..., 3:], 1, 255) * 255 * gain, 0, 255)
+        solid = ch[..., 3] > 110
+        t = np.zeros((n, n, 4), np.uint8)
+        t[solid, :3], t[solid, 3] = rgb[solid], 255
+        out.paste(Image.fromarray(t, "RGBA"), (i * n, 0))
+    return out
+
+
 def wide_arch(surface, src_path, cell, n, grid):
     """Bogen quer im Gang: gemalter Türrahmen auf volle Breite gezogen, darüber Mauerwerk."""
     piece = painted_cell(src_path, cell, 2 * n, grid)
@@ -834,6 +865,15 @@ def run_recipe(path, r, size):
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)
         return img
+    if "effect" in r:  # Zauber- und Treffereffekt, ein Streifen
+        pack, rel = r["effect"].split(":", 1)
+        img = quantize(effect_strip(os.path.join(SRC, pack, "files", rel), r["row"], size[1],
+                                    gain=r.get("gain", 1.0)),
+                       dark_palette("vfx-dark"))
+        out = res_to_fs(path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        img.save(out)
+        return img
     if "ruin" in r:  # Wald: gemaltes Bauteil frei stehend (Tor, Gitter) oder auf dem Waldboden
         pack, rel = r["ruin"].split(":", 1)
         part = os.path.join(SRC, pack, "files", rel)
@@ -879,17 +919,12 @@ def run_recipe(path, r, size):
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)
         return img
-    if "dark_portrait" in r or "dark_icon" in r or "dimmed" in r:  # Palette ui-dark
-        if "dimmed" in r:  # vorhandenes Bild abdunkeln und einfärben
-            a = np.array(load_src(r["dimmed"])).astype(np.float32)
-            a[..., :3] *= r["gain"]
-            img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
-        else:
-            kind = "dark_portrait" if "dark_portrait" in r else "dark_icon"
-            pack, rel = r[kind].split(":", 1)
-            make = dark_portrait if kind == "dark_portrait" else dark_icon
-            img = make(os.path.join(SRC, pack, "files", rel), r["cell"], size[0],
-                       **r.get("look", {}))
+    if "dark_portrait" in r or "dark_icon" in r:  # Palette ui-dark
+        kind = "dark_portrait" if "dark_portrait" in r else "dark_icon"
+        pack, rel = r[kind].split(":", 1)
+        make = dark_portrait if kind == "dark_portrait" else dark_icon
+        img = make(os.path.join(SRC, pack, "files", rel), r["cell"], size[0],
+                   **r.get("look", {}))
         img = quantize(img, dark_palette("ui-dark"))
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)

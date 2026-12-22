@@ -1,8 +1,9 @@
 """Erzeugt die dunklen Paletten aus den gemalten Bildern (#80), je 128 Farben mit einem fast
 schwarzen Grundton: assets/palettes/monster-dark.hex, deco-dark.hex (NPC-Figuren, Deko)
-interior-dark.hex (Keller, Gewölbe) und ui-dark.hex (Porträts, Icons).
+interior-dark.hex (Keller, Gewölbe) ,
+ui-dark.hex (Porträts, Icons) und vfx-dark.hex (Effekte).
 Nur nach neuen Bögen nötig, danach `pipeline.py build <Filter>`.
-Aufruf: python3 tools/assets/dark_palette.py monster-dark|deco-dark|interior-dark|ui-dark"""
+Aufruf: python3 tools/assets/dark_palette.py monster-dark|deco-dark|interior-dark|ui-dark|vfx-dark"""
 import os
 import sys
 
@@ -17,7 +18,7 @@ BLACK = [4, 3, 5]
 
 
 def cells(name):
-    if name in ("interior-dark", "ui-dark"):
+    if name in ("interior-dark", "ui-dark", "vfx-dark"):
         return
     if name == "monster-dark":
         for path, (sheet, grid, cell) in recipes.MONSTER_CELLS.items():
@@ -47,6 +48,12 @@ def main(name):
                 make, n = ((pipeline.dark_portrait, 64) if kind == "dark_portrait"
                            else (pipeline.dark_icon, 24))
                 a = np.array(make(src, spec["cell"], n, **spec.get("look", {})))
+                seen.append(np.unique(a[a[..., 3] > 0][:, :3] // 6 * 6, axis=0))
+    if name == "vfx-dark":
+        for spec in recipes.RECIPES.values():
+            if "effect" in spec:
+                src = os.path.join(pipeline.SRC, "elevenlabs", "files", spec["effect"].split(":")[1])
+                a = np.array(pipeline.effect_strip(src, spec["row"], 64, gain=spec["gain"]))
                 seen.append(np.unique(a[a[..., 3] > 0][:, :3] // 6 * 6, axis=0))
     rng = np.random.default_rng(3)
     # jede Figur zählt gleich viel, egal wie groß sie ist

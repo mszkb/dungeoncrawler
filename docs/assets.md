@@ -29,7 +29,7 @@ Maschinenlesbar: `assets/manifest.json` (gleicher Inhalt, wird von
 | Schulen | `res://assets/gfx/icons/schools/<school>.png` | 24×24 | `fire`, `ice`, `lightning`, `arcane`, `holy`, `nature` |
 | Status-Icons | `res://assets/gfx/icons/status/<id>.png` | 16×16 | IDs aus `docs/interfaces.md` |
 | UI-Icons | `res://assets/gfx/icons/ui/<id>.png` | 16×16 | |
-| Effekte (VFX) | `res://assets/gfx/vfx/<id>.png` | Streifen aus 64×64-Frames | **Frames = Breite / Höhe**, horizontal, ~10 fps |
+| Effekte (VFX) | `res://assets/gfx/vfx/<id>.png` | Streifen aus vier 64×64-Frames | **Frames = Breite / Höhe**, horizontal, ~10 fps, Palette `vfx-dark.hex` |
 | SFX | `res://assets/sfx/<id>.ogg` | – | `Audio.play_sfx("res://assets/sfx/door_open.ogg")` |
 | Ambient-Loops | `res://assets/sfx/ambient/<biom>.ogg` | – | via `BiomeTheme.ambient_sound` |
 | Musik | `res://assets/music/<id>.ogg` | – | via `BiomeTheme.music` / `Audio.play_music()` |
@@ -252,7 +252,7 @@ Allgemeine IDs (`sword`, `key` …) zeigen dasselbe Motiv wie die passende Item-
 
 `slash`, `hit`, `fire`, `ice`, `lightning`, `arcane`, `holy`, `nature`,
 `poison`, `heal`, `buff`, `debuff`, `death`.
-Beispiel: `res://assets/gfx/vfx/fire.png` (z. B. 384×64 = 6 Frames).
+Beispiel: `res://assets/gfx/vfx/fire.png` (256×64 = 4 Frames).
 
 ## SFX (`res://assets/sfx/<id>.ogg`)
 

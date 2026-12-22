@@ -15,7 +15,8 @@ Regeln stehen in `CLAUDE.md`, Verträge in `docs/assets.md`, `docs/ui-skins.md` 
 | 3 Icons (#80) | Serie fertig, 24 px vom User gewählt; mit v0.8.1 auf `main` |
 | 3 Monster (#80) | zweite Serie, düster gemalt, vom User gewählt, Größen nach Körpergröße; mit v0.8.2 auf `main` |
 | Paket E: Porträts, Icons düster, Bögen und Säulen | mit v0.10.0 auf `main` |
-| Story-Grafiken, Waldtor, Waldtreppe, Elfenhaut | fertig auf `claude/letzte-grafiken`, noch nicht auf `main` |
+| Story-Grafiken, Waldtor, Waldtreppe, Elfenhaut | mit v0.10.2 auf `main` |
+| Kampfeffekte, Zeit- und Wettersymbole | fertig auf `claude/kampfeffekte`, noch nicht auf `main` |
 | 3 NPC-Figuren, Deko (#80) | Serie fertig im selben Stil, vom User gewählt; in `claude/ui-npc`, noch nicht auf `main` |
 | Innenräume Keller/Gewölbe (#80) | Serie fertig, noch nicht auf `main` |
 | Kampfposen (#80) | alle 24 Gegner fertig; noch nicht auf `main` |
@@ -35,7 +36,9 @@ UI, Spielrahmen, Porträts und Wasser sind mit v0.8.0 auf `main`.
 
 ## Erzeugen mit ElevenLabs
 
-- Flow `Fc6ZujyYgOMYfQwN0KEu`. Ablauf: `creative_add_flow_node` → `creative_run_flow_nodes`
+- Flow `yTAZ3DVRywuzw9SqaoAI`; der alte `Fc6ZujyYgOMYfQwN0KEu` (alle früheren Bilder) nimmt mit
+  über 200 Knoten keine Starts mehr an („Query rejected by admin query settings“), dann einen neuen
+  Flow anlegen. Ablauf: `creative_add_flow_node` → `creative_run_flow_nodes`
   (`generations_count` 1) → `creative_get_flow_run_status` pollen → `download_url` laden.
 - Bilder: `gpt-image-2.5-sunburst`, `quality` medium, `resolution` 1K, `background`
   transparent bzw. opaque. Ton: `eleven_text_to_sound_v3`, `prompt_influence` 0.5–0.6,
@@ -94,16 +97,11 @@ Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
 Verbraucht für dieses Projekt: Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon eins
 verworfen), Spielrahmen 98, Icons 588, Monster 588 (ersetzt) und 490, NPC und Deko 392,
 Innenräume 294 (3 Bilder), Kampfposen 2 387 (7 Bearbeitungen),
-Story-Grafiken 98; dazu die
+Story-Grafiken 98, Effekte und Symbole 392; dazu die
 Serien vor #80. Verbrauch aus den
 Einzelpreisen zählen, nicht aus dem Kontostand.
 
 ## Nächste Schritte
 
 1. Alles nach `main` nur über die Integrations-Session und mit Freigabe des Users.
-2. Offen, wartet auf ElevenLabs: 13 Kampfeffekte (`vfx/`) und 8 Zeit- und Wettersymbole sind noch im
-   alten Stil. Die Knoten sind mit Prompt angelegt und nicht gelaufen: `vfx_1`, `vfx_2`, `vfx_3`,
-   `hud_1` (4×4-Raster, je 98 Credits, zusammen 392; Zeile = Effekt, vier Bilder). `forest_parts` wird
-   nicht mehr gebraucht. Am 2026-12-22 lehnte ElevenLabs jeden Start ab („Query rejected by admin
-   query settings“, nichts gebucht).
-3. Boden-Clutter für Keller und Gewölbe liegt bereit, ist aber in keinem Biom eingetragen.
+2. Boden-Clutter für Keller und Gewölbe liegt bereit, ist aber in keinem Biom eingetragen.

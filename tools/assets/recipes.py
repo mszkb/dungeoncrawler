@@ -372,28 +372,20 @@ for _n, _from, _ramp in [("crypt_mace", "items/mace", PATINA), ("crypt_ring", "i
     r(I16 + f"items/{_n}.png", dark_icon=f"elevenlabs:icons/{_s}.png", cell=_i,
       look={"ramp": _ramp})
 
-# Tageszeit und Wetter (selbst gezeichnet) nur abgedunkelt und auf dieselbe Palette gebracht
-for _n in ["time_dawn", "time_day", "time_dusk", "time_night",
-           "weather_clear", "weather_wind", "weather_rain", "weather_snow"]:
-    r(I16 + f"ui/{_n}.png", dimmed=f"self:{I16}ui/{_n}.png", gain=0.75)
+# Tageszeit und Wetter
+for _i, _n in enumerate(["time_dawn", "time_day", "time_dusk", "time_night",
+                         "weather_clear", "weather_wind", "weather_rain", "weather_snow"]):
+    r(I16 + f"ui/{_n}.png", dark_icon="elevenlabs:vfx/hud_1.png", cell=_i,
+      look={"bright": 0.8})
 
 # ------------------------------------------------------------------ Effekte (VFX)
-E = "dcss:effect/"
-
-
-def frames(*names):
-    return [E + n for n in names]
-
-
-r("res://assets/gfx/vfx/fire.png", frames=frames("cloud_fire_0.png", "cloud_fire_1.png",
-                                                  "cloud_fire_2.png"))
-r("res://assets/gfx/vfx/ice.png", frames=frames("cloud_cold_0.png", "cloud_cold_1.png",
-                                                 "cloud_cold_2.png"))
-r("res://assets/gfx/vfx/poison.png", frames=frames("cloud_poison_0.png", "cloud_poison_1.png",
-                                                    "cloud_poison_2.png"))
-r("res://assets/gfx/vfx/debuff.png", frames=frames("drain_0_new.png", "drain_1_new.png",
-                                                    "drain_2_new.png"))
-r("res://assets/gfx/vfx/death.png", frames=frames("cloud_neg_0.png", "cloud_neg_1.png",
-                                                   "cloud_neg_2.png"))
-r("res://assets/gfx/vfx/heal.png", frames=frames("gold_sparkles_1.png", "gold_sparkles_2.png",
-                                                  "gold_sparkles_3.png"))
+# 4×4-Bögen: Zeile = Effekt, vier Bilder von links nach rechts
+VFX_SHEETS = {
+    "vfx_1": ["fire", "ice", "lightning", "poison"], "vfx_2": ["arcane", "holy", "nature", "death"],
+    "vfx_3": ["heal", "buff", "debuff", "hit"], "hud_1": [None, None, "slash"],
+}
+for _s, _ids in VFX_SHEETS.items():
+    for _i, _id in enumerate(_ids):
+        if _id:
+            r(f"res://assets/gfx/vfx/{_id}.png", effect=f"elevenlabs:vfx/{_s}.png", row=_i,
+              gain={"nature": 1.9, "debuff": 1.9, "arcane": 1.3, "death": 1.3}.get(_id, 1.0))
