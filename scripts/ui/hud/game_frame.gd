@@ -9,11 +9,14 @@ extends Control
 const W := 640
 const H := 360
 const OVERLAP := 2
-## Fugen der Hauptstege (Mitte 400×250, Spalten 112, unterer Rand 98)
+## Fugen der Hauptstege. Mitte 400×250: Balken 28 + Steg 4 + Ansicht 218;
+## Spalten 112, unterer Rand 98.
 const COL_L := 116
 const COL_R := 520
 const ROW := 254
 const GAP := 4
+## Steg zwischen Balken und Ansicht (zeichnet `UiTopBar`, hier nur die Knoten)
+const TOP_ROW := 32
 ## Mitte unten: Log oben, darunter Bewegung/Aktionen bzw. Kampfbefehle (#84)
 const LOG_ROW := 302
 ## Im Kampf ist das Log kürzer, dafür haben die Befehle drei Zeilen.
@@ -54,7 +57,7 @@ func _draw() -> void:
 		return
 	# Nebenstege zuerst, die Hauptstege laufen darüber durch. Zwischen den Party-Slots
 	# gibt es bewusst keine Stege.
-	_minor(Rect2i(COL_L + GAP, _inner_row(), COL_R - COL_L - GAP, GAP), false)
+	draw_minor(self, Rect2i(COL_L + GAP, _inner_row(), COL_R - COL_L - GAP, GAP))
 	var hr := GAP + 2 * OVERLAP
 	if mode == UiBottomBar.Mode.TEXT:
 		_major(Rect2i(0, ROW - OVERLAP, COL_L + GAP, hr), false)
@@ -95,12 +98,11 @@ func _major(r: Rect2i, vertical: bool) -> void:
 	)
 
 
-## Nebensteg (4 oder 5 px), schmaler und ohne Bronze.
-func _minor(r: Rect2i, vertical: bool) -> void:
+## Nebensteg (4 px), schmaler und ohne Bronze; auch für andere HUD-Teile.
+static func draw_minor(canvas: CanvasItem, r: Rect2i) -> void:
 	var cols: Array[Color] = [STONE_LIGHT, STONE, STONE_DARK, OUTLINE]
-	if (r.size.x if vertical else r.size.y) == 5:
-		cols.insert(1, STONE)
-	_lines(r, vertical, cols)
+	for i in cols.size():
+		canvas.draw_rect(Rect2i(r.position.x, r.position.y + i, r.size.x, 1), _tone(cols[i]))
 
 
 func _lines(r: Rect2i, vertical: bool, cols: Array) -> void:
@@ -132,6 +134,7 @@ func _knots() -> void:
 		_knot(Vector2i(x, 4), 5)
 		_knot(Vector2i(x, H - 4), 5)
 		_knot(Vector2i(x, inner + mid), 4)
+		_knot(Vector2i(x, TOP_ROW + mid), 4)
 	for x: int in [4, W - 4]:
 		_knot(Vector2i(x, row), 5)
 		for y: int in [4, H - 4]:
@@ -163,7 +166,7 @@ func _plate(r: Rect2i, col: Color) -> void:
 
 
 ## Hoher Kontrast: schwarze Stege mit weißen Kanten.
-func _tone(c: Color) -> Color:
+static func _tone(c: Color) -> Color:
 	if not UiPalette.high_contrast:
 		return c
 	return Color.WHITE if c in [STONE_LIGHT, BRONZE_LIGHT, RIVET] else Color.BLACK

@@ -53,6 +53,9 @@ const SNOW_TEX := "res://assets/gfx/weather/snow_cover.png"
 const WATER_TEX := "res://assets/gfx/placeholder/water.png"
 const WATER_SHALLOW_TEX := "res://assets/gfx/placeholder/water_shallow.png"
 
+## Senkrechter Blickwinkel. Eine niedrigere Ansicht nimmt entsprechend weniger, damit
+## sie nur beschnitten wird und die Sprites ihren Maßstab behalten (`fov_for_height`).
+@export var fov := FOV
 @export var follow_game: bool = true
 @export var palette_enabled: bool = false:
 	set = set_palette_enabled
@@ -125,7 +128,7 @@ func _ready() -> void:
 	_open.name = "OpenSprites"
 	_world.add_child(_open)
 	_camera = Camera3D.new()
-	_camera.fov = FOV
+	_camera.fov = fov
 	_camera.near = 0.05
 	_camera.current = true
 	_world.add_child(_camera)
@@ -767,7 +770,7 @@ func _update_backdrop() -> void:
 	var vp := Vector2(_viewport.size) if _viewport.size.x > 0 else size
 	vp = vp.max(Vector2.ONE)
 	var d := _camera.far - 0.05
-	var h := 2.0 * d * tan(deg_to_rad(FOV) * 0.5)
+	var h := 2.0 * d * tan(deg_to_rad(fov) * 0.5)
 	(_backdrop.mesh as QuadMesh).size = Vector2(h * vp.x / vp.y, h)
 	_backdrop.position = Vector3(0, 0, -d)
 	var mat := _backdrop.material_override as ShaderMaterial
@@ -990,3 +993,8 @@ func _make_flat(tex: Texture2D, cell: Vector2i, dir: int, on_floor: bool) -> Mes
 	mi.material_override = _material_for(tex)
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi
+
+
+## Blickwinkel für eine `height` px hohe Ansicht im Maßstab der 250-px-Ansicht (ADR 0002).
+static func fov_for_height(height: float) -> float:
+	return rad_to_deg(2.0 * atan(tan(deg_to_rad(FOV) * 0.5) * height / 250.0))

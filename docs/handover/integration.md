@@ -19,7 +19,7 @@ die Releases aus dieser Session.
 | 0.8.3 | #80 düstere NPCs, Deko, Keller und Gewölbe; Gegner-Animation im Kampf |
 | 0.8.4 | Kampfposen für die letzten vier Gegner |
 | 0.9.0 | Schritte höchstens alle 250 ms (#82), Zufallskämpfe ab dem Keller (#83), Bedienung in der Mitte (#84) |
-| 0.9.1 | Kompass oben in der Ansicht, Feld unten rechts frei (#84) |
+| 0.9.1 | Balken mit Kompass über der Ansicht (jetzt 400×218), Feld unten rechts frei (#84) |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 

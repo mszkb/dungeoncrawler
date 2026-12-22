@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/game_layout.gd" id="1_layout"]
 [ext_resource type="PackedScene" path="res://scenes/dungeon/dungeon_view.tscn" id="2_view"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/ui/hud/bottom_bar.gd" id="8_bottom"]
 [ext_resource type="Script" path="res://scripts/ui/hud/game_frame.gd" id="9_frame"]
 [ext_resource type="Script" path="res://scripts/ui/hud/game_ground.gd" id="10_ground"]
+[ext_resource type="Script" path="res://scripts/ui/hud/top_bar.gd" id="11_top"]
 
 [node name="GameLayout" type="Control"]
 layout_mode = 3
@@ -33,17 +34,27 @@ script = ExtResource("10_ground")
 [node name="DungeonView" parent="." instance=ExtResource("2_view")]
 layout_mode = 0
 offset_left = 120.0
-offset_top = 4.0
+offset_top = 36.0
 offset_right = 520.0
 offset_bottom = 254.0
+fov = 53.446
 
-[node name="Compass" type="Control" parent="."]
+[node name="TopBar" type="Control" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 216.0
+offset_left = 120.0
 offset_top = 4.0
-offset_right = 424.0
-offset_bottom = 32.0
+offset_right = 520.0
+offset_bottom = 36.0
+mouse_filter = 2
+script = ExtResource("11_top")
+
+[node name="Compass" type="Control" parent="TopBar"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 96.0
+offset_right = 304.0
+offset_bottom = 28.0
 script = ExtResource("6_compass")
 
 [node name="OverlayHost" type="Control" parent="."]

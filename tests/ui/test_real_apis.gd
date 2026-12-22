@@ -177,7 +177,7 @@ func test_combat_defeat_shows_game_over() -> void:
 	var layout: GameLayout = main.get_node("GameLayout")
 	assert_not_null(layout.combat_ui, "Kampf-UI eingebunden")
 	assert_eq(layout.combat_ui.get_parent(), layout.full_overlay)
-	assert_eq(layout.combat_ui.get("view_rect"), Rect2(120, 4, 400, 250))
+	assert_eq(layout.combat_ui.get("view_rect"), Rect2(120, 36, 400, 218))
 	Game.mode = Game.Mode.COMBAT
 	assert_true(layout.party_bar.visible, "Party-Panels bleiben im Kampf")
 	assert_false(layout.message_log.is_visible_in_tree(), "kein doppeltes Log im Kampf")

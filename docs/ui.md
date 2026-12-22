@@ -21,7 +21,7 @@ Rahmen im Wizardry-7-Stil (#72), Maße und Modi: [`docs/ui-layout.md`](ui-layout
 | Datei | Inhalt |
 |---|---|
 | `scenes/main/main.tscn` + `scripts/main/main.gd` | Spielablauf: Titel → Party-Erstellung → Spiel; `Menus`-CanvasLayer mit `UiScreenHost` |
-| `scenes/ui/game_layout.tscn` (`GameLayout`) | Rahmen: `DungeonView` 400×250 (120,4) in der Mitte, Kompass oben in der Ansicht, Party-Panels links/rechts (`UiPartyBar`), unterer Rand `UiBottomBar` (Controls: Mini-Map, Log, Pfeilkreuz/Kampfleiste, Aktionen · Text: Dialog-Box), `OverlayHost` (Journal), `Screens` (Fenster in der Mitte) |
+| `scenes/ui/game_layout.tscn` (`GameLayout`) | Rahmen: `UiTopBar` mit Kompass (120,4, 400×28), darunter `DungeonView` 400×218 (120,36), Party-Panels links/rechts (`UiPartyBar`), unterer Rand `UiBottomBar` (Controls: Mini-Map, Log, Pfeilkreuz/Kampfleiste, Aktionen · Text: Dialog-Box), `OverlayHost` (Journal), `Screens` (Fenster in der Mitte) |
 | `scenes/ui/*.tscn` | Fenster (je eine Wurzel + Skript aus `scripts/ui/screens/`) |
 | `scripts/ui/hud/` | Party-Slot/-Panels, unterer Rand (`bottom_bar.gd`), Kompass, Log, Automap-Ansicht, Kartennotizen |
 | `scripts/ui/widgets/` | `UiScreen`, `UiButton`, `UiTooltip`, `UiTypewriter`, `UiConfirm`, `UiItemSlot`, `UiIcons`, `UiInputHints`, `UiWidgets` |

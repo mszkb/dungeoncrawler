@@ -1,8 +1,8 @@
 class_name UiCompass
 extends Control
 ## Kompass (#17): Blickrichtung groß in der Mitte, links/rechts die Nachbarn.
-## Darunter Kartenname und Uhrzeit (#76), außen Icons für Tageszeit und Wetter. Leiste
-## oben in der Ego-Ansicht (#84), halb durchsichtig. Folgt Events.player_moved/
+## Darunter Kartenname und Uhrzeit (#76), außen Icons für Tageszeit und Wetter. Sitzt
+## im Balken über der Ego-Ansicht (`UiTopBar`, #84). Folgt Events.player_moved/
 ## player_turned und Events.world_time_changed.
 
 const ICON := 16
@@ -66,14 +66,6 @@ func caption() -> String:
 
 
 func _draw() -> void:
-	var back := UiPalette.bg()
-	back.a = 1.0 if UiPalette.high_contrast else 0.75
-	draw_rect(Rect2(Vector2.ZERO, size), back)
-	# Schmaler Steg links, rechts und unten; oben schließt der Spielrahmen an
-	var edge := Color.WHITE if UiPalette.high_contrast else UiGameFrame.STONE_LIGHT
-	draw_rect(Rect2(0, 0, 1, size.y), edge)
-	draw_rect(Rect2(size.x - 1, 0, 1, size.y), edge)
-	draw_rect(Rect2(0, size.y - 1, size.x, 1), edge)
 	var icon_y := floorf((size.y - ICON) / 2.0) + 1
 	if time_icon:
 		draw_texture(time_icon, Vector2(PAD, icon_y))

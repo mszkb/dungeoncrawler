@@ -29,6 +29,8 @@ ohne Nebel. Alpha ist hart (Schwelle 0,5), deshalb gibt es keine Sortierprobleme
 
 ## Maße (400×250-Ansicht, vertikales FOV 60°)
 
+Seit v0.9.1 ist die Ansicht 218 px hoch; das FOV sinkt auf 53,4°, der Maßstab bleibt.
+
 Eine Wand der Höhe 1 ist auf Distanz 1 ~120 px hoch, auf Distanz 2 ~77 px, direkt
 vor der Party ~270 px. Bäume mit 128×192 px laufen auf Distanz 1 etwa 1:1.
 Panorama: 360° ≈ 1600 px, z. B. 800×80 bei Skalierung 2.

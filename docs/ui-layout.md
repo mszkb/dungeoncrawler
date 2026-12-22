@@ -8,9 +8,9 @@ skalieren).
 ```
  0   4        116 120                         520 524       636 640
  +---+---------+---+---------------------------+---+---------+---+  0
-     | Party   |   |                           |   | Party   |      4
-     | VORNE   |   |   Mitte: DungeonView      |   | HINTEN  |
-     | Slot 1  |   |   400×250                 |   | Slot 4  |
+     | Party   |   |   Balken: Kompass         |   | Party   |      4
+     | VORNE   |   +---------------------------+   | HINTEN  |     32
+     | Slot 1  |   |   DungeonView 400×218     |   | Slot 4  |     36
      | Slot 2  |   |   bzw. Vollbild-Ansicht   |   | Slot 5  |
      | Slot 3  |   |   (Inventar, Karte …)     |   | Slot 6  |
      +---------+   +---------------------------+   +---------+    254
@@ -22,20 +22,22 @@ skalieren).
 
 **Alles, was man liest oder bedient, liegt in der Mitte** unter bzw. in der Ansicht (#84):
 Dialog, Steuerung und Kampfmenü. Außen stehen nur Anzeigen (Party, Karte); der Kompass
-sitzt oben mittig in der Ansicht. Das Feld unten rechts bleibt vorerst leer.
+sitzt im Balken über der Ansicht. Das Feld unten rechts bleibt vorerst leer.
 
 ## Bereiche (Basis-Pixel)
 
 | Bereich | Rechteck (x, y, w, h) | Inhalt |
 |---|---|---|
 | Party links | 4, 4, 112, 250 | Vorderreihe (row 0), bis 3 Slots à 112×80 |
-| Mitte | 120, 4, 400, 250 | `DungeonView` (Ego-Ansicht, 400×250 echte Pixel) bzw. Vollbild-Ansicht |
+| Mitte | 120, 4, 400, 250 | Balken und Ansicht bzw. ein Fenster, das beides überdeckt |
+| – Balken | 120, 4, 400, 28 | `UiTopBar`: Kompass in der Mitte, links und rechts je 96 px frei für spätere Anzeigen (z. B. Stärkungen der Gruppe); darunter 4 px Steg |
+| – Ansicht | 120, 36, 400, 218 | `DungeonView` (Ego-Ansicht in echten Pixeln); Blickwinkel 53,4° statt 60°, damit die Sprites ihren Maßstab behalten |
 | Party rechts | 524, 4, 112, 250 | Hinterreihe (row 1), bis 3 Slots à 112×80 |
 | Unterer Rand | 4, 258, 632, 98 | drei Spalten wie oben |
 | – links | 4, 258, 112, 98 | Mini-Map, in jedem Modus |
 | – Mitte | 120, 258, 400, 98 | Controls oder Kampf; Text ragt bis y 206 in die Ansicht (400×150) |
 | – rechts | 524, 258, 112, 98 | frei (nur Steingrund) |
-| Kompass | 216, 4, 208, 28 | Blickrichtung, Ort, Uhrzeit, Icons für Tageszeit und Wetter; im Kampf ausgeblendet |
+| Kompass | 216, 4, 208, 28 | Blickrichtung, Ort, Uhrzeit, Icons für Tageszeit und Wetter; in jedem Modus |
 
 Party-Aufteilung: **links = Vorderreihe, rechts = Hinterreihe** (Party max. 6,
 vorne max. 3). So ist die Formation direkt sichtbar. Slot: Portrait 32×32, Name,
@@ -89,7 +91,7 @@ damit Laufen nicht ständig unterbrochen wird.
 ## Mitte: Vollbild-Ansichten
 
 Inventar, Charakterbogen, Zauberbuch, Automap, Journal, Optionen, Basis/Idle,
-Level-Up ersetzen die DungeonView in der Mitte (400×250); Party-Panels und
+Level-Up ersetzen Balken und DungeonView in der Mitte (400×250); Party-Panels und
 unterer Rand bleiben sichtbar. Schließen mit Esc oder derselben Taste.
 Pause-, Speicher- und Game-Over-Menü ebenfalls in der Mitte.
 Technik: `UiScreenHost.content_rect` = Mitte; `UiScreen.fit_to(rect)` legt das Fenster

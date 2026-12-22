@@ -2,8 +2,8 @@ extends GutTest
 ## Aufstellung im Kampf (#80): Körpergrößen bleiben erhalten, Füße auf einer Linie,
 ## alles bleibt in der Ansicht; Monstergröße in der Dungeon-Ansicht.
 
-const VIEW := Vector2(400, 250)
-const BOTTOM := 244
+const VIEW := Vector2(400, 218)
+const BOTTOM := 212
 
 
 func _sizes(px: Array) -> Array:

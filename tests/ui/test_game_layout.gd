@@ -25,8 +25,11 @@ func before_each() -> void:
 
 func test_layout_structure() -> void:
 	assert_not_null(layout.dungeon_view)
-	assert_eq(layout.dungeon_view.size, Vector2(400, 250))
-	assert_eq(layout.dungeon_view.position, Vector2(120, 4))
+	assert_eq(layout.dungeon_view.size, Vector2(400, 218))
+	assert_eq(layout.dungeon_view.position, Vector2(120, 36))
+	assert_almost_eq(layout.dungeon_view.fov, DungeonView.fov_for_height(218), 0.01, "Maßstab")
+	var rain := layout.weather_overlay.get_global_rect()
+	assert_eq(rain, layout.dungeon_view.get_global_rect(), "Wetter nur in der Ansicht")
 	assert_eq(layout.move_pad.get_child_count(), 6)
 	var buttons := layout.action_bar.get_child_count() + layout.action_bar_right.get_child_count()
 	assert_eq(buttons, GameLayout.ACTION_BUTTONS.size())
@@ -84,7 +87,7 @@ func test_log_history_is_capped() -> void:
 	assert_eq(layout.message_log.lines.size(), UiMessageLog.HISTORY)
 
 
-func test_compass_caption_fits_and_hides_in_combat() -> void:
+func test_compass_caption_fits() -> void:
 	var c := layout.compass
 	var room := c.size.x - 2 * (UiCompass.PAD + UiCompass.ICON + 2)
 	c.time_text = "T100, 23:59"
@@ -95,9 +98,8 @@ func test_compass_caption_fits_and_hides_in_combat() -> void:
 			var w := font.get_string_size(c.caption(), 0, -1, UiThemeBuilder.base_size()).x
 			assert_true(w <= room, "%s: %d > %d" % [c.caption(), w, room])
 	Game.mode = Game.Mode.COMBAT
-	assert_false(c.visible)
+	assert_true(c.is_visible_in_tree(), "auch im Kampf sichtbar")
 	Game.mode = Game.Mode.EXPLORE
-	assert_true(c.visible)
 
 
 func test_compass_follows_facing() -> void:

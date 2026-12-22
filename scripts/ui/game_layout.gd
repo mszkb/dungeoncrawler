@@ -1,10 +1,10 @@
 class_name GameLayout
 extends Control
 ## Hauptlayout im Spiel (#17, #72), Wizardry-7-artig (640×360, docs/ui-layout.md):
-## Mitte Ego-Ansicht (DungeonView 400×250), links/rechts Party-Panels (vorne/hinten),
-## oben in der Ansicht der Kompass, unten links die Karte, rechts ein freies Feld,
-## dazwischen (`UiBottomBar`) Controls-Modus (Log,
-## Aktionen, Pfeilkreuz) oder Text-Modus (Dialog-Box).
+## Mitte oben Balken mit Kompass (`UiTopBar`), darunter Ego-Ansicht (DungeonView 400×218),
+## links/rechts Party-Panels (vorne/hinten), unten links die Karte, rechts ein freies
+## Feld, dazwischen (`UiBottomBar`) Controls-Modus (Log, Aktionen, Pfeilkreuz) oder
+## Text-Modus (Dialog-Box).
 ## Fenster (Inventar, Charakter, Karte, Basis, Pause) liegen im `Screens`-Host.
 
 signal main_menu_requested
@@ -71,9 +71,9 @@ var pending_level_ups: Array = []
 
 func _ready() -> void:
 	UiAutomapNotes.get_instance()
-	# Fenster (Inventar, Charakter, Karte …) ersetzen die Ego-Ansicht in der Mitte;
+	# Fenster (Inventar, Charakter, Karte …) ersetzen Balken und Ego-Ansicht in der Mitte;
 	# Party-Panels und unterer Rand bleiben sichtbar (#72)
-	screens.content_rect = Rect2(dungeon_view.position, dungeon_view.size)
+	screens.content_rect = Rect2(overlay_host.position, overlay_host.size)
 	bottom.mode_changed.connect(func(m: int) -> void: game_frame.mode = m)
 	game_frame.mode = bottom.mode
 	_build_buttons()
@@ -347,8 +347,6 @@ func show_offline_report(report: Dictionary) -> void:
 func _on_mode_changed(_old: int, new_mode: int) -> void:
 	var in_combat := new_mode == Game.Mode.COMBAT
 	move_pad.visible = not in_combat
-	# Im Kampf stehen dort Runde, Ziel und Auto-Anzeige
-	compass.visible = not in_combat
 	# Eigene Kampfleiste nur ohne Kampf-UI (die hat ein eigenes Befehlsmenü)
 	combat_bar.visible = in_combat and combat_ui == null
 	# Die Kampf-UI zeichnet Menü und Log in den unteren Rand und Party-Felder über die Slots
@@ -393,7 +391,9 @@ func _mount_overlays() -> void:
 		(dialog_box.get_node("Box/PortraitFrame") as Panel).theme_type_variation = &"FieldInset"
 	weather_overlay = WeatherOverlay.new()
 	weather_overlay.name = "WeatherOverlay"
-	weather_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	# Nur über der Ansicht, nicht über dem Balken darüber
+	weather_overlay.position = dungeon_view.position - overlay_host.position
+	weather_overlay.size = dungeon_view.size
 	overlay_host.add_child(weather_overlay)
 	journal = UiData.instantiate_if_exists(JOURNAL)
 	if journal:

@@ -1,8 +1,9 @@
 extends GutTest
-## Vollbild-Ansichten in der Mitte (#72): Fenster ersetzen die Ego-Ansicht (400×250),
+## Vollbild-Ansichten in der Mitte (#72): Fenster ersetzen Balken und Ego-Ansicht (400×250),
 ## Party-Panels und unterer Rand bleiben sichtbar; Kampf-UI im Rahmen.
 
 const CENTER := Rect2(120, 4, 400, 250)
+const VIEW := Rect2(120, 36, 400, 218)
 const VIEWS := ["inventory", "character", "automap", "idle", "spellbook", "options", "pause"]
 
 var main: Node
@@ -70,7 +71,7 @@ func test_journal_in_center() -> void:
 func test_combat_ui_uses_frame() -> void:
 	var cui: Node = layout.combat_ui
 	assert_not_null(cui)
-	assert_eq(cui.get("view_rect"), CENTER)
+	assert_eq(cui.get("view_rect"), VIEW)
 	var menu: Rect2 = cui.get("menu_rect")
 	var log_r: Rect2 = cui.get("log_rect")
 	var bottom := layout.bottom.get_global_rect()
