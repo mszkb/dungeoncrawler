@@ -278,17 +278,33 @@ Flag gesetzt, werden HP/Angriff/Verteidigung/XP skaliert (`encounter.weakened`).
 - Sieg: Entity wird aus der Karte entfernt (`Events.entity_changed`), außer
   `respawn: true`. Flucht: Gegner pausiert 3 Schritte.
 
-### Zufallsbegegnungen (`encounter_zone`)
+### Zufallsbegegnungen (#83)
+
+Fixe Kämpfe stehen sichtbar auf der Karte (`monster_spawn`), Zufallskämpfe kommen
+unsichtbar dazu. Früh im Spiel (Wald) gibt es nur sichtbare Gegner, im Keller wenige
+Zufallskämpfe, danach beides. Regeln in `data/combat/random_encounters.json`:
+
+| Feld | Bedeutung |
+|---|---|
+| `min_steps` | Schritte ohne Zufallskampf nach jedem Kampf und nach dem Betreten einer Karte |
+| `ramp_steps`, `ramp_max` | danach steigt die Chance je Schritt: Faktor `Schritte / ramp_steps`, höchstens `ramp_max` |
+| `npc_safe_radius` | Felder um NPCs (Manhattan) ohne Zufallskampf |
+| `areas.<karte>.table`, `.chance` | Regel für die ganze Karte außerhalb der Zonen, `chance` 0..1 je Schritt (bei Faktor 1) |
+| `areas.<karte>.zone_scale` | Faktor für die Zonen der Karte, `0` = aus |
+| `areas.<karte>.modifiers` | Faktoren je Tag, z. B. `{"time:night": 1.5, "weather:rain": 0.7}` |
+
+Zonen auf der Karte haben Vorrang vor der Kartenregel; `chance: 0` ergibt einen
+sicheren Bereich:
 
 ```json
 {"id": "zone_1", "type": "encounter_zone", "x": 2, "y": 2,
- "props": {"table": "cellar_random", "chance": 8, "w": 6, "h": 4, "level": 2}}
+ "props": {"table": "cellar_random", "chance": 0.08, "w": 6, "h": 4, "level": 2}}
 ```
 
-Pro betretenem Feld im Rechteck (`x..x+w-1`, `y..y+h-1`, Standard 1×1)
-`chance` % Chance; nach jedem Kampf mindestens 4 Schritte Ruhe. `table` darf
-auch direkt eine Gruppen-ID sein. Optional `level` für Skalierung (sonst
-`map.meta.level`, sonst 1).
+Rechteck `x..x+w-1`, `y..y+h-1` (Standard 1×1), `chance` als Anteil 0..1 je betretenem
+Feld. `table` darf auch eine Gruppen-ID sein. Optional `level` für Skalierung (sonst
+`map.meta.level`, sonst 1). Bis v0.8.4 las der Code `chance` als Prozent, die Karten
+gaben aber Anteile an; Zufallskämpfe kamen deshalb praktisch nie vor.
 
 ## Auto-Kampf / Idle (#39)
 

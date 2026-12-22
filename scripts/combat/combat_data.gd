@@ -10,6 +10,7 @@ const ITEM_DIR := "res://data/items/"
 const FALLBACK_SPELLS := "res://data/combat/fallback_spells.json"
 const FALLBACK_ITEMS := "res://data/combat/fallback_items.json"
 const PRESETS := "res://data/combat/auto_presets.json"
+const RANDOM_ENCOUNTERS := "res://data/combat/random_encounters.json"
 const PLACEHOLDER_SPRITE := "res://assets/gfx/placeholder/monster.png"
 const MAX_ENEMIES := 9
 
@@ -19,6 +20,7 @@ static var _tables: Dictionary = {}
 static var _spells: Dictionary = {}
 static var _items: Dictionary = {}
 static var _presets: Dictionary = {}
+static var _random: Dictionary = {}
 static var _loaded := false
 
 
@@ -50,6 +52,7 @@ static func _ensure_loaded() -> void:
 		_items[str(i.get("id", ""))] = i
 	for p in _read_json(PRESETS).get("presets", []):
 		_presets[str(p.get("id", ""))] = p
+	_random = _read_json(RANDOM_ENCOUNTERS)
 
 
 static func _read_json(path: String) -> Dictionary:
@@ -195,6 +198,12 @@ static func pick_group(table_id: String, rng: RandomNumberGenerator) -> String:
 		if roll <= 0:
 			return str(e.get("group", ""))
 	return ""
+
+
+## Regeln für Zufallsbegegnungen (data/combat/random_encounters.json, #83).
+static func random_rules() -> Dictionary:
+	_ensure_loaded()
+	return _random
 
 
 ## Monsterliste einer Begegnung: encounter.monsters oder Gruppe encounter.group.
