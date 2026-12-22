@@ -28,11 +28,26 @@ uniform float light_steps = 5.0;
 uniform float light_curve = 1.6;
 uniform float flicker = 0.0;
 
+// Unregelmäßiges Ufer (Test): so weit greift das Land höchstens ins Wasserfeld
+uniform float wobble = 0.0;
+uniform sampler2D bank_tex : source_color, filter_nearest, repeat_enable;
+
 varying float view_depth;
 varying vec2 world_xz;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+// Bodennebel in der Ferne (Test): 0 = aus
+uniform float mist_far = 0.0;
+uniform vec4 mist : source_color = vec4(0.4, 0.45, 0.45, 1.0);
+
+float mist_at(float depth, vec2 frag) {
+	int i = (int(frag.y) % 4) * 4 + int(frag.x) % 4;
+	const float B[16] = {0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0};
+	float m = smoothstep(2.6, 5.4, depth) * mist_far;
+	return clamp(floor(m * 6.0 + (B[i] + 0.5) / 16.0) / 6.0, 0.0, 1.0);
 }
 
 void vertex() {
@@ -64,6 +79,15 @@ float shore_dist(vec2 p) {
 	return d;
 }
 
+// weiches Rauschen 0..1 im Kartenraum
+float vnoise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = p - i;
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+			mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
 void fragment() {
 	vec2 q = floor(world_xz * pixel_steps) / pixel_steps;
 	// Zeit in groben Schritten (ruhiges Pixel-Wasser statt Schlieren)
@@ -80,7 +104,20 @@ void fragment() {
 	}
 	// Ufersaum: gerastert (1/16 Zelle), leicht unruhig; innen etwas dunkler (Tiefe)
 	float sd = shore_dist(q + 0.5 / pixel_steps) + (hash(q + floor(t)) - 0.5) * 0.04;
-	if (sd < foam_width) {
+	if (wobble > 0.0) {
+		float edge = wobble * (0.1 + 0.9 * smoothstep(0.2, 0.8, 0.7 * vnoise(q * 1.6 + 3.0) + 0.3 * vnoise(q * 4.7 + 7.0)));
+		sd -= edge;
+	}
+	if (wobble > 0.0 && sd < 0.0) {
+		// Böschung: Waldboden, zum Wasser hin nass und schlammig
+		vec3 bank = texture(bank_tex, world_xz).rgb;
+		float wet = smoothstep(-0.13, -0.01, sd + (hash(q) - 0.5) * 0.05);
+		c = mix(bank, bank * vec3(0.50, 0.44, 0.36), wet);
+	} else if (wobble > 0.0 && sd < 0.025) {
+		c = mix(c, foam_color.rgb, 0.45);
+	} else if (wobble > 0.0 && sd < 0.16) {
+		c = mix(c, texture(bank_tex, world_xz).rgb * vec3(0.45, 0.6, 0.55), 0.45);
+	} else if (sd < foam_width) {
 		c = mix(c, foam_color.rgb, 0.6);
 	} else if (sd < foam_width * 2.0) {
 		c = mix(c, foam_color.rgb, 0.2);
@@ -105,4 +142,5 @@ void fragment() {
 	}
 	light = clamp(max(light, ambient) * (1.0 + flicker), 0.0, 1.0);
 	ALBEDO = mix(fog_color.rgb, col, light);
+	ALBEDO = mix(ALBEDO, mist.rgb, mist_at(view_depth, FRAGCOORD.xy));
 }

@@ -99,6 +99,13 @@ extends Resource
 @export_range(-60, 60) var backdrop_offset: int = 10
 ## Dunst über dem Panorama (Anteil fog_color): gleicht ferne Bäume und Baumlinie an (#87).
 @export_range(0.0, 1.0, 0.05) var backdrop_haze: float = 0.0
+## Fernsicht (Test): Panorama nur als einfarbige Silhouette mit Bodennebel. Das Bild gibt mit
+## Rot die Reihe an (dunkel = nah), die Farben kommen aus Himmel und Nebel der Tageszeit.
+@export var far_silhouette: bool = false
+## Höhe des Nebelbands über der Unterkante des Panoramas, in Ansichts-Pixeln (0 = keins).
+@export_range(0, 80) var far_mist: int = 0
+## So viele Felder jenseits der Sichtweite stehen Bäume als Umriss im Nebel (0 = keine).
+@export_range(0.0, 6.0, 0.5) var far_trees: float = 0.0
 ## Deko-Billboards (Büsche, Farn) am Rand offener Felder; Anteil der Felder mit Deko.
 @export var deco_sprites: Array[Texture2D] = []
 @export_range(0.0, 1.0, 0.05) var deco_chance: float = 0.5
@@ -121,6 +128,8 @@ extends Resource
 @export var shore_edge: Texture2D
 ## Uferecke (32×32, Wasser oben links) für Land, das Wasser nur diagonal berührt.
 @export var shore_corner: Texture2D
+## Unregelmäßiges Ufer (Test): Land greift in Buchten ins Wasserfeld, 0 = gerade Kante.
+@export_range(0.0, 0.5, 0.05) var shore_wobble: float = 0.0
 ## Clutter am Ufer im Wasser (Schilf, Steine); 64×64 wie clutter_sprites.
 @export var water_clutter: Array[Texture2D] = []
 @export_range(0, 4) var water_clutter_per_cell: int = 2

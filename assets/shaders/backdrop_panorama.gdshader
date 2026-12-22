@@ -32,6 +32,14 @@ uniform bool has_clouds = false;
 uniform vec2 clouds_size = vec2(800.0, 60.0);
 uniform vec4 clouds_tint : source_color = vec4(1.0);
 
+// Fernsicht (Test): Rot des Panoramas = Reihe, Farbe von dunkler Silhouette zu Nebel/Himmel
+uniform bool silhouette_mode = false;
+uniform vec4 silhouette : source_color = vec4(0.1, 0.14, 0.16, 1.0);
+uniform vec4 mist : source_color = vec4(0.4, 0.45, 0.45, 1.0);
+uniform float mist_px = 0.0;
+
+const float BAYER[16] = {0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0};
+
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
 }
@@ -85,8 +93,21 @@ void fragment() {
 		float v = (px.y - y_top) / h;
 		vec4 c = texture(panorama, vec2(u, v));
 		if (c.a >= 0.5) {
-			col = mix(c.rgb * tint.rgb, ground_color.rgb, haze);
+			if (silhouette_mode) {
+				col = mix(silhouette.rgb, mix(mist.rgb, sky_color.rgb, 0.4), c.r * 0.75);
+			} else {
+				col = mix(c.rgb * tint.rgb, ground_color.rgb, haze);
+			}
 		}
+	}
+	if (mist_px > 0.0) {
+		ivec2 p = ivec2(px) % 4;
+		float d = (BAYER[p.y * 4 + p.x] + 0.5) / 16.0 - 0.5;
+		// leicht wellige Oberkante, im Panorama-Raum
+		float wave = sin(pan_px.x * 0.031) * 4.0 + sin(pan_px.x * 0.013 + 1.7) * 5.0;
+		float m = clamp(1.0 - (y_bottom - px.y) / (mist_px + wave), 0.0, 1.0);
+		m = floor(m * 6.0 + d + 0.5) / 6.0;
+		col = mix(col, mist.rgb, clamp(m, 0.0, 1.0));
 	}
 	ALBEDO = col;
 }

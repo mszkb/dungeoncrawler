@@ -1,3 +1,5 @@
+# gdlint: disable=max-file-lines
+# (nur Testzweig: vor einer Übernahme wandert die Fernsicht in eine eigene Datei)
 class_name DungeonView
 extends SubViewportContainer
 ## Ego-Perspektive (Entscheidung aus SPIKE #5: Hybrid = Low-Res-3D + Billboards).
@@ -85,6 +87,7 @@ var _camera: Camera3D
 var _env: WorldEnvironment
 var _materials: Dictionary = {}  # Texture2D -> ShaderMaterial
 var _actors: Dictionary = {}  # id -> MeshInstance3D
+var _far := FarTrees.new()  # Umrisse jenseits der Sichtweite (Test)
 var _thicket := OpenThicket.new()  # Unterholz und Dickicht auf Kanten (#87)
 var _quad_mesh: QuadMesh
 var _time := 0.0
@@ -208,6 +211,7 @@ func set_view(pos: Vector2i, facing: int) -> void:
 		s.rotation.y = _camera.rotation.y
 	_update_clutter_visibility()
 	_thicket.update(view_pos, view_facing)
+	_far.update(view_pos, view_facing)
 	_update_backdrop()
 
 
@@ -317,6 +321,8 @@ func _apply_light(mat: ShaderMaterial) -> void:
 		full = minf(full, radius * 0.25)
 	mat.set_shader_parameter("light_radius", radius)
 	mat.set_shader_parameter("light_full", full)
+	mat.set_shader_parameter("mist_far", 0.7 if theme_res.far_mist > 0 else 0.0)
+	mat.set_shader_parameter("mist", far_colors()[1])
 	mat.set_shader_parameter("ambient", clampf(theme_res.ambient + _light_bonus * 0.05, 0.0, 0.5))
 
 
@@ -583,6 +589,8 @@ func _build_open_sprites() -> void:
 		_build_open_deco()
 	if not t.thicket_sprites.is_empty():
 		_thicket.build(self, _open)
+	if t.far_trees > 0.0:
+		_far.build(self, _open)
 
 
 ## Deko am Rand offener Felder (Richtung einer massiven Nachbarzelle), verdeckt Kanten.
@@ -710,6 +718,8 @@ func _water_material(key: StringName) -> ShaderMaterial:
 	mat.set_shader_parameter("pixel_steps", float(tex.get_width()))
 	mat.set_shader_parameter("water_mask", _water_mask())
 	mat.set_shader_parameter("map_size", Vector2(map.width, map.height))
+	mat.set_shader_parameter("wobble", t.shore_wobble)
+	mat.set_shader_parameter("bank_tex", t.floor_for(Vector2i.ZERO))
 	var ground := t.floor_for(Vector2i.ZERO)
 	if shallow and ground:
 		mat.set_shader_parameter("ground_tex", ground)
@@ -745,6 +755,8 @@ func _setup_backdrop() -> void:
 	mat.set_shader_parameter("scale", float(t.backdrop_scale))
 	mat.set_shader_parameter("bottom_offset", float(t.backdrop_offset))
 	mat.set_shader_parameter("haze", t.backdrop_haze)
+	mat.set_shader_parameter("silhouette_mode", t.far_silhouette)
+	mat.set_shader_parameter("mist_px", float(t.far_mist))
 	mat.set_shader_parameter("sky_color", t.sky_color)
 	mat.set_shader_parameter("sky_top", t.sky_color)
 	mat.set_shader_parameter("ground_color", t.fog_color)
@@ -817,6 +829,14 @@ func _fog() -> Color:
 	return _atmo.get("fog", theme_res.fog_color if theme_res else Color.BLACK)
 
 
+## Farben der Ferne: [Silhouette, Nebel], aus Himmel und Nebel der Tageszeit.
+func far_colors() -> Array[Color]:
+	var sky: Color = _atmo.get("sky_bottom", theme_res.sky_color)
+	var fog := _fog()
+	var dark := fog.lerp(Color(0.05, 0.09, 0.15), 0.55)
+	return [dark, fog.lerp(sky, 0.4)]
+
+
 func _tint() -> Color:
 	var base := theme_res.tint if theme_res else Color.WHITE
 	return base * (_atmo.get("tint", Color.WHITE) as Color)
@@ -867,6 +887,8 @@ func _apply_backdrop_atmosphere() -> void:
 	mat.set_shader_parameter("ground_color", _fog())
 	var bt := t.tint * (_atmo.get("backdrop_tint", Color.WHITE) as Color)
 	mat.set_shader_parameter("tint", bt)
+	mat.set_shader_parameter("silhouette", far_colors()[0])
+	mat.set_shader_parameter("mist", far_colors()[1])
 	# Wolken: Mischung aus Panorama-Tönung und Himmel unten (nachts dunkel, abends warm)
 	var sky_bottom: Color = _atmo.get("sky_bottom", t.sky_color)
 	mat.set_shader_parameter("clouds_tint", bt.lerp(sky_bottom.lightened(0.3), 0.35))
