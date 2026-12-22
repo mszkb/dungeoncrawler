@@ -287,8 +287,9 @@ Zufallskämpfe, danach beides. Regeln in `data/combat/random_encounters.json`:
 | Feld | Bedeutung |
 |---|---|
 | `min_steps` | Schritte ohne Zufallskampf nach jedem Kampf und nach dem Betreten einer Karte |
+| `ramp_steps`, `ramp_max` | danach steigt die Chance je Schritt: Faktor `Schritte / ramp_steps`, höchstens `ramp_max` |
 | `npc_safe_radius` | Felder um NPCs (Manhattan) ohne Zufallskampf |
-| `areas.<karte>.table`, `.chance` | Regel für die ganze Karte außerhalb der Zonen, `chance` 0..1 je Schritt |
+| `areas.<karte>.table`, `.chance` | Regel für die ganze Karte außerhalb der Zonen, `chance` 0..1 je Schritt (bei Faktor 1) |
 | `areas.<karte>.zone_scale` | Faktor für die Zonen der Karte, `0` = aus |
 | `areas.<karte>.modifiers` | Faktoren je Tag, z. B. `{"time:night": 1.5, "weather:rain": 0.7}` |
 

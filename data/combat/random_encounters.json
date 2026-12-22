@@ -1,6 +1,8 @@
 {
-  "comment": "Zufallsbegegnungen (#83). min_steps: Schritte ohne Zufallskampf nach jedem Kampf und nach dem Betreten einer Karte. npc_safe_radius: Felder um NPCs ohne Zufallskampf. areas je Karten-ID: table + chance (0..1 je Schritt) gelten auf der ganzen Karte außerhalb der encounter_zone-Rechtecke; zone_scale vervielfacht die Chance der Zonen (0 = aus); modifiers vervielfachen alles je Tag (time:*, weather:*, terrain:*). Früh im Spiel nur sichtbare Gegner, später beides.",
-  "min_steps": 12,
+  "comment": "Zufallsbegegnungen (#83). min_steps: Schritte ohne Zufallskampf nach jedem Kampf und nach dem Betreten einer Karte. Danach steigt die Chance mit jedem Schritt: nach ramp_steps Schritten gilt der eingetragene Wert, höchstens das ramp_max-fache. Seltener = min_steps oder ramp_steps erhöhen. npc_safe_radius: Felder um NPCs ohne Zufallskampf. areas je Karten-ID: table + chance (0..1 je Schritt bei Faktor 1) gelten auf der ganzen Karte außerhalb der encounter_zone-Rechtecke; zone_scale vervielfacht die Chance der Zonen (0 = aus); modifiers vervielfachen alles je Tag (time:*, weather:*, terrain:*). Früh im Spiel nur sichtbare Gegner, später beides.",
+  "min_steps": 20,
+  "ramp_steps": 40,
+  "ramp_max": 3.0,
   "npc_safe_radius": 3,
   "areas": {
     "forest_1": {"zone_scale": 0.0},

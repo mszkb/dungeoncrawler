@@ -110,6 +110,7 @@ func test_paused_roamer_does_not_engage() -> void:
 
 
 func test_zone_triggers_after_rest() -> void:
+	d.rules = {"min_steps": 5}
 	d.setup_map(map)
 	d.combat_finished()
 	assert_true(d.on_cell_entered(Vector2i(1, 2)).is_empty(), "Ruhephase nach Kampf")
@@ -181,6 +182,69 @@ func test_modifiers_multiply_chance() -> void:
 	assert_almost_eq(float(d.random_source_at(cell)["chance"]), 0.1, 0.001)
 	var night := PackedStringArray(["time:night", "weather:clear"])
 	assert_almost_eq(float(d.random_source_at(cell, night)["chance"]), 0.2, 0.001)
+
+
+func test_tension_rises_after_grace_period() -> void:
+	d.rules = {"min_steps": 10, "ramp_steps": 20, "ramp_max": 2.0}
+	d.steps_since_combat = 9
+	assert_eq(d.tension(), 0.0)
+	d.steps_since_combat = 19
+	assert_almost_eq(d.tension(), 0.5, 0.001)
+	d.steps_since_combat = 29
+	assert_almost_eq(d.tension(), 1.0, 0.001)
+	d.steps_since_combat = 500
+	assert_eq(d.tension(), 2.0)
+
+
+## Schritte bis zu jedem von `count` Kämpfen auf einem Feld.
+func _fight_gaps(map_id: String, cell: Vector2i, count: int, seed_value: int) -> Array[int]:
+	var director := EncounterDirector.new()
+	director.rng.seed = seed_value
+	director.setup_map(MapLoader.load_map(map_id))
+	var gaps: Array[int] = []
+	while gaps.size() < count and director.steps_since_combat < 1000:
+		director.steps_since_combat += 1
+		if not director.on_cell_entered(cell).is_empty():
+			gaps.append(director.steps_since_combat)
+			director.combat_finished()
+	return gaps
+
+
+## Soll: seltener als in Wizardry 7, aber spürbar – im Schnitt alle 45–75 Schritte.
+func test_shipped_pace() -> void:
+	for id: String in ["cellar_1", "cellar_2", "vault_1"]:
+		d = EncounterDirector.new()
+		d.setup_map(MapLoader.load_map(id))
+		var seen := {}
+		for y in d.map.height:
+			for x in d.map.width:
+				var cell := Vector2i(x, y)
+				var s := d.random_source_at(cell)
+				if not d.map.is_walkable(cell) or s.is_empty() or seen.has(s["chance"]):
+					continue
+				seen[s["chance"]] = true
+				var gaps := _fight_gaps(id, cell, 400, 7)
+				assert_eq(gaps.size(), 400)
+				var sum := 0
+				for g in gaps:
+					sum += g
+				var mean := sum / 400.0
+				gaps.sort()
+				gut.p(
+					(
+						"%s chance %.3f: Schnitt %.0f, 10%% %d, 90%% %d, max %d"
+						% [id, s["chance"], mean, gaps[40], gaps[360], gaps[-1]]
+					)
+				)
+				assert_between(mean, 45.0, 75.0, id)
+				assert_true(gaps[0] >= d.min_steps(), "Mindestabstand")
+		assert_false(seen.is_empty(), id)
+
+
+func test_same_seed_same_fights() -> void:
+	var cell := Vector2i(6, 15)
+	assert_eq(_fight_gaps("cellar_1", cell, 20, 3), _fight_gaps("cellar_1", cell, 20, 3))
+	assert_ne(_fight_gaps("cellar_1", cell, 20, 3), _fight_gaps("cellar_1", cell, 20, 4))
 
 
 ## Ausgelieferte Daten: Chancen sind Anteile (0..1), Tabellen existieren, der Wald

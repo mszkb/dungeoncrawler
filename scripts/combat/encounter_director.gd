@@ -195,7 +195,7 @@ func on_cell_entered(cell: Vector2i, tags: PackedStringArray = PackedStringArray
 	if map == null or steps_since_combat < min_steps():
 		return {}
 	var source := random_source_at(cell, tags)
-	if source.is_empty() or rng.randf() >= float(source["chance"]):
+	if source.is_empty() or rng.randf() >= float(source["chance"]) * tension():
 		return {}
 	var group_id := CombatData.pick_group(str(source["table"]), rng)
 	if group_id.is_empty():
@@ -210,6 +210,18 @@ func on_cell_entered(cell: Vector2i, tags: PackedStringArray = PackedStringArray
 
 func min_steps() -> int:
 	return int(rules.get("min_steps", REST_STEPS))
+
+
+## Faktor auf die Chance (#83): 0 in der Ruhephase, danach mit jedem Schritt höher,
+## nach `ramp_steps` Schritten 1, höchstens `ramp_max`. Ohne `ramp_steps` konstant 1.
+func tension() -> float:
+	var over := steps_since_combat - min_steps() + 1
+	if over <= 0:
+		return 0.0
+	var ramp := float(rules.get("ramp_steps", 0))
+	if ramp <= 0.0:
+		return 1.0
+	return minf(over / ramp, float(rules.get("ramp_max", 1.0)))
 
 
 ## Zufallsquelle für ein Feld: {table, chance (0..1), entity_id, level?} oder {}.
