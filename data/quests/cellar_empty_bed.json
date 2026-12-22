@@ -1,0 +1,11 @@
+{
+  "id": "cellar_empty_bed",
+  "title": "Das kleine Bett",
+  "description": "Berta bezieht jeden Sonntag ein Kinderbett und weiß nicht, für wen.",
+  "stages": [
+    "In Bertas Kammer steht ein kleines Bett. Vor Wochen zogen Vermummte durch den Keller hinunter in die Kanäle. Vielleicht wissen sie, wem es gehört.",
+    "Das Bett gehört Line, Bertas Tochter. Wir haben es ihr verschwiegen. Noch können wir es ihr sagen, oder wir holen erst die Namen zurück."
+  ],
+  "done_text": "Das kleine Bett gehört Line. Berta weiß es wieder.",
+  "rewards": {"xp": 100, "items": [{"id": "ring_vigor", "count": 1}]}
+}

@@ -3,7 +3,8 @@
   "start": "root",
   "speaker": "moos",
   "speakers": {
-    "moos": {"name": "Bruder Moos", "portrait": "res://assets/gfx/portraits/npc_hermit.png"}
+    "moos": {"name": "Bruder Moos", "portrait": "res://assets/gfx/portraits/npc_hermit.png"},
+    "narrator": {"name": ""}
   },
   "keywords": {
     "name|wer|moos": "who",
@@ -11,10 +12,15 @@
     "velmor|magister": "velmor_kw",
     "nebelkraut|kraut": "herb",
     "pilze|pilz": "mushrooms",
-    "schemen": "shades"
+    "schemen": "shades",
+    "alter|alt|novize|novizenliste": "age_kw",
+    "aurel|aurel lindgrund|lindgrund": "aurel_kw",
+    "graues jahr|das graue jahr": "grey",
+    "fährmann|fluss|kahn": "ferryman"
   },
   "nodes": {
     "root": {"branch": [
+      {"if": {"flag": "hermit_told"}, "node": "goodbye"},
       {"if": {"quest": "forest_herbs", "state": "done"}, "node": "after"},
       {"if": [{"quest": "forest_herbs"}, {"item": "fog_herb", "count": 3}], "node": "herbs_ready"},
       {"if": {"quest": "forest_herbs"}, "node": "herbs_waiting"},
@@ -71,6 +77,8 @@
       "choices": [
         {"text": "Erzähl uns von Velmor.", "next": "velmor"},
         {"text": "Kannst du uns heilen?", "next": "heal"},
+        {"text": "Wie alt bist du eigentlich, Moos?", "if": {"quest": "hermit_name", "state": "inactive"}, "next": "age"},
+        {"text": "(Novizenliste) Wir wissen, wie du heißt.", "if": [{"item": "note_novices"}, {"not": {"quest": "hermit_name", "state": "done"}}], "next": "name_found"},
         {"text": "Lebwohl, Bruder Moos.", "next": "end"}
       ]
     },
@@ -81,6 +89,46 @@
     ]},
     "velmor_early": {"text": "Woher kennt ihr diesen Namen? Nein, nein. Erst das Nebelkraut, dann die Gruselgeschichten.", "next": "menu"},
     "heal": {"text": "Kräuter, Gebete und ein bisschen Moos. Haltet still … so.", "effects": [{"heal_party": true}], "next": "after"},
+    "age_kw": {"branch": [
+      {"if": {"flag": "hermit_told"}, "node": "goodbye"},
+      {"if": {"quest": "hermit_name"}, "node": "age_wait"},
+      {"if": [{"quest": "forest_herbs", "state": "done"}, {"quest": "hermit_name", "state": "inactive"}], "node": "age"},
+      {"node": "age_early"}
+    ]},
+    "age_early": {"text": "Alt genug für schlechte Knie. Genauer habe ich es nie ausgerechnet. Komisch eigentlich.", "next": "root"},
+    "age_wait": {"text": "Die Liste muss im Gewölbe liegen. Ich versuche inzwischen, nicht weiterzuzählen.", "next": "after"},
+    "age": {"text": "Na, so alt wie … Als die Abtei geschlossen wurde, war ich Novize. Das war, lasst mich rechnen …", "next": "age_count"},
+    "age_count": {"speaker": "narrator", "text": "Er zählt an den Fingern. Dann an den Pilzen. Dann hört er auf zu zählen und betrachtet seine Hände, als gehörten sie jemand anderem.", "next": "age_ask"},
+    "age_ask": {
+      "text": "Hundert Jahre. Das kann doch nicht stimmen. In der Abtei gab es eine Novizenliste. Wenn ihr sie findet … sagt mir, wer ich war.",
+      "choices": [
+        {"text": "Wir suchen sie.", "effects": [{"quest_start": "hermit_name"}], "next": "age_thanks"},
+        {"text": "Lass es gut sein, Moos.", "next": "after"}
+      ]
+    },
+    "age_thanks": {"text": "Danke. Und falls es etwas Trauriges ist: Bringt Suppe mit.", "next": "end"},
+    "aurel_kw": {"branch": [
+      {"if": {"flag": "hermit_told"}, "node": "goodbye"},
+      {"if": [{"item": "note_novices"}, {"quest": "forest_herbs", "state": "done"}, {"not": {"quest": "hermit_name", "state": "done"}}], "node": "name_found"},
+      {"node": "aurel_echo"}
+    ]},
+    "aurel_echo": {"text": "Aurel? Ein hübscher Name. Mir wird ganz warm davon. Kennt ihr den?", "next": "root"},
+    "name_found": {
+      "text": "Ihr habt sie. Ihr habt sie gelesen, und jetzt schaut ihr so. Was steht da?",
+      "choices": [
+        {"text": "Du heißt Aurel Lindgrund.", "effects": [{"set_flag": "hermit_told"}, {"quest_complete": "hermit_name"}, {"give_item": "healing_potion", "count": 3}], "next": "told"},
+        {"text": "Nichts. Die Seite ist unleserlich.", "effects": [{"quest_complete": "hermit_name"}], "next": "lied"},
+        {"text": "Später.", "next": "end"}
+      ]
+    },
+    "told": {"text": "Aurel. Aurel Lindgrund. Das hat meine Mutter über die Wiese gerufen, wenn es Suppe gab. … Ach. Dann bin ich ja längst überfällig.", "next": "goodbye"},
+    "goodbye": {
+      "text": "Behaltet meine Tränke, ich brauche sie nicht mehr. Ich gehe hinunter zum Fluss. Da hält einer mit einem Kahn, glaube ich. Und sagt den Pilzen nichts, die hängen an mir.",
+      "choices": [{"text": "(Ihn gehen lassen)", "effects": [{"set_flag": "hermit_gone"}], "next": "end"}]
+    },
+    "lied": {"text": "Unleserlich. Nun ja, Tinte hält nicht ewig. Dann bleibe ich eben Moos. Ihr seid gute Menschen. Ihr lügt nur schlecht.", "next": "after"},
+    "grey": {"text": "Darüber spricht man nicht. Ich weiß nicht mehr, warum. Ich weiß nur noch, dass alle gehustet haben, und dann hat keiner mehr gehustet.", "next": "root"},
+    "ferryman": {"text": "Am Fluss im Osten. Netter Kerl, still. Er sieht mich immer an, als hätte ich etwas vergessen.", "next": "root"},
     "who": {"text": "Bruder Moos. Mein Taufname war … hm. Moos reicht völlig.", "next": "menu"},
     "herb": {"text": "Nebelkraut: grau-grün, büschelig, riecht nach nassem Hund. Wächst im Wald, wo es feucht ist.", "next": "menu"},
     "mushrooms": {"text": "Die Pilze sagen, ihr seid in Ordnung. Die Pilze irren sich selten. Nur bei Steinpilzen, die lügen.", "next": "menu"}

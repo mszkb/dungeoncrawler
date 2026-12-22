@@ -76,6 +76,12 @@ signal world_time_changed(minutes: int, phase: String)
 ## Wetter gewechselt (#77): "clear" | "wind" | "rain" | "snow".
 signal weather_changed(old_weather: String, new_weather: String)
 
+# --- Überleben (Paket D) --------------------------------------------------------------
+## Sichtweite in Tiles geändert (5 = normal, weniger im Dunkeln ohne Licht).
+signal sight_limit_changed(tiles: float)
+## Lagerfeuer benutzt: Die UI öffnet das Rast-Fenster.
+signal rest_requested
+
 
 func log_message(text: String, category: String = "info") -> void:
 	message_logged.emit(text, category)

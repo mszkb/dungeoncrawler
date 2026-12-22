@@ -9,7 +9,8 @@
     "name|wer|rigo": "who",
     "schlüssel|gewölbe": "key_kw",
     "velmor|magister": "velmor",
-    "chronistin|selene": "advice_kw"
+    "chronistin|selene": "advice_kw",
+    "graues jahr|das graue jahr|hunger": "hundred"
   },
   "nodes": {
     "root": {"branch": [
@@ -51,11 +52,13 @@
     "key_locked": {"text": "Den Gewölbeschlüssel? Den bekommt nur, wer einen Hauptmann unter einem Balken hervorzieht. Rein zufällig.", "next": "stuck"},
     "busy": {"text": "Erzähl ich euch gern, sobald ich mein Bein wieder spüre.", "next": "stuck"},
     "velmor": {"text": "Der Magister. Hat nie gegrüßt und mich immer „Wache Nummer drei“ genannt. Dabei war ich der Einzige.", "next": "root"},
+    "hundred": {"text": "Unsinn. Ich habe doch seit dem Frühstück keinen Hunger. … Welches Frühstück war das? Nein. Sagt nichts. Ein Wachmann fragt nicht, wann die Ablösung kommt.", "next": "root"},
     "who": {"text": "Rigo. Hauptmann Rigo. Hauptmann von mir selbst, um genau zu sein.", "next": "root"},
     "after": {
       "text": "Ich halte hier weiter Wache, im Sitzen. Ärztliche Anordnung.",
       "choices": [
         {"text": "Erzähl nochmal vom Gewölbe.", "next": "advice"},
+        {"text": "Rigo, die Decke ist vor hundert Jahren eingestürzt.", "next": "hundred"},
         {"text": "Halt die Stellung, Hauptmann.", "next": "end"}
       ]
     }

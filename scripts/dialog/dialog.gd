@@ -383,10 +383,9 @@ func _build_shop_choices() -> void:
 	)
 
 
-## Anzeigename eines Items (data/items/<id>.json, Bereich Klassen & Party), sonst die ID.
+## Anzeigename eines Items (ItemDB, Bereich Klassen & Party), sonst die ID.
 func _item_name(item_id: String) -> String:
-	var d := DialogData.read_json("res://data/items/%s.json" % item_id)
-	return DialogData.localize(d.get("name", item_id))
+	return DialogData.item_name(item_id)
 
 
 # --- Bedingungen -----------------------------------------------------------------------

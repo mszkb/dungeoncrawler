@@ -19,11 +19,12 @@
       }
     },
     "f": {
-      "type": "deco",
+      "type": "campfire",
       "props": {
         "sprite": "res://assets/gfx/deco/forest/campfire.png",
         "blocks": true
-      }
+      },
+      "id": "deco_1_22"
     },
     "b": {
       "type": "monster_spawn",
@@ -76,7 +77,8 @@
         "blocks": true,
         "loot": [
           "forest_key",
-          "gold:30"
+          "gold:30",
+          "ration:4"
         ]
       }
     },
@@ -116,7 +118,8 @@
         "blocks": true,
         "loot": [
           "potion_heal:2",
-          "gold:50"
+          "gold:50",
+          "torch:2"
         ]
       }
     },
@@ -129,7 +132,9 @@
         "blocks": true,
         "loot": [
           "potion_heal",
-          "gold:25"
+          "gold:25",
+          "torch",
+          "ration:4"
         ]
       }
     },
@@ -175,7 +180,8 @@
       "props": {
         "dialog": "forest_hermit",
         "sprite": "res://assets/gfx/npc/hermit.png",
-        "blocks": true
+        "blocks": true,
+        "hidden_flag": "hermit_gone"
       }
     },
     "C": {
@@ -202,6 +208,14 @@
           "gold:60"
         ]
       }
+    },
+    "Q": {
+      "type": "secret",
+      "id": "secret_graveyard",
+      "cell": "S",
+      "props": {
+        "text": "Ihr biegt die Zweige auseinander. Dahinter liegt ein vergessener Friedhof."
+      }
     }
   },
   "blocks": [
@@ -211,14 +225,14 @@
     "#....b.#.########..g...#",
     "#......#........L......#",
     "#D##########.####......#",
-    "#b##########.####.....4#",
-    "#.##########w###########",
-    "#.##########.###########",
-    "#.#######?.....###.....#",
-    "#.#######......###.....#",
+    "#b########...####.....4#",
+    "#.#..>.#####w###########",
+    "#.#....#####.###########",
+    "#.Q....##?.....###.....#",
+    "#.#....##......###.....#",
     "#.#######.......r......#",
     "#..............###.....#",
-    "###.#####......###.....#",
+    "###.#####......#.......#",
     "###.#...#.....H#####=###",
     "###.S...###.#####......#",
     "###.#..5###w#####.~~~..#",
@@ -231,6 +245,62 @@
     "########################"
   ],
   "entities": [
+    {
+      "id": "npc_ferryman",
+      "type": "npc",
+      "x": 17,
+      "y": 18,
+      "props": {
+        "dialog": "forest_ferryman",
+        "sprite": "res://assets/gfx/npc/ferryman.png",
+        "blocks": true,
+        "hidden_flag": "ferryman_gone"
+      }
+    },
+    {
+      "id": "note_jorun",
+      "type": "trigger",
+      "x": 3,
+      "y": 2,
+      "props": {
+        "dialog": "note_jorun",
+        "sprite": "res://assets/gfx/icons/items/scroll.png",
+        "sprite_size": 0.25
+      }
+    },
+    {
+      "id": "stone_border",
+      "type": "sign",
+      "x": 5,
+      "y": 18,
+      "props": {
+        "text": "Ein Grenzstein, von Moos überwachsen: „Hagenmark. Wer eintritt, nenne seinen Namen.“ Jemand hat das letzte Wort weggekratzt.",
+        "sprite": "res://assets/gfx/deco/forest/rock.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "stone_flood",
+      "type": "sign",
+      "x": 22,
+      "y": 15,
+      "props": {
+        "text": "In den Stein geritzt: „Im Grauen Jahr stand der Fluss bis hier. Er hat keinen geholt. Er hätte sollen.“",
+        "sprite": "res://assets/gfx/deco/forest/rock.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "stone_well",
+      "type": "sign",
+      "x": 17,
+      "y": 1,
+      "props": {
+        "text": "Eine umgestürzte Platte: „Brunnen der Abtei Sankt Ambrosius. Im Grauen Jahr hundertzwölf Kranke. Im Grauen Jahr kein Begräbnis.“",
+        "sprite": "res://assets/gfx/deco/forest/rock.png",
+        "blocks": true
+      }
+    },
     {
       "id": "stairs_well",
       "type": "stairs",
@@ -268,7 +338,9 @@
       "y": 18,
       "props": {
         "w": 5,
-        "h": 5
+        "h": 5,
+        "kind": "camp",
+        "text": "Euer Lagerfeuer am Wegrand. Dichtes Dickicht im Rücken, freie Sicht nach vorn: Anschleichen kann sich hier niemand. Hier könnt ihr sicher rasten."
       }
     },
     {
@@ -322,6 +394,103 @@
         "text": "Ein Oger bewacht den alten Brunnen der Ruine!",
         "category": "warning"
       }
+    },
+    {
+      "id": "stairs_crypt",
+      "type": "stairs",
+      "x": 5,
+      "y": 7,
+      "props": {
+        "target_map": "crypt_1",
+        "target_x": 7,
+        "target_y": 14,
+        "target_facing": "N",
+        "sprite": "res://assets/gfx/deco/vault/sarcophagus.png",
+        "text": "Der Deckel ist zur Seite geschoben. Darunter führen Stufen in die Tiefe."
+      }
+    },
+    {
+      "id": "graveyard_statue",
+      "type": "deco",
+      "x": 3,
+      "y": 7,
+      "props": {
+        "sprite": "res://assets/gfx/deco/vault/statue.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "graveyard_rock",
+      "type": "deco",
+      "x": 6,
+      "y": 10,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/rock.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "trigger_graveyard_hint",
+      "type": "trigger",
+      "x": 1,
+      "y": 9,
+      "props": {
+        "text": "Kalter Moderhauch zieht durch das Dickicht im Osten. Dort ist etwas."
+      }
+    },
+    {
+      "id": "trigger_graveyard",
+      "type": "trigger",
+      "x": 3,
+      "y": 9,
+      "props": {
+        "text": "Ein verwilderter Friedhof. Die Statue hat kein Gesicht mehr, und jemand hat alle Namen abgekratzt.",
+        "set_flag": "forest_crypt_found"
+      }
+    },
+    {
+      "id": "camp_ruin",
+      "type": "safe_zone",
+      "x": 10,
+      "y": 6,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Eine Feuerstelle zwischen dicken Stämmen. Nur ein schmaler Zugang, und den behält eure Wache im Blick. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_ruin",
+      "type": "campfire",
+      "x": 10,
+      "y": 6,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "camp_meadow",
+      "type": "safe_zone",
+      "x": 16,
+      "y": 13,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Ein Hirtenfeuer mitten in der Dornenhecke. Wer zu euch will, muss an eurer Wache vorbei. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_meadow",
+      "type": "campfire",
+      "x": 16,
+      "y": 13,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
+      }
     }
   ],
   "meta": {
@@ -332,6 +501,6 @@
       3
     ],
     "enter_text": "Der Düsterwald. Irgendwo hier soll der Eingang zum alten Keller liegen.",
-    "notes": "Level 1 (#51): Lager mit Wegweiser Pfahl (Weggabelung), Einsiedler Bruder Moos an der Lichtung, Banditenlager mit Gefangenem (Käfigschlüssel droppen die forest_bandits) und Waldschlüssel, Hebel-Gatter, 2 Geheimpfade, Mini-Boss Oger, Brunnen -> cellar_1. Wasser (#81): Fluss mit Furt auf der Spinnenwiese, Truhe auf der Insel (nur mit Boot/Schwimmen)."
+    "notes": "Level 1 (#51): Lager mit Wegweiser Pfahl (Weggabelung), Einsiedler Bruder Moos an der Lichtung, Banditenlager mit Gefangenem (Käfigschlüssel droppen die forest_bandits) und Waldschlüssel, Hebel-Gatter, 2 Geheimpfade, Mini-Boss Oger, Brunnen -> cellar_1. Wasser (#81): Fluss mit Furt auf der Spinnenwiese, Truhe auf der Insel (nur mit Boot/Schwimmen). Paket A: Friedhof hinter Geheimgang am Westpfad, Sarkophag -> crypt_1 (optional)."
   }
 }

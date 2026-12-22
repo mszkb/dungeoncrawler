@@ -237,6 +237,9 @@ func _use_floor_object(e: Dictionary) -> bool:
 		"sign":
 			_say(str(e.get("props", {}).get("text", "...")))
 			return true
+		"campfire":
+			Events.rest_requested.emit()
+			return true
 		"item":
 			pick_up(e)
 			return true
@@ -629,6 +632,9 @@ func _on_player_moved(_pos: Vector2i, _facing: int) -> void:
 func _on_map_loaded(m: DungeonMap) -> void:
 	_last_cell = Game.mover.pos
 	_last_map_id = m.id
+	# Auch nach dem Laden oder einer Treppe sagen, dass man hier sicher ist (Paket D)
+	if LevelRules.is_safe(m, _last_cell):
+		_say(LevelRules.safe_text(m, _last_cell))
 
 
 func _on_cell_entered(cell: Vector2i) -> void:
@@ -643,7 +649,11 @@ func _on_cell_entered(cell: Vector2i) -> void:
 				_release_plate(e)
 	_last_map_id = map.id
 	if LevelRules.is_safe(map, cell) and not LevelRules.is_safe(map, prev):
-		_say("Ein sicherer Ort. Hier könnt ihr rasten.")
+		_say(LevelRules.safe_text(map, cell))
+	elif not LevelRules.is_safe(map, prev) and LevelRules.is_beside_camp(map, cell):
+		_say(
+			"Feuerschein fällt aus einem geschützten Winkel neben euch. Dort könnt ihr sicher rasten."
+		)
 	var floating := is_levitating()
 	var has_trap := false
 	# Kopie, da Gegenstände beim Aufheben entfernt werden
@@ -696,6 +706,9 @@ func _fire_trigger(e: Dictionary, forced: bool) -> void:
 		return
 	var need := str(p.get("requires_flag", ""))
 	if not forced and not need.is_empty() and not Game.get_flag(need):
+		return
+	# Zufallskampf auf demselben Schritt: Dialog (z. B. Notiz) bleibt für später liegen.
+	if p.has("dialog") and Game.mode == Game.Mode.COMBAT:
 		return
 	p["fired"] = true
 	e["props"] = p

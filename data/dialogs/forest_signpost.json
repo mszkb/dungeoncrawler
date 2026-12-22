@@ -9,6 +9,8 @@
   "keywords": {
     "name|wer|pfahl": "who",
     "weg|krug|wirtshaus|keller": "way_rude",
+    "fährmann|fluss|kahn|wasser": "ferryman",
+    "graues jahr|das graue jahr": "grey",
     "schemen|gestalten": "shades",
     "velmor|magister": "velmor",
     "bitte|danke": "way_polite"
@@ -27,6 +29,7 @@
         {"text": "Wo geht es zum Krummen Krug?", "next": "way_rude"},
         {"text": "Verzeiht, werter Herr Pfahl, wo geht es bitte zum Krummen Krug?", "next": "way_polite"},
         {"text": "Was weißt du über die grauen Gestalten?", "next": "shades"},
+        {"text": "Gibt es hier einen Fluss?", "next": "ferryman"},
         {"text": "Wer hat dich verzaubert?", "next": "who", "once": true},
         {"text": "Weitergehen.", "next": "end"}
       ]
@@ -38,6 +41,8 @@
       "next": "menu"
     },
     "shades": {"text": "Graue Gestalten ohne Gesicht. Laufen nachts an mir vorbei und murmeln Namen, die ihnen nicht gehören. Unhöflich, die Bande. Grüßen nie.", "next": "menu"},
+    "ferryman": {"text": "Im Osten, hinter dem Gatter, bei den Spinnen. Am Ufer steht einer mit einem Kahn. Er grüßt mich als Einziger. Mir wäre lieber, er ließe es.", "next": "menu"},
+    "grey": {"text": "Das Graue Jahr? Da war ich noch ein Baum. Unter mir haben sie Leute verabschiedet, die danach einfach stehen geblieben sind.", "next": "menu"},
     "who": {"text": "Ein Zauberlehrling. Wollte einen Wegweiser, der den Weg kennt. Jetzt kenne ich ihn, habe aber keine Lust, ihn zu verraten. Das nennt man Ironie.", "next": "menu"},
     "velmor": {"text": "Velmor? Nie gehört. Klingt wie ein Käse. Ein alter, stinkender Käse.", "next": "menu"}
   }

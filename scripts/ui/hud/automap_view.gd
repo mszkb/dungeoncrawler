@@ -17,6 +17,8 @@ const COL_PIT := Color("2e222f")
 const COL_WATER := Color("4d65b4")
 const COL_SHALLOW := Color("4d9be6")
 const COL_PARTY := Color("ea4f36")
+## Rast-Zonen: hier gibt es keinen Überfall (Paket D)
+const COL_SAFE := Color("165a4c")
 const COL_NOTE := Color("fbff86")
 ## Entity-Typen, die auf der Karte erscheinen (wenn erkundet) -> Farbe.
 const MARKERS := {
@@ -26,6 +28,7 @@ const MARKERS := {
 	"stairs": Color("1ebc73"),
 	"npc": Color("8fd3ff"),
 	"teleporter": Color("a884f3"),
+	"campfire": Color("fb6b1d"),
 }
 
 @export var cell_px: int = 6
@@ -125,6 +128,8 @@ func _draw() -> void:
 				continue
 			var r := Rect2(o + Vector2(x, y) * s, Vector2(s, s))
 			draw_rect(r, COL_VISITED if map.get_explored(p) >= 2 else COL_SEEN)
+			if LevelRules.is_safe(map, p):
+				draw_rect(r, COL_SAFE)
 			_draw_cell_type(p, r)
 	for y in range(y0, y1):
 		for x in range(x0, x1):

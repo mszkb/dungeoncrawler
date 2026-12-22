@@ -1,0 +1,15 @@
+{
+  "id": "vault_crypt_dead",
+  "name": "Ruhelose",
+  "biome": "vault",
+  "level": 3,
+  "monsters": [
+    {
+      "id": "zombie",
+      "count": [
+        2,
+        3
+      ]
+    }
+  ]
+}

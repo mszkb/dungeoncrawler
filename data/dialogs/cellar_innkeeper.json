@@ -10,7 +10,11 @@
     "hund|knurrhahn": "dog_kw",
     "ulf|geist|spuk": "ghost_hint",
     "keller|treppe|abtei|gang": "cellar_hint",
-    "bier": "beer"
+    "bier": "beer",
+    "bett|kind|tochter|kammer": "bed_kw",
+    "line": "line_kw",
+    "vermummte|kultisten": "hooded",
+    "graues jahr|das graue jahr": "grey"
   },
   "nodes": {
     "root": {"branch": [
@@ -31,12 +35,14 @@
         {"text": "Spukt es hier?", "next": "ghost_hint"},
         {"text": "Wohin führt der Keller?", "next": "cellar_hint"},
         {"text": "Wie heißt dein Hund?", "next": "dog"},
+        {"text": "Du wirkst bedrückt, Berta.", "if": {"quest": "cellar_empty_bed", "state": "inactive"}, "next": "bed"},
+        {"text": "(Das Holzschild zeigen)", "if": [{"item": "note_line"}, {"not": {"quest": "cellar_empty_bed", "state": "done"}}], "next": "tag"},
         {"text": "Bis später, Berta.", "next": "end"}
       ]
     },
     "shop": {"shop": "innkeeper", "next": "menu"},
     "rest": {
-      "text": "Ein Strohsack, eine Decke, ein Krug Dünnbier. Ihr schlaft wie Steine und wacht ein bisschen weniger tot auf.",
+      "text": "Ein eigenes Zimmer, ein Riegel an der Tür, ein Krug Dünnbier. Im Gasthaus greift euch nie jemand an. Ihr schlaft wie Steine und wacht ein bisschen weniger tot auf.",
       "effects": [{"take_gold": 10}, {"heal_party": true}],
       "next": "menu"
     },
@@ -51,6 +57,38 @@
       {"if": {"flag": "velmor_defeated"}, "node": "after_win"},
       {"node": "dog"}
     ]},
+    "bed_kw": {"branch": [
+      {"if": {"flag": "velmor_defeated"}, "node": "bed_home_kw"},
+      {"if": {"quest": "cellar_empty_bed", "state": "done"}, "node": "line_wait"},
+      {"if": {"quest": "cellar_empty_bed"}, "node": "hooded"},
+      {"node": "bed"}
+    ]},
+    "bed": {
+      "text": "Ach, nichts. Oben in der Kammer steht ein kleines Bett. Ich habe keine Kinder. Ich beziehe es trotzdem jeden Sonntag frisch, und dann stehe ich davor und weiß nicht, warum.",
+      "choices": [
+        {"text": "Wir finden heraus, wem es gehört.", "effects": [{"quest_start": "cellar_empty_bed"}], "next": "hooded"},
+        {"text": "Vielleicht ist es besser so.", "next": "menu"}
+      ]
+    },
+    "hooded": {"text": "Vor ein paar Wochen sind Vermummte hier durch, runter in die Kanäle. Haben höflich gegrüßt. Seitdem ist es oben so still. Fragt die. Und wenn es schlimm ist: erst das Bier, dann die Wahrheit.", "next": "menu"},
+    "line_kw": {"branch": [
+      {"if": {"flag": "velmor_defeated"}, "node": "bed_home_kw"},
+      {"if": {"quest": "cellar_empty_bed", "state": "done"}, "node": "line_wait"},
+      {"if": {"item": "note_line"}, "node": "tag"},
+      {"node": "line_echo"}
+    ]},
+    "line_echo": {"text": "Line? Kenn ich nicht. … Sagt das noch mal. Nein. Lieber nicht.", "next": "menu"},
+    "line_wait": {"text": "Sie hat Angst im Dunkeln. Redet nicht, geht!", "next": "menu"},
+    "tag": {
+      "text": "Was habt ihr da? Ein Schild. Das ist ja … das ist meine Schrift.",
+      "choices": [
+        {"text": "Line ist deine Tochter, Berta.", "effects": [{"quest_complete": "cellar_empty_bed"}], "next": "tag_truth"},
+        {"text": "Nur altes Holz.", "effects": [{"quest_stage": "cellar_empty_bed", "stage": 1}], "next": "tag_lie"}
+      ]
+    },
+    "tag_truth": {"text": "Line. … Sie hat Angst im Dunkeln. Ich habe sie vergessen, und sie hat Angst im Dunkeln. Nehmt den Ring, der war für sie, für später. Und dann geht da runter und holt mir mein Kind zurück.", "next": "end"},
+    "tag_lie": {"text": "Altes Holz. Ja. Ihr habt da einen Fleck drauf, gebt her. … So. Jetzt kann man es wieder lesen, wenn man will.", "next": "menu"},
+    "grey": {"text": "Meine Großmutter hat davon erzählt. In jedem Haus war einer übrig, für den man mitgedeckt hat, und keiner wusste, für wen. Ich dachte, das ist ein Märchen.", "next": "menu"},
     "who": {"text": "Berta Krummkrug. Das weiß ich zum Glück noch.", "next": "menu"},
     "beer": {"text": "Seit Ulf tot ist, schmeckt es wie Spülwasser. Ich schenk's trotzdem aus. Das Geschäft muss laufen.", "next": "menu"},
     "after_win": {
@@ -58,10 +96,17 @@
       "choices": [
         {"text": "Zeig uns deine Waren.", "next": "shop_after"},
         {"text": "Wir möchten rasten.", "effects": [{"heal_party": true}], "next": "rest_free"},
+        {"text": "Und das kleine Bett?", "if": {"quest": "cellar_empty_bed"}, "effects": [{"quest_complete": "cellar_empty_bed"}], "next": "bed_home"},
+        {"text": "Wie geht es Line?", "if": {"quest": "cellar_empty_bed", "state": "done"}, "next": "bed_home"},
         {"text": "Prost, Berta!", "next": "end"}
       ]
     },
+    "bed_home_kw": {"branch": [
+      {"if": {"quest": "cellar_empty_bed", "state": "inactive"}, "node": "after_win"},
+      {"node": "bed_home"}
+    ]},
+    "bed_home": {"text": "Line schläft. Sie ist barfuß aus dem Wald gekommen und redet noch nicht viel. Ihr erstes Wort war „Knurrhahn“. Nachts lasse ich jetzt eine Kerze brennen. Zwei.", "next": "after_win"},
     "shop_after": {"shop": "innkeeper", "next": "after_win"},
-    "rest_free": {"text": "Für euch umsonst! Und Knurrhahn bewacht eure Stiefel.", "next": "after_win"}
+    "rest_free": {"text": "Für euch umsonst! Euer Zimmer hat einen Riegel, und Knurrhahn bewacht eure Stiefel. Hier greift euch nie jemand an.", "next": "after_win"}
   }
 }

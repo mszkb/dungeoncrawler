@@ -30,6 +30,13 @@ Sie ist noch nicht betroffen, weil sie fremd ist. Niemand in der Mark kennt ihre
 Namen, also kann Velmor sie auch nicht stehlen. Das macht sie zu den Einzigen,
 die ins Gewölbe gehen können.
 
+**Das Graue Jahr (Paket B).** Vor hundert Jahren ließ Abt Korvin die Fieberkranken aus
+dem Namensbuch streichen, damit der Tod sie nicht findet. Sie starben nicht, sie hörten
+auf, jemand zu sein: die ersten Schemen, aus Mitleid gemacht. Velmor führte die Feder,
+Selene las die Namen vor. Bruder Moos und Rigo sind selbst Gestrichene und leben deshalb
+noch. Diese Namen sind ausgeschabt und kehren auch nach Velmors Ende nicht von allein
+zurück. Entwurf und Entscheidungen: [`story-paket-b.md`](story-paket-b.md).
+
 ### Ziel pro Biom
 
 | Biom | Karte | Ziel | Wendepunkt |
@@ -51,6 +58,9 @@ Namen der Party. Ende mit Augenzwinkern.
 > Hunde, dann die ihrer Kinder, dann ihre eigenen. Wer seinen Namen ganz verliert,
 > wird zum Schemen und wandert grau und stumm durch den Düsterforst.
 >
+> Die Alten sagen, das habe es schon einmal gegeben. Das Graue Jahr nennen sie es. Fragt
+> man nach, reden sie vom Wetter.
+>
 > Am Dorfbrunnen hing ein Aushang: *„Mutige gesucht. Belohnung: 300 Gold. Und ein
 > Name, falls noch übrig.“*
 >
@@ -69,6 +79,10 @@ Namen der Party. Ende mit Augenzwinkern.
 >
 > Manche Dinge vergisst man eben trotzdem.
 
+Zwei Einschübe je nach Spielverlauf: Line steht am Waldrand (Quest `cellar_empty_bed`
+begonnen), und einer aus der Party muss über seinen eigenen Namen nachdenken (Pfand noch
+beim Fährmann, Flag `ferryman_has_name`).
+
 ## Figuren
 
 | Figur | Rolle | Ton / Charakter |
@@ -81,6 +95,8 @@ Namen der Party. Ende mit Augenzwinkern.
 | **Hauptmann Rigo** | verschüttete Wache der Abtei, unter Trümmern eingeklemmt | pflichtbewusst, trocken, schlechte Witze; besitzt den Gewölbeschlüssel |
 | **Archivarin Selene** | Geist der letzten Chronistin der Abtei | würdevoll, präzise, bitter gegenüber Velmor; kennt seinen wahren Namen |
 | **Magister Velmor, der Kerzenlose** | Endboss im Gewölbe | eitel, pedantisch, korrigiert Grammatik; hält sich für den Helden |
+| **Der Fährmann** | setzt am Fluss im Wald die Toten über, wenn er ihren Namen kennt | müde, höflich, trocken; weder böse noch der Tod |
+| **Line** | Bertas vergessene Tochter (nur Texte) | hat Angst im Dunkeln |
 | **Dorfvorsteher Anselm** | Auftraggeber (nur Intro/Outro-Text) | wohlmeinend, vergesslich |
 
 ## NPC-Liste (stabile IDs, für den Levels-Bereich)
@@ -101,6 +117,7 @@ Entity über diese ID ansprechen.
 | `npc_forest_signpost` | `forest_1` | Wegweiser „Pfahl“ | `forest_signpost` | `npc/signpost.png` | nahe Start, an einer Weggabelung |
 | `npc_forest_hermit` | `forest_1` | Bruder Moos | `forest_hermit` | `npc/hermit.png` | Lichtung/Hütte, abseits des Hauptwegs |
 | `npc_forest_prisoner` | `forest_1` | Gerold Krämer (im Käfig) | `forest_prisoner` | `npc/merchant.png` | Lager der Wegelagerer; in der Nähe eine Begegnung (`forest_bandits`), deren Anführer den `cage_key` fallen lässt |
+| `npc_ferryman` | `forest_1` | Der Fährmann | `forest_ferryman` | `npc/ferryman.png` | Westufer der Spinnenwiese; verschwindet mit `ferryman_gone` |
 | `npc_cellar_innkeeper` | `cellar_1` | Berta Krummkrug | `cellar_innkeeper` | `npc/innkeeper.png` | nahe Start/Treppe von oben (Schankraum-Keller) |
 | `npc_cellar_merchant` | `cellar_1` | Gerold Krämer (befreit) | `cellar_merchant` | `npc/merchant.png` | erscheint, sobald Flag `prisoner_freed` gesetzt ist (siehe unten) |
 | `npc_cellar_ghost` | `cellar_1` | Der alte Ulf | `cellar_ghost` | `npc/ghost.png` | altes Braugewölbe, hinterer Teil; `ulf_ring` irgendwo im Keller (Truhe/Fass) |
@@ -119,6 +136,8 @@ verschwunden, sobald das Flag gesetzt ist. Der Dialog-Autoload entfernt bzw.
 ignoriert solche NPCs selbst; Levels muss nur die Props setzen:
 
 - `npc_forest_prisoner`: `"hidden_flag": "prisoner_freed"`
+- `npc_forest_hermit`: `"hidden_flag": "hermit_gone"`
+- `npc_ferryman`: `"hidden_flag": "ferryman_gone"`
 - `npc_cellar_merchant`: `"requires_flag": "prisoner_freed"`
 - `npc_vault_boss`: `"hidden_flag": "velmor_defeated"`
 
@@ -128,6 +147,7 @@ ignoriert solche NPCs selbst; Levels muss nur die Props setzen:
 |---|---|
 | `intro` | Spielstart (Bereich UI/Hauptablauf: `Events.dialog_requested.emit("intro", "")`) |
 | `outro` | wird automatisch nach dem Sieg über Velmor gestartet |
+| `note_*` | Notiz am Boden: `trigger` mit `dialog` und `sprite`. Der Dialog gibt das gleichnamige Item und entfernt die Entity (Notiz-ID = Dialog-ID = Item-ID) |
 | `demo` | Testdialog für `scenes/dialog/dialog_box.tscn` (eigenständig lauffähig) |
 
 ## Quests (IDs)
@@ -139,6 +159,26 @@ ignoriert solche NPCs selbst; Levels muss nur die Props setzen:
 | `forest_prisoner` | Nebenquest | Gerold Krämer | Käfigschlüssel (`cage_key`) besorgen und ihn befreien | Händler im Keller, Rabatt |
 | `cellar_ghost` | Nebenquest | Der alte Ulf | Ulfs Siegelring (`ulf_ring`) im Keller finden | Losungswort „Hopfenseele“ |
 | `cellar_guard` | Nebenquest | Hauptmann Rigo | Rigo befreien (Brecheisen `crowbar` **oder** Krieger in der Party) | Gewölbeschlüssel (`vault_key`) |
+| `forest_ferryman` | Nebenquest | Der Fährmann | Namen von Jorun, Hemmo und Oda finden und rufen (Antwort oder Stichwort) | Schriftrolle der Rückkehr, `traverse_water` |
+| `hermit_name` | Nebenquest | Bruder Moos (nach `forest_herbs`) | Novizenliste (`note_novices`) finden; Wahrheit sagen oder lügen | XP; Wahrheit: 3 Heiltränke, Moos geht. Lüge: er heilt weiter |
+| `cellar_empty_bed` | Nebenquest | Berta | Lines Holzschild (`note_line`) finden; gleich sagen oder bis nach dem Finale schweigen | Ring (`ring_vigor`), XP |
+
+### Notizen und Inschriften
+
+| ID | Karte (Feld) | Inhalt |
+|---|---|---|
+| `note_jorun` | `forest_1` (3, 2) | Brief einer Mutter an den Abt, im Räuberlager |
+| `note_hemmo` | `cellar_1` (5, 17) | Braubuch: Lehrling Hemmo, im Braugewölbe |
+| `note_oda` | `cellar_2` (18, 14) | Oda schreibt gegen das Vergessen an |
+| `note_line` | `cellar_2` (4, 15) | Holzschild „LINE“, bei den Kultisten |
+| `note_abbot` | `vault_1` (5, 1) | Erlass des Abtes; schaltet eine Frage an Velmor frei |
+| `note_novices` | `vault_1` (5, 20) | Novizenliste: Moos hieß Aurel Lindgrund |
+
+Inschriften (`sign`): `stone_border`, `stone_flood`, `stone_well` (Wald), `sign_mugs`,
+`sign_heights`, `sign_tally` (Keller), `sign_cult` (Kanäle), `sign_struck`,
+`sign_wendelin` (Gewölbe).
+
+![Fährmann am Ufer](images/ferryman_shore.png) ![Dialog mit dem Fährmann](images/dialog_ferryman.png)
 
 ## Umsetzung (#49)
 

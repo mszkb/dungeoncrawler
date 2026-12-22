@@ -142,6 +142,7 @@ func start_new_party(new_members: Array, with_start_items := true) -> void:
 				inventory.add_item(id, int(items[id]))
 	if with_start_items:
 		inventory.add_item("ration", int(_cfg().get("start_rations", 2)) * members.size())
+		inventory.add_item("torch", int(_cfg().get("start_torches", 0)))
 		set_gold(int(_cfg().get("start_gold", 100)))
 
 
@@ -329,14 +330,15 @@ func use_item(item_id: String, target: Character = null) -> Dictionary:
 	var use: Dictionary = item.get("use", {})
 	if item.is_empty() or use.is_empty() or not inventory.has(item_id):
 		return {"ok": false, "text": "Kann nicht benutzt werden."}
-	var res := _apply_item_effect(item, use, target)
+	var res := _apply_item_effect(use, target)
 	if res["ok"]:
-		inventory.remove_item(item_id, 1)
+		if res.get("consume", true):
+			inventory.remove_item(item_id, 1)
 		Events.log_message(res["text"], "info")
 	return res
 
 
-func _apply_item_effect(item: Dictionary, use: Dictionary, target: Character) -> Dictionary:
+func _apply_item_effect(use: Dictionary, target: Character) -> Dictionary:
 	var effect := str(use.get("effect", ""))
 	if str(use.get("target", "ally")) == "ally" and target == null:
 		return {"ok": false, "text": "Kein Ziel."}
@@ -362,9 +364,8 @@ func _apply_item_effect(item: Dictionary, use: Dictionary, target: Character) ->
 			if ok:
 				_wiped = false
 		"light":
-			Game.set_light_bonus(float(use.get("amount", 1.0)), "torch")
-			ok = true
-			text = "%s entzündet." % item.get("name", "Licht")
+			# Brenndauer und Dunkelheit verwaltet das Autoload Survival (Paket D)
+			return get_node("/root/Survival").call("use_torch_item")
 	return {"ok": ok, "text": text}
 
 
@@ -425,27 +426,39 @@ func rest_block_reason() -> String:
 
 ## Rasten: verbraucht Proviant, heilt HP/MP (Anteil laut progression.json),
 ## entfernt Schlaf/Blind/Stille/Lähmung. Tote bleiben tot.
-## Ergebnis: {"ok", "text", "hours", "healed": {id: hp}, "cost": n}.
-func rest() -> Dictionary:
+## Ergebnis: {"ok", "text", "hours", "minutes", "healed": {id: hp}, "cost": n}.
+## `options` (Survival, Paket D): "cost" = tatsächlich gegessener Proviant (dann ohne
+## Vorratsprüfung), "cap" = Obergrenze der Erholung (0..1), "hours" = kürzere Rast mit
+## anteiliger Erholung.
+func rest(options: Dictionary = {}) -> Dictionary:
 	var reason := rest_block_reason()
+	if options.has("cost") and not get_alive().is_empty() and Game.mode != Game.Mode.COMBAT:
+		reason = ""
 	if reason != "":
 		return {"ok": false, "text": reason, "hours": 0, "healed": {}, "cost": 0}
 	var cfg := _rest_cfg()
-	var cost := rest_cost()
+	var cost := int(options.get("cost", rest_cost()))
+	var full_hours := maxi(1, int(cfg.get("hours", 8)))
+	var hours := int(options.get("hours", full_hours))
+	var share := float(hours) / full_hours
+	var cap := float(options.get("cap", 1.0))
 	var item := str(cfg.get("item", ""))
-	if item != "":
+	if item != "" and cost > 0:
 		inventory.remove_item(item, cost)
 	var healed := {}
 	for c in get_alive():
 		for st: String in cfg.get("clears_status", []):
 			c.status.erase(st)
-		healed[c.id] = c.heal(int(ceil(c.hp_max * float(cfg.get("hp_fraction", 1.0)))))
-		c.restore_mp(int(ceil(c.mp_max * float(cfg.get("mp_fraction", 1.0)))))
+		var hp_gain := ceili(c.hp_max * float(cfg.get("hp_fraction", 1.0)) * share)
+		var mp_gain := ceili(c.mp_max * float(cfg.get("mp_fraction", 1.0)) * share)
+		healed[c.id] = c.heal(clampi(ceili(c.hp_max * cap) - c.hp, 0, hp_gain))
+		c.restore_mp(clampi(ceili(c.mp_max * cap) - c.mp, 0, mp_gain))
 		c.emit_changed()
 	var report := {
 		"ok": true,
-		"text": "Die Gruppe rastet %d Stunden." % int(cfg.get("hours", 8)),
-		"hours": int(cfg.get("hours", 8)),
+		"text": "Die Gruppe rastet %d Stunden." % hours,
+		"hours": hours,
+		"minutes": hours * 60,
 		"healed": healed,
 		"cost": cost,
 	}

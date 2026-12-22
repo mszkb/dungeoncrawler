@@ -1,9 +1,13 @@
 extends GutTest
 ## Inhaltliche Kartenprüfung (#4, #50) – für alle ausgelieferten Karten und Negativfälle.
 
-const LEVEL_MAPS := ["forest_1", "cellar_1", "cellar_2", "vault_1"]
+const LEVEL_MAPS := ["forest_1", "cellar_1", "cellar_2", "vault_1", "crypt_1"]
 const BIOMES := {
-	"forest_1": "forest", "cellar_1": "cellar", "cellar_2": "cellar", "vault_1": "vault"
+	"forest_1": "forest",
+	"cellar_1": "cellar",
+	"cellar_2": "cellar",
+	"vault_1": "vault",
+	"crypt_1": "vault",
 }
 
 ## Kleine Karte: Start links, Ausgang rechts hinter verschlossener Tür.
@@ -42,6 +46,12 @@ const BLOCKERS := {
 		[Vector2i(8, 10), Vector2i(14, 15)],
 		[Vector2i(8, 18), Vector2i(3, 18)],
 		[Vector2i(15, 21), Vector2i(12, 23)],
+	],
+	"crypt_1":
+	[
+		[Vector2i(10, 10), Vector2i(12, 10)],
+		[Vector2i(2, 5), Vector2i(1, 3)],
+		[Vector2i(7, 3), Vector2i(7, 2)],
 	],
 }
 
@@ -122,7 +132,8 @@ func test_story_npcs_placed() -> void:
 		"forest_1":
 		{
 			"npc_forest_signpost": ["forest_signpost", {}],
-			"npc_forest_hermit": ["forest_hermit", {}],
+			"npc_forest_hermit": ["forest_hermit", {"hidden_flag": "hermit_gone"}],
+			"npc_ferryman": ["forest_ferryman", {"hidden_flag": "ferryman_gone"}],
 			"npc_forest_prisoner": ["forest_prisoner", {"hidden_flag": "prisoner_freed"}],
 		},
 		"cellar_1":

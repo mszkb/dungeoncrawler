@@ -30,7 +30,7 @@
     "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
     " # # . . . # # # . # # # # # # . # # # # # # # . . . . . . . . # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
-    " # # . . . # # # . # # # # # # . # # # # # # # # # # # # # # # # ",
+    " # # . . . # # # . # # # # # # . . . # # # # # # # # # # # # # # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
     " # # # # # # # # . # # # # # # . # # # # # # # # # # # # # # # # ",
     "+ + + + + + + + + + + + + + + +D+ + + + + + + + + + + + + + + + +",
@@ -38,7 +38,7 @@
     "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
     " # # # # # # # # . # # # . . . . . . . . # # # # # # # # # # # # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
-    " # # # # # # # # . # # # . . . . . . . . # # # # # # # # # # # # ",
+    " # # # # # # # # . # . . . . . . . . . . # # # # # # # # # # # # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
     " # # # # # # # # . # # # . . . . . . . . # # # # . . . # # # # # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
@@ -56,7 +56,7 @@
     "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
     " # . . . . . # # # # # # # # # . # # # # # # # # # # # # # # # # ",
     "+ + + +G+ + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
-    " # # # . # # # # # # . . . . . . . . . . . # # # . . . . . . . # ",
+    " # # # . # # # # # # . . . . . . . . . . . . . # . . . . . . . # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
     " # . . . . . # # # # . . . . . . . . . . . # # # . . . . . . . # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +",
@@ -164,7 +164,9 @@
         "blocks": true,
         "loot": [
           "potion_heal:3",
-          "gold:80"
+          "gold:80",
+          "torch:2",
+          "ration:4"
         ]
       }
     },
@@ -416,7 +418,8 @@
         "blocks": true,
         "loot": [
           "seal_moon",
-          "potion_mana:2"
+          "potion_mana:2",
+          "ration:4"
         ]
       }
     },
@@ -438,8 +441,53 @@
         "blocks": true,
         "loot": [
           "seal_star",
-          "gold:100"
+          "gold:100",
+          "torch:2"
         ]
+      }
+    },
+    {
+      "id": "note_abbot",
+      "type": "trigger",
+      "x": 5,
+      "y": 1,
+      "props": {
+        "dialog": "note_abbot",
+        "sprite": "res://assets/gfx/icons/items/scroll.png",
+        "sprite_size": 0.25
+      }
+    },
+    {
+      "id": "note_novices",
+      "type": "trigger",
+      "x": 5,
+      "y": 20,
+      "props": {
+        "dialog": "note_novices",
+        "sprite": "res://assets/gfx/icons/items/book.png",
+        "sprite_size": 0.25
+      }
+    },
+    {
+      "id": "sign_struck",
+      "type": "sign",
+      "x": 12,
+      "y": 16,
+      "facing": "W",
+      "props": {
+        "text": "Eine Marmortafel mit hundertzwölf Zeilen. Jede ist sauber ausgemeißelt. Nur die Überschrift blieb stehen: „Gerettet“.",
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
+      }
+    },
+    {
+      "id": "sign_wendelin",
+      "type": "sign",
+      "x": 15,
+      "y": 8,
+      "facing": "W",
+      "props": {
+        "text": "Hier hat jemand einen Namen in die Wand geschrieben und wieder zerkratzt, viele Male übereinander. Lesbar ist nur noch: „W nd l n“.",
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
       }
     },
     {
@@ -537,7 +585,9 @@
       "y": 1,
       "props": {
         "w": 5,
-        "h": 5
+        "h": 5,
+        "kind": "camp",
+        "text": "Ein Lagerfeuer im Torraum. Alles liegt offen vor euch, die Treppe im Rücken: Hier überrascht euch niemand. Hier könnt ihr sicher rasten."
       }
     },
     {
@@ -571,6 +621,82 @@
       "y": 22,
       "props": {
         "text": "Der Boden dieser Halle ist mit seltsamen Platten ausgelegt. Vorsicht!"
+      }
+    },
+    {
+      "id": "camp_hub",
+      "type": "safe_zone",
+      "x": 10,
+      "y": 13,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Eine Feuerstelle in einer tiefen Nische. Drei Wände aus Stein, ein Zugang: Eine Wache genügt. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_hub",
+      "type": "campfire",
+      "x": 10,
+      "y": 13,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "camp_star",
+      "type": "safe_zone",
+      "x": 21,
+      "y": 22,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Ein Winkel mit Feuerstelle neben der Sternenhalle. Wer zu euch will, muss erst über die knirschenden Platten. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_star",
+      "type": "campfire",
+      "x": 22,
+      "y": 22,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "camp_seals",
+      "type": "safe_zone",
+      "x": 16,
+      "y": 9,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Ein letztes Wachfeuer vor dem Ende des Gangs. Die Nische ist so schmal, dass euch niemand überrumpeln kann. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_seals",
+      "type": "campfire",
+      "x": 17,
+      "y": 9,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "campfire_entry",
+      "type": "campfire",
+      "x": 1,
+      "y": 5,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
       }
     }
   ],

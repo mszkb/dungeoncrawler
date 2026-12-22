@@ -11,6 +11,7 @@
 		{"id": "wooden_shield", "name": "Holzschild", "type": "armor", "slot": "offhand", "category": "shield", "icon": "res://assets/gfx/icons/items/wooden_shield.png", "value": 15, "weight": 4, "stats": {"defense": 1, "evasion": 2}, "description": "Einfacher Rundschild."},
 		{"id": "iron_shield", "name": "Eisenschild", "type": "armor", "slot": "offhand", "category": "shield", "icon": "res://assets/gfx/icons/items/iron_shield.png", "value": 60, "weight": 8, "stats": {"defense": 3, "evasion": 2}, "description": "Schwerer Schild mit Eisenbeschlag."},
 		{"id": "amulet_wisdom", "name": "Amulett der Weisheit", "type": "armor", "slot": "accessory", "category": "jewelry", "icon": "res://assets/gfx/icons/items/amulet_wisdom.png", "value": 150, "weight": 0, "stats": {"wis": 2, "resist_magic": 5}, "description": "Ein silbernes Auge an feiner Kette."},
-		{"id": "ring_vigor", "name": "Ring der Lebenskraft", "type": "armor", "slot": "accessory", "category": "jewelry", "icon": "res://assets/gfx/icons/items/ring_vigor.png", "value": 150, "weight": 0, "stats": {"con": 2, "hp_max": 5}, "description": "Warm am Finger."}
+		{"id": "ring_vigor", "name": "Ring der Lebenskraft", "type": "armor", "slot": "accessory", "category": "jewelry", "icon": "res://assets/gfx/icons/items/ring_vigor.png", "value": 150, "weight": 0, "stats": {"con": 2, "hp_max": 5}, "description": "Warm am Finger."},
+		{"id": "crypt_ring", "name": "Ring der Totenwache", "type": "armor", "slot": "accessory", "category": "jewelry", "icon": "res://assets/gfx/icons/items/crypt_ring.png", "value": 160, "weight": 0, "stats": {"wis": 1, "hp_max": 4, "resist_dark": 15}, "description": "Kühl am Finger. Wer ihn trägt, fürchtet die Schatten weniger."}
 	]
 }

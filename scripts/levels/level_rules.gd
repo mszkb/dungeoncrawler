@@ -10,6 +10,7 @@ extends RefCounted
 ##   "edge:<x>,<y>,<Richtung>" beliebige Kante (z. B. "edge:4,7,E")
 ##   "flag:<name>"            Game-Flag setzen/umschalten
 
+const SAFE_HINT := "Hier könnt ihr sicher rasten."
 const EDGE_TYPES := ["door", "gate", "secret", "illusion"]
 ## Typen, die Schalter-Ziele aktivieren können.
 const ACTIVATOR_TYPES := ["switch", "lever", "plate", "sequence"]
@@ -104,14 +105,37 @@ static func required_keys(props: Dictionary) -> Array[String]:
 
 ## Liegt `cell` in einer Rast-Zone (Entity `safe_zone`, Rechteck x, y, props.w/h)?
 static func is_safe(m: DungeonMap, cell: Vector2i) -> bool:
+	return not safe_zone_at(m, cell).is_empty()
+
+
+## Warum man in dieser Rast-Zone sicher ist (`props.text`), "" außerhalb.
+static func safe_text(m: DungeonMap, cell: Vector2i) -> String:
+	var e := safe_zone_at(m, cell)
+	if e.is_empty():
+		return ""
+	return str(e.get("props", {}).get("text", "Hier kann euch niemand überraschen. " + SAFE_HINT))
+
+
+static func safe_zone_at(m: DungeonMap, cell: Vector2i) -> Dictionary:
 	if m == null:
-		return false
+		return {}
 	for e in m.get_entities_of_type("safe_zone"):
 		var p: Dictionary = e.get("props", {})
 		var r := Rect2i(
 			int(e.get("x", 0)), int(e.get("y", 0)), int(p.get("w", 1)), int(p.get("h", 1))
 		)
 		if r.has_point(cell):
+			return e
+	return {}
+
+
+## Grenzt `cell` offen an eine Rast-Zone mit Lagerfeuer? (Hinweis im Vorbeigehen)
+static func is_beside_camp(m: DungeonMap, cell: Vector2i) -> bool:
+	for d in 4:
+		var n := cell + Dir.vec(d)
+		if str(safe_zone_at(m, n).get("props", {}).get("kind", "")) != "camp":
+			continue
+		if m.is_walkable(n) and not m.edge_blocks_movement(cell, d):
 			return true
 	return false
 

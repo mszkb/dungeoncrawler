@@ -30,7 +30,7 @@
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
     " # . . . . . # # # # # # # . # # # # # # # # # # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
-    " # . . . . . # # # # # # # . # # # # # # # # # # ",
+    " # . . . . . # # # # # # # . . . # # # # # # # # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
     " # . . . . . # . . # . . # . # # # # # # # # # # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
@@ -46,7 +46,7 @@
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
     " # . . . . . # # # # # # # # # # # # # . . . . # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
-    " # . . . . . # # # # # # # # # # # # # . . . . # ",
+    " # . . . . . # # # # # # # # # # # . . . . . . # ",
     "+ + + + + + + + + + + + + + + + + + + + +G+ + + +",
     " # . . . . . # # # # # # # # # # # # # # . # # # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
@@ -351,6 +351,50 @@
       }
     },
     {
+      "id": "note_hemmo",
+      "type": "trigger",
+      "x": 5,
+      "y": 17,
+      "props": {
+        "dialog": "note_hemmo",
+        "sprite": "res://assets/gfx/icons/items/book.png",
+        "sprite_size": 0.25
+      }
+    },
+    {
+      "id": "sign_mugs",
+      "type": "sign",
+      "x": 1,
+      "y": 16,
+      "facing": "W",
+      "props": {
+        "text": "Eine Reihe Haken für Bierkrüge, darunter Namen. Unter dem dritten Haken ist das Holz blank gescheuert. Der Krug daran ist voll.",
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
+      }
+    },
+    {
+      "id": "sign_heights",
+      "type": "sign",
+      "x": 13,
+      "y": 6,
+      "facing": "E",
+      "props": {
+        "text": "Kerben im Türpfosten, jede ein Stück höher, daneben Jahreszahlen. Wessen Größe hier gemessen wurde, steht nicht mehr da.",
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
+      }
+    },
+    {
+      "id": "sign_tally",
+      "type": "sign",
+      "x": 22,
+      "y": 20,
+      "facing": "E",
+      "props": {
+        "text": "Ein Brett voller Striche in Fünferbündeln. Die Wand daneben auch, bis zur Decke. Darunter: „Ablösung verspätet. Rigo.“",
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
+      }
+    },
+    {
       "id": "stairs_up_forest",
       "type": "stairs",
       "x": 1,
@@ -469,7 +513,9 @@
       "y": 8,
       "props": {
         "w": 5,
-        "h": 5
+        "h": 5,
+        "kind": "camp",
+        "text": "Ein Lagerfeuer im alten Vorratsraum. Dicke Mauern und nur eine Tür: Hier überrascht euch niemand. Hier könnt ihr sicher rasten."
       }
     },
     {
@@ -492,6 +538,72 @@
       "props": {
         "text": "Ein fetter, gekrönter Rattenleib erhebt sich aus dem Unrat!",
         "category": "warning"
+      }
+    },
+    {
+      "id": "camp_corridor",
+      "type": "safe_zone",
+      "x": 14,
+      "y": 9,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Eine Feuerstelle in einer Mauernische. Drei Wände, ein Zugang: Eine Wache genügt. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_corridor",
+      "type": "campfire",
+      "x": 15,
+      "y": 9,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "camp_levers",
+      "type": "safe_zone",
+      "x": 17,
+      "y": 17,
+      "props": {
+        "w": 2,
+        "h": 1,
+        "kind": "camp",
+        "text": "Ein altes Wachfeuer in einer engen Nische. Hier kommt immer nur einer durch, überraschen kann euch keiner. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_levers",
+      "type": "campfire",
+      "x": 17,
+      "y": 17,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "safe_inn",
+      "type": "safe_zone",
+      "x": 1,
+      "y": 1,
+      "props": {
+        "w": 5,
+        "h": 5,
+        "kind": "inn",
+        "text": "Der Krumme Krug, Bertas Gasthaus. Die Wirtin lässt nichts Böses über die Schwelle, hier greift euch nie jemand an. Hier könnt ihr sicher rasten."
+      }
+    },
+    {
+      "id": "campfire_merchant",
+      "type": "campfire",
+      "x": 1,
+      "y": 12,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/campfire.png",
+        "blocks": true
       }
     }
   ],

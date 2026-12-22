@@ -156,6 +156,17 @@ Prompt-Rahmen wie oben; Texturen und Ufer in Draufsicht, Clutter von der Seite.
 | `assets/gfx/biomes/forest/clutter/{reeds,water_stones}_{1,2,3}.png` | je ein 3:1-Bild mit drei Varianten, per `ai_sprite` zerlegt |
 | `assets/gfx/icons/items/boat.png` | Ruderboot, 3:1 mit drei Ansichten, verwendet die linke |
 
+### Umfärbungen: Icons der Gruft (Paket A)
+
+Bearbeitung der oben genannten KI-Icons (gleiche Ausnahme und Lizenz), keine neue Generierung.
+Skript: `tools/assets/crypt_icons.py`, Farben aus Resurrect 64.
+
+| Datei | Vorlage |
+|---|---|
+| `assets/gfx/icons/items/crypt_mace.png` | `icons/items/mace.png` |
+| `assets/gfx/icons/items/crypt_key.png` | `icons/items/rusty_key.png` |
+| `assets/gfx/icons/items/crypt_ring.png` | `icons/items/ring_vigor.png` |
+
 ### KI-generierte Grafik: UI-Skin (ElevenLabs, #80)
 
 Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, **2026-12-21**,

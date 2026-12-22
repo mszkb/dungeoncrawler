@@ -1,0 +1,48 @@
+{
+  "comment": "Überleben (Paket D), Regeln: docs/survival.md. torch: burn_steps = Brenndauer in Schritten, fade_* = letzte Schritte mit schwächerem Licht. dark: Sicht ohne Licht in Feldern (höchstens 5). food: Stunden in Spielzeit; hp_floor = Anteil der TP, unter den Hunger nie drückt. rest: chance = Überfallrisiko 0..1 je Rast, biomes je Biom, maps je Karten-ID (Vorrang), tags vervielfachen nur im Freien. legacy_torches: Geschenk für Speicherstände ohne diesen Abschnitt.",
+  "torch": {
+    "item": "torch",
+    "burn_steps": 240,
+    "burn_per_combat_round": 1,
+    "fade_steps": 24,
+    "fade_bonus": 0.7,
+    "auto_light": true,
+    "outdoor_phases": ["night"]
+  },
+  "dark": {"sight_tiles": 2.9},
+  "food": {
+    "meal_hours": 18,
+    "starving_hours": 36,
+    "starve_steps": 12,
+    "starve_damage": 1,
+    "hp_floor": 0.5
+  },
+  "rest": {
+    "cap_without_food": 0.5,
+    "ambush_hours": [2, 6],
+    "chance_max": 0.6,
+    "enemy_radius": 4,
+    "enemy_add": 0.25,
+    "tags": {"time:night": 1.5},
+    "biomes": {
+      "forest": {"chance": 0.15, "table": "forest_random"},
+      "cellar": {"chance": 0.25, "table": "cellar_random"},
+      "vault": {"chance": 0.35, "table": "vault_random"}
+    },
+    "default": {"chance": 0.25},
+    "maps": {
+      "crypt_1": {"chance": 0.25, "table": "crypt_random"}
+    },
+    "texts": {
+      "unsafe": "Hier könnt ihr im Schlaf überfallen werden. Sicher rastet ihr nur im Gasthaus und an Lagerfeuern in geschützten Winkeln.",
+      "cleared": "Hier streift nichts mehr umher. Hier könnt ihr sicher rasten."
+    },
+    "risk_labels": [
+      {"up_to": 0.0, "text": "sicher"},
+      {"up_to": 0.2, "text": "gering"},
+      {"up_to": 0.35, "text": "mittel"},
+      {"up_to": 1.0, "text": "hoch"}
+    ]
+  },
+  "legacy_torches": 4
+}

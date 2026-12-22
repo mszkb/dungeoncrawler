@@ -103,6 +103,8 @@ Reservierte Typen (Semantik liefert der jeweilige Bereich):
 | `encounter_zone` | Kampf | `table`, `chance` |
 | `deco` | Grafik | reine Deko |
 | `light` | Levels | Lichtquelle (später) |
+| `safe_zone` | Levels | Rast-Zone `w`,`h`: kein Überfall. `kind` (`camp`/`inn`), `text` = warum es sicher ist, endet mit „… könnt ihr sicher rasten.“ |
+| `campfire` | Grafik/Überleben | leuchtendes Lagerfeuer (`sprite`, `blocks`), Benutzen öffnet das Rast-Fenster; steht immer in einer `safe_zone` |
 | `trigger` | Levels/Dialoge | `on_enter`: Aktion/Event |
 
 ## Laufzeit & Savegames
@@ -123,3 +125,16 @@ Aktuell: Text-Editor mit Monospace-Schrift; `MapLoader.to_dict()` /
 `MapLoader.save_map()` schreiben das Format zurück (Grundlage für Konverter oder
 einen In-Game-Editor). Entschiedener Workflow (#4): Block-Skizzen + Konverter
 und `tools/maps/map_tool.gd` – siehe [`docs/level-design.md`](level-design.md).
+
+## Karten ändern und alte Spielstände
+
+Karten dürfen zwischen Versionen wachsen. Beim Laden vergleicht `MapMigration`
+(`scripts/core/map_migration.gd`) die Karte beim Speichern, den Spielstand und die heutige Karte:
+Neue oder geänderte Felder, Kanten und Entities kommen aus der heutigen Karte, der Fortschritt
+bleibt (besiegte Gegner, leere Truhen, offene Türen). Dafür gilt:
+
+- **Entity-IDs stabil halten.** Eine neue ID ist für alte Stände ein neues Objekt, auch wenn nur
+  der Platz wechselt (`monster_spawn_X_Y`). Ein besiegter Gegner steht dann am neuen Platz wieder da.
+- **Kartengröße nicht ändern.** Sonst beginnt die Karte im alten Stand von vorn.
+- Spielstände bis v0.9.5 kennen ihre Fassung nicht; dafür liegen die alten Karten in
+  `data/saves/legacy_maps.json`. Ab v0.10.0 steht sie im Spielstand (`base`).

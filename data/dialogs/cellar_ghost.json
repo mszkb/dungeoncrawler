@@ -10,6 +10,8 @@
     "ring|siegelring": "ring_kw",
     "losungswort|wort|siegel": "abbey",
     "bier|hopfen": "beer",
+    "mönche|graues jahr|das graue jahr": "monks",
+    "hemmo|hemmo traut": "hemmo",
     "hopfenseele": "after"
   },
   "nodes": {
@@ -28,6 +30,7 @@
       "choices": [
         {"text": "Warum spukst du hier?", "next": "why"},
         {"text": "Weißt du etwas über die Abtei unter dem Keller?", "next": "abbey"},
+        {"text": "Welche Mönche? Die Abtei steht seit hundert Jahren leer.", "if": {"seen": "abbey"}, "next": "monks"},
         {"text": "Ruhe in Frieden, Ulf.", "next": "end"}
       ]
     },
@@ -39,7 +42,9 @@
       ]
     },
     "ring_desc": {"text": "Er ist golden, mit einem Hopfenblatt darauf. Ihr erkennt ihn, er riecht nach Malz. Noch immer.", "next": "end"},
-    "abbey": {"text": "Das Siegel der Abtei öffnet sich nur mit Schlüssel und Losungswort. Das Wort kenne ich. Ich verrate es aber nur dem, der mir meinen Ring zurückbringt. Auch Geister müssen verhandeln.", "next": "menu"},
+    "abbey": {"text": "Das Siegel der Abtei öffnet sich nur mit Schlüssel und Losungswort. Das Wort kenne ich, von den Mönchen. Ich verrate es aber nur dem, der mir meinen Ring zurückbringt. Auch Geister müssen verhandeln.", "next": "menu"},
+    "monks": {"text": "Leer? Sie kamen jede Nacht die Kellertreppe herauf, grau wie Asche, und haben getrunken, ohne dass die Krüge leerer wurden. Bezahlt haben sie immer. Mit Münzen, die keiner mehr kannte.", "next": "menu"},
+    "hemmo": {"text": "Der Krug am dritten Haken. Den spült man nicht, hat mein Meister gesagt, den stellt man voll hin. Morgens war er immer noch voll. Aber warm.", "next": "menu"},
     "waiting": {
       "text": "Mein Ring … habt ihr ihn? Golden, mit Hopfenblatt, riecht nach Malz.",
       "choices": [
