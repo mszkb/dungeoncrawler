@@ -65,6 +65,8 @@ Anlass: Der Hintergrund wirkte verwaschen, und ein heller Baum im Panorama kam n
   die Bäume der Karte. Der Projektinhaber hat diese Ausnahme von „Sichtweite max. 5 Felder“ gewählt;
   Gegner, Gegenstände, Boden und Deko enden weiterhin bei 5 Feldern. Ohne Fackel im Dunkeln entfallen
   die Umrisse.
+- Wolken in einfacher Größe (`clouds_scale = 1`): Im Spielfenster (rund 216 px hoch) ragten von den
+  doppelt großen Wolken nur Zacken zwischen den Baumkronen hervor.
 - Nebel gibt es nur bei passendem Wetter (`mist` in `data/world/weather.json`).
 - Seeufer sind unregelmäßig (`shore_wobble`, `water.gdshader`): Die Böschung ragt nur optisch ins
   Wasserfeld, Laufwege bleiben gleich.

@@ -96,6 +96,7 @@ backdrop_scale = 1
 far_silhouette = true
 far_trees = 4.0
 clouds = ExtResource("sky_clouds")
+clouds_scale = 1
 deco_sprites = Array[Texture2D]([ExtResource("w7_deco_bush"), ExtResource("w7_deco_fern"), ExtResource("w7_deco_mushrooms"), ExtResource("w7_deco_log"), ExtResource("w7_deco_rock"), ExtResource("w7_deco_grass")])
 deco_chance = 0.55
 clutter_sprites = Array[Texture2D]([ExtResource("cl_stones_1"), ExtResource("cl_stones_2"), ExtResource("cl_stones_3"), ExtResource("cl_mushrooms_1"), ExtResource("cl_mushrooms_2"), ExtResource("cl_mushrooms_3"), ExtResource("cl_leaves_1"), ExtResource("cl_leaves_2"), ExtResource("cl_leaves_3"), ExtResource("cl_twigs_1"), ExtResource("cl_twigs_2"), ExtResource("cl_twigs_3"), ExtResource("cl_tufts_1"), ExtResource("cl_tufts_2"), ExtResource("cl_tufts_3"), ExtResource("cl_roots_1"), ExtResource("cl_roots_2"), ExtResource("cl_roots_3"), ExtResource("cl_moss_1"), ExtResource("cl_moss_2"), ExtResource("cl_moss_3")])
