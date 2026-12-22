@@ -97,7 +97,8 @@
         "blocks": true,
         "loot": [
           "forest_key",
-          "gold:30"
+          "gold:30",
+          "ration:4"
         ]
       }
     },
@@ -171,7 +172,8 @@
         "blocks": true,
         "loot": [
           "potion_heal:2",
-          "gold:50"
+          "gold:50",
+          "torch:2"
         ]
       }
     },
@@ -251,7 +253,9 @@
         "blocks": true,
         "loot": [
           "potion_heal",
-          "gold:25"
+          "gold:25",
+          "torch",
+          "ration:4"
         ]
       }
     },

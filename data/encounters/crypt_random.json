@@ -1,0 +1,8 @@
+{
+  "id": "crypt_random",
+  "name": "Gruft (Überfall beim Rasten)",
+  "table": [
+    {"group": "vault_crypt_bones", "weight": 1},
+    {"group": "vault_crypt_dead", "weight": 1}
+  ]
+}

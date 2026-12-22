@@ -92,7 +92,9 @@
         "loot": [
           "crypt_key",
           "antidote",
-          "gold:20"
+          "gold:20",
+          "torch",
+          "ration:4"
         ]
       }
     },

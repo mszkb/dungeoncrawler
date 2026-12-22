@@ -86,7 +86,8 @@ static func _merge_entities(base: Array, saved: Array, shipped: Array) -> Array:
 	return out
 
 
-## Übernimmt nur Felder, die sich in der Karte geändert haben (props einzeln).
+## Übernimmt Felder, die sich in der Karte geändert haben (props einzeln). Hat der Spieler
+## dasselbe Feld verändert (z. B. Beute einer geleerten Truhe), gilt sein Stand.
 static func _merge_dict(base: Dictionary, saved: Dictionary, shipped: Dictionary) -> Dictionary:
 	var out := saved.duplicate(true)
 	for key: Variant in shipped:
@@ -94,10 +95,12 @@ static func _merge_dict(base: Dictionary, saved: Dictionary, shipped: Dictionary
 			continue
 		if key == "props" and base.get(key) is Dictionary and saved.get(key) is Dictionary:
 			out[key] = _merge_dict(base[key], saved[key], shipped[key])
-		else:
+		elif key == "sprite" and saved.has("actor_sprite"):
+			out["actor_sprite"] = shipped[key]  # EncounterDirector benennt es um
+		elif saved.get(key) == base.get(key):
 			out[key] = shipped[key]
 	for key: Variant in base:
-		if not shipped.has(key):
+		if not shipped.has(key) and saved.get(key) == base[key]:
 			out.erase(key)
 	return out
 

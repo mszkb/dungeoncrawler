@@ -30,7 +30,9 @@
       "vault": {"chance": 0.35, "table": "vault_random"}
     },
     "default": {"chance": 0.25},
-    "maps": {},
+    "maps": {
+      "crypt_1": {"chance": 0.25, "table": "crypt_random"}
+    },
     "risk_labels": [
       {"up_to": 0.0, "text": "sicher"},
       {"up_to": 0.2, "text": "gering"},

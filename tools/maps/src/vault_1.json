@@ -192,7 +192,8 @@
         "blocks": true,
         "loot": [
           "seal_moon",
-          "potion_mana:2"
+          "potion_mana:2",
+          "ration:4"
         ]
       }
     },
@@ -205,7 +206,8 @@
         "blocks": true,
         "loot": [
           "seal_star",
-          "gold:100"
+          "gold:100",
+          "torch:2"
         ]
       }
     },
@@ -218,7 +220,9 @@
         "blocks": true,
         "loot": [
           "potion_heal:3",
-          "gold:80"
+          "gold:80",
+          "torch:2",
+          "ration:4"
         ]
       }
     },

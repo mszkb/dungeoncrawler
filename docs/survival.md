@@ -18,7 +18,7 @@ nicht nervig** sein. Deshalb gilt überall:
 | Brenndauer | 240 Schritte (8 Spielstunden), je Kampfrunde 1 Schritt |
 | Licht | +1,5 Felder; in den letzten 24 Schritten nur noch +0,7 und eine Warnung |
 | Dunkel ohne Licht | Sicht 2,9 statt 5 Felder, auch die Karte zeichnet nur noch so weit mit |
-| Startvorrat | 4 Fackeln, Nachschub bei Wirtin und Händler (5 Gold) |
+| Startvorrat | 4 Fackeln, Nachschub bei Wirtin und Händler (5 Gold), sparsam in Truhen von Wald, Gewölbe und Gruft |
 
 - **Dunkel** ist jede Karte, deren Biom eine Decke hat (Keller, Gewölbe, künftig Gruft).
   Ausnahme je Karte: `meta.dark` = `true`/`false`. Rast-Zonen (`safe_zone`) sind beleuchtet.
@@ -56,6 +56,7 @@ Proviant und erwartete Erholung. Erst die Bestätigung (Enter oder nochmal R) ra
 | Wald | 15 % | `forest_random` |
 | Keller | 25 % | `cellar_random` |
 | Gewölbe | 35 % | `vault_random` |
+| Gruft | 25 % | `crypt_random` (schwächer als das Gewölbe) |
 
 Nacht im Freien ×1,5. Kartengegner in höchstens 4 Feldern (auch hinter Wänden): +25 Prozentpunkte.
 Höchstens 60 %. Unbekannte Biome: 25 % mit der Tabelle der Begegnungszone; gibt es

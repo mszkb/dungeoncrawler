@@ -43,6 +43,8 @@ func _assert_forest_updated_with_progress() -> void:
 	assert_eq(m.get_edge(Vector2i(1, 4), Dir.S), DungeonMap.Edge.DOOR_OPEN, "Tor offen")
 	assert_true(m.get_entity("monster_spawn_5_3").is_empty(), "besiegt bleibt besiegt")
 	assert_true(bool(m.get_entity("chest_bandits")["props"]["opened"]), "Truhe leer")
+	assert_eq(m.get_entity("chest_bandits")["props"]["loot"], [], "keine neue Beute darin")
+	assert_has(m.get_entity("chest_ruin")["props"]["loot"], "torch:2", "volle Truhe ergänzt")
 	assert_eq(m.get_explored(Vector2i(3, 15)), 2)
 	assert_true(Game.get_flag("test_progress"))
 
@@ -69,6 +71,17 @@ func test_saving_again_keeps_everything() -> void:
 	assert_true(Game.map.get_entity("monster_spawn_12_7").is_empty())
 	assert_eq(Game.map.get_edge(Vector2i(1, 9), Dir.E), DungeonMap.Edge.OPEN)
 	_assert_layers_equal_except_progress()
+
+
+## Vorräte (Paket D) gibt es auch dort, wo kein Händler ist.
+func test_supplies_in_areas_without_shop() -> void:
+	for id: String in ["forest_1", "vault_1", "crypt_1"]:
+		var loot: Array = []
+		for e in MapLoader.load_map(id).get_entities_of_type("chest"):
+			loot.append_array(e["props"].get("loot", []))
+		var text := ",".join(PackedStringArray(loot))
+		assert_string_contains(text, "torch")
+		assert_string_contains(text, "ration")
 
 
 func _assert_layers_equal_except_progress() -> void:
