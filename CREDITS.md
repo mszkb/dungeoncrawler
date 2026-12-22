@@ -137,9 +137,8 @@ Prompt-Rahmen wie oben (Draufsicht, *„seen straight from above“*).
 | `assets/gfx/weather/snow_cover.png` | 1:1 deckend; Box-Filter 128×128, Nahtangleich, Resurrect 64 |
 | `assets/gfx/weather/snow_patch_{1,2,3}.png` | ein 3:1-Bild mit drei Schneeflecken, per `ai_sprite` zerlegt (64×64, gleicher Maßstab) |
 
-Die Wetter-Partikel (`assets/gfx/weather/rain_*`, `snow_*`, `leaf_*`, `dust_1`) und die
-HUD-Icons `time_*`/`weather_*`: siehe Effekte. Tropfen, Laub, Staub: selbst gepixelt
-(`tools/assets/selfmade.py`, CC0, Projekt).
+Die Wetter-Partikel (`assets/gfx/weather/rain_*`, `snow_*`, `leaf_*`, `dust_1`) sind
+selbst gepixelt (`tools/assets/selfmade.py`, CC0, Projekt). HUD-Icons: siehe Effekte.
 
 ### KI-generierte Grafik: Wasser (ElevenLabs, #81)
 
