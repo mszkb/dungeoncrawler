@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.9.1 | 2026-12-22 | Kompass mit Ort, Uhrzeit und Wetter oben mittig in der Ansicht, Feld unten rechts frei (#84) |
 | v0.9.0 | 2026-12-22 | Langsameres Tempo: ein Feldwechsel höchstens alle 250 ms (#82); Zufallskämpfe ab dem Keller, im Schnitt alle 48–60 Schritte, im Wald nur sichtbare Gegner (#83); Dialog, Steuerung und Kampfmenü in der Mitte (#84) |
 | v0.8.4 | 2026-12-22 | Kampfposen für Velmor, Runengolem, Skelettschütze und Tintenschatten; damit haben alle 24 Gegner Ruhe- und Angriffsbilder |
 | v0.8.3 | 2026-12-22 | Düstere Grafik komplett (#80): NPCs, Truhen und Deko in 96×96, Keller und Gewölbe mit Türen, Gittern, Treppen und Gruben in 128×128, Licht dort angepasst; Gegner bewegen sich im Kampf (`CombatAnim`: Ruhe- und Angriffsposen für 20 Gegner, abschaltbar in den Optionen); eigene Figuren für Gefangenen, Ulf und Selene |

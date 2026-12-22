@@ -37,6 +37,15 @@ offset_top = 4.0
 offset_right = 520.0
 offset_bottom = 254.0
 
+[node name="Compass" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 216.0
+offset_top = 4.0
+offset_right = 424.0
+offset_bottom = 32.0
+script = ExtResource("6_compass")
+
 [node name="OverlayHost" type="Control" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
@@ -116,15 +125,6 @@ offset_top = 50.0
 offset_right = 357.0
 offset_bottom = 92.0
 columns = 2
-
-[node name="Compass" type="Control" parent="Bottom"]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 522.0
-offset_top = 4.0
-offset_right = 630.0
-offset_bottom = 96.0
-script = ExtResource("6_compass")
 
 [node name="ActionBar" type="GridContainer" parent="Bottom/Controls"]
 unique_name_in_owner = true

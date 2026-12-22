@@ -39,14 +39,19 @@ func test_frame_follows_bottom_mode() -> void:
 func test_bottom_columns_align_with_top() -> void:
 	var left := layout.party_bar.left_rect
 	var right := layout.party_bar.right_rect
-	var compass: Control = layout.get_node("%Compass")
 	var view := layout.dungeon_view.get_global_rect()
 	var map := layout.mini_map.get_global_rect()
 	assert_eq([map.position.x, map.end.x], [left.position.x, left.end.x], "Karte = Spalte links")
 	var log_r := layout.message_log.get_global_rect()
 	assert_true(log_r.position.x >= view.position.x and log_r.end.x <= view.end.x, "Log")
-	var comp := compass.get_global_rect()
-	assert_true(comp.position.x >= right.position.x and comp.end.x <= right.end.x, "Kompass")
+	# Kompass oben mittig in der Ansicht, das Feld unten rechts bleibt frei (#84)
+	var comp := layout.compass.get_global_rect()
+	assert_true(view.encloses(comp) and comp.end.y < 180.0, "Kompass in der oberen Hälfte")
+	assert_eq(comp.get_center().x, view.get_center().x, "Kompass mittig")
+	var free := Rect2(right.position.x, layout.bottom.global_position.y, right.size.x, 98)
+	for c: Node in layout.bottom.find_children("*", "Control", true, false):
+		if (c as Control).get_child_count() == 0:
+			assert_false((c as Control).get_global_rect().intersects(free), "frei: %s" % c.name)
 	# Bedienung in der Mitte (#84): Aktionen links und rechts vom Pfeilkreuz, symmetrisch
 	var act := layout.action_bar.get_global_rect()
 	var act_r := layout.action_bar_right.get_global_rect()
@@ -56,7 +61,7 @@ func test_bottom_columns_align_with_top() -> void:
 	var mid := view.get_center().x
 	assert_almost_eq(pad.get_center().x, mid, 1.0, "Pfeilkreuz mittig")
 	assert_almost_eq((act.position.x + act_r.end.x) / 2.0, mid, 1.0, "Aktionen mittig")
-	for r: Rect2 in [log_r, act, act_r, pad, comp]:
+	for r: Rect2 in [log_r, act, act_r, pad]:
 		assert_true(layout.bottom.get_global_rect().encloses(r), "im unteren Rand")
 	assert_false(log_r.intersects(act) or log_r.intersects(pad), "Log über den Tasten")
 

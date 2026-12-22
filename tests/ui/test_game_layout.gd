@@ -84,6 +84,22 @@ func test_log_history_is_capped() -> void:
 	assert_eq(layout.message_log.lines.size(), UiMessageLog.HISTORY)
 
 
+func test_compass_caption_fits_and_hides_in_combat() -> void:
+	var c := layout.compass
+	var room := c.size.x - 2 * (UiCompass.PAD + UiCompass.ICON + 2)
+	c.time_text = "T100, 23:59"
+	for file in DirAccess.get_files_at("res://data/maps"):
+		if file.ends_with(".json"):
+			c.map_name = MapLoader.load_map(file.get_basename()).display_name
+			var font := c.get_theme_default_font()
+			var w := font.get_string_size(c.caption(), 0, -1, UiThemeBuilder.base_size()).x
+			assert_true(w <= room, "%s: %d > %d" % [c.caption(), w, room])
+	Game.mode = Game.Mode.COMBAT
+	assert_false(c.visible)
+	Game.mode = Game.Mode.EXPLORE
+	assert_true(c.visible)
+
+
 func test_compass_follows_facing() -> void:
 	var compass: UiCompass = layout.get_node("%Compass")
 	Game.mover.turn(Dir.W)

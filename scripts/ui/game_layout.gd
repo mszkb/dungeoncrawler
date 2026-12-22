@@ -2,7 +2,8 @@ class_name GameLayout
 extends Control
 ## Hauptlayout im Spiel (#17, #72), Wizardry-7-artig (640×360, docs/ui-layout.md):
 ## Mitte Ego-Ansicht (DungeonView 400×250), links/rechts Party-Panels (vorne/hinten),
-## unten Karte und Kompass außen, dazwischen (`UiBottomBar`) Controls-Modus (Log,
+## oben in der Ansicht der Kompass, unten links die Karte, rechts ein freies Feld,
+## dazwischen (`UiBottomBar`) Controls-Modus (Log,
 ## Aktionen, Pfeilkreuz) oder Text-Modus (Dialog-Box).
 ## Fenster (Inventar, Charakter, Karte, Basis, Pause) liegen im `Screens`-Host.
 
@@ -55,6 +56,7 @@ var pending_level_ups: Array = []
 @onready var party_bar: UiPartyBar = %PartyBar
 @onready var message_log: UiMessageLog = %Log
 @onready var mini_map: UiAutomapView = %MiniMap
+@onready var compass: UiCompass = %Compass
 @onready var move_pad: GridContainer = %MovePad
 @onready var combat_bar: GridContainer = %CombatBar
 @onready var action_bar: GridContainer = %ActionBar
@@ -345,6 +347,8 @@ func show_offline_report(report: Dictionary) -> void:
 func _on_mode_changed(_old: int, new_mode: int) -> void:
 	var in_combat := new_mode == Game.Mode.COMBAT
 	move_pad.visible = not in_combat
+	# Im Kampf stehen dort Runde, Ziel und Auto-Anzeige
+	compass.visible = not in_combat
 	# Eigene Kampfleiste nur ohne Kampf-UI (die hat ein eigenes Befehlsmenü)
 	combat_bar.visible = in_combat and combat_ui == null
 	# Die Kampf-UI zeichnet Menü und Log in den unteren Rand und Party-Felder über die Slots

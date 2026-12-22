@@ -1,6 +1,6 @@
 # Übergabe: Integrations-Session (Engine/Renderer/UI/Welt)
 
-Stand: 2026-12-22. Veröffentlicht ist **v0.9.0**. Ab v0.3.0 kommen
+Stand: 2026-12-22. Veröffentlicht ist **v0.9.1**. Ab v0.3.0 kommen
 die Releases aus dieser Session.
 
 ## Releases (alle auf `main`, Tag automatisch per `release-tag.yml`)
@@ -19,6 +19,7 @@ die Releases aus dieser Session.
 | 0.8.3 | #80 düstere NPCs, Deko, Keller und Gewölbe; Gegner-Animation im Kampf |
 | 0.8.4 | Kampfposen für die letzten vier Gegner |
 | 0.9.0 | Schritte höchstens alle 250 ms (#82), Zufallskämpfe ab dem Keller (#83), Bedienung in der Mitte (#84) |
+| 0.9.1 | Kompass oben in der Ansicht, Feld unten rechts frei (#84) |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 

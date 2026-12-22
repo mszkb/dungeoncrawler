@@ -15,13 +15,14 @@ skalieren).
      | Slot 3  |   |   (Inventar, Karte …)     |   | Slot 6  |
      +---------+   +---------------------------+   +---------+    254
      +---------+   +---------------------------+   +---------+    258
-     | Karte   |   | Log, Aktionen + Pfeilkreuz|   | Kompass |
-     | (immer) |   | ODER Text ODER Kampf      |   | (immer) |
+     | Karte   |   | Log, Aktionen + Pfeilkreuz|   | frei    |
+     | (immer) |   | ODER Text ODER Kampf      |   |         |
      +---------+   +---------------------------+   +---------+    356
 ```
 
 **Alles, was man liest oder bedient, liegt in der Mitte** unter bzw. in der Ansicht (#84):
-Dialog, Steuerung und Kampfmenü. Außen stehen nur Anzeigen (Party, Karte, Kompass).
+Dialog, Steuerung und Kampfmenü. Außen stehen nur Anzeigen (Party, Karte); der Kompass
+sitzt oben mittig in der Ansicht. Das Feld unten rechts bleibt vorerst leer.
 
 ## Bereiche (Basis-Pixel)
 
@@ -33,7 +34,8 @@ Dialog, Steuerung und Kampfmenü. Außen stehen nur Anzeigen (Party, Karte, Komp
 | Unterer Rand | 4, 258, 632, 98 | drei Spalten wie oben |
 | – links | 4, 258, 112, 98 | Mini-Map, in jedem Modus |
 | – Mitte | 120, 258, 400, 98 | Controls oder Kampf; Text ragt bis y 206 in die Ansicht (400×150) |
-| – rechts | 524, 258, 112, 98 | Kompass, Ort, Uhrzeit, in jedem Modus |
+| – rechts | 524, 258, 112, 98 | frei (nur Steingrund) |
+| Kompass | 216, 4, 208, 28 | Blickrichtung, Ort, Uhrzeit, Icons für Tageszeit und Wetter; im Kampf ausgeblendet |
 
 Party-Aufteilung: **links = Vorderreihe, rechts = Hinterreihe** (Party max. 6,
 vorne max. 3). So ist die Formation direkt sichtbar. Slot: Portrait 32×32, Name,
