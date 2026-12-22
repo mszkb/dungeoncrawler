@@ -297,3 +297,47 @@ func test_forest_ground_and_bushes_reach_beyond_the_trees() -> void:
 		assert_not_null(_open_sprites().get_node_or_null("Thicket_%d_%d" % [c.x, c.y]), str(c))
 	# weit genug: Boden reicht über die Sichtgrenze der Kamera hinaus
 	assert_gt(6.0, view._camera.far - DungeonView.EYE_BACK)
+
+
+## #87: Neben der Gruppe steht Dickicht genau dort, wo ihr Feld seitlich zu ist.
+func test_side_thicket_only_where_side_is_closed() -> void:
+	var m := MapLoader.load_map("forest_1")
+	view.set_map(m)
+	var closed := 0
+	var open := 0
+	for y in m.height:
+		for x in m.width:
+			var p := Vector2i(x, y)
+			if m.is_solid(p):
+				continue
+			for d in 4:
+				view.set_view(p, d)
+				for side: Array in [["L", -1], ["R", 1]]:
+					var dir := posmod(d + int(side[1]), 4)
+					var shut := m.get_face(p, dir) == DungeonMap.Edge.WALL
+					closed += 1 if shut else 0
+					open += 0 if shut else 1
+					for i in OpenThicket.SIDE_LAYERS.size():
+						var node := _open_sprites().get_node("Side_%s_%d" % [side[0], i]) as Node3D
+						if node.visible != shut:
+							fail_test("%s Blick %s Seite %s" % [p, Dir.NAMES[d], side[0]])
+							return
+	assert_gt(closed, 100)
+	assert_gt(open, 100)
+
+
+## Der unentdeckte Geheimgang neben der Gruppe: seitliches Dickicht statt riesigem Klotz.
+func test_hedge_beside_party_is_replaced_by_side_thicket() -> void:
+	view.set_map(MapLoader.load_map("forest_1"))
+	view.set_view(Vector2i(1, 9), Dir.N)
+	assert_false((_open_sprites().get_node("Hedge_1_9_E") as Node3D).visible)
+	assert_true((_open_sprites().get_node("Side_R_0") as Node3D).visible)
+	# Aufgedeckt: sofort offen, auch ohne Schritt; die andere Seite bleibt zu
+	view.map.set_edge(Vector2i(1, 9), Dir.E, DungeonMap.Edge.OPEN)
+	view.rebuild()
+	assert_false((_open_sprites().get_node("Side_R_0") as Node3D).visible)
+	assert_true((_open_sprites().get_node("Side_L_0") as Node3D).visible)
+	view.map.set_edge(Vector2i(1, 9), Dir.E, DungeonMap.Edge.SECRET)
+	view.rebuild()
+	view.set_view(Vector2i(1, 9), Dir.E)
+	assert_true((_open_sprites().get_node("Hedge_1_9_E") as Node3D).visible)

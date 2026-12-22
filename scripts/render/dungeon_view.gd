@@ -579,10 +579,10 @@ func _build_open_sprites() -> void:
 			node.position = Vector3(cell.x + 0.5 + jx, 0.0, cell.y + 0.5 + jz) * CELL
 			node.name = "Tree_%d_%d_%d" % [cell.x, cell.y, i]
 			_open.add_child(node)
-	if not t.thicket_sprites.is_empty():
-		_thicket.build(self, _open)
 	if not t.deco_sprites.is_empty():
 		_build_open_deco()
+	if not t.thicket_sprites.is_empty():
+		_thicket.build(self, _open)
 
 
 ## Deko am Rand offener Felder (Richtung einer massiven Nachbarzelle), verdeckt Kanten.

@@ -39,6 +39,8 @@ Stammt der Stand aus der Zeit vor v0.9.2, stehen an die Engstellen versetzte Geg
 
 ## Atmosphäre
 
+- [ ] Wald (ab v0.10.1): Neben der Gruppe steht Dickicht, wo es nicht weitergeht. Freier Boden bis
+      zum Bildrand heißt: Hier geht es ab. Passt das jetzt zur Minimap?
 - [ ] Porträts, Inventar und Zauberbuch: düsterer, aber noch gut lesbar?
 - [ ] Bögen und Säulen in Keller, Gewölbe und Gruft. Säulen sind nur Optik und blockieren nicht.
 
