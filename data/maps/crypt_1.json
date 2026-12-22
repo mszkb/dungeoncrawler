@@ -296,7 +296,7 @@
       "y": 11,
       "facing": "S",
       "props": {
-        "wall_sprite": "res://assets/gfx/deco/common/sign.png",
+        "wall_sprite": "res://assets/gfx/deco/vault/tablet.png",
         "text": "Eine Inschrift: \"Drei Brüder hielten das Tor. Zwei genügen. Der mittlere stört.\""
       }
     },
@@ -307,7 +307,7 @@
       "y": 8,
       "facing": "N",
       "props": {
-        "wall_sprite": "res://assets/gfx/deco/common/sign.png",
+        "wall_sprite": "res://assets/gfx/deco/vault/tablet.png",
         "text": "Eine Inschrift: \"Sechs senken den Blick. Der Siebte schaut nach Norden und hütet, was wir verschweigen.\""
       }
     },
@@ -318,7 +318,7 @@
       "y": 8,
       "facing": "N",
       "props": {
-        "wall_sprite": "res://assets/gfx/deco/common/sign.png",
+        "wall_sprite": "res://assets/gfx/deco/vault/memorial.png",
         "text": "Eine Tafel mit zwölf Zeilen. Jeder Name ist herausgekratzt. Darunter: \"Die Totenwache. Unvergessen.\""
       }
     },

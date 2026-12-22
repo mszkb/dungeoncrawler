@@ -22,6 +22,14 @@ const DARK := {
 	"res://assets/gfx/npc/": DECO_PALETTE,
 	"res://assets/gfx/deco/": DECO_PALETTE,
 }
+## Waldboden (Resurrect 64) mit gemaltem Bauteil (interior-dark)
+const MIXED := [
+	"res://assets/gfx/biomes/forest/door.png",
+	"res://assets/gfx/biomes/forest/door_open.png",
+	"res://assets/gfx/biomes/forest/grate.png",
+	"res://assets/gfx/biomes/forest/pit.png",
+	"res://assets/gfx/biomes/forest/stairs_down.png",
+]
 ## Figur stammt aus dem Monster-Bogen (Velmor)
 const MONSTER_FIGURES := ["res://assets/gfx/npc/velmor.png"]
 
@@ -46,6 +54,8 @@ func _read(path: String) -> Dictionary:
 func _palette_for(path: String) -> Dictionary:
 	if path in MONSTER_FIGURES:
 		return _dark[MONSTER_PALETTE]
+	if path in MIXED:
+		return _colors.merged(_dark[INTERIOR_PALETTE])
 	for dir: String in DARK:
 		if path.begins_with(dir):
 			return _dark.get(DARK[dir], _colors)

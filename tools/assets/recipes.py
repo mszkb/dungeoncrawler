@@ -34,13 +34,14 @@ def src(s, **kw):
 r(B + "forest/wall.png", src="self:forest_wall")
 r(B + "forest/wall_2.png", src="self:forest_wall_2")
 r(B + "forest/floor.png", src=F + "grass/grass_1_new.png", hue=-8, sat=0.85, bright=0.38)
-r(B + "forest/door.png", src="self:forest_gate")
-r(B + "forest/door_open.png", src="self:forest_gate_open")
-r(B + "forest/grate.png", src="self:grate_wood")
-r(B + "forest/stairs_down.png", src="dcss:dungeon/gateways/stone_stairs_down.png", hue=40,
-  sat=0.6)
-r(B + "forest/pit.png", bright=0.38, layers=[src(F + "grass/grass_1_new.png", hue=-8, sat=0.85),
-                                src("self:pit_hole")])
+# Tor, Gitter, Treppe und Grube: gemalte Bauteile wie in den Innenräumen, moosiger Feldstein
+RUIN = "elevenlabs:interior/dark_1.png"
+r(B + "forest/door.png", ruin=RUIN, cell=0, grid=3)
+r(B + "forest/door_open.png", ruin=RUIN, cell=1, grid=3)
+r(B + "forest/grate.png", ruin=RUIN, cell=2, grid=3)
+r(B + "forest/stairs_down.png", ruin=RUIN, cell=3, grid=3, size=112,
+  ground=B + "forest/w7/ground_1.png")
+r(B + "forest/pit.png", ruin=RUIN, cell=5, grid=3, size=104, ground=B + "forest/w7/ground_1.png")
 
 # ------------------------------------------------------------------ KI-Texturen (ElevenLabs)
 # Wand/Boden/Decke je Biom, generiert mit gpt-image-2.5 über ElevenLabs (Prompts in
@@ -62,9 +63,6 @@ for _biome, _surfaces in {
         _kw = {"bright": {"floor": 0.4, "ceiling": 0.38}.get(_s, 0.42)}
         _kw.update(EL_TUNE.get(f"{_biome}/{_s}", {}))
         r(B + f"{_biome}/{_s}.png", src=EL + f"{_biome}_{_s}.png", box=64, seam=3, **_kw)
-    # Grube auf dem neuen Boden (gebaute Datei), damit Boden und Grube zusammenpassen
-    r(B + f"{_biome}/pit.png", levels=False,
-      layers=[src("out:" + B + f"{_biome}/floor.png"), src("self:pit_hole")])
 
 # ------------------------------------------------------------------ Wald im W7-Stil (KI)
 # Freistehende Sprites mit Alpha statt Kachelwände (Vertrag mit dem Renderer: Bäume
@@ -270,11 +268,20 @@ SCENE_SHEETS = {
                ("deco/common/button", {"fill": 28, "top": 34}),
                ("deco/common/keyhole", {"fill": 36, "top": 32})],
 }
-SCENE_CELLS = {_e[0]: ("npc/" + _s, 3, _i, _e[1]) for _s, _es in SCENE_SHEETS.items()
+# Story und Gruft (2026-12-22): Steine, Wandtafeln, Zettel am Boden, Kahn
+SCENE_SHEETS["story_1"] = [
+    ("deco/forest/border_stone", {"fill": 82}), ("deco/forest/flood_stone", {"fill": 86}),
+    ("deco/forest/well_slab", {"fill": 88}), ("deco/common/inscription", {"wide": 66, "top": 20}),
+    ("deco/vault/tablet", {"wide": 70, "top": 16}),
+    ("deco/vault/memorial", {"wide": 62, "top": 12}), ("deco/common/note", {"fill": 30}),
+    ("deco/common/notebook", {"fill": 32}), ("deco/forest/barge", {"fill": 96})]
+_dir = {"story_1": "story/"}  # Ordner der Vorlagen, sonst npc/
+SCENE_CELLS = {_e[0]: (_dir.get(_s, "npc/") + _s, 3, _i, _e[1]) for _s, _es in SCENE_SHEETS.items()
                for _i, _e in enumerate(_es) if _e}
 for _id, (_s, _g, _i, _place) in SCENE_CELLS.items():
     r(f"res://assets/gfx/{_id}.png", painted=f"elevenlabs:{_s}.png", cell=_i, grid=_g,
       place=_place, pal="deco-dark")
+RECIPES["res://assets/gfx/deco/vault/memorial.png"]["gain"] = 0.6
 RECIPES["res://assets/gfx/deco/forest/signpost.png"] = RECIPES["res://assets/gfx/npc/signpost.png"]
 r("res://assets/gfx/deco/common/lever_down.png", **RECIPES["res://assets/gfx/deco/common/lever_up.png"],
   flip=14)
@@ -292,10 +299,13 @@ PORTRAIT_SHEETS = {
     "npc_2": ["npc_velmor", "npc_ghost", "npc_chronicler", "npc_hermit"],
     "npc_3": ["npc_priest", "npc_prisoner", "npc_signpost", "npc_ferryman"],
 }
+ELVES = ["warrior_3", "rogue_3", "cleric_3", "mage_1"]
+ELF_SKIN = [8, -8, 17]  # aschviolett
 for _sheet, _ids in PORTRAIT_SHEETS.items():
     for _q, _n in enumerate(_ids):
         r(f"res://assets/gfx/portraits/{_n}.png", cell=_q,
-          dark_portrait=f"elevenlabs:portraits/{_sheet}.png")
+          dark_portrait=f"elevenlabs:portraits/{_sheet}.png",
+          look={"hue": ELF_SKIN} if _n in ELVES else {})
 for _n, _sheet, _q in [("forest_hermit", "npc_2", 3), ("cellar_innkeeper", "npc_1", 0)]:
     r(f"res://assets/gfx/portraits/{_n}.png", cell=_q,
       dark_portrait=f"elevenlabs:portraits/{_sheet}.png")  # gleiches Bild, zweiter Name

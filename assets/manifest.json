@@ -15,24 +15,24 @@
    64
   ],
   "res://assets/gfx/biomes/forest/door.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/forest/door_open.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/forest/grate.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/forest/stairs_down.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/forest/pit.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/cellar/wall.png": [
    128,
@@ -630,6 +630,18 @@
    96,
    96
   ],
+  "res://assets/gfx/deco/common/inscription.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/deco/common/note.png": [
+   32,
+   32
+  ],
+  "res://assets/gfx/deco/common/notebook.png": [
+   32,
+   32
+  ],
   "res://assets/gfx/deco/forest/bush.png": [
    96,
    96
@@ -651,6 +663,22 @@
    96
   ],
   "res://assets/gfx/deco/forest/rock.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/deco/forest/border_stone.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/deco/forest/flood_stone.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/deco/forest/well_slab.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/deco/forest/barge.png": [
    96,
    96
   ],
@@ -703,6 +731,14 @@
    96
   ],
   "res://assets/gfx/deco/vault/niche.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/deco/vault/tablet.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/deco/vault/memorial.png": [
    96,
    96
   ],

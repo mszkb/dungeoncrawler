@@ -44,10 +44,12 @@ PORTRAITS = ([f"{c}_{i}" for c in ["warrior", "mage", "cleric", "rogue"] for i i
              + [f"npc_{n}" for n in NPCS] + ["npc_ferryman", "forest_hermit", "cellar_innkeeper"])
 DECO = {
     "common": ["chest", "chest_open", "sign", "lever_up", "lever_down", "torch_wall",
-               "button", "keyhole"],
-    "forest": ["bush", "stump", "mushrooms", "campfire", "signpost", "rock"],
+               "button", "keyhole", "inscription", "note", "notebook"],
+    "forest": ["bush", "stump", "mushrooms", "campfire", "signpost", "rock",
+               "border_stone", "flood_stone", "well_slab", "barge"],
     "cellar": ["barrel", "crate", "shelf", "cobweb", "bottles", "bones"],
-    "vault": ["altar", "statue", "bones", "crystal", "portal", "sarcophagus", "niche"],
+    "vault": ["altar", "statue", "bones", "crystal", "portal", "sarcophagus", "niche", "tablet",
+              "memorial"],
 }
 ITEMS = ["sword", "dagger", "axe", "mace", "staff", "bow", "shield", "helmet",
          "armor_leather", "armor_chain", "robe", "boots", "gloves", "ring", "amulet",
@@ -146,7 +148,8 @@ def entries():
     for b in BIOMES:
         for s in SURFACES:
             if s not in NO_CEILING.get(b, []):
-                n = 64 if b == "forest" else 128  # v1.12 (#80): Keller, Gewölbe gemalt
+                old = b == "forest" and s in ("wall", "wall_2", "floor")
+                n = 64 if old else 128  # v1.12 (#80): Keller, Gewölbe gemalt
                 gfx[f"res://assets/gfx/biomes/{b}/{s}.png"] = [n, n]
     for b, w in (("cellar", 48), ("vault", 40)):  # Paket E: Bögen und Säulen
         gfx[f"res://assets/gfx/biomes/{b}/arch.png"] = [128, 128]
@@ -164,7 +167,8 @@ def entries():
         gfx[f"res://assets/gfx/portraits/{p}.png"] = [64, 64]  # Party-Slot skaliert auf 32
     for folder, ids in DECO.items():
         for d in ids:
-            gfx[f"res://assets/gfx/deco/{folder}/{d}.png"] = [96, 96]
+            n = 32 if d in ("note", "notebook") else 96
+            gfx[f"res://assets/gfx/deco/{folder}/{d}.png"] = [n, n]
     for folder, ids in [("items", ITEMS), ("spells", SPELLS), ("schools", SCHOOLS),
                         ("status", STATUS), ("ui", UI_ICONS)]:
         n = 16 if folder in ("status", "ui") else 24  # v1.9 (#80): KI-Icons

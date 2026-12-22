@@ -2,8 +2,9 @@ extends GutTest
 ## Biome nutzen echte Assets (keine Platzhalter) und verweisen auf vorhandenes Audio.
 
 const BIOMES := ["forest", "cellar", "vault"]
-## Kantenlänge der Flächen: Innenräume gemalt in 128 px (#80), Wald 64 px
-const TILE := {"forest": 64, "cellar": 128, "vault": 128}
+## Kantenlänge der gemalten Flächen (#80); wall und floor im Wald sind noch 64 px
+const TILE := 128
+const OLD_TILES := ["forest/wall.png", "forest/floor.png"]
 
 
 func test_biomes_load_with_textures() -> void:
@@ -14,7 +15,8 @@ func test_biomes_load_with_textures() -> void:
 		for tex: Texture2D in [t.wall, t.floor_tex, t.door, t.door_open, t.grate, t.pit]:
 			assert_not_null(tex, "%s: Textur fehlt" % id)
 			if tex:
-				var edge: int = TILE[id]
+				var old := OLD_TILES.any(tex.resource_path.ends_with)
+				var edge := 64 if old else TILE
 				assert_eq(tex.get_size(), Vector2(edge, edge), "%s %s" % [id, tex.resource_path])
 				assert_false(tex.resource_path.contains("placeholder"), tex.resource_path)
 		assert_false(t.wall_variants.is_empty(), "%s: Wandvariante" % id)
@@ -40,5 +42,4 @@ func test_door_open_has_transparent_center() -> void:
 	for id: String in BIOMES:
 		var img := BiomeTheme.load_biome(id).door_open.get_image()
 		img.decompress()
-		var edge: int = TILE[id]
-		assert_eq(img.get_pixel(edge / 2, edge * 5 / 8).a, 0.0, "%s: Mitte offen" % id)
+		assert_eq(img.get_pixel(TILE / 2, TILE * 5 / 8).a, 0.0, "%s: Mitte offen" % id)

@@ -22,8 +22,8 @@ Datei/Ordner · Autor · Quelle · Lizenz · Änderungen.
 | Datei | Autor | Quelle | Lizenz | Änderungen |
 |---|---|---|---|---|
 | `assets/gfx/placeholder/*` | Projekt (generiert) | `tools/gen_placeholders.py`, `tools/gen_water_placeholder.py` | CC0 | Platzhalter (nur noch von Testkarten genutzt) |
-| `assets/gfx/biomes/forest/stairs_down.png`, `assets/gfx/vfx/{fire,ice,poison,debuff,death,heal}.png` | Dungeon-Crawl-Stone-Soup-Tile-Künstler, gesammelt von MedicineStorm | https://opengameart.org/content/dungeon-crawl-32x32-tiles | CC0 | 32→64 px skaliert (Nearest), Farbton/Sättigung/Helligkeit angepasst, auf Resurrect 64 reduziert, Grube überlagert (Rezepte: `tools/assets/recipes.py`) |
-| übrige Dateien unter `assets/gfx/` (Waldwände/-tor, Waldgitter, Waldgrube, einzelne Icons, VFX `slash`, `hit`, `lightning`, `arcane`, `holy`, `nature`, `buff`) | Projekt (prozedural) | `tools/assets/selfmade.py` | CC0 | – |
+| `assets/gfx/vfx/{fire,ice,poison,debuff,death,heal}.png` | Dungeon-Crawl-Stone-Soup-Tile-Künstler, gesammelt von MedicineStorm | https://opengameart.org/content/dungeon-crawl-32x32-tiles | CC0 | 32→64 px skaliert (Nearest), Farbton/Sättigung/Helligkeit angepasst, auf Resurrect 64 reduziert (Rezepte: `tools/assets/recipes.py`) |
+| übrige Dateien unter `assets/gfx/` (Waldwand, Zeit- und Wetter-Icons, VFX `slash`, `hit`, `lightning`, `arcane`, `holy`, `nature`, `buff`) | Projekt (prozedural) | `tools/assets/selfmade.py` | CC0 | – |
 | `icon.svg` | Projekt | – | CC0 | – |
 
 ### KI-generierte Grafik (ElevenLabs)
@@ -35,8 +35,7 @@ Erzeugt über den ElevenLabs-Connector (Creator-Plan des Projektinhabers), Model
 (https://elevenlabs.io/terms-of-use), keine CC-Lizenz. Verarbeitung mit
 `tools/assets/pipeline.py` (Rezepte `EL`/`EL_TUNE` in `tools/assets/recipes.py`):
 Box-Filter 1024→64, ggf. Median 3 und Farbton/Sättigung, Nähte an beiden Achsen
-angeglichen, Helligkeit angehoben, auf Resurrect 64 reduziert. Die Waldgrube (`pit.png`)
-liegt auf dem neuen Boden (Grube selbst: `selfmade.py`, CC0). Master liegen
+angeglichen, Helligkeit angehoben, auf Resurrect 64 reduziert. Master liegen
 nicht im Repo. Alle Prompts beginnen mit: *„Chunky low-resolution pixel art … texture for a
 1990s first-person dungeon crawler, drawn on a 32x32 pixel grid and upscaled with big hard
 square pixels.“* und enden mit *„Seamless tileable left-right and top-bottom, … even
@@ -238,6 +237,19 @@ Referenzbilder. `pipeline.py` `painted_cell`: weich auf 96×96 verkleinert, eige
 Alle Dateien in `assets/gfx/npc/` und `assets/gfx/deco/`; Zuordnung in `tools/assets/recipes.py`
 (`SCENE_SHEETS`). `npc/velmor.png` stammt aus einem Monster-Bogen, `lever_down.png` ist
 `lever_up.png` gespiegelt.
+
+### KI-generierte Grafik: Steine, Inschriften, Zettel, Kahn (ElevenLabs)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, 1:1, transparent,
+**2026-12-22**, ein Bogen mit 3×3 Motiven, Prompt-Rahmen wie bei NPC-Figuren und Deko (*„… All
+inscriptions are only illegible weathered scratches and worn notches, no real letters …“*), ohne
+Referenzbilder, Palette `deco-dark.hex`.
+
+Dateien: `assets/gfx/deco/forest/{border_stone,flood_stone,well_slab,barge}.png`,
+`assets/gfx/deco/common/{inscription,note,notebook}.png`, `assets/gfx/deco/vault/{tablet,memorial}.png`.
+
+`assets/gfx/biomes/forest/{door,door_open,grate,stairs_down,pit}.png`: keine neue Generierung,
+Bauteile aus dem Keller-Bogen (siehe Innenräume), Treppe und Grube auf dem Waldboden.
 
 ### KI-generierte Grafik: Icons (ElevenLabs, #80)
 

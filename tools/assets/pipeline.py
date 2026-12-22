@@ -614,9 +614,10 @@ def _moody(rgb, lum, sat):
     return np.clip(out + rim[..., None] * np.array([32, 4, 1], np.float32), 0, 255)
 
 
-def dark_portrait(src_path, quadrant, n, bright=0.15):
+def dark_portrait(src_path, quadrant, n, bright=0.15, sat=1.15, hue=None):
     """Feld 0..3 eines 2×2-Porträtbogens -> n×n, deckend, düster (#80): Hintergrund fast
-    schwarz, tiefere Schatten, kaltes Licht von oben links. Noch ohne Palette."""
+    schwarz, tiefere Schatten, kaltes Licht von oben links. `hue` = Farbstich der hellen,
+    grauen Stellen (Haut der Elfen). Noch ohne Palette."""
     img = Image.open(src_path).convert("RGB")
     h = img.width / 2
     x, y = quadrant % 2 * h + 3, quadrant // 2 * h + 3  # 3 px Rand: Nachbarfeld nicht anschneiden
@@ -628,7 +629,10 @@ def dark_portrait(src_path, quadrant, n, bright=0.15):
     y, x = np.mgrid[0:n, 0:n] / n
     lum *= np.clip(1.25 - 0.56 * x - 0.34 * y, 0.35, 1.1)
     lum = np.minimum(lum * bright * 255 / lum.mean(), 235)
-    return Image.fromarray(_moody(a, lum, 1.15).astype(np.uint8), "RGB").convert("RGBA")
+    if hue:
+        grey = np.clip(1 - np.ptp(a, axis=-1) / 70, 0, 1) * np.clip(lum / 50, 0, 1)
+        a = a + grey[..., None] * np.array(hue, np.float32)
+    return Image.fromarray(_moody(a, lum, sat).astype(np.uint8), "RGB").convert("RGBA")
 
 
 def dark_icon(src_path, cell, n, bright=0.6, grid=4, ramp=None):
@@ -803,6 +807,8 @@ def pose_cell(base, src_path, cell, grid, scale, keep_size):
 
 @functools.lru_cache(maxsize=4)
 def dark_palette(name):
+    if name == "forest-parts":  # Bauteile auf Waldboden: beide Paletten
+        return np.concatenate([dark_palette("interior-dark"), np.array(PAL)[:, :3].astype(np.int32)])
     with open(os.path.join(DARK_DIR, name + ".hex"), encoding="ascii") as f:
         return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in f.read().split()],
                         dtype=np.int32)
@@ -824,6 +830,20 @@ def run_recipe(path, r, size):
         pack, rel = r["sheet"].split(":", 1)
         img = portrait_tile(os.path.join(SRC, pack, "files", rel), r["quadrant"], size[0],
                             r.get("bright", 0.24), without=r.get("without", ()))
+        out = res_to_fs(path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        img.save(out)
+        return img
+    if "ruin" in r:  # Wald: gemaltes Bauteil frei stehend (Tor, Gitter) oder auf dem Waldboden
+        pack, rel = r["ruin"].split(":", 1)
+        part = os.path.join(SRC, pack, "files", rel)
+        n = size[0]
+        if "ground" in r:
+            ground = Image.open(res_to_fs(r["ground"])).convert("RGBA").resize((n, n))
+            img = built_in(ground, part, r["cell"], n, r["grid"], r["size"])
+        else:
+            img = built_in(None, part, r["cell"], n, r["grid"], n)
+        img = quantize(img, dark_palette("forest-parts"))
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)
@@ -850,6 +870,10 @@ def run_recipe(path, r, size):
         if r.get("flip"):  # Hebel unten = Hebel oben gespiegelt
             img = img.transpose(Image.FLIP_TOP_BOTTOM)
             img = ImageChops.offset(img, 0, r["flip"])
+        if "gain" in r:  # helle Motive (Marmor) dämpfen
+            a = np.array(img).astype(np.float32)
+            a[..., :3] *= r["gain"]
+            img = Image.fromarray(a.astype(np.uint8), "RGBA")
         img = quantize(img, dark_palette(r["pal"]))
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)

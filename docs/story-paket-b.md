@@ -51,8 +51,8 @@ Kanälen, zwei im Gewölbe. Die letzte vor Velmor ist sein eigener, zerkratzter 
 
 ## Grafik
 
-Nur vorhandene Assets: `npc/ferryman.png` + Porträt, `icons/items/scroll.png` und
-`book.png` (Notizen), `deco/forest/rock.png` (Steine), `deco/common/sign.png` (Wände).
-Schöner wären später: beschriebener Grenzstein (Billboard, 96×96, harter Alpha),
-Steininschrift als Wandbild, Notizzettel am Boden (24×24), Kahn neben dem Fährmann.
+`npc/ferryman.png` + Porträt, `deco/common/note.png` und `notebook.png` (Notizen, 32×32),
+`deco/forest/{border_stone,flood_stone,well_slab}.png` (Steine), `deco/common/inscription.png`,
+`deco/vault/{tablet,memorial}.png` (Wände), `deco/forest/barge.png` (Kahn, `deco_barge`). Der Kahn
+verschwindet mit dem Fährmann (`hidden_flag`, gilt seitdem auch für `deco`).
 Die Dialog-UI (#86) bleibt unverändert.

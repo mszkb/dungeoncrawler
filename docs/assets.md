@@ -19,7 +19,7 @@ Maschinenlesbar: `assets/manifest.json` (gleicher Inhalt, wird von
 
 | Art | Pfad-Schema | Größe | Hinweise |
 |---|---|---|---|
-| Biom-Flächen | `res://assets/gfx/biomes/<biom>/<fläche>.png` | Wald 64×64, Keller und Gewölbe 128×128, kachelbar | über `data/biomes/<biom>.tres` (BiomeTheme) – nicht direkt referenzieren |
+| Biom-Flächen | `res://assets/gfx/biomes/<biom>/<fläche>.png` | 128×128 (im Wald `wall`, `wall_2`, `floor` 64×64), kachelbar | über `data/biomes/<biom>.tres` (BiomeTheme) – nicht direkt referenzieren |
 | Gegner | `res://assets/gfx/monsters/<biom>/<id>.png` | 48×48 bis 160×160 (Körpergröße) | Billboard, Fußpunkt unten mittig, Alpha 0/255 |
 | NPC (Billboard) | `res://assets/gfx/npc/<id>.png` | 96×96 | wie Gegner, düster gemalt |
 | Portraits | `res://assets/gfx/portraits/<id>.png` | 64×64 | Party-Leiste, Dialog |
@@ -215,10 +215,10 @@ Seit v1.11 (#80) gemalt, 96×96, Stil und Palette wie die NPC-Figuren (`docs/sty
 
 | Ordner | IDs |
 |---|---|
-| common | `chest`, `chest_open`, `sign`, `lever_up`, `lever_down`, `torch_wall`, `button`, `keyhole` |
-| forest | `bush`, `stump`, `mushrooms`, `campfire`, `signpost`, `rock` |
+| common | `chest`, `chest_open`, `sign`, `lever_up`, `lever_down`, `torch_wall`, `button`, `keyhole`, `inscription` (Wandtafel), `note`, `notebook` (am Boden, 32×32) |
+| forest | `bush`, `stump`, `mushrooms`, `campfire`, `signpost`, `rock`, `border_stone`, `flood_stone`, `well_slab`, `barge` |
 | cellar | `barrel`, `crate`, `shelf`, `cobweb`, `bottles`, `bones` |
-| vault | `altar`, `statue`, `bones`, `crystal`, `portal`, `sarcophagus`, `niche` (Knochennische, Wand-Sprite) |
+| vault | `altar`, `statue`, `bones`, `crystal`, `portal`, `sarcophagus`, `niche` (Knochennische), `tablet`, `memorial` (Schrifttafeln; alle drei Wand-Sprites) |
 
 ## Icons
 

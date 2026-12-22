@@ -96,6 +96,16 @@ func test_ferryman_calls_three_names() -> void:
 	assert_false(Dialog.is_active())
 
 
+func test_barge_leaves_with_ferryman() -> void:
+	Game.load_map("forest_1")
+	Dialog.sync_npcs()
+	assert_false(Game.map.get_entity("deco_barge").is_empty(), "Kahn liegt am Ufer")
+	Game.set_flag("ferryman_gone", true)
+	Dialog.sync_npcs()
+	assert_true(Game.map.get_entity("npc_ferryman").is_empty())
+	assert_true(Game.map.get_entity("deco_barge").is_empty(), "Kahn fährt mit")
+
+
 func test_ferryman_pledge_reaches_velmor_and_is_returned() -> void:
 	_talk("forest_ferryman")
 	_pick("übers Wasser")

@@ -307,7 +307,7 @@
       "y": 1,
       "props": {
         "dialog": "note_abbot",
-        "sprite": "res://assets/gfx/icons/items/scroll.png",
+        "sprite": "res://assets/gfx/deco/common/note.png",
         "sprite_size": 0.25
       }
     },
@@ -318,7 +318,7 @@
       "y": 20,
       "props": {
         "dialog": "note_novices",
-        "sprite": "res://assets/gfx/icons/items/book.png",
+        "sprite": "res://assets/gfx/deco/common/notebook.png",
         "sprite_size": 0.25
       }
     },
@@ -330,7 +330,7 @@
       "facing": "W",
       "props": {
         "text": "Eine Marmortafel mit hundertzwölf Zeilen. Jede ist sauber ausgemeißelt. Nur die Überschrift blieb stehen: „Gerettet“.",
-        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
+        "wall_sprite": "res://assets/gfx/deco/vault/memorial.png"
       }
     },
     {
@@ -341,7 +341,7 @@
       "facing": "W",
       "props": {
         "text": "Hier hat jemand einen Namen in die Wand geschrieben und wieder zerkratzt, viele Male übereinander. Lesbar ist nur noch: „W nd l n“.",
-        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
+        "wall_sprite": "res://assets/gfx/deco/vault/tablet.png"
       }
     },
     {
@@ -417,7 +417,7 @@
       "y": 16,
       "facing": "N",
       "props": {
-        "wall_sprite": "res://assets/gfx/deco/common/sign.png",
+        "wall_sprite": "res://assets/gfx/deco/vault/tablet.png",
         "text": "In den Stein gemeißelt: \"Die Sonne steht im Mittag, sinkt in die Tiefe und steigt zum Himmel.\""
       }
     },
@@ -428,7 +428,7 @@
       "y": 14,
       "facing": "N",
       "props": {
-        "wall_sprite": "res://assets/gfx/deco/common/sign.png",
+        "wall_sprite": "res://assets/gfx/deco/vault/tablet.png",
         "text": "Eine Inschrift: \"Wer den Mond sucht, folge ihm, wenn er tief steht.\""
       }
     },

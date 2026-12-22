@@ -170,7 +170,7 @@
       "y": 15,
       "props": {
         "dialog": "note_line",
-        "sprite": "res://assets/gfx/icons/items/scroll.png",
+        "sprite": "res://assets/gfx/deco/common/note.png",
         "sprite_size": 0.25
       }
     },
@@ -181,7 +181,7 @@
       "y": 14,
       "props": {
         "dialog": "note_oda",
-        "sprite": "res://assets/gfx/icons/items/scroll.png",
+        "sprite": "res://assets/gfx/deco/common/note.png",
         "sprite_size": 0.25
       }
     },
@@ -193,7 +193,7 @@
       "facing": "W",
       "props": {
         "text": "Mit Kreide über den Fässern: „Wer nichts mehr heißt, dem fehlt auch niemand. Gebt ab. Es tut nicht weh. Es tut nie wieder weh.“",
-        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
+        "wall_sprite": "res://assets/gfx/deco/common/inscription.png"
       }
     },
     {

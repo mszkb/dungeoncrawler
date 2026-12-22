@@ -36,38 +36,6 @@ def noise(img, box, colors, weights, seed):
 
 # ------------------------------------------------------------------ Biom-Flächen
 
-def grate_wood():
-    img = new()
-    d = ImageDraw.Draw(img)
-    for x in range(2, 64, 12):
-        d.rectangle([x, 0, x + 5, 63], fill=c(20))
-        d.line([(x, 0), (x, 63)], fill=c(21))
-        d.line([(x + 5, 0), (x + 5, 63)], fill=c(24))
-    for y in (8, 46):
-        d.rectangle([0, y, 63, y + 5], fill=c(21))
-        d.line([(0, y), (63, y)], fill=c(22))
-        d.line([(0, y + 5), (63, y + 5)], fill=c(24))
-    return img
-
-
-def pit_hole():
-    """Grube: unregelmäßiges dunkles Loch mit hellerer Abbruchkante (über Boden gelegt)."""
-    img = new()
-    d = ImageDraw.Draw(img)
-    rnd = random.Random(8)
-    pts = []
-    for k in range(14):
-        a = math.radians(k * 360 / 14)
-        r = 22 + rnd.randrange(-3, 4)
-        pts.append((32 + r * math.cos(a), 32 + r * math.sin(a)))
-    d.polygon(pts, fill=c(2))
-    inner = [(32 + (x - 32) * 0.86, 33 + (y - 32) * 0.86) for x, y in pts]
-    d.polygon(inner, fill=c(1))
-    inner2 = [(32 + (x - 32) * 0.7, 35 + (y - 32) * 0.66) for x, y in pts]
-    d.polygon(inner2, fill=c(0))
-    return img
-
-
 def _foliage(img, seed):
     rnd = random.Random(seed)
     d = ImageDraw.Draw(img)
@@ -123,35 +91,6 @@ def _foliage_top(img, seed):
         col = rnd.choice((29, 30, 36, 35))
         for dx in (-64, 0, 64):
             d.ellipse([x + dx - r, y - r, x + dx + r, y + r], fill=c(col))
-
-
-def forest_gate():
-    img = new()
-    d = ImageDraw.Draw(img)
-    for x in range(0, 64, 8):  # Palisaden-Bretter
-        d.rectangle([x, 4, x + 7, 63], fill=c(20))
-        d.line([(x, 4), (x, 63)], fill=c(21))
-        d.line([(x + 7, 4), (x + 7, 63)], fill=c(24))
-        d.polygon([(x, 4), (x + 3, 0), (x + 4, 0), (x + 7, 4)], fill=c(20))
-    for y in (14, 46):
-        d.rectangle([0, y, 63, y + 4], fill=c(20))
-        d.line([(0, y), (63, y)], fill=c(22))
-    d.line([(2, 44), (61, 18)], fill=c(20), width=3)  # Diagonalstrebe
-    for x in (6, 30, 54):
-        d.point((x, 16), fill=c(7))
-        d.point((x, 48), fill=c(7))
-    return img
-
-
-def forest_gate_open():
-    img = new()
-    d = ImageDraw.Draw(img)
-    for x0 in (0, 56):  # Torpfosten
-        d.rectangle([x0, 0, x0 + 7, 63], fill=c(24))
-        d.line([(x0 + 1, 0), (x0 + 1, 63)], fill=c(20))
-    d.rectangle([0, 0, 63, 5], fill=c(24))
-    d.line([(0, 1), (63, 1)], fill=c(20))
-    return img
 
 
 # ------------------------------------------------------------------ Deko (Billboards, 64x64)
@@ -449,9 +388,7 @@ def icon_weather_snow():
 
 
 NAMED = {
-    "grate_wood": grate_wood,
     "forest_wall": forest_wall, "forest_wall_2": forest_wall_2,
-    "forest_gate": forest_gate, "pit_hole": pit_hole, "forest_gate_open": forest_gate_open,
 }
 G = "res://assets/gfx/"
 BY_PATH = {

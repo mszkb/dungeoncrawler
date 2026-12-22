@@ -14,7 +14,8 @@ Regeln stehen in `CLAUDE.md`, Verträge in `docs/assets.md`, `docs/ui-skins.md` 
 | 2 Porträts (#80) | Serie fertig (16 Party, 12 NPC), Stil vom User gewählt; mit v0.8.0 auf `main` |
 | 3 Icons (#80) | Serie fertig, 24 px vom User gewählt; mit v0.8.1 auf `main` |
 | 3 Monster (#80) | zweite Serie, düster gemalt, vom User gewählt, Größen nach Körpergröße; mit v0.8.2 auf `main` |
-| Paket E: Porträts, Icons düster, Bögen und Säulen | fertig auf `claude/paket-e-atmosphaere`, noch nicht auf `main` |
+| Paket E: Porträts, Icons düster, Bögen und Säulen | mit v0.10.0 auf `main` |
+| Story-Grafiken, Waldtor, Waldtreppe, Elfenhaut | fertig auf `claude/letzte-grafiken`, noch nicht auf `main` |
 | 3 NPC-Figuren, Deko (#80) | Serie fertig im selben Stil, vom User gewählt; in `claude/ui-npc`, noch nicht auf `main` |
 | Innenräume Keller/Gewölbe (#80) | Serie fertig, noch nicht auf `main` |
 | Kampfposen (#80) | alle 24 Gegner fertig; noch nicht auf `main` |
@@ -92,14 +93,17 @@ Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
 
 Verbraucht für dieses Projekt: Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon eins
 verworfen), Spielrahmen 98, Icons 588, Monster 588 (ersetzt) und 490, NPC und Deko 392,
-Innenräume 294 (3 Bilder), Kampfposen 2 387 (7 Bearbeitungen); dazu die
-Serien vor #80. Der Zähler im Konto
-(23 864 von 203 115 verbraucht, 2026-12-22) liegt höher, weil auch andere Projekte das Konto
-nutzen. Verbrauch deshalb aus den Einzelpreisen zählen.
+Innenräume 294 (3 Bilder), Kampfposen 2 387 (7 Bearbeitungen),
+Story-Grafiken 98; dazu die
+Serien vor #80. Verbrauch aus den
+Einzelpreisen zählen, nicht aus dem Kontostand.
 
 ## Nächste Schritte
 
-1. Alles nach `main`, nur mit ausdrücklicher Freigabe des Users.
-2. Erledigt: `deco/vault/niche.png` hängt siebenmal im Beinhaus der Gruft (`crypt_1`).
-3. Paket E kam ohne neue Bilder aus: Vier Bögen (392 Credits, `pd_warrior`, `id_test`, `arch_1`,
-   `pd_rogue`) hingen am 2026-12-22 bei ElevenLabs auf „pending“ und werden nicht gebraucht.
+1. Alles nach `main` nur über die Integrations-Session und mit Freigabe des Users.
+2. Offen, wartet auf ElevenLabs: 13 Kampfeffekte (`vfx/`) und 8 Zeit- und Wettersymbole sind noch im
+   alten Stil. Die Knoten sind mit Prompt angelegt und nicht gelaufen: `vfx_1`, `vfx_2`, `vfx_3`,
+   `hud_1` (4×4-Raster, je 98 Credits, zusammen 392; Zeile = Effekt, vier Bilder). `forest_parts` wird
+   nicht mehr gebraucht. Am 2026-12-22 lehnte ElevenLabs jeden Start ab („Query rejected by admin
+   query settings“, nichts gebucht).
+3. Boden-Clutter für Keller und Gewölbe liegt bereit, ist aber in keinem Biom eingetragen.

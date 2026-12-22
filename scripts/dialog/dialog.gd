@@ -637,7 +637,8 @@ func _conditional_npcs_for(map: DungeonMap) -> Array:
 		if original != null:
 			source = original
 	var list: Array = []
-	for e in source.get_entities_of_type("npc"):
+	# Deko darf mitgehen (z. B. der Kahn des Fährmanns)
+	for e in source.get_entities_of_type("npc") + source.get_entities_of_type("deco"):
 		var props: Dictionary = e.get("props", {})
 		if props.has("requires_flag") or props.has("hidden_flag"):
 			list.append(e.duplicate(true))

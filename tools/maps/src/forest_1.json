@@ -258,13 +258,23 @@
       }
     },
     {
+      "id": "deco_barge",
+      "type": "deco",
+      "x": 18,
+      "y": 18,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/barge.png",
+        "hidden_flag": "ferryman_gone"
+      }
+    },
+    {
       "id": "note_jorun",
       "type": "trigger",
       "x": 3,
       "y": 2,
       "props": {
         "dialog": "note_jorun",
-        "sprite": "res://assets/gfx/icons/items/scroll.png",
+        "sprite": "res://assets/gfx/deco/common/note.png",
         "sprite_size": 0.25
       }
     },
@@ -275,7 +285,7 @@
       "y": 18,
       "props": {
         "text": "Ein Grenzstein, von Moos überwachsen: „Hagenmark. Wer eintritt, nenne seinen Namen.“ Jemand hat das letzte Wort weggekratzt.",
-        "sprite": "res://assets/gfx/deco/forest/rock.png",
+        "sprite": "res://assets/gfx/deco/forest/border_stone.png",
         "blocks": true
       }
     },
@@ -286,7 +296,7 @@
       "y": 15,
       "props": {
         "text": "In den Stein geritzt: „Im Grauen Jahr stand der Fluss bis hier. Er hat keinen geholt. Er hätte sollen.“",
-        "sprite": "res://assets/gfx/deco/forest/rock.png",
+        "sprite": "res://assets/gfx/deco/forest/flood_stone.png",
         "blocks": true
       }
     },
@@ -297,7 +307,7 @@
       "y": 1,
       "props": {
         "text": "Eine umgestürzte Platte: „Brunnen der Abtei Sankt Ambrosius. Im Grauen Jahr hundertzwölf Kranke. Im Grauen Jahr kein Begräbnis.“",
-        "sprite": "res://assets/gfx/deco/forest/rock.png",
+        "sprite": "res://assets/gfx/deco/forest/well_slab.png",
         "blocks": true
       }
     },
