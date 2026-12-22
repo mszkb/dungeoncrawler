@@ -171,6 +171,7 @@ func save_data() -> Dictionary:
 			"cells": Marshalls.raw_to_base64(m.cells),
 			"explored": Marshalls.raw_to_base64(m.explored),
 			"entities": m.entities.duplicate(true),
+			"base": MapMigration.shipped_snapshot(mid),
 		}
 	return {
 		"map_id": map.id if map else "",
@@ -192,7 +193,7 @@ func load_data(data: Dictionary) -> void:
 		var m := MapLoader.load_map(mid)
 		if m == null:
 			continue
-		var s: Dictionary = states[mid]
+		var s := MapMigration.migrate(mid, states[mid])
 		m.h_edges = Marshalls.base64_to_raw(s.get("h_edges", ""))
 		m.v_edges = Marshalls.base64_to_raw(s.get("v_edges", ""))
 		m.cells = Marshalls.base64_to_raw(s.get("cells", ""))
@@ -204,4 +205,8 @@ func load_data(data: Dictionary) -> void:
 	var map_id: String = data.get("map_id", "")
 	if not map_id.is_empty():
 		var p: Array = data.get("pos", [-1, -1])
-		load_map(map_id, Vector2i(int(p[0]), int(p[1])), int(data.get("facing", 0)))
+		var at := Vector2i(int(p[0]), int(p[1]))
+		var saved_map: DungeonMap = map_states.get(map_id)
+		if saved_map != null and not saved_map.is_walkable(at):
+			at = Vector2i(-1, -1)  # Karte hat sich hier geändert: zum Start
+		load_map(map_id, at, int(data.get("facing", 0)))
