@@ -1,0 +1,6 @@
+{
+  "comment": "Bewegungstempo (#82). step_interval_ms: Mindestabstand zwischen zwei Feldwechseln der Party (Tasten, Buttons, Gamepad, Auto-Erkundung). Drehen ist davon ausgenommen. turn_repeat_ms: Wiederholung beim Halten einer Drehtaste.",
+  "step_interval_ms": 250,
+  "turn_repeat_ms": 160,
+  "repeat_delay_ms": 280
+}

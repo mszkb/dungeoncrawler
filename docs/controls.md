@@ -31,6 +31,10 @@ Erkunden Karte, Log, Pfeilkreuz und Aktionen; bei Dialogen, Schildern und Hinwei
 
 Im Kampf zeigt der untere Rand links die Befehle, rechts das Kampf-Log.
 
+Das Tempo ist bewusst ruhig (#82): Ein Feldwechsel ist höchstens alle 250 ms möglich,
+egal ob per Taste, gehaltener Taste oder Pfeilkreuz. Schnelleres Drücken verfällt.
+Drehen ist nicht begrenzt. Werte: `data/world/movement.json`.
+
 Läuft man gegen etwas, erklärt das Log, was im Weg ist und welche Taste hilft
 (z. B. „Eine geschlossene Tür. [Leertaste] Öffnen.“, „Eine verschlossene Tür …“).
 
