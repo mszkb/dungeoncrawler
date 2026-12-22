@@ -1,6 +1,6 @@
 # Übergabe: Integrations-Session (Engine/Renderer/UI/Welt)
 
-Stand: 2026-12-22. Veröffentlicht ist **v0.9.4**. Ab v0.3.0 kommen
+Stand: 2026-12-22. Veröffentlicht ist **v0.9.5**. Ab v0.3.0 kommen
 die Releases aus dieser Session.
 
 ## Releases (alle auf `main`, Tag automatisch per `release-tag.yml`)
@@ -23,6 +23,7 @@ die Releases aus dieser Session.
 | 0.9.2 | Gegner an Engstellen (#83) |
 | 0.9.3 | Besiegte Gegner verschwinden (#85) |
 | 0.9.4 | Wald dichter, grüne Wand ersetzt (#87) |
+| 0.9.5 | Waldrand bis zum Boden dicht (#87) |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 

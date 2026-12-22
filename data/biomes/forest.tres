@@ -88,6 +88,7 @@ music = "res://assets/music/forest.ogg"
 ambient_sound = "res://assets/sfx/ambient/forest.ogg"
 step_sfx = "res://assets/sfx/step_forest.ogg"
 wall_sprites = Array[Texture2D]([ExtResource("w7_tree_1"), ExtResource("w7_tree_2"), ExtResource("w7_tree_3"), ExtResource("w7_tree_4"), ExtResource("w7_tree_5"), ExtResource("w7_tree_6"), ExtResource("w7_tree_7"), ExtResource("w7_tree_8")])
+thicket_base_sprites = Array[Texture2D]([ExtResource("w7_deco_bush"), ExtResource("w7_deco_fern"), ExtResource("w7_deco_bush")])
 thicket_sprites = Array[Texture2D]([ExtResource("w7_tree_7"), ExtResource("w7_tree_2"), ExtResource("w7_tree_7")])
 floor_variants = Array[Texture2D]([ExtResource("w7_ground_1"), ExtResource("w7_ground_3"), ExtResource("w7_ground_4"), ExtResource("w7_ground_2")])
 floor_coverage = Vector3(0.35, 0.3, 0.08)

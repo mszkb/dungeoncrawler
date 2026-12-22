@@ -279,3 +279,20 @@ func test_forest_has_no_flat_band_at_the_horizon() -> void:
 	var floor_end := DungeonView.EYE_HEIGHT / (t.light_radius + 0.6) * px_per_cell
 	assert_gt(float(t.backdrop_offset), floor_end - 1.0, "keine Lücke unter der Baumlinie")
 	assert_gt(t.ambient, 0.2)
+
+
+## #87: Hinter den Bäumen darf nirgends leere Fläche durchscheinen.
+func test_forest_ground_and_bushes_reach_beyond_the_trees() -> void:
+	var m := _show("forest")
+	var ground := OpenThicket.ground_cells(m, 6)
+	for c in view.open_edge_cells():
+		assert_true(ground.has(c), str(c))
+		for i in 2:
+			var bush := _open_sprites().get_node_or_null("Base_%d_%d_%d" % [c.x, c.y, i])
+			assert_not_null(bush, "Gebüsch am Boden: %s" % c)
+	assert_true(ground.has(Vector2i(-6, -6)), "Boden auch außerhalb der Karte")
+	assert_true(ground.has(Vector2i(m.width + 5, m.height + 5)))
+	for c in OpenThicket.second_row(m, view.open_edge_cells()):
+		assert_not_null(_open_sprites().get_node_or_null("Thicket_%d_%d" % [c.x, c.y]), str(c))
+	# weit genug: Boden reicht über die Sichtgrenze der Kamera hinaus
+	assert_gt(6.0, view._camera.far - DungeonView.EYE_BACK)

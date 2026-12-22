@@ -47,3 +47,8 @@ Panorama: 360° ≈ 1600 px, z. B. 800×80 bei Skalierung 2.
 - Ferne Bäume (#87): `ambient` 0,3 lässt ihnen Zeichnung statt einfarbiger Schatten.
   `backdrop_offset` 20 zieht die Baumlinie bis zum Bodenende (sonst glatter grüner Streifen),
   `backdrop_haze` mischt Dunst über das Panorama. Vorher/nachher: `docs/images/forest_horizon.png`.
+- Waldrand bis zum Boden dicht (#87): Der Boden läuft unter und hinter den Bäumen bis über die
+  Sichtgrenze weiter (`OpenThicket.ground_cells`, auch außerhalb der Karte), niedriges Gebüsch
+  (`thicket_base_sprites`) schließt die Lücken am Stammfuß, dahinter steht eine zweite Reihe.
+  Geprüft: leere Fläche in 0 von 1124 Ansichten der Waldkarte (vorher 874).
+  Vorher/nachher: `docs/images/forest_edge.png`.

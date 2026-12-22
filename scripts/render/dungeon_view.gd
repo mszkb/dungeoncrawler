@@ -229,9 +229,9 @@ func rebuild() -> void:
 			_build_cell(p, tools)
 	var tree_cells: Array[Vector2i] = []
 	if theme_res.uses_wall_sprites():
-		# Offene Optik: Boden auch unter den Bäumen (sonst Löcher zwischen den Stämmen)
 		tree_cells = open_edge_cells()
-		for c in tree_cells:
+		# Boden läuft unter und hinter den Bäumen bis zur Sichtgrenze weiter (#87)
+		for c in OpenThicket.ground_cells(map, ceili(theme_res.light_radius) + 1):
 			var ft := theme_res.floor_for(c)
 			if ft:
 				_add_floor(_tool(tools, ft), c)

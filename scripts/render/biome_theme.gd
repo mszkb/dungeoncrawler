@@ -62,6 +62,9 @@ extends Resource
 ## zwei offenen Feldern (statt der flachen Wandkachel). Leer = kein Dickicht.
 @export var thicket_sprites: Array[Texture2D] = []
 @export_range(0.5, 3.0, 0.05) var thicket_width: float = 1.5
+## Niedriges Gebüsch am Fuß des Unterholzes: schließt die Lücken direkt am Boden.
+@export var thicket_base_sprites: Array[Texture2D] = []
+@export_range(0.3, 2.0, 0.05) var thicket_base_width: float = 0.9
 ## Tönung des Unterholzes (dunkler = tiefer im Wald).
 @export var thicket_tint: Color = Color(0.6, 0.62, 0.65)
 ## Bodenvarianten (ersetzen floor_tex). Mit floor_blend: [0] = Basis, [1..3] werden in

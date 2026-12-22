@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.9.5 | 2026-12-22 | Waldrand bis zum Boden dicht, keine leere Fläche mehr hinter den Bäumen (#87) |
 | v0.9.4 | 2026-12-22 | Wald dichter, Geheimgänge als Dickicht statt grüner Wand, kein einfarbiger Horizont (#87) |
 | v0.9.3 | 2026-12-22 | Fix: besiegte sichtbare Gegner verschwinden und geben den Weg frei (#85) |
 | v0.9.2 | 2026-12-22 | Sichtbare Gegner stehen an Engstellen und versperren den Weg: 11 von 19 statt 2 (#83), `docs/level-design.md` |
