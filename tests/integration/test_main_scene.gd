@@ -29,6 +29,7 @@ func test_main_loads_start_map() -> void:
 func test_controller_moves_and_opens_door() -> void:
 	var ctrl: PlayerController = main.get_node("PlayerController")
 	Game.mover.place(Vector2i(1, 1), Dir.E)
+	ctrl.step_interval = 0.0  # Tempo: test_player_controller.gd
 	assert_true(ctrl.perform(GridMover.Action.FORWARD))
 	assert_true(ctrl.perform(GridMover.Action.FORWARD))
 	assert_eq(Game.mover.pos, Vector2i(3, 1))

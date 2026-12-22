@@ -63,7 +63,8 @@ func _ready() -> void:
 
 
 func configure(cfg: Dictionary) -> void:
-	step_interval = float(cfg.get("step_interval", step_interval))
+	# Nie schneller als die Party von Hand laufen kann (#82).
+	step_interval = maxf(float(cfg.get("step_interval", step_interval)), MoveRules.step_interval())
 	retreat_hp_ratio = float(cfg.get("retreat_hp_ratio", retreat_hp_ratio))
 	max_steps = int(cfg.get("max_steps", max_steps))
 
@@ -144,8 +145,9 @@ func _process(delta: float) -> void:
 	if not _active or get_tree().paused:
 		return
 	_timer -= delta
-	while _active and _timer <= 0.0:
-		_timer += step_interval
+	# Höchstens eine Aktion pro Frame, kein Aufholen nach Rucklern (#82).
+	if _timer <= 0.0:
+		_timer = step_interval
 		advance()
 
 
