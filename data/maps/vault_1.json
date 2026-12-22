@@ -443,6 +443,50 @@
       }
     },
     {
+      "id": "note_abbot",
+      "type": "trigger",
+      "x": 5,
+      "y": 1,
+      "props": {
+        "dialog": "note_abbot",
+        "sprite": "res://assets/gfx/icons/items/scroll.png",
+        "sprite_size": 0.4
+      }
+    },
+    {
+      "id": "note_novices",
+      "type": "trigger",
+      "x": 5,
+      "y": 20,
+      "props": {
+        "dialog": "note_novices",
+        "sprite": "res://assets/gfx/icons/items/book.png",
+        "sprite_size": 0.4
+      }
+    },
+    {
+      "id": "sign_struck",
+      "type": "sign",
+      "x": 12,
+      "y": 16,
+      "facing": "W",
+      "props": {
+        "text": "Eine Marmortafel mit hundertzwölf Zeilen. Jede ist sauber ausgemeißelt. Nur die Überschrift blieb stehen: „Gerettet“.",
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
+      }
+    },
+    {
+      "id": "sign_wendelin",
+      "type": "sign",
+      "x": 15,
+      "y": 8,
+      "facing": "W",
+      "props": {
+        "text": "Hier hat jemand einen Namen in die Wand geschrieben und wieder zerkratzt, viele Male übereinander. Lesbar ist nur noch: „W nd l n“.",
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
+      }
+    },
+    {
       "id": "stairs_up_sewers",
       "type": "stairs",
       "x": 1,
@@ -571,50 +615,6 @@
       "y": 22,
       "props": {
         "text": "Der Boden dieser Halle ist mit seltsamen Platten ausgelegt. Vorsicht!"
-      }
-    },
-    {
-      "id": "note_abbot",
-      "type": "trigger",
-      "x": 5,
-      "y": 1,
-      "props": {
-        "dialog": "note_abbot",
-        "sprite": "res://assets/gfx/icons/items/scroll.png",
-        "sprite_size": 0.4
-      }
-    },
-    {
-      "id": "note_novices",
-      "type": "trigger",
-      "x": 5,
-      "y": 20,
-      "props": {
-        "dialog": "note_novices",
-        "sprite": "res://assets/gfx/icons/items/book.png",
-        "sprite_size": 0.4
-      }
-    },
-    {
-      "id": "sign_struck",
-      "type": "sign",
-      "x": 12,
-      "y": 16,
-      "facing": "W",
-      "props": {
-        "text": "Eine Marmortafel mit hundertzwölf Zeilen. Jede ist sauber ausgemeißelt. Nur die Überschrift blieb stehen: „Gerettet“.",
-        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
-      }
-    },
-    {
-      "id": "sign_wendelin",
-      "type": "sign",
-      "x": 15,
-      "y": 8,
-      "facing": "W",
-      "props": {
-        "text": "Hier hat jemand einen Namen in die Wand geschrieben und wieder zerkratzt, viele Male übereinander. Lesbar ist nur noch: „W nd l n“.",
-        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
       }
     }
   ],

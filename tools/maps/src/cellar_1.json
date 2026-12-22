@@ -260,6 +260,50 @@
   ],
   "entities": [
     {
+      "id": "note_hemmo",
+      "type": "trigger",
+      "x": 5,
+      "y": 17,
+      "props": {
+        "dialog": "note_hemmo",
+        "sprite": "res://assets/gfx/icons/items/book.png",
+        "sprite_size": 0.4
+      }
+    },
+    {
+      "id": "sign_mugs",
+      "type": "sign",
+      "x": 1,
+      "y": 16,
+      "facing": "W",
+      "props": {
+        "text": "Eine Reihe Haken für Bierkrüge, darunter Namen. Unter dem dritten Haken ist das Holz blank gescheuert. Der Krug daran ist voll.",
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
+      }
+    },
+    {
+      "id": "sign_heights",
+      "type": "sign",
+      "x": 13,
+      "y": 6,
+      "facing": "E",
+      "props": {
+        "text": "Kerben im Türpfosten, jede ein Stück höher, daneben Jahreszahlen. Wessen Größe hier gemessen wurde, steht nicht mehr da.",
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
+      }
+    },
+    {
+      "id": "sign_tally",
+      "type": "sign",
+      "x": 22,
+      "y": 20,
+      "facing": "E",
+      "props": {
+        "text": "Ein Brett voller Striche in Fünferbündeln. Die Wand daneben auch, bis zur Decke. Darunter: „Ablösung verspätet. Rigo.“",
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
+      }
+    },
+    {
       "id": "stairs_up_forest",
       "type": "stairs",
       "x": 1,
@@ -401,50 +445,6 @@
       "props": {
         "text": "Ein fetter, gekrönter Rattenleib erhebt sich aus dem Unrat!",
         "category": "warning"
-      }
-    },
-    {
-      "id": "note_hemmo",
-      "type": "trigger",
-      "x": 5,
-      "y": 17,
-      "props": {
-        "dialog": "note_hemmo",
-        "sprite": "res://assets/gfx/icons/items/book.png",
-        "sprite_size": 0.4
-      }
-    },
-    {
-      "id": "sign_mugs",
-      "type": "sign",
-      "x": 1,
-      "y": 16,
-      "facing": "W",
-      "props": {
-        "text": "Eine Reihe Haken für Bierkrüge, darunter Namen. Unter dem dritten Haken ist das Holz blank gescheuert. Der Krug daran ist voll.",
-        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
-      }
-    },
-    {
-      "id": "sign_heights",
-      "type": "sign",
-      "x": 13,
-      "y": 6,
-      "facing": "E",
-      "props": {
-        "text": "Kerben im Türpfosten, jede ein Stück höher, daneben Jahreszahlen. Wessen Größe hier gemessen wurde, steht nicht mehr da.",
-        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
-      }
-    },
-    {
-      "id": "sign_tally",
-      "type": "sign",
-      "x": 22,
-      "y": 20,
-      "facing": "E",
-      "props": {
-        "text": "Ein Brett voller Striche in Fünferbündeln. Die Wand daneben auch, bis zur Decke. Darunter: „Ablösung verspätet. Rigo.“",
-        "wall_sprite": "res://assets/gfx/deco/common/sign.png"
       }
     }
   ],
