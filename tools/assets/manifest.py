@@ -31,6 +31,11 @@ MONSTER_SIZE = {"rat": 48, "bat": 64, "giant_rat": 64, "slime": 72, "wolf": 80,
                 "giant_spider": 88, "boar": 88, "ghoul": 88, "bandit_leader": 104,
                 "wraith": 104, "skeleton_archer": 104, "rat_king": 128, "lich": 128, "rune_golem": 144, "golem": 144,
                 "treant": 152, "ogre": 160}  # alle übrigen (Menschengröße): 96
+# v1.12 (#80): Ruhe- und Angriffsbild je Gegner -> Kantenlänge des Angriffsbilds
+POSES = {"bandit": 100, "bandit_archer": 100, "bandit_leader": 108, "bat": 64, "boar": 96,
+         "cultist": 100, "druid": 100, "ghost": 96, "ghoul": 118, "giant_rat": 68,
+         "giant_spider": 88, "ogre": 180, "rat": 58, "rat_king": 128, "skeleton": 108,
+         "slime": 72, "treant": 156, "wolf": 80, "wraith": 106, "zombie": 96}
 NPCS = ["merchant", "innkeeper", "hermit", "guard", "priest",
         "signpost", "ghost", "chronicler", "velmor", "prisoner", "mayor"]
 NPC_FIGURES = NPCS + ["ferryman"]  # v1.11 (#80): 96×96, gemalt; Fährmann neu (#81)
@@ -41,7 +46,7 @@ DECO = {
                "button", "keyhole"],
     "forest": ["bush", "stump", "mushrooms", "campfire", "signpost", "rock"],
     "cellar": ["barrel", "crate", "shelf", "cobweb", "bottles", "bones"],
-    "vault": ["altar", "statue", "bones", "crystal", "portal", "sarcophagus"],
+    "vault": ["altar", "statue", "bones", "crystal", "portal", "sarcophagus", "niche"],
 }
 ITEMS = ["sword", "dagger", "axe", "mace", "staff", "bow", "shield", "helmet",
          "armor_leather", "armor_chain", "robe", "boots", "gloves", "ring", "amulet",
@@ -139,11 +144,15 @@ def entries():
     for b in BIOMES:
         for s in SURFACES:
             if s not in NO_CEILING.get(b, []):
-                gfx[f"res://assets/gfx/biomes/{b}/{s}.png"] = [64, 64]
+                n = 64 if b == "forest" else 128  # v1.12 (#80): Keller, Gewölbe gemalt
+                gfx[f"res://assets/gfx/biomes/{b}/{s}.png"] = [n, n]
     for b, ids in MONSTERS.items():
         for m in ids:
             n = MONSTER_SIZE.get(m, 96)
             gfx[f"res://assets/gfx/monsters/{b}/{m}.png"] = [n, n]
+            if m in POSES and (b, m) != ("cellar", "skeleton"):  # Kampfposen; Angriffsbild so groß, wie die Pose braucht
+                gfx[f"res://assets/gfx/monsters/{b}/{m}_idle.png"] = [n, n]
+                gfx[f"res://assets/gfx/monsters/{b}/{m}_attack.png"] = [POSES[m]] * 2
     for n in NPC_FIGURES:
         gfx[f"res://assets/gfx/npc/{n}.png"] = [96, 96]
     for p in PORTRAITS:

@@ -36,37 +36,6 @@ def noise(img, box, colors, weights, seed):
 
 # ------------------------------------------------------------------ Biom-Flächen
 
-def _bars(dark, mid, light, rivet, seed=0):
-    img = new()
-    d = ImageDraw.Draw(img)
-    for y in (10, 50):  # Querstreben
-        d.rectangle([0, y, 63, y + 4], fill=c(mid))
-        d.line([(0, y), (63, y)], fill=c(light))
-        d.line([(0, y + 4), (63, y + 4)], fill=c(dark))
-    for x in range(3, 64, 10):  # Stäbe
-        d.rectangle([x, 0, x + 3, 63], fill=c(mid))
-        d.line([(x, 0), (x, 63)], fill=c(light))
-        d.line([(x + 3, 0), (x + 3, 63)], fill=c(dark))
-        for y in (12, 52):
-            d.point((x + 1, y), fill=c(rivet))
-    for x in range(5, 64, 10):  # Spitzen unten
-        d.polygon([(x - 2, 60), (x + 1, 63), (x + 4, 60)], fill=c(mid))
-    return img
-
-
-def grate_iron():
-    return _bars(0, 2, 7, 8)
-
-
-def grate_rune():
-    img = _bars(44, 45, 47, 42)
-    d = ImageDraw.Draw(img)
-    for x in range(4, 64, 10):  # leuchtende Runenkerben
-        d.line([(x + 1, 24), (x + 1, 30)], fill=c(41))
-        d.point((x + 1, 36), fill=c(42))
-    return img
-
-
 def grate_wood():
     img = new()
     d = ImageDraw.Draw(img)
@@ -78,21 +47,6 @@ def grate_wood():
         d.rectangle([0, y, 63, y + 5], fill=c(21))
         d.line([(0, y), (63, y)], fill=c(22))
         d.line([(0, y + 5), (63, y + 5)], fill=c(24))
-    return img
-
-
-def hatch_overlay():
-    """Deckenloch mit Leiter (über Decken-Textur gelegt)."""
-    img = new()
-    d = ImageDraw.Draw(img)
-    d.rectangle([12, 12, 51, 51], fill=c(20))
-    d.rectangle([14, 14, 49, 49], fill=c(0))
-    d.line([(12, 12), (51, 12)], fill=c(22))
-    d.line([(12, 12), (12, 51)], fill=c(21))
-    for x in (22, 41):
-        d.line([(x, 14), (x, 49)], fill=c(4))
-    for y in range(18, 50, 7):
-        d.line([(22, y), (41, y)], fill=c(3))
     return img
 
 
@@ -111,24 +65,6 @@ def pit_hole():
     d.polygon(inner, fill=c(1))
     inner2 = [(32 + (x - 32) * 0.7, 35 + (y - 32) * 0.66) for x, y in pts]
     d.polygon(inner2, fill=c(0))
-    return img
-
-
-def rune_overlay():
-    """Leuchtende Runen (Türkis 41/42/43) für die Gewölbe-Wandvariante."""
-    img = new()
-    d = ImageDraw.Draw(img)
-    glyphs = [
-        [(0, 0), (0, 10), (5, 5), (10, 10), (10, 0)],
-        [(5, 0), (5, 10), (0, 4), (10, 4)],
-        [(0, 10), (5, 0), (10, 10), (2, 6), (8, 6)],
-    ]
-    for gi, x0 in enumerate((8, 27, 46)):
-        pts = [(x0 + x, 26 + y) for x, y in glyphs[gi]]
-        d.line(pts, fill=c(40), width=3)
-        d.line(pts, fill=c(42), width=1)
-        d.point(pts[0], fill=c(43))
-    d.line([(6, 42), (58, 42)], fill=c(41))
     return img
 
 
@@ -354,15 +290,6 @@ def vfx_holy():
 
 # ------------------------------------------------------------------ Register
 
-def _hatch_on(base):
-    def gen():
-        img = Image.open(os.path.join(ROOT, base)).convert("RGBA")
-        img = img.resize((64, 64), Image.NEAREST)
-        img.alpha_composite(hatch_overlay())
-        return img
-    return gen
-
-
 
 # ------------------------------------------------------------------ Wetter (#77) und Tageszeit (#76)
 # Partikel winzig mit hartem Alpha (CPUParticles2D), HUD-Icons 16×16 wie die übrigen UI-Icons.
@@ -522,11 +449,9 @@ def icon_weather_snow():
 
 
 NAMED = {
-    "grate_iron": grate_iron, "grate_rune": grate_rune, "grate_wood": grate_wood,
-    "hatch_cellar": _hatch_on("assets/gfx/biomes/cellar/ceiling.png"),
-    "hatch_vault": _hatch_on("assets/gfx/biomes/vault/ceiling.png"),
+    "grate_wood": grate_wood,
     "forest_wall": forest_wall, "forest_wall_2": forest_wall_2,
-    "forest_gate": forest_gate, "pit_hole": pit_hole, "rune_overlay": rune_overlay, "forest_gate_open": forest_gate_open,
+    "forest_gate": forest_gate, "pit_hole": pit_hole, "forest_gate_open": forest_gate_open,
 }
 G = "res://assets/gfx/"
 BY_PATH = {

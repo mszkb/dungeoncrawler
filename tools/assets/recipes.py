@@ -30,33 +30,6 @@ def src(s, **kw):
     return d
 
 
-# ------------------------------------------------------------------ Biom: Keller (#12)
-r(B + "cellar/wall.png", src=W + "brick_brown_0.png", sat=0.7, hue=-4, bright=0.34)
-r(B + "cellar/wall_2.png", src=W + "brick_brown_3.png", sat=0.7, hue=-4, bright=0.34)
-r(B + "cellar/floor.png", src=F + "tomb_1_new.png")
-r(B + "cellar/ceiling.png", src=W + "brick_dark_0.png", bright=0.4)
-r(B + "cellar/door.png", src="dcss:dungeon/doors/closed_door.png")
-r(B + "cellar/door_open.png", src="dcss:dungeon/doors/open_door.png",
-  transparent=[8, 7, 16, 25])
-r(B + "cellar/grate.png", src="self:grate_iron")
-r(B + "cellar/stairs_down.png", src="dcss:dungeon/gateways/stone_stairs_down.png")
-r(B + "cellar/stairs_up.png", src="self:hatch_cellar")
-r(B + "cellar/pit.png", layers=[src(F + "tomb_1_new.png"), src("self:pit_hole")])
-
-# ------------------------------------------------------------------ Biom: Gewölbe (#13)
-r(B + "vault/wall.png", src=W + "stone_brick_2.png", hue=220, sat=0.4, val=0.5)
-r(B + "vault/wall_2.png", layers=[src(W + "stone_brick_2.png", hue=220, sat=0.4, val=0.5),
-                                    src("self:rune_overlay")])
-r(B + "vault/floor.png", src=F + "marble_floor_2.png")
-r(B + "vault/ceiling.png", src=F + "tomb_1_new.png", hue=200, sat=0.5, bright=0.35)
-r(B + "vault/door.png", src="dcss:dungeon/doors/runed_door.png")
-r(B + "vault/door_open.png", src="dcss:dungeon/doors/open_door.png",
-  transparent=[8, 7, 16, 25])
-r(B + "vault/grate.png", src="self:grate_rune")
-r(B + "vault/stairs_down.png", src="dcss:dungeon/gateways/stone_stairs_down.png")
-r(B + "vault/stairs_up.png", src="self:hatch_vault")
-r(B + "vault/pit.png", layers=[src(F + "marble_floor_2.png"), src("self:pit_hole")])
-
 # ------------------------------------------------------------------ Biom: Wald (#11)
 r(B + "forest/wall.png", src="self:forest_wall")
 r(B + "forest/wall_2.png", src="self:forest_wall_2")
@@ -79,16 +52,11 @@ EL = "elevenlabs:textures/"
 EL_TUNE = {
     "forest/wall_2": {"hue": 0, "sat": 0.7, "median": 3},
     "forest/floor": {"hue": 0, "sat": 0.8, "median": 3},
-    "cellar/floor": {"median": 3},
-    "vault/wall": {"hue": 0, "sat": 1.0},
-    "vault/floor": {"hue": 60, "sat": 1.5, "bright": 0.36},
 }
 for _biome, _surfaces in {
     # Decken und die Wald-Baumwand bleiben CC0: nach Palettenreduktion zu rot bzw. zu
     # verrauscht (Masters forest_wall, cellar_ceiling, vault_ceiling verworfen).
     "forest": ["wall_2", "floor"],
-    "cellar": ["wall", "wall_2", "floor"],
-    "vault": ["wall", "wall_2", "floor"],
 }.items():
     for _s in _surfaces:
         _kw = {"bright": {"floor": 0.4, "ceiling": 0.38}.get(_s, 0.42)}
@@ -215,6 +183,57 @@ for _id in [*MONSTER_CELLS, *MONSTER_SAME]:
     _s, _g, _i = MONSTER_CELLS[MONSTER_SAME.get(_id, _id)]
     r(M + _id + ".png", painted=f"elevenlabs:monsters/{_s}.png", cell=_i, grid=_g,
       pal="monster-dark")
+
+# Weitere Posen für den Kampf (docs/assets.md): <id>_idle.png (Größe des Grundbilds) und
+# <id>_attack.png (darf größer sein), bearbeitet aus den Monster-Bögen, damit die Figur
+# dieselbe bleibt. Bogen -> (Raster, [Motiv oder None je Feld]); Feldpaare Ruhe, Angriff.
+POSE_SHEETS = {
+    "test": (2, ["forest/ogre_idle", "forest/ogre_attack",
+                 "vault/skeleton_idle", "vault/skeleton_attack"]),
+    "dark_1_idle": (3, [_m + "_idle" for _m in MONSTER_SHEETS["dark_1"][1]]),
+    "dark_1_attack": (3, [_m + "_attack" for _m in MONSTER_SHEETS["dark_1"][1]]),
+    "dark_2": (3, [_m + _p for _m in MONSTER_SHEETS["dark_2"][1] for _p in ("_idle", "_attack")]),
+    "dark_3": (3, [_m + _p for _m in MONSTER_SHEETS["dark_3"][1] for _p in ("_idle", "_attack")]),
+    "rat_king": (2, ["cellar/rat_king_idle", "cellar/rat_king_attack"]),
+}
+MONSTER_POSES = [_id for _g, _ids in POSE_SHEETS.values() for _id in _ids]
+for _s, (_g, _ids) in POSE_SHEETS.items():
+    for _i, _id in enumerate(_ids):
+        _m = _id.rsplit("_", 1)[0]
+        if _s.startswith("dark_1"):  # gleiches Raster und gleicher Maßstab wie das Grundbild
+            _ruler = ("monsters/dark_1.png", _i, 3)
+        else:
+            _ruler = (f"anim/{_s}.png", _ids.index(_m + "_idle"), _g)
+        r(M + _id + ".png", pose=f"elevenlabs:anim/{_s}.png", cell=_i, grid=_g,
+          base=M + _m + ".png", keep_size=_id.endswith("_idle"), measure="h",
+          ruler=_ruler)
+
+# ------------------------------------------------------------------ Keller und Gewölbe (#80, KI)
+# Flächen aus einem 3×3-Bogen ohne Lücken, Bauteile (Tür, Gitter, Treppe, Luke, Grube) auf die
+# Fläche gesetzt, damit sie an die Nachbarfelder anschließen. 128×128, Palette interior-dark.hex.
+IN = "elevenlabs:interior/"
+INTERIOR = {}
+for _biome, _cells_of, _parts in [
+        ("cellar", {"wall": 0, "wall_2": 1, "floor": 2, "ceiling": 3},
+         {"door": ("dark_1", 0, 3), "door_open": ("dark_1", 1, 3), "grate": ("dark_1", 2, 3),
+          "stairs_down": ("dark_1", 3, 3), "stairs_up": ("dark_1", 4, 3), "pit": ("dark_1", 5, 3)}),
+        ("vault", {"wall": 4, "wall_2": 5, "floor": 6, "ceiling": 7},
+         {"door": ("dark_1", 6, 3), "door_open": ("dark_1", 7, 3), "grate": ("dark_1", 8, 3),
+          "stairs_down": ("dark_2", 0, 2), "stairs_up": ("dark_2", 1, 2), "pit": ("dark_2", 2, 2)})]:
+    _bright = {"wall": 0.235, "wall_2": 0.23, "floor": 0.20, "ceiling": 0.14}
+    for _n, _c in _cells_of.items():
+        INTERIOR[f"{_biome}/{_n}"] = dict(interior=IN + "dark_test.png", cell=_c, bright=_bright[_n])
+    for _n, (_s, _c, _g) in _parts.items():
+        _on = {"door": "wall", "door_open": "wall", "grate": None, "stairs_up": "ceiling"}.get(
+            _n, "floor")
+        INTERIOR[f"{_biome}/{_n}"] = dict(
+            interior=IN + "dark_test.png", part=IN + _s + ".png", part_cell=_c, grid=_g,
+            size=127 if "door" in _n else 116, stands="door" in _n, opening=_n == "door_open",
+            **({"cell": _cells_of[_on], "bright": _bright[_on]} if _on else {}))
+for _id, _spec in INTERIOR.items():
+    r(B + _id + ".png", **_spec)
+r("res://assets/gfx/deco/vault/niche.png", painted=IN + "dark_2.png", cell=3, grid=2,
+  place={"fill": 84, "top": 6}, pal="interior-dark")
 
 # ------------------------------------------------------------------ NPCs & Portraits
 # Gemalte NPC-Figuren und Deko (#80, KI) im Stil der Monster: 3×3-Bögen

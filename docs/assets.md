@@ -19,7 +19,7 @@ Maschinenlesbar: `assets/manifest.json` (gleicher Inhalt, wird von
 
 | Art | Pfad-Schema | Größe | Hinweise |
 |---|---|---|---|
-| Biom-Flächen | `res://assets/gfx/biomes/<biom>/<fläche>.png` | 64×64, kachelbar | über `data/biomes/<biom>.tres` (BiomeTheme) – nicht direkt referenzieren |
+| Biom-Flächen | `res://assets/gfx/biomes/<biom>/<fläche>.png` | Wald 64×64, Keller und Gewölbe 128×128, kachelbar | über `data/biomes/<biom>.tres` (BiomeTheme) – nicht direkt referenzieren |
 | Gegner | `res://assets/gfx/monsters/<biom>/<id>.png` | 48×48 bis 160×160 (Körpergröße) | Billboard, Fußpunkt unten mittig, Alpha 0/255 |
 | NPC (Billboard) | `res://assets/gfx/npc/<id>.png` | 96×96 | wie Gegner, düster gemalt |
 | Portraits | `res://assets/gfx/portraits/<id>.png` | 64×64 | Party-Leiste, Dialog |
@@ -42,6 +42,12 @@ Biome: `forest`, `cellar`, `vault`.
 `wall.png`, `wall_2.png` (Variante), `floor.png`, `ceiling.png` (nicht Wald),
 `door.png`, `door_open.png` (Rahmen, Mitte transparent), `grate.png`,
 `stairs_down.png`, `stairs_up.png` (nicht Wald), `pit.png`.
+
+Keller und Gewölbe sind düster gemalt (v1.12, #80): 128×128, Palette `interior-dark.hex`. Tür und
+Türrahmen sitzen auf `wall.png`, Treppe und Grube auf `floor.png`, die Luke auf `ceiling.png`,
+deshalb gehen die Fugen ins Nachbarfeld weiter. Das Gitter ist freigestellt.
+
+![Keller und Gewölbe im Renderer](images/assets_interior_dark.png)
 
 **Offene Optik (Wald, Wizardry-7-Stil)** unter `assets/gfx/biomes/forest/w7/`: Bäume und
 Dickicht 128×192 (Alpha 0/255, Anker unten mittig, hell, ohne Nebel), Böden 128×128
@@ -73,6 +79,9 @@ optional, neben `<id>.png`: `<id>_idle.png` wechselt etwa alle 0,75 s hart mit d
 `<id>_attack.png` steht rund 0,3 s beim Angriff und darf größer sein. Quadratisch, gleicher
 Maßstab wie das Grundbild, Füße unten mittig, Alpha 0/255. Die Aufstellung richtet sich nach dem
 Grundbild. Fehlt ein Bild, bewegt der Code das Grundbild.
+Bilder gibt es für alle Gegner außer `ink_shade`, `rune_golem`, `skeleton_archer` und `lich`
+(Velmor); `cellar/skeleton` hat keine, weil der Kampf `vault/skeleton` nutzt. Kantenlänge der
+Angriffsbilder: `POSES` in `tools/assets/manifest.py`.
 Abschaltbar: Optionen → Text → „Gegner bewegen sich im Kampf“ (`UiSettings` `enemy_anim`).
 
 ## NPCs & Portraits
@@ -203,7 +212,7 @@ Seit v1.11 (#80) gemalt, 96×96, Stil und Palette wie die NPC-Figuren (`docs/sty
 | common | `chest`, `chest_open`, `sign`, `lever_up`, `lever_down`, `torch_wall`, `button`, `keyhole` |
 | forest | `bush`, `stump`, `mushrooms`, `campfire`, `signpost`, `rock` |
 | cellar | `barrel`, `crate`, `shelf`, `cobweb`, `bottles`, `bones` |
-| vault | `altar`, `statue`, `bones`, `crystal`, `portal`, `sarcophagus` |
+| vault | `altar`, `statue`, `bones`, `crystal`, `portal`, `sarcophagus`, `niche` (Knochennische, Wand-Sprite) |
 
 ## Icons
 

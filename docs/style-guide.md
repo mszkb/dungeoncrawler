@@ -15,8 +15,8 @@ reduziert) – je Biom: Gang, Gitter, Gegner, Deko. Erzeugt mit
 |---|---|---|
 | Interne Auflösung | **640×360** | Stretch `viewport`, Integer-Skalierung (×2 = 1280×720, ×3 = 1920×1080); bis v0.2 480×270 |
 | Dungeon-Viewport | ca. **320×200** | Größe legt das UI-Layout fest (#17); 3D rendert exakt in dieser Auflösung |
-| Wand-/Boden-/Decken-Texturen | **64×64**, kachelbar | 32×32 erlaubt (wird 2× gezeichnet), nie größer als 64 |
-| Türen, Gitter, offene Türrahmen | 64×64 mit Alpha | Alpha hart (0 oder 255), Schwellwert 0.5 |
+| Wand-/Boden-/Decken-Texturen | Wald **64×64**, Innenräume **128×128**, kachelbar | 32×32 erlaubt (wird 2× gezeichnet), nie größer als 128 |
+| Türen, Gitter, offene Türrahmen | wie die Wand des Bioms, mit Alpha | Alpha hart (0 oder 255), Schwellwert 0.5 |
 | Gegner-Sprites | **48×48 bis 160×160**, je nach Körpergröße (`docs/assets.md`) | Fußpunkt unten mittig |
 | NPC-Sprites | **96×96** | Fußpunkt unten mittig |
 | Deko-Billboards (Fass, Statue) | 96×96 | wie Gegner |
@@ -37,21 +37,22 @@ Biome plus kräftige Akzente (Feuer, Magie, Blut, Gold) bietet.
 
 Regeln:
 
-- Eigene Assets nur mit Palettenfarben. Ausnahme Monster, NPC-Figuren und Deko (#80):
-  düster gemalt, ohne Umriss, Paletten `assets/palettes/{monster,deco}-dark.hex` (`docs/style-study-monsters.md`).
+- Eigene Assets nur mit Palettenfarben. Ausnahme Monster, NPC-Figuren, Deko und Innenräume (#80):
+  düster gemalt, ohne Umriss, Paletten `assets/palettes/{monster,deco,interior}-dark.hex` (`docs/style-study-monsters.md`).
 - Fremd-Assets: per Skript auf die Palette reduzieren (Asset-Pipeline #10) **oder**
   zur Laufzeit `DungeonView.palette_enabled = true` (Shader
   `assets/shaders/palette_quantize.gdshader`, optional leichtes Bayer-Dithering).
 - Tiefen-Abdunkelung macht der Renderer (`BiomeTheme.light_*`) – Texturen also
-  **hell und kontrastreich** anlegen, nicht vorab abdunkeln.
+  **hell und kontrastreich** anlegen, nicht vorab abdunkeln. Ausnahme Innenräume: gemalt, mittlere
+  Helligkeit Wand etwa 0,23, Boden 0,20, Decke 0,14 (`INTERIOR` in `tools/assets/recipes.py`).
 
 ## Biom-Stimmungen
 
 | Biom | Leitfarben (Palette-Index) | Nebel/Hintergrund | Licht |
 |---|---|---|---|
 | **Wald** (`forest`) | Grün 29/30/35/36, Rinde 24/25, Akzent Moosgrün 31 | Nebelgrün `#1a2b26`, kein Deckel (Himmel) | weich, weiter Abfall (`light_full` 1.2), kein Flackern |
-| **Keller** (`cellar`) | Ziegel/Ocker 3/4/5, Stein 1/2/34, Holz 20/21 | fast schwarz `#0c0a0e` | Fackel, Flackern 0.05 |
-| **Gewölbe** (`vault`) | Blau/Violett 44/45/46, Runen Türkis 41/42, Violett 51/52 | Blauschwarz `#0a0a1a` | kalt, kurzer Vollicht-Bereich (0.6), leichtes Flackern |
+| **Keller** (`cellar`) | Feldstein graubraun, Schimmel, Rost, schwarze Eiche (`interior-dark`) | fast schwarz `#0c0a0e` | Fackel, Flackern 0.05 |
+| **Gewölbe** (`vault`) | blauschwarzer Quader, matte Runen, Bronze (`interior-dark`) | Blauschwarz `#0a0a1a` | kalt, kurzer Vollicht-Bereich (0.6), leichtes Flackern |
 
 Neue Biome: `BiomeTheme`-Resource in `data/biomes/<id>.tres` anlegen.
 

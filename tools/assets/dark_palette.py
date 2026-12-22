@@ -1,7 +1,8 @@
 """Erzeugt die dunklen Paletten aus den gemalten Bildern (#80), je 128 Farben mit einem fast
-schwarzen Grundton: assets/palettes/monster-dark.hex und deco-dark.hex (NPC-Figuren, Deko).
+schwarzen Grundton: assets/palettes/monster-dark.hex, deco-dark.hex (NPC-Figuren, Deko)
+und interior-dark.hex (Keller, Gewölbe).
 Nur nach neuen Bögen nötig, danach `pipeline.py build <Filter>`.
-Aufruf: python3 tools/assets/dark_palette.py monster-dark|deco-dark"""
+Aufruf: python3 tools/assets/dark_palette.py monster-dark|deco-dark|interior-dark"""
 import os
 import sys
 
@@ -16,6 +17,8 @@ BLACK = [4, 3, 5]
 
 
 def cells(name):
+    if name == "interior-dark":
+        return
     if name == "monster-dark":
         for path, (sheet, grid, cell) in recipes.MONSTER_CELLS.items():
             size = manifest.MONSTER_SIZE.get(path.split("/")[1], 96)
@@ -32,6 +35,10 @@ def main(name):
         a = np.array(pipeline.painted_cell(src, cell, size, grid, **place))
         # je Figur jede Farbe nur einmal, damit seltene Töne (Moos, Runen, Blut) nicht untergehen
         seen.append(np.unique(a[a[..., 3] > 0][:, :3] // 6 * 6, axis=0))
+    if name == "interior-dark":  # Keller und Gewölbe: ganze Flächen statt Figuren
+        for spec in recipes.INTERIOR.values():
+            a = np.array(pipeline.interior(spec, 128))
+            seen.append(np.unique(a[a[..., 3] > 0][:, :3] // 6 * 6, axis=0))
     rng = np.random.default_rng(3)
     # jede Figur zählt gleich viel, egal wie groß sie ist
     px = np.concatenate([s[rng.choice(len(s), min(700, len(s)), replace=False)] for s in seen])

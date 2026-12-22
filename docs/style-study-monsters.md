@@ -49,3 +49,7 @@ Der Projektinhaber hat Bild 4 gewählt: dunkle Palette und abgedunkelter Hinterg
   daneben heller; ob sie überarbeitet werden, ist offen.
 
 ![Die Serie](images/assets_monsters.png)
+
+Am 2026-12-22 kamen Ruhe- und Angriffsbilder dazu, dazu Keller und Gewölbe im selben Stil:
+
+![Grundbild, Ruhe, Angriff](images/assets_monster_poses.png)

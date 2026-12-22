@@ -75,7 +75,15 @@ func test_idle_keeps_feet_on_ground_and_whole_pixels() -> void:
 				assert_eq(r, Rect2(r.position.floor(), r.size.floor()))
 
 
+## Ohne Zusatzbilder: der Code bewegt das Grundbild selbst.
+func _drop_frames() -> void:
+	for id: Variant in ui._anim._units:
+		ui._anim._units[id]["idle"] = null
+		ui._anim._units[id]["attack"] = null
+
+
 func test_sprite_moves_but_root_stays() -> void:
+	_drop_frames()
 	var root := _sprite(0).get_parent() as Control
 	var before := root.get_rect()
 	assert_gt(_count_moves(0, 40), 2)
@@ -83,6 +91,7 @@ func test_sprite_moves_but_root_stays() -> void:
 
 
 func test_attack_lunges_flashes_and_returns() -> void:
+	_drop_frames()
 	var id := Combat.engine.enemies[0].id
 	var spr := _sprite(0)
 	var size: Vector2 = ui._anim._units[id]["size"]

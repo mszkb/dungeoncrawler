@@ -35,86 +35,94 @@
    64
   ],
   "res://assets/gfx/biomes/cellar/wall.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/cellar/wall_2.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/cellar/floor.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/cellar/ceiling.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/cellar/door.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/cellar/door_open.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/cellar/grate.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/cellar/stairs_down.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/cellar/stairs_up.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/cellar/pit.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/vault/wall.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/vault/wall_2.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/vault/floor.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/vault/ceiling.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/vault/door.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/vault/door_open.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/vault/grate.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/vault/stairs_down.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/vault/stairs_up.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/biomes/vault/pit.png": [
-   64,
-   64
+   128,
+   128
   ],
   "res://assets/gfx/monsters/forest/wolf.png": [
+   80,
+   80
+  ],
+  "res://assets/gfx/monsters/forest/wolf_idle.png": [
+   80,
+   80
+  ],
+  "res://assets/gfx/monsters/forest/wolf_attack.png": [
    80,
    80
   ],
@@ -122,7 +130,23 @@
    96,
    96
   ],
+  "res://assets/gfx/monsters/forest/bandit_idle.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/monsters/forest/bandit_attack.png": [
+   100,
+   100
+  ],
   "res://assets/gfx/monsters/forest/giant_spider.png": [
+   88,
+   88
+  ],
+  "res://assets/gfx/monsters/forest/giant_spider_idle.png": [
+   88,
+   88
+  ],
+  "res://assets/gfx/monsters/forest/giant_spider_attack.png": [
    88,
    88
   ],
@@ -130,29 +154,85 @@
    88,
    88
   ],
+  "res://assets/gfx/monsters/forest/boar_idle.png": [
+   88,
+   88
+  ],
+  "res://assets/gfx/monsters/forest/boar_attack.png": [
+   96,
+   96
+  ],
   "res://assets/gfx/monsters/forest/bandit_archer.png": [
    96,
    96
+  ],
+  "res://assets/gfx/monsters/forest/bandit_archer_idle.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/monsters/forest/bandit_archer_attack.png": [
+   100,
+   100
   ],
   "res://assets/gfx/monsters/forest/druid.png": [
    96,
    96
   ],
+  "res://assets/gfx/monsters/forest/druid_idle.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/monsters/forest/druid_attack.png": [
+   100,
+   100
+  ],
   "res://assets/gfx/monsters/forest/treant.png": [
    152,
    152
+  ],
+  "res://assets/gfx/monsters/forest/treant_idle.png": [
+   152,
+   152
+  ],
+  "res://assets/gfx/monsters/forest/treant_attack.png": [
+   156,
+   156
   ],
   "res://assets/gfx/monsters/forest/ogre.png": [
    160,
    160
   ],
+  "res://assets/gfx/monsters/forest/ogre_idle.png": [
+   160,
+   160
+  ],
+  "res://assets/gfx/monsters/forest/ogre_attack.png": [
+   180,
+   180
+  ],
   "res://assets/gfx/monsters/forest/bandit_leader.png": [
    104,
    104
   ],
+  "res://assets/gfx/monsters/forest/bandit_leader_idle.png": [
+   104,
+   104
+  ],
+  "res://assets/gfx/monsters/forest/bandit_leader_attack.png": [
+   108,
+   108
+  ],
   "res://assets/gfx/monsters/cellar/rat.png": [
    48,
    48
+  ],
+  "res://assets/gfx/monsters/cellar/rat_idle.png": [
+   48,
+   48
+  ],
+  "res://assets/gfx/monsters/cellar/rat_attack.png": [
+   58,
+   58
   ],
   "res://assets/gfx/monsters/cellar/skeleton.png": [
    96,
@@ -162,7 +242,23 @@
    72,
    72
   ],
+  "res://assets/gfx/monsters/cellar/slime_idle.png": [
+   72,
+   72
+  ],
+  "res://assets/gfx/monsters/cellar/slime_attack.png": [
+   72,
+   72
+  ],
   "res://assets/gfx/monsters/cellar/bat.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/monsters/cellar/bat_idle.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/monsters/cellar/bat_attack.png": [
    64,
    64
   ],
@@ -170,19 +266,59 @@
    96,
    96
   ],
+  "res://assets/gfx/monsters/cellar/cultist_idle.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/monsters/cellar/cultist_attack.png": [
+   100,
+   100
+  ],
   "res://assets/gfx/monsters/cellar/ghoul.png": [
    88,
    88
+  ],
+  "res://assets/gfx/monsters/cellar/ghoul_idle.png": [
+   88,
+   88
+  ],
+  "res://assets/gfx/monsters/cellar/ghoul_attack.png": [
+   118,
+   118
   ],
   "res://assets/gfx/monsters/cellar/giant_rat.png": [
    64,
    64
   ],
+  "res://assets/gfx/monsters/cellar/giant_rat_idle.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/monsters/cellar/giant_rat_attack.png": [
+   68,
+   68
+  ],
   "res://assets/gfx/monsters/cellar/rat_king.png": [
    128,
    128
   ],
+  "res://assets/gfx/monsters/cellar/rat_king_idle.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/monsters/cellar/rat_king_attack.png": [
+   128,
+   128
+  ],
   "res://assets/gfx/monsters/vault/zombie.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/monsters/vault/zombie_idle.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/monsters/vault/zombie_attack.png": [
    96,
    96
   ],
@@ -198,6 +334,14 @@
    96,
    96
   ],
+  "res://assets/gfx/monsters/vault/ghost_idle.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/monsters/vault/ghost_attack.png": [
+   96,
+   96
+  ],
   "res://assets/gfx/monsters/vault/lich.png": [
    128,
    128
@@ -205,6 +349,14 @@
   "res://assets/gfx/monsters/vault/skeleton.png": [
    96,
    96
+  ],
+  "res://assets/gfx/monsters/vault/skeleton_idle.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/monsters/vault/skeleton_attack.png": [
+   108,
+   108
   ],
   "res://assets/gfx/monsters/vault/skeleton_archer.png": [
    104,
@@ -217,6 +369,14 @@
   "res://assets/gfx/monsters/vault/wraith.png": [
    104,
    104
+  ],
+  "res://assets/gfx/monsters/vault/wraith_idle.png": [
+   104,
+   104
+  ],
+  "res://assets/gfx/monsters/vault/wraith_attack.png": [
+   106,
+   106
   ],
   "res://assets/gfx/monsters/vault/ink_shade.png": [
    96,
@@ -491,6 +651,10 @@
    96
   ],
   "res://assets/gfx/deco/vault/sarcophagus.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/deco/vault/niche.png": [
    96,
    96
   ],

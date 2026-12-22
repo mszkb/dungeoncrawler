@@ -22,8 +22,8 @@ Datei/Ordner · Autor · Quelle · Lizenz · Änderungen.
 | Datei | Autor | Quelle | Lizenz | Änderungen |
 |---|---|---|---|---|
 | `assets/gfx/placeholder/*` | Projekt (generiert) | `tools/gen_placeholders.py`, `tools/gen_water_placeholder.py` | CC0 | Platzhalter (nur noch von Testkarten genutzt) |
-| `assets/gfx/biomes/*/{ceiling,door,door_open,stairs_down}.png` (Keller, Gewölbe; Wald: `stairs_down`), `assets/gfx/vfx/{fire,ice,poison,debuff,death,heal}.png` | Dungeon-Crawl-Stone-Soup-Tile-Künstler, gesammelt von MedicineStorm | https://opengameart.org/content/dungeon-crawl-32x32-tiles | CC0 | 32→64 px skaliert (Nearest), Farbton/Sättigung/Helligkeit angepasst, auf Resurrect 64 reduziert, Grube/Runen/Leiter überlagert (Rezepte: `tools/assets/recipes.py`) |
-| übrige Dateien unter `assets/gfx/` (Waldwände/-tor, Gitter, Deckenluken, Grube, Runen, Deko wie Fass/Hebel/Fackel/Schild/Spinnennetz, einzelne Icons, VFX `slash`, `hit`, `lightning`, `arcane`, `holy`, `nature`, `buff`) | Projekt (prozedural) | `tools/assets/selfmade.py` | CC0 | – |
+| `assets/gfx/biomes/forest/stairs_down.png`, `assets/gfx/vfx/{fire,ice,poison,debuff,death,heal}.png` | Dungeon-Crawl-Stone-Soup-Tile-Künstler, gesammelt von MedicineStorm | https://opengameart.org/content/dungeon-crawl-32x32-tiles | CC0 | 32→64 px skaliert (Nearest), Farbton/Sättigung/Helligkeit angepasst, auf Resurrect 64 reduziert, Grube überlagert (Rezepte: `tools/assets/recipes.py`) |
+| übrige Dateien unter `assets/gfx/` (Waldwände/-tor, Waldgitter, Waldgrube, einzelne Icons, VFX `slash`, `hit`, `lightning`, `arcane`, `holy`, `nature`, `buff`) | Projekt (prozedural) | `tools/assets/selfmade.py` | CC0 | – |
 | `icon.svg` | Projekt | – | CC0 | – |
 
 ### KI-generierte Grafik (ElevenLabs)
@@ -35,8 +35,8 @@ Erzeugt über den ElevenLabs-Connector (Creator-Plan des Projektinhabers), Model
 (https://elevenlabs.io/terms-of-use), keine CC-Lizenz. Verarbeitung mit
 `tools/assets/pipeline.py` (Rezepte `EL`/`EL_TUNE` in `tools/assets/recipes.py`):
 Box-Filter 1024→64, ggf. Median 3 und Farbton/Sättigung, Nähte an beiden Achsen
-angeglichen, Helligkeit angehoben, auf Resurrect 64 reduziert. Die Gruben (`pit.png`)
-liegen auf dem jeweiligen neuen Boden (Grube selbst: `selfmade.py`, CC0). Master liegen
+angeglichen, Helligkeit angehoben, auf Resurrect 64 reduziert. Die Waldgrube (`pit.png`)
+liegt auf dem neuen Boden (Grube selbst: `selfmade.py`, CC0). Master liegen
 nicht im Repo. Alle Prompts beginnen mit: *„Chunky low-resolution pixel art … texture for a
 1990s first-person dungeon crawler, drawn on a 32x32 pixel grid and upscaled with big hard
 square pixels.“* und enden mit *„Seamless tileable left-right and top-bottom, … even
@@ -44,12 +44,6 @@ lighting, no vignette, no text, fills the whole frame.“*
 
 | Datei | Prompt (Kern) |
 |---|---|
-| `assets/gfx/biomes/cellar/wall.png` | Chunky low-resolution pixel art wall texture for a 1990s first-person dungeon crawler, drawn on a 32x32 pixel grid and upscaled with big hard square pixels. Exactly 4 horizontal rows of large stone-and-brick blocks, each block about 16 pixels wide and 8 pixels tall, staggered running bond, thick dark mortar lines 1 pixel wide. Warm ochre, rust and brown tones, 3 shades per block, highlight on the top-left edge of each block, a single small crack. Seamless tileable left-right and top-bottom, flat front view, even lighting, no vignette, no moss, no text, fills the whole frame. |
-| `assets/gfx/biomes/cellar/wall_2.png` | … (wie oben) Exactly 4 horizontal rows of large old cellar bricks, … several bricks cracked or partly broken out, one small wooden plank peg, a damp dark stain. … |
-| `assets/gfx/biomes/cellar/floor.png` | … floor texture … Cellar floor seen from directly above: 4 by 4 large square worn flagstones with dark gaps, grey-brown stone with a little dirt and straw, a few cracks. … top-down view … |
-| `assets/gfx/biomes/vault/wall.png` | … Ancient crypt vault wall: exactly 4 horizontal rows of large cut stone blocks, each block about 16 pixels wide and 8 pixels tall, staggered, thin dark joints 1 pixel wide. Cold blue-grey and slate violet stone in 3 shades, highlight on the top-left edge, a few chips. … |
-| `assets/gfx/biomes/vault/wall_2.png` | … wie `vault/wall`, dazu: two blocks carved with simple glowing turquoise runes … no text or letters … |
-| `assets/gfx/biomes/vault/floor.png` | … Crypt floor seen from directly above: 2 by 2 large polished square slate tiles in cold blue-grey with thin dark joints, a subtle inlaid diamond pattern, slight wear. … top-down view … |
 | `assets/gfx/biomes/forest/wall_2.png` | … Dense impassable forest thicket: thick bushes and leafy shrubs with dark green and moss green leaves, a few twisted brown branches and one thin tree trunk. Leaves in 3 shades of muted green, highlight from top left. … no sky, no flowers … |
 | `assets/gfx/biomes/forest/floor.png` | … ground texture … Forest floor seen from directly above: short dark grass in muted greens with patches of brown dirt, a few fallen leaves and small pebbles. 3 shades of green, 2 shades of brown. … top-down view … |
 
@@ -193,6 +187,37 @@ gewonnen, `tools/assets/dark_palette.py`).
 
 Alle Dateien in `assets/gfx/monsters/`; Zuordnung zu den Bögen in `tools/assets/recipes.py`
 (`MONSTER_SHEETS`, `MONSTER_SAME`). Eine erste, comichaftere Serie (sechs Bögen) wurde ersetzt.
+
+### KI-generierte Grafik: Kampfposen der Monster (ElevenLabs, #80)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst** (Bildbearbeitung), 1:1,
+transparent, **2026-12-22**, sechs Bögen. Vorlage war jeweils der eigene Monster-Bogen oben, damit die
+Figur dieselbe bleibt. Prompt-Rahmen: *„Animation frames for the … creatures of the reference image.
+Every creature stays exactly identical … same light from above left with dull red rim light on the
+right, same painted low-resolution style … Only the pose changes … in a second idle pose, … ; the
+same … attacking, …“*. `pipeline.py` `pose_cell`: Maßstab, Farbe und Standpunkt an das Grundbild
+angeglichen, Palette `monster-dark.hex`.
+
+Dateien: `assets/gfx/monsters/*/*_idle.png` und `*_attack.png`; Zuordnung in
+`tools/assets/recipes.py` (`POSE_SHEETS`).
+
+### KI-generierte Grafik: Innenräume Keller und Gewölbe (ElevenLabs, #80)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, 1:1, **2026-12-22**, ein
+Bogen mit Flächen (deckend) und zwei mit Bauteilen (transparent), ohne Referenzbilder. Prompt-Rahmen:
+*„… for a very dark early 1990s first-person dungeon crawler, hand-painted VGA fantasy art:
+airbrushed, semi-realistic, serious gloomy mood, slightly grainy low-resolution pixel texture …
+orthographic, no perspective … muted dirty colors, deep blacks, no black outlines … no letters“*.
+`pipeline.py` `interior`: Nähte geschlossen, Helligkeit gesetzt, Bauteile auf die Fläche gesetzt,
+128×128, eigene Palette `assets/palettes/interior-dark.hex` (128 Farben, aus den Bildern gewonnen).
+
+| Datei | Motiv (Kern) |
+|---|---|
+| `assets/gfx/biomes/cellar/{wall,wall_2,floor,ceiling}.png` | rough grey-brown field stones · same with mold, iron ring and slime · worn uneven dark flagstones · blackened oak planks with a thick beam, cobwebs |
+| `assets/gfx/biomes/vault/{wall,wall_2,floor,ceiling}.png` | precise cold blue-black ashlar with fine cracks · one block with a dim angular rune · polished slabs · dark stone slabs |
+| `assets/gfx/biomes/cellar/{door,door_open,grate,stairs_down,stairs_up,pit}.png` | round-arched stone frame with oak door · same, empty · rusted iron lattice · stairwell opening · oak ceiling hatch with ladder · collapsed hole |
+| `assets/gfx/biomes/vault/{door,door_open,grate,stairs_down,stairs_up,pit}.png` | pointed-arch frame with closed metal double door · same, empty · bronze lattice · carved stairwell · ceiling shaft with bronze ladder · broken slabs |
+| `assets/gfx/deco/vault/niche.png` | burial niche filled with stacked skulls and bones |
 
 ### KI-generierte Grafik: NPC-Figuren und Deko (ElevenLabs, #80)
 

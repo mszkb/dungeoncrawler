@@ -601,6 +601,109 @@ def painted_cell(src_path, cell, n, grid=2, fill=None, wide=None, top=None, left
     return img
 
 
+def surface_tile(src_path, cell, n, bright, grid=3, wrap=12):
+    """Gemalte Wand-/Bodenfläche (Feld eines Bogens ohne Lücken) -> n×n, kachelbar: `wrap` px
+    Überlappung blenden die Ränder ineinander; mittlere Helligkeit `bright`."""
+    img = Image.open(src_path).convert("RGB")
+    c = img.width / grid
+    x, y = cell % grid * c + 4, cell // grid * c + 4  # 4 px Rand: Nachbarfeld nicht anschneiden
+    img = img.resize((n + wrap, n + wrap), Image.LANCZOS, box=(x, y, x + c - 8, y + c - 8))
+    a = np.asarray(img).astype(np.float32)
+    t = np.linspace(0, 1, wrap + 2)[1:-1][None, :, None]
+    a[:, :wrap] = a[:, :wrap] * t + a[:, n:] * (1 - t)
+    a = a[:, :n]
+    t = t.transpose(1, 0, 2)
+    a[:wrap] = a[:wrap] * t + a[n:] * (1 - t)
+    return _graded(a[:n], bright)
+
+
+def _graded(a, bright):
+    lum = a @ np.array([0.3, 0.59, 0.11], np.float32)
+    up = np.minimum(lum * bright * 255 / lum.mean(), 250)
+    rgb = up[..., None] + (a - lum[..., None]) * (up / np.maximum(lum, 1))[..., None] * 1.25
+    return Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+
+
+def built_in(surface, src_path, cell, n, grid, size, stands=False, opening=False):
+    """Bauteil (Tür, Treppe, Grube …) auf die Fläche `surface` gesetzt, mittig oder mit
+    `stands` unten; `opening` stanzt die leere Öffnung von der Mitte unten her aus. Ohne
+    `surface` (Gitter) füllt das Teil die ganze Fläche."""
+    if surface is None:
+        piece = painted_cell(src_path, cell, 2 * n, grid)
+        return harden_alpha(piece.crop(piece.getbbox()).resize((n, n), Image.LANCZOS))
+    piece = painted_cell(src_path, cell, n, grid, fill=size)
+    if not stands:
+        box = piece.getbbox()
+        piece = ImageChops.offset(piece, 0, -((n - (box[3] - box[1])) // 2))
+    img = surface.copy()
+    img.alpha_composite(piece)
+    if opening:
+        solid = np.array(piece)[..., 3] > 0
+        hole = np.zeros_like(solid)
+        stack = [(n - 1, n // 2)]
+        while stack:
+            y, x = stack.pop()
+            if 0 <= y < n and 0 <= x < n and not solid[y, x] and not hole[y, x]:
+                hole[y, x] = True
+                stack += [(y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)]
+        a = np.array(img)
+        a[hole] = 0
+        img = Image.fromarray(a, "RGBA")
+    return img
+
+
+def interior(r, n):
+    """Fläche oder Bauteil eines Innenraums, noch ohne Palette (Rezepte INTERIOR)."""
+    def path(ref):
+        pack, rel = ref.split(":", 1)
+        return os.path.join(SRC, pack, "files", rel)
+
+    base = surface_tile(path(r["interior"]), r["cell"], n, r["bright"]) if "bright" in r else None
+    if "part" not in r:
+        return base
+    return built_in(base, path(r["part"]), r["part_cell"], n, r["grid"], r.get("size", n),
+                    r.get("stands", False), r.get("opening", False))
+
+
+def pose_scale(base, src_path, cell, grid, measure):
+    """px je Vorlagen-px: `measure` („h“ oder „w“) des Grundbilds durch die der Vergleichsfigur."""
+    _, label, cells = _icon_sheet(src_path, grid)
+    ys, xs = np.nonzero(cells[label] == cell)
+    box = base.getbbox()
+    if measure == "h":
+        return (box[3] - box[1]) / (np.ptp(ys) + 1)
+    return (box[2] - box[0]) / (np.ptp(xs) + 1)
+
+
+def pose_cell(base, src_path, cell, grid, scale, keep_size):
+    """Weitere Pose eines Monsters im Maßstab `scale` (px je Vorlagen-px) zum Grundbild `base`:
+    Farben angeglichen, waagrecht so verschoben, dass Beine und Rumpf am besten übereinander
+    liegen. `keep_size` = Bildgröße des Grundbilds (Ruhebild), sonst wächst das Bild."""
+    _, label, cells = _icon_sheet(src_path, grid)
+    ys, xs = np.nonzero(cells[label] == cell)
+    size = round(max(np.ptp(ys), np.ptp(xs)) * scale)
+    n = base.width
+    big = 2 * max(n, size + 2)
+    img = np.array(painted_cell(src_path, cell, big, grid, fill=size)).astype(np.float32)
+    ref = np.array(base).astype(np.float32)
+    on, ron = img[..., 3] > 0, ref[..., 3] > 0
+    for c in range(3):
+        v, r = img[..., c][on], ref[..., c][ron]
+        img[..., c][on] = np.clip((v - v.mean()) * r.std() / v.std() + r.mean(), 0, 255)
+    low = n // 2  # untere Bildhälfte entscheidet über die Lage
+    feet = np.zeros((low, big), bool)
+    feet[:, (big - n) // 2:(big + n) // 2] = ron[-low:]
+    moves = range(-n // 3, n // 3 + 1)
+    best = max(moves, key=lambda d: ((np.roll(on[-low:], d, axis=1) & feet).sum(), -abs(d)))
+    img = np.roll(img, best, axis=1)
+    if not keep_size:  # kleinstes gerades Quadrat um die Mitte, das alles enthält
+        ys, xs = np.nonzero(img[..., 3] > 0)
+        half = max(big / 2 - xs.min(), xs.max() + 1 - big / 2, (big - ys.min()) / 2, n / 2)
+        n = 2 * int(np.ceil(half))
+    img = img[big - n:, (big - n) // 2:(big + n) // 2]
+    return Image.fromarray(img.astype(np.uint8), "RGBA")
+
+
 @functools.lru_cache(maxsize=4)
 def dark_palette(name):
     with open(os.path.join(DARK_DIR, name + ".hex"), encoding="ascii") as f:
@@ -624,6 +727,21 @@ def run_recipe(path, r, size):
         pack, rel = r["sheet"].split(":", 1)
         img = portrait_tile(os.path.join(SRC, pack, "files", rel), r["quadrant"], size[0],
                             r.get("bright", 0.24), without=r.get("without", ()))
+        out = res_to_fs(path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        img.save(out)
+        return img
+    if "interior" in r or "pose" in r:
+        if "interior" in r:  # Keller und Gewölbe
+            img = quantize(interior(r, size[0]), dark_palette("interior-dark"))
+        else:  # weitere Pose eines Monsters
+            pack, rel = r["pose"].split(":", 1)
+            base = Image.open(res_to_fs(r["base"])).convert("RGBA")
+            img = pose_cell(base, os.path.join(SRC, pack, "files", rel), r["cell"], r["grid"],
+                            pose_scale(base, os.path.join(SRC, pack, "files", r["ruler"][0]),
+                                       r["ruler"][1], r["ruler"][2], r["measure"]),
+                            r["keep_size"])
+            img = quantize(img, dark_palette("monster-dark"))
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)

@@ -41,3 +41,19 @@ func test_monster_data_sprites_exist() -> void:
 			FileAccess.get_file_as_string("res://data/monsters/" + file)
 		)
 		assert_true(ResourceLoader.exists(str(data.get("sprite", ""))), file)
+
+
+## Kampfposen (docs/assets.md): Ruhebild so groß wie das Grundbild, Angriffsbild mindestens so groß.
+func test_poses_match_base_sprite() -> void:
+	var count := 0
+	for biome in DirAccess.get_directories_at(DIR):
+		for file in DirAccess.get_files_at(DIR + biome):
+			if not file.ends_with("_idle.png"):
+				continue
+			count += 1
+			var id := "%s/%s" % [biome, file.trim_suffix("_idle.png")]
+			var base := _img(id)
+			assert_eq(_img(id + "_idle").get_size(), base.get_size(), id)
+			assert_true(ResourceLoader.exists(DIR + id + "_attack.png"), "%s: Angriff" % id)
+			assert_gte(_img(id + "_attack").get_width(), base.get_width(), "%s: Angriff" % id)
+	assert_gte(count, 20)
