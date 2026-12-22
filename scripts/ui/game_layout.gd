@@ -13,8 +13,6 @@ const COMBAT_UI := "res://scenes/combat/combat_ui.tscn"
 const DIALOG_BOX := "res://scenes/dialog/dialog_box.tscn"
 const JOURNAL := "res://scenes/dialog/journal.tscn"
 const QUICK_SLOT := 1
-## Breite des Kampf-Befehlsmenüs im unteren Rand (Rest: Kampf-Log).
-const COMBAT_MENU_W := UiGameFrame.COMBAT_X - 4
 
 ## [Icon, GridMover.Action, Input-Action, Tooltip]
 const MOVE_BUTTONS := [
@@ -60,6 +58,7 @@ var pending_level_ups: Array = []
 @onready var move_pad: GridContainer = %MovePad
 @onready var combat_bar: GridContainer = %CombatBar
 @onready var action_bar: GridContainer = %ActionBar
+@onready var action_bar_right: GridContainer = %ActionBarRight
 @onready var overlay_host: Control = %OverlayHost
 @onready var full_overlay: Control = %FullOverlay
 @onready var screens: UiScreenHost = %Screens
@@ -107,15 +106,17 @@ func _build_buttons() -> void:
 		move_pad.add_child(b)
 	move_pad.add_theme_constant_override("h_separation", 2)
 	move_pad.add_theme_constant_override("v_separation", 2)
-	for spec: Array in ACTION_BUTTONS:
+	for bar: GridContainer in [action_bar, action_bar_right]:
+		bar.add_theme_constant_override("h_separation", 2)
+		bar.add_theme_constant_override("v_separation", 2)
+	for i in ACTION_BUTTONS.size():
+		var spec: Array = ACTION_BUTTONS[i]
 		var b := UiWidgets.button(spec[0], Callable(self, spec[1]))
 		b.tooltip_text = UiInputHints.tip(spec[2], spec[3])
-		b.custom_minimum_size = Vector2(53, 22)
+		b.custom_minimum_size = Vector2(70, 22)
 		b.focus_mode = Control.FOCUS_NONE
 		b.name = str(spec[1]).to_pascal_case()
-		action_bar.add_child(b)
-	action_bar.add_theme_constant_override("h_separation", 2)
-	action_bar.add_theme_constant_override("v_separation", 2)
+		(action_bar if i < 4 else action_bar_right).add_child(b)
 	for spec: Array in COMBAT_BUTTONS:
 		var b := UiWidgets.button(spec[0], combat_action.bind(spec[1]))
 		b.icon = UiIcons.asset_icon(spec[1])
@@ -350,7 +351,7 @@ func _on_mode_changed(_old: int, new_mode: int) -> void:
 	var combat_overlay := in_combat and combat_ui != null
 	bottom.set_combat(combat_overlay)
 	party_bar.set_bars_visible(not combat_overlay)
-	for b in action_bar.get_children():
+	for b in action_bar.get_children() + action_bar_right.get_children():
 		(b as BaseButton).disabled = not (
 			new_mode == Game.Mode.EXPLORE or new_mode == Game.Mode.IDLE
 		)
@@ -367,16 +368,14 @@ func _mount_overlays() -> void:
 			combat_ui.set("frameless", true)
 			combat_ui.set("view_rect", Rect2(dungeon_view.position, dungeon_view.size))
 			combat_ui.set("party_rect", Rect2(party_bar.right_rect))
-			# Unterer Rand: links Befehlsmenü, rechts Kampf-Log
-			var b := Rect2(bottom.position, bottom.size)
-			combat_ui.set("menu_rect", Rect2(b.position, Vector2(COMBAT_MENU_W, b.size.y)))
-			combat_ui.set(
-				"log_rect",
-				Rect2(
-					b.position + Vector2(COMBAT_MENU_W + 4, 0),
-					Vector2(b.size.x - COMBAT_MENU_W - 4, b.size.y)
-				)
-			)
+			# Unterer Rand, Mitte: oben Kampf-Log, darunter die Befehle (#84)
+			var x := dungeon_view.position.x
+			var w := dungeon_view.size.x
+			var top := float(UiGameFrame.COMBAT_ROW + UiGameFrame.GAP)
+			combat_ui.set("log_rect", Rect2(x, bottom.position.y, w, top - bottom.position.y - 4))
+			combat_ui.set("menu_rect", Rect2(x, top, w, bottom.position.y + bottom.size.y - top))
+			combat_ui.set("menu_rows", 3)
+			combat_ui.set("menu_centered", true)
 			# Party-Felder liegen über den Party-Slots (links vorne, rechts hinten)
 			combat_ui.set("party_rect_for", combat_party_rect)
 		full_overlay.add_child(combat_ui)
@@ -386,7 +385,7 @@ func _mount_overlays() -> void:
 		dialog_box.name = "DialogBox"
 		text_host.add_child(dialog_box)
 		# Dialog ohne eigene Kästchen, direkt auf dem Steingrund
-		(dialog_box.get_node("Box") as Panel).theme_type_variation = &"FieldInset"
+		(dialog_box.get_node("Box") as Panel).theme_type_variation = &"FrameGround"
 		(dialog_box.get_node("Box/PortraitFrame") as Panel).theme_type_variation = &"FieldInset"
 	weather_overlay = WeatherOverlay.new()
 	weather_overlay.name = "WeatherOverlay"

@@ -48,6 +48,10 @@ const C_DARK := Color("2e222f")
 @export var log_rect := Rect2(4, 212, 472, 54)
 ## Befehlsmenü; leer = unten in `view_rect` (eigenständiger Start).
 @export var menu_rect := Rect2()
+## Einträge je Spalte im Befehlsmenü (8 Einträge insgesamt).
+@export var menu_rows := 4
+## Belegte Spalten und Titel im Befehlsmenü waagrecht zentrieren (#84).
+@export var menu_centered := false
 ## Demo-Begegnung, wenn die Szene eigenständig gestartet wird.
 @export var demo_group := "cellar_bats"
 ## Im Spielrahmen (GameLayout): Felder ohne eigene Rahmen, Name steht schon im Slot.
@@ -158,11 +162,12 @@ func _build() -> void:
 	_menu_panel.name = "MenuPanel"
 	_menu_title = _label(_menu_panel, Vector2(4, 1), C_GOLD)
 	_menu_title.size = Vector2(mr.size.x - 8, _lh)
-	var col_w := mini(156, int((mr.size.x - 16) / 2))
+	var cols := ceili(8.0 / menu_rows)
+	var col_w := mini(156, int((mr.size.x - 16) / cols))
 	_menu_title.clip_text = true
 	for i in 8:
-		var col := i / 4
-		var row := i % 4
+		var col := i / menu_rows
+		var row := i % menu_rows
 		var l := _label(_menu_panel, Vector2(8 + col * col_w, 2 + _lh * (row + 1)), C_TEXT)
 		l.size = Vector2(col_w - 6, _lh)
 		l.clip_text = true
@@ -546,6 +551,8 @@ func _open_menu(mode: String) -> void:
 
 
 func _refresh_menu() -> void:
+	if menu_centered:
+		_center_menu()
 	for i in _menu_labels.size():
 		var l := _menu_labels[i]
 		if i >= _menu_items.size():
@@ -558,6 +565,15 @@ func _refresh_menu() -> void:
 		if not it["enabled"]:
 			col = C_DIM
 		l.add_theme_color_override("font_color", col)
+
+
+func _center_menu() -> void:
+	var col_w := _menu_labels[0].size.x + 6
+	var used := clampi(ceili(float(_menu_items.size()) / menu_rows), 1, 8)
+	var left := maxf(8, floorf((_menu_panel.size.x - used * col_w) / 2))
+	for i in _menu_labels.size():
+		_menu_labels[i].position.x = left + i / menu_rows * col_w
+	_menu_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 
 func _choose(index: int) -> void:
@@ -907,9 +923,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif event.is_action_pressed("ui_up"):
 				_move_menu(-1)
 			elif event.is_action_pressed("ui_right"):
-				_move_menu(4)
+				_move_menu(menu_rows)
 			elif event.is_action_pressed("ui_left"):
-				_move_menu(-4)
+				_move_menu(-menu_rows)
 			elif event.is_action_pressed("ui_accept"):
 				_choose(_menu_index)
 			elif event.is_action_pressed("ui_cancel"):
