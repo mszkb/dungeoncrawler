@@ -267,7 +267,7 @@
       "props": {
         "dialog": "note_hemmo",
         "sprite": "res://assets/gfx/icons/items/book.png",
-        "sprite_size": 0.4
+        "sprite_size": 0.25
       }
     },
     {
