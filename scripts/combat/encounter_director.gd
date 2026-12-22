@@ -8,7 +8,8 @@ extends RefCounted
 const SPAWN_TYPE := "monster_spawn"
 const ZONE_TYPE := "encounter_zone"
 const DEFAULT_AGGRO := 4
-const REST_STEPS := 4
+## Rückfall für min_steps aus data/combat/random_encounters.json.
+const REST_STEPS := 12
 const FLEE_PAUSE := 3
 
 var map: DungeonMap
@@ -20,7 +21,10 @@ var defeated: Dictionary = {}
 var respawn_pool: Dictionary = {}
 ## entity_id -> verbleibende Pausenschritte (nach Flucht).
 var paused: Dictionary = {}
-var steps_since_combat: int = REST_STEPS
+## Schritte seit dem letzten Kampf bzw. dem Betreten der Karte.
+var steps_since_combat: int = 0
+## Regeln für Zufallskämpfe (#83), im Test ersetzbar.
+var rules: Dictionary = CombatData.random_rules()
 
 
 ## Karte übernehmen: besiegte entfernen, Respawns zurücklegen, Sprites für
@@ -31,6 +35,8 @@ func setup_map(p_map: DungeonMap, entering: bool = true) -> Array:
 	var changed: Array = []
 	if map == null:
 		return changed
+	if entering:
+		steps_since_combat = 0
 	if entering and respawn_pool.has(map.id):
 		for e: Dictionary in respawn_pool[map.id]:
 			if map.get_entity(str(e.get("id", ""))).is_empty():
@@ -182,29 +188,72 @@ func _can_step(from: Vector2i, v: Vector2i, player: Vector2i) -> bool:
 	return not map.has_blocking_entity(to)
 
 
-## Zufallsbegegnung beim Betreten eines Feldes (nach Ruhephase).
-func on_cell_entered(cell: Vector2i) -> Dictionary:
-	if map == null or steps_since_combat < REST_STEPS:
+## Zufallsbegegnung beim Betreten eines Feldes (#83). Eine `encounter_zone` hat
+## Vorrang vor der kartenweiten Regel, `chance: 0` macht sie zum sicheren Bereich.
+## `tags`: Bedingungen für Modifikatoren (World.tags()).
+func on_cell_entered(cell: Vector2i, tags: PackedStringArray = PackedStringArray()) -> Dictionary:
+	if map == null or steps_since_combat < min_steps():
 		return {}
+	var source := random_source_at(cell, tags)
+	if source.is_empty() or rng.randf() >= float(source["chance"]):
+		return {}
+	var group_id := CombatData.pick_group(str(source["table"]), rng)
+	if group_id.is_empty():
+		return {}
+	var enc := {"group": group_id, "source": "random", "entity_id": source["entity_id"]}
+	if source.has("level"):
+		enc["level"] = int(source["level"])
+	elif map.meta.has("level"):
+		enc["level"] = int(map.meta["level"])
+	return enc
+
+
+func min_steps() -> int:
+	return int(rules.get("min_steps", REST_STEPS))
+
+
+## Zufallsquelle für ein Feld: {table, chance (0..1), entity_id, level?} oder {}.
+func random_source_at(cell: Vector2i, tags: PackedStringArray = PackedStringArray()) -> Dictionary:
+	if map == null or _near_npc(cell):
+		return {}
+	var area: Dictionary = rules.get("areas", {}).get(map.id, {})
+	var source := {}
 	for z in map.get_entities_of_type(ZONE_TYPE):
 		var props: Dictionary = z.get("props", {})
-		var origin := _cell(z)
-		var w := maxi(1, int(props.get("w", 1)))
-		var h := maxi(1, int(props.get("h", 1)))
-		if not Rect2i(origin, Vector2i(w, h)).has_point(cell):
+		var size := Vector2i(maxi(1, int(props.get("w", 1))), maxi(1, int(props.get("h", 1))))
+		if not Rect2i(_cell(z), size).has_point(cell):
 			continue
-		if rng.randf() * 100.0 >= float(props.get("chance", 5)):
-			return {}
-		var group_id := CombatData.pick_group(str(props.get("table", "")), rng)
-		if group_id.is_empty():
-			return {}
-		var enc := {"group": group_id, "source": "random", "entity_id": z.get("id", "")}
+		source = {
+			"table": str(props.get("table", "")),
+			"chance": float(props.get("chance", 0.05)) * float(area.get("zone_scale", 1.0)),
+			"entity_id": z.get("id", ""),
+		}
 		if props.has("level"):
-			enc["level"] = int(props["level"])
-		elif map.meta.has("level"):
-			enc["level"] = int(map.meta["level"])
-		return enc
-	return {}
+			source["level"] = props["level"]
+		break
+	if source.is_empty():
+		# Befriedete Karten (meta clear_on_flag) haben auch keine Zufallskämpfe mehr.
+		var clear_flag := str(map.meta.get("clear_on_flag", ""))
+		if not area.has("table") or (clear_flag != "" and Game.get_flag(clear_flag, false)):
+			return {}
+		source = {
+			"table": str(area["table"]), "chance": float(area.get("chance", 0.0)), "entity_id": ""
+		}
+	var modifiers: Dictionary = area.get("modifiers", {})
+	for tag in tags:
+		source["chance"] = float(source["chance"]) * float(modifiers.get(tag, 1.0))
+	return source
+
+
+func _near_npc(cell: Vector2i) -> bool:
+	var radius := int(rules.get("npc_safe_radius", 0))
+	if radius <= 0:
+		return false
+	for e in map.get_entities_of_type("npc"):
+		var d := _cell(e) - cell
+		if absi(d.x) + absi(d.y) <= radius:
+			return true
+	return false
 
 
 ## Sieg über einen sichtbaren Gegner: Entity entfernen (respawn → Pool).
@@ -246,4 +295,4 @@ func save_data() -> Dictionary:
 func load_data(data: Dictionary) -> void:
 	defeated = data.get("defeated", {}).duplicate(true)
 	respawn_pool = data.get("respawn", {}).duplicate(true)
-	steps_since_combat = int(data.get("steps", REST_STEPS))
+	steps_since_combat = int(data.get("steps", 0))

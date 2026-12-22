@@ -477,7 +477,7 @@ func _on_cell_entered(cell: Vector2i) -> void:
 		return
 	if in_combat() or Game.mode != Game.Mode.EXPLORE:
 		return
-	var enc := director.on_cell_entered(cell)
+	var enc := director.on_cell_entered(cell, World.tags() + World.local_tags())
 	if not enc.is_empty():
 		Events.encounter_triggered.emit(enc)
 
