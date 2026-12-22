@@ -95,3 +95,47 @@ func _drain() -> void:
 	while ui.phase == CombatUI.Phase.PLAYBACK and guard < 500:
 		ui._process(1.0)
 		guard += 1
+
+
+## Zaubereffekte starten erst mit ihrer Meldung und auf dem Ziel, nicht alle beim Berechnen.
+func test_spell_effect_waits_for_its_event() -> void:
+	var feedback := Spells.feedback_enabled
+	Spells.feedback_enabled = true
+	Spells.force_vfx = true
+	Combat.start_encounter({"group": "cellar_rats"})
+	assert_true(Spells.defer_combat_feedback)
+	var target: CombatUnit = Combat.engine.enemies[0]
+	var caster := CharacterGenerator.create("Ilsa", "mage")
+	var before := _vfx_count()
+	Spells.cast(caster, "fire_dart", [target], "combat")
+	assert_eq(_vfx_count(), before, "beim Berechnen noch kein Effekt")
+	var ev := {"spell": "fire_dart", "logged": true, "text": "", "hits": []}
+	ev["hits"] = [CombatRules.make_hit(target, "damage", 1)]
+	ui._play_event(ev)
+	assert_eq(_vfx_count(), before + 1)
+	var vfx: Control = Spells.get_node("SpellVfxLayer").get_child(-1)
+	var sprite: Control = ui._enemy_nodes[target.id]["sprite"]
+	assert_true(vfx.get_rect().has_point(sprite.get_global_rect().get_center()))
+	Combat.engine.state = CombatEngine.State.FLED
+	Combat.finish()
+	assert_false(Spells.defer_combat_feedback, "außerhalb des Kampfs wieder sofort")
+	Spells.force_vfx = false
+	Spells.feedback_enabled = feedback
+
+
+func test_vfx_rects_big_for_one_enemy_small_for_party() -> void:
+	Combat.start_encounter({"group": "cellar_rats"})
+	var foe := {"hits": [{"target": Combat.engine.enemies[0].id}]}
+	var rects := CombatUiWidgets.vfx_rects(foe, ui._enemy_nodes, ui._party_nodes)
+	assert_eq(rects[0].size, Vector2(128, 128))
+	var hits: Array = []
+	for u in Combat.engine.party:
+		hits.append({"target": u.id})
+	rects = CombatUiWidgets.vfx_rects({"hits": hits}, ui._enemy_nodes, ui._party_nodes)
+	assert_eq(rects.size(), Combat.engine.party.size())
+	assert_eq(rects[0].size, Vector2(64, 64))
+
+
+func _vfx_count() -> int:
+	var layer := Spells.get_node_or_null("SpellVfxLayer")
+	return layer.get_child_count() if layer else 0

@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.10.3 | 2026-12-22 | Neue Zaubereffekte, die erst mit ihrer Meldung und auf dem Ziel erscheinen; neue Zeit- und Wettersymbole |
 | v0.10.2 | 2026-12-22 | Grafik: Steintor und Treppe im Wald, Kahn am Ufer, Grenzsteine, Tafeln und Zettel, Elfenporträts |
 | v0.10.1 | 2026-12-22 | Wald: Dickicht direkt neben der Gruppe, wo es seitlich nicht weitergeht; Pixelklotz am Geheimgang weg (#87) |
 | v0.10.0 | 2026-12-22 | Gruft im Wald, Story „Das Graue Jahr“ mit Fährmann und drei Nebenquests, Fackeln/Proviant/Rasten mit sicheren Lagerfeuern, düstere Porträts und Icons, Bögen und Säulen; alte Spielstände übernehmen neue Karteninhalte |

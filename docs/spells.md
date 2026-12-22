@@ -153,6 +153,13 @@ Wirken außerhalb des Kampfes (`context = "explore"`), typischerweise mit `targe
   → `docs/images/spells_vfx_sheet.png` (je Zeile ein Zauber, drei Frames),
   `docs/images/spells_menu.png`.
 
+**Im Kampf:** Die Runde wird auf einmal berechnet, `Spells.cast` spielt dort deshalb nichts ab
+(`Spells.defer_combat_feedback`, gesetzt von der Kampf-UI). `CombatUI` ruft
+`Spells.play_feedback(id, rects)` auf, wenn die Meldung erscheint: ein Gegner doppelt so groß
+(128×128), mehrere Gegner und Party-Felder je 64×64. Aufnahmen: `tools/combat_vfx_shots.tscn`.
+
+![Zauber im Kampf](images/zauber_im_kampf.png)
+
 ![VFX](images/spells_vfx_sheet.png)
 
 ## Zauberauswahl (Szene für UI/Kampf)

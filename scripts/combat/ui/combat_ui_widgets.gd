@@ -3,6 +3,9 @@ extends RefCounted
 ## Bau-Hilfen der Kampf-UI (#38): Label, Panel, Balken – ohne Theme-Eingriff,
 ## Schrift kommt aus dem Projekt-Theme.
 
+## Kantenlänge eines Effekt-Bilds (assets/gfx/vfx).
+const VFX_SIZE := 64
+
 
 static func label(parent: Node, pos: Vector2, color: Color) -> Label:
 	var l := Label.new()
@@ -90,3 +93,21 @@ static func hit_label(hit: Dictionary) -> Array:
 		"revive": ["Lebt!", CombatUI.C_GREEN],
 	}
 	return labels.get(str(hit["kind"]), [])
+
+
+## Wo der Zaubereffekt erscheint: ein Gegner groß, mehrere Gegner und Party-Felder klein.
+static func vfx_rects(ev: Dictionary, enemies: Dictionary, party: Dictionary) -> Array[Rect2]:
+	var nodes: Dictionary = {}
+	for hit: Dictionary in ev.get("hits", []):
+		var id := str(hit["target"])
+		if enemies.has(id):
+			nodes[id] = enemies[id]["sprite"]
+		elif party.has(id):
+			nodes[id] = party[id]["panel"]
+	var big := nodes.size() == 1 and enemies.has(nodes.keys()[0])
+	var side := VFX_SIZE * (2 if big else 1)
+	var rects: Array[Rect2] = []
+	for node: Control in nodes.values():
+		var center := node.get_global_rect().get_center()
+		rects.append(Rect2((center - Vector2(side, side) / 2.0).floor(), Vector2(side, side)))
+	return rects

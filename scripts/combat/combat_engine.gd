@@ -625,7 +625,7 @@ func _do_spell(unit: CombatUnit, cmd: Dictionary, ev: Dictionary) -> void:
 	ev["hits"] = hits
 	var text := "%s wirkt %s" % [unit.display_name, sname]
 	if not extra.is_empty():
-		text += " – " + extra
+		text = extra  # nennt Zauberer und Zauber schon selbst
 	elif not hits.is_empty():
 		text += ": " + describe_hits(hits)
 	ev["text"] = text if text.ends_with(".") else text + "."

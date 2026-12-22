@@ -39,6 +39,8 @@ var passive_regen: bool = true
 var regen_multiplier: float = 1.0
 ## VFX/SFX abspielen (Tests schalten das ab).
 var feedback_enabled: bool = true
+## Kampf-UI spielt Bild und Ton selbst ab, wenn das Ereignis an der Reihe ist (play_feedback).
+var defer_combat_feedback: bool = false
 ## VFX auch im Headless-Betrieb erzeugen (Tests).
 var force_vfx: bool = false
 
@@ -276,7 +278,8 @@ func cast(caster: Variant, id: String, targets: Array = [], context := "") -> Di
 	if not reason.is_empty():
 		result["reason"] = reason
 		result["log"] = "%s: %s" % [who, reason_text(reason)]
-		_feedback_fail()
+		if not _is_deferred(context):
+			_feedback_fail()
 		return result
 	var cost := int(s["mp_cost"])
 	SpellEffects.set_prop(caster, "mp", int(SpellEffects.prop(caster, "mp", 0)) - cost)
@@ -308,7 +311,8 @@ func cast(caster: Variant, id: String, targets: Array = [], context := "") -> Di
 	Events.log_message(result["log"], "combat" if context == "combat" else "info")
 	if caster is Object:
 		Events.character_changed.emit(caster)
-	_feedback(s, final_targets)
+	if not _is_deferred(context):
+		_feedback(s, final_targets)
 	spell_resolved.emit(result)
 	return result
 
@@ -585,6 +589,22 @@ func _feedback(spell: Dictionary, _targets: Array) -> void:
 	play_vfx(spell)
 
 
+func _is_deferred(context: String) -> bool:
+	return defer_combat_feedback and context == "combat"
+
+
+## Ton einmal, Effekt je Rechteck (Bildschirm); ohne Rechtecke mittig über der DungeonView.
+func play_feedback(id: String, rects: Array[Rect2] = []) -> void:
+	if not feedback_enabled:
+		return
+	var spell := get_spell(id)
+	Audio.play_sfx(SpellSfx.stream_for(spell))
+	if rects.is_empty():
+		play_vfx(spell)
+	for rect in rects:
+		play_vfx(spell, rect)
+
+
 func _feedback_fail() -> void:
 	if feedback_enabled:
 		Audio.play_sfx(SpellSfx.stream_for_key("spell_fail"))
@@ -592,7 +612,7 @@ func _feedback_fail() -> void:
 
 ## Effekt-Overlay über der DungeonView (bzw. über dem ganzen Bild, falls keine da ist).
 ## Liegt in einer eigenen CanvasLayer dieses Autoloads – keine Nodes in fremden Szenen.
-func play_vfx(spell: Dictionary) -> SpellVfx:
+func play_vfx(spell: Dictionary, target := Rect2()) -> SpellVfx:
 	if DisplayServer.get_name() == "headless" and not force_vfx:
 		return null
 	if _vfx_layer == null:
@@ -600,6 +620,8 @@ func play_vfx(spell: Dictionary) -> SpellVfx:
 		_vfx_layer.name = "SpellVfxLayer"
 		_vfx_layer.layer = VFX_LAYER
 		add_child(_vfx_layer)
+	if target.has_area():
+		return SpellVfx.spawn(_vfx_layer, spell, target)
 	var rect := get_viewport().get_visible_rect()
 	var view := DungeonView.find_in(get_tree())
 	if view != null and view.is_visible_in_tree():

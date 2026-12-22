@@ -116,6 +116,7 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if Combat.presenter == self:
 		Combat.presenter = null
+		Spells.defer_combat_feedback = false
 
 
 # --- Aufbau -------------------------------------------------------------------------------
@@ -241,6 +242,7 @@ func _on_combat_started(_encounter: Dictionary) -> void:
 	if engine == null:
 		return
 	Combat.presenter = self
+	Spells.defer_combat_feedback = true
 	visible = true
 	phase = Phase.HIDDEN
 	_last_round = -1
@@ -267,6 +269,7 @@ func _hide() -> void:
 	engine = null
 	if Combat.presenter == self:
 		Combat.presenter = null
+		Spells.defer_combat_feedback = false
 	for n in _enemy_layer.get_children():
 		n.queue_free()
 	for c in _party_nodes.values():
@@ -708,6 +711,9 @@ func _play_event(ev: Dictionary) -> void:
 		if not ev.get("logged", false):
 			Events.log_message(text, "combat")
 	_play_sfx(ev)
+	if ev.get("logged", false):
+		var rects := CombatUiWidgets.vfx_rects(ev, _enemy_nodes, _party_nodes)
+		Spells.play_feedback(str(ev.get("spell", "")), rects)
 	_anim.on_event(ev)
 	for hit: Dictionary in ev.get("hits", []):
 		var tid := str(hit["target"])

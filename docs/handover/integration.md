@@ -1,6 +1,6 @@
 # Übergabe: Integrations-Session (Engine/Renderer/UI/Welt)
 
-Stand: 2026-12-22. Veröffentlicht ist **v0.10.1**. Ab v0.3.0 kommen
+Stand: 2026-12-22. Veröffentlicht ist **v0.10.2**. Ab v0.3.0 kommen
 die Releases aus dieser Session.
 
 ## Releases (alle auf `main`, Tag automatisch per `release-tag.yml`)
@@ -26,7 +26,8 @@ die Releases aus dieser Session.
 | 0.9.5 | Waldrand bis zum Boden dicht (#87) |
 | 0.10.0 | Gruft, Story „Das Graue Jahr“, Rasten/Fackeln/Proviant, Atmosphäre, Übernahme neuer Karteninhalte in alte Stände (`MapMigration`); Testliste: `docs/testliste-0.10.0.md` |
 | 0.10.1 | Dickicht seitlich am eigenen Feld (#87) |
-| 0.10.2 | Grafik-Nachlieferung zu Story und Wald (`claude/letzte-grafiken`), wartet auf Freigabe |
+| 0.10.2 | Grafik-Nachlieferung zu Story und Wald (`claude/letzte-grafiken`) |
+| 0.10.3 | Zaubereffekte (`claude/kampfeffekte`), Effekte im Kampf nacheinander und auf dem Ziel, wartet auf Freigabe |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 
