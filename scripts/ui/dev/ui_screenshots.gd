@@ -2,7 +2,7 @@ extends Node
 ## UI-Screenshots für Doku/Review (Bereich UI). Braucht echtes Rendering:
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 \
 ##       res://scenes/ui/dev/ui_screenshots.tscn -- --out=docs/images
-## Optional: --only=layout,inventory
+## Optional: --only=layout,inventory  --party6 (volle Gruppe)  --contrast (hoher Kontrast)
 
 const SCALE := 2
 
@@ -18,6 +18,8 @@ var layout: GameLayout
 var group := "forest_wolves"
 ## Bildfolge der Kampfanimation (mit `--fixed-fps 20` vor der Szene), z. B. --anim=120
 var anim_frames := 0
+var party6 := false
+var contrast := false
 
 
 func _ready() -> void:
@@ -34,6 +36,10 @@ func _ready() -> void:
 			anim_frames = int(arg.substr(7))
 		elif arg.begins_with("--hour="):
 			hour = float(arg.substr(7))
+		elif arg == "--party6":
+			party6 = true
+		elif arg == "--contrast":
+			contrast = true
 	if (
 		out_dir.is_relative_path()
 		and not out_dir.begins_with("res://")
@@ -58,6 +64,8 @@ func _run() -> void:
 	var dbg := main.get_node_or_null("DebugOverlay") as CanvasLayer
 	if dbg:
 		dbg.visible = false
+	if contrast:
+		UiSettings.set_value("high_contrast", true, true)
 	_decorate_party()
 	layout.party_bar.refresh()
 	Game.mover.place(Vector2i(1, 5), Dir.S)
@@ -103,6 +111,19 @@ func _run() -> void:
 		layout.dialog_box.call("_finish_typing")
 		await _shot("dialog")
 		Dialog.end()
+	# Längster Text plus viele Antworten: Text wächst, Antworten scrollen (#84)
+	if _wanted("dialog_long") and layout.dialog_box:
+		var choices: Array = []
+		for i in 5:
+			choices.append({"text": "Antwort Nummer %d, etwas länger formuliert" % (i + 1)})
+		var text := "Der Weg ist lang und dunkel, und wer ihn geht, geht ihn allein. ".repeat(5)
+		layout.bottom.push_text(&"shot")
+		var node := {"speaker": "Sprecher", "text": text, "choices": choices, "can_ask": true}
+		layout.dialog_box.call("show_node", node)
+		layout.dialog_box.call("_finish_typing")
+		await _shot("dialog_long")
+		layout.dialog_box.call("close")
+		layout.bottom.pop_text(&"shot")
 	if _wanted("flavor") and layout.dialog_box:
 		layout.bottom.show_flavor("Hier ruht Alrik, der Müller.\nEr grub zu tief.", "Grabstein")
 		layout.dialog_box.call("_finish_typing")
@@ -153,6 +174,9 @@ func _record_combat() -> void:
 
 ## Etwas Abwechslung für die Bilder: Schaden, Status, freie Punkte, Lager.
 func _decorate_party() -> void:
+	if party6:
+		for id: String in ["mage", "rogue"]:
+			Party.add_member(CharacterGenerator.create("Neu %s" % id, id))
 	var members := UiData.members()
 	if members.size() >= 2:
 		members[0].hp = maxi(1, int(members[0].hp_max * 0.7))

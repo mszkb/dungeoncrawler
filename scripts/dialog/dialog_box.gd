@@ -1,7 +1,7 @@
 extends Control
 ## Dialogfenster (#46): Portrait, Name, Schreibmaschinen-Text, Antwortauswahl.
-## Szene: scenes/dialog/dialog_box.tscn (Box 98 px hoch am unteren Rand; im Spiel hängt
-## sie im Text-Modus des unteren Rands, 632×98, siehe docs/ui-layout.md).
+## Szene: scenes/dialog/dialog_box.tscn (Box 150 px hoch; im Spiel hängt sie im
+## Text-Modus des unteren Rands in der Mitte, 400×150, siehe docs/ui-layout.md).
 ##
 ## Einbinden (Bereich UI): Szene instanziieren und über das Spiel legen. Mit
 ## `auto_bind = true` (Standard) blendet sie sich bei Dialog.node_changed selbst ein
@@ -15,6 +15,8 @@ signal choice_made(index: int)
 
 ## Portrait-Fläche im Dialog (64er-Master, #80); kleinere Bilder ganzzahlig vergrößert.
 const PORTRAIT_SIZE := 64
+## Höhe der Fläche für Text und Antworten; Antworten behalten mindestens MIN_CHOICES.
+const MIN_CHOICES := 26
 const DEMO_DIALOG := "demo"
 const COLOR_CHOICE := Color("e8d5b0")
 const COLOR_SELECTED := Color("f9e27d")
@@ -30,18 +32,21 @@ var _node: Dictionary = {}
 var _selected := 0
 var _typing := false
 var _visible_chars := 0.0
+var _text_height := 0.0
 var _portrait_cache: Dictionary = {}
 
 @onready var _box: Panel = %Box
 @onready var _portrait: TextureRect = %Portrait
 @onready var _name_label: Label = %NameLabel
 @onready var _text_label: Label = %TextLabel
+@onready var _choices_scroll: ScrollContainer = %Choices.get_parent()
 @onready var _choices: VBoxContainer = %Choices
 @onready var _ask_edit: LineEdit = %AskEdit
 
 
 func _ready() -> void:
 	visible = false
+	_text_height = _text_label.size.y
 	_ask_edit.text_submitted.connect(_on_ask_submitted)
 	_box.gui_input.connect(_on_box_gui_input)
 	if auto_bind:
@@ -69,6 +74,7 @@ func show_node(node: Dictionary) -> void:
 	_set_portrait(get_portrait(str(node.get("portrait", "")), str(node.get("speaker_id", ""))))
 	_portrait.get_parent().visible = _portrait.texture != null and _name_label.visible
 	_text_label.text = str(node.get("text", ""))
+	_fit_text()
 	_ask_edit.visible = false
 	_ask_edit.text = ""
 	_clear_choices()
@@ -79,6 +85,21 @@ func show_node(node: Dictionary) -> void:
 		_typing = true
 		_visible_chars = 0.0
 		_text_label.visible_characters = 0
+
+
+## Lange Texte bekommen mehr Höhe, die Antworten darunter entsprechend weniger (scrollen).
+func _fit_text() -> void:
+	var bottom := _choices_scroll.position.y + _choices_scroll.size.y
+	var top := _text_label.position.y
+	var needed := _text_label.get_line_count() * (_text_label.get_line_height() + _line_gap())
+	var h := clampf(needed, _text_height, bottom - top - 2 - MIN_CHOICES)
+	_text_label.size.y = h
+	_choices_scroll.position.y = top + h + 2
+	_choices_scroll.size.y = bottom - _choices_scroll.position.y
+
+
+func _line_gap() -> int:
+	return _text_label.get_theme_constant("line_spacing")
 
 
 func close() -> void:

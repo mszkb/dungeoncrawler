@@ -72,3 +72,21 @@ static func frameless_row(node: Dictionary, active: bool, targeted: bool) -> voi
 	row.text = "Am Zug" if active else ("Ziel" if targeted else cmd.text)
 	if not active and not targeted:
 		row.add_theme_color_override("font_color", UiPalette.accent())
+
+
+## Aufsteigende Schrift zu einem Treffer: [Text, Farbe], leer = nichts anzeigen.
+static func hit_label(hit: Dictionary) -> Array:
+	var amount := int(hit.get("amount", 0))
+	var labels := {
+		"damage": [str(amount), CombatUI.C_GOLD if hit.get("crit", false) else CombatUI.C_TEXT],
+		"heal": ["+%d" % amount, CombatUI.C_GREEN],
+		"mana": ["+%d MP" % amount, CombatUI.C_BLUE],
+		"miss": ["Verfehlt", CombatUI.C_DIM],
+		"block": ["Block", CombatUI.C_DIM],
+		"immune": ["Immun", CombatUI.C_DIM],
+		"resist": ["Widersteht", CombatUI.C_DIM],
+		"status": [CombatStatus.display_name(str(hit.get("status", ""))), CombatUI.C_BLUE],
+		"cure": ["Geheilt", CombatUI.C_GREEN],
+		"revive": ["Lebt!", CombatUI.C_GREEN],
+	}
+	return labels.get(str(hit["kind"]), [])

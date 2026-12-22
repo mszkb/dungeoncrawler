@@ -14,14 +14,12 @@ const COL_L := 116
 const COL_R := 520
 const ROW := 254
 const GAP := 4
-## Teilung unten: Log | Bewegung/Kompass, darin Pfeile / Kompass
-const PAD_X := 432
-const PAD_ROW := 303
-## Kampf: Befehle | Kampf-Log
-const COMBAT_X := 340
-
-## Höhe des Auslaufs am unteren Bildrand im Text-Modus
-const FADE_H := 20
+## Mitte unten: Log oben, darunter Bewegung/Aktionen bzw. Kampfbefehle (#84)
+const LOG_ROW := 302
+## Im Kampf ist das Log kürzer, dafür haben die Befehle drei Zeilen.
+const COMBAT_ROW := 290
+## Oberkante des Textfelds; es ragt in die Ansicht hinein.
+const TEXT_ROW := 202
 
 const OUTLINE := Color("2e222f")
 const STONE_LIGHT := Color("7f708a")
@@ -56,34 +54,27 @@ func _draw() -> void:
 		return
 	# Nebenstege zuerst, die Hauptstege laufen darüber durch. Zwischen den Party-Slots
 	# gibt es bewusst keine Stege.
-	var bottom_y := ROW + GAP
-	var bottom_h := H - GAP - bottom_y
-	if mode == UiBottomBar.Mode.CONTROLS:
-		_minor(Rect2i(PAD_X, bottom_y, GAP, bottom_h), true)
-		_minor(Rect2i(PAD_X + GAP, PAD_ROW, COL_R - PAD_X - GAP, GAP), false)
-	elif mode == UiBottomBar.Mode.COMBAT:
-		_minor(Rect2i(COMBAT_X, bottom_y, GAP, bottom_h), true)
-	# Unten laufen die Hauptstege nur im Controls-Modus bis zum Rand durch
-	var col_h := H if mode == UiBottomBar.Mode.CONTROLS else ROW + GAP
-	for x: int in [COL_L, COL_R]:
-		_major(Rect2i(x - OVERLAP, 0, GAP + 2 * OVERLAP, col_h), true)
+	_minor(Rect2i(COL_L + GAP, _inner_row(), COL_R - COL_L - GAP, GAP), false)
+	var hr := GAP + 2 * OVERLAP
 	if mode == UiBottomBar.Mode.TEXT:
-		_fade()
-	else:
-		_major(Rect2i(0, ROW - OVERLAP, W, GAP + 2 * OVERLAP), false)
+		_major(Rect2i(0, ROW - OVERLAP, COL_L + GAP, hr), false)
+		_major(Rect2i(COL_R, ROW - OVERLAP, W - COL_R, hr), false)
+	for x: int in [COL_L, COL_R]:
+		_major(Rect2i(x - OVERLAP, 0, GAP + 2 * OVERLAP, H), true)
+	if mode != UiBottomBar.Mode.TEXT:
+		_major(Rect2i(0, ROW - OVERLAP, W, hr), false)
 	_outer()
 	_knots()
 
 
-## Text-Modus: keine Kante zwischen Ansicht und Text, die Ansicht läuft ins Dunkel aus.
-func _fade() -> void:
-	if UiPalette.high_contrast:
-		return
-	var x := COL_L + GAP + OVERLAP
-	var w := COL_R - OVERLAP - x
-	for i in FADE_H / 2:
-		var a := pow(float(i + 1) / (FADE_H / 2.0), 1.5)
-		draw_rect(Rect2i(x, ROW - FADE_H + 2 * i, w, 2), Color(OUTLINE, a))
+## Oberkante des waagrechten Stegs in der mittleren Spalte.
+func _inner_row() -> int:
+	match mode:
+		UiBottomBar.Mode.TEXT:
+			return TEXT_ROW
+		UiBottomBar.Mode.COMBAT:
+			return COMBAT_ROW
+	return LOG_ROW
 
 
 ## Hauptsteg, 8 px: Bronzelippe, Stein mit Mittelrille, Bronzelippe.
@@ -135,24 +126,16 @@ func _knots() -> void:
 	var mid := GAP / 2
 	var xs: Array[int] = [COL_L + mid, COL_R + mid]
 	var row := ROW + mid
+	var inner := _inner_row()
 	for x in xs:
 		_knot(Vector2i(x, row), 7)
 		_knot(Vector2i(x, 4), 5)
-		if mode == UiBottomBar.Mode.CONTROLS:
-			_knot(Vector2i(x, H - 4), 5)
+		_knot(Vector2i(x, H - 4), 5)
+		_knot(Vector2i(x, inner + mid), 4)
 	for x: int in [4, W - 4]:
-		if mode != UiBottomBar.Mode.TEXT:
-			_knot(Vector2i(x, row), 5)
+		_knot(Vector2i(x, row), 5)
 		for y: int in [4, H - 4]:
 			_knot(Vector2i(x, y), 5)
-	if mode == UiBottomBar.Mode.CONTROLS:
-		_knot(Vector2i(PAD_X + mid, row), 5)
-		_knot(Vector2i(PAD_X + mid, PAD_ROW + mid), 3)
-		_knot(Vector2i(COL_R + mid, PAD_ROW + mid), 4)
-		_knot(Vector2i(PAD_X + mid, H - 4), 4)
-	elif mode == UiBottomBar.Mode.COMBAT:
-		_knot(Vector2i(COMBAT_X + mid, row), 5)
-		_knot(Vector2i(COMBAT_X + mid, H - 4), 4)
 
 
 ## Bronzebeschlag mit Niete, `s` = halbe Kantenlänge; Ecken abgeschrägt.

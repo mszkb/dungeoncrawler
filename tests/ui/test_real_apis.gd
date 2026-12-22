@@ -182,7 +182,12 @@ func test_combat_defeat_shows_game_over() -> void:
 	assert_true(layout.party_bar.visible, "Party-Panels bleiben im Kampf")
 	assert_false(layout.message_log.is_visible_in_tree(), "kein doppeltes Log im Kampf")
 	assert_eq(layout.bottom.mode, UiBottomBar.Mode.COMBAT)
-	assert_eq(layout.combat_ui.get("menu_rect").position, Vector2(4, 258), "Befehle unten")
+	var menu: Rect2 = layout.combat_ui.get("menu_rect")
+	var clog: Rect2 = layout.combat_ui.get("log_rect")
+	var view := layout.dungeon_view.get_global_rect()
+	assert_eq(menu.get_center().x, view.get_center().x, "Befehle mittig (#84)")
+	assert_true(clog.end.y <= menu.position.y, "Kampf-Log über den Befehlen")
+	assert_true(layout.bottom.get_global_rect().encloses(menu), "Befehle im unteren Rand")
 	Game.mode = Game.Mode.EXPLORE
 	assert_true(layout.message_log.is_visible_in_tree())
 	assert_eq(layout.bottom.mode, UiBottomBar.Mode.CONTROLS)

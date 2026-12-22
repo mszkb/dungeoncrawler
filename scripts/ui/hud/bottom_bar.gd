@@ -1,7 +1,7 @@
 class_name UiBottomBar
 extends Control
 ## Unterer Rand des Spielbildschirms (#72), 632×98, mit genau einem von drei Modi:
-## - CONTROLS: Mini-Map, Kurz-Log, Pfeilkreuz/Kampfleiste, Kompass, Aktionsleiste
+## - CONTROLS: Kurz-Log, Aktionen, Pfeilkreuz/Kampfleiste; Karte und Kompass stehen immer
 ##   (Kindknoten `Controls`).
 ## - TEXT: Dialoge, Schilder, Flavor-Text, Hinweise beim Benutzen (Kindknoten `TextHost`,
 ##   dort hängt die Dialog-Box).
