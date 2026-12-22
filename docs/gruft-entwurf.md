@@ -54,7 +54,7 @@ Figuren, Quests und Notizen gehören Paket B.
 
 1. Die Gruft bleibt optional und liegt früh (Stufe 2–4), also mit schwachen Gruppen.
 2. Der Eingang ist versteckt, aber ein Text weist jeden Vorbeikommenden darauf hin.
-3. Kein eigener Rastplatz: Das Lager ist nah, und Rasten ist Paket D.
+3. Rastplätze kamen mit Paket D dazu: zwei Lagerfeuer in der Gruft.
 4. Keine neue KI-Grafik, damit keine Kosten entstehen.
 5. Zwei Flags für Paket B: `forest_crypt_found` (Friedhof betreten) und
    `forest_crypt_cleared` (Schatzkammer betreten).

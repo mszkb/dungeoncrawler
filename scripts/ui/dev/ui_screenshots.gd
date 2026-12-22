@@ -68,7 +68,7 @@ func _run() -> void:
 		UiSettings.set_value("high_contrast", true, true)
 	_decorate_party()
 	layout.party_bar.refresh()
-	Game.mover.place(Vector2i(1, 5), Dir.S)
+	Game.mover.place(Vector2i(3, 21), Dir.N)  # im sicheren Lager, sonst beginnt ein Kampf
 	Game.mover.perform(GridMover.Action.FORWARD)
 	Game.mover.perform(GridMover.Action.FORWARD)
 	# etwas erkunden für die Automap

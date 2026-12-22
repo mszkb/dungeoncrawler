@@ -24,6 +24,7 @@ die Releases aus dieser Session.
 | 0.9.3 | Besiegte Gegner verschwinden (#85) |
 | 0.9.4 | Wald dichter, grüne Wand ersetzt (#87) |
 | 0.9.5 | Waldrand bis zum Boden dicht (#87) |
+| 0.10.0 | Gruft, Story „Das Graue Jahr“, Rasten/Fackeln/Proviant, Atmosphäre, Übernahme neuer Karteninhalte in alte Stände (`MapMigration`); wartet auf Freigabe, Testliste: `docs/testliste-0.10.0.md` |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 
