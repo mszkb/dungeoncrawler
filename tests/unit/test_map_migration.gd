@@ -109,3 +109,20 @@ func test_changed_map_size_starts_map_fresh() -> void:
 	var out := MapMigration.merge(base, base, shipped)
 	assert_eq(out["cells"], "AAEA")
 	assert_eq(Marshalls.base64_to_raw(out["explored"]).size(), 3)
+
+
+## Alle neuen Objekte (Paket A und B) kommen auf beiden schon besuchten Karten an.
+func test_all_new_entities_arrive_in_old_save() -> void:
+	_load_fixture("0.9.5")
+	for id: String in ["forest_1", "cellar_1"]:
+		var old := {}
+		for c: Dictionary in MapMigration._legacy[id][-1]["entities"]:
+			old[c["id"]] = true
+		var added := 0
+		for e in MapLoader.load_map(id).entities:
+			var props: Dictionary = e.get("props", {})
+			if old.has(e["id"]) or props.has("requires_flag") or props.has("hidden_flag"):
+				continue
+			added += 1
+			assert_false(Game.map_states[id].get_entity(e["id"]).is_empty(), str(e["id"]))
+		assert_gt(added, 3, id)
