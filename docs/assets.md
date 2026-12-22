@@ -69,8 +69,10 @@ Sprites deshalb 1:1, Füße auf einer Linie (`CombatStage`). Test: `tests/graphi
 
 **Animation im Kampf** (`CombatAnim`): läuft per Code für alle Gegner, harte Posen ohne Tween
 (Zucken etwa jede Sekunde, starrer Sprung mit Aufblitzen beim Angriff). Zusatzbilder sind
-optional: `<id>_idle.png` (Zucken) und `<id>_attack.png` (Sprung) neben `<id>.png`, gleiche
-Bildgröße, Fußpunkt an derselben Stelle, Alpha 0/255. Fehlt eines, nimmt der Kampf das Ruhebild.
+optional, neben `<id>.png`: `<id>_idle.png` wechselt etwa alle 0,75 s hart mit dem Grundbild,
+`<id>_attack.png` steht rund 0,3 s beim Angriff und darf größer sein. Quadratisch, gleicher
+Maßstab wie das Grundbild, Füße unten mittig, Alpha 0/255. Die Aufstellung richtet sich nach dem
+Grundbild. Fehlt ein Bild, bewegt der Code das Grundbild.
 Abschaltbar: Optionen → Text → „Gegner bewegen sich im Kampf“ (`UiSettings` `enemy_anim`).
 
 ## NPCs & Portraits

@@ -121,8 +121,36 @@ func test_helpless_enemies_stand_still() -> void:
 	assert_eq(_count_moves(0, 60), 0)
 
 
-func test_missing_frames_fall_back_to_rest_image() -> void:
+func test_missing_frames_keep_rest_image() -> void:
 	var u: Dictionary = ui._anim._units[Combat.engine.enemies[0].id]
-	for key: String in ["idle", "attack"]:
-		assert_not_null(u[key])
-		assert_eq((u[key] as Texture2D).get_size(), (u["rest"] as Texture2D).get_size())
+	u["idle"] = null
+	u["attack"] = null
+	ui._anim.on_event({"type": "action", "actor": u["unit"].id, "action": "attack"})
+	for n in 40:
+		ui._anim.step(0.05)
+		assert_eq(_sprite(0).texture, u["rest"])
+
+
+func test_own_frames_switch_hard_and_keep_scale() -> void:
+	var u: Dictionary = ui._anim._units[Combat.engine.enemies[0].id]
+	var spr := _sprite(0)
+	var size: Vector2 = u["size"]
+	var px := Vector2i((u["rest"] as Texture2D).get_size())
+	u["idle"] = ImageTexture.create_from_image(Image.create(px.x, px.y, false, Image.FORMAT_RGBA8))
+	var big := Image.create(px.x * 3 / 2, px.y * 3 / 2, false, Image.FORMAT_RGBA8)
+	u["attack"] = ImageTexture.create_from_image(big)
+	var seen := {}
+	for n in 40:
+		ui._anim.step(0.05)
+		seen[spr.texture] = true
+		assert_eq(spr.get_rect(), Rect2(Vector2.ZERO, size))
+	assert_true(seen.has(u["idle"]) and seen.has(u["rest"]))
+	ui._anim.on_event({"type": "action", "actor": u["unit"].id, "action": "attack"})
+	var shown := false
+	for n in 7:
+		ui._anim.step(0.05)
+		if spr.texture == u["attack"]:
+			shown = true
+			assert_eq(spr.size, (size * 1.5).round())
+			assert_almost_eq(spr.get_rect().get_center().x, size.x / 2.0, 1.0)
+	assert_true(shown)

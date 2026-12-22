@@ -5,9 +5,10 @@ extends RefCounted
 ## Angriff springt er starr nach vorn, blitzt auf und steht wieder da.
 ## Nur das Sprite bewegt sich, Klickfläche und HP-Balken bleiben stehen.
 ##
-## Optionale Zusatzbilder neben dem Sprite (gleiche Größe, Füße an derselben Stelle):
-## `<id>_idle.png` (Zucken) und `<id>_attack.png` (Sprung). Ohne sie wird das Ruhebild
-## versetzt und gestaucht. Abschaltbar über die Option `enemy_anim`.
+## Optionale Zusatzbilder neben dem Sprite, gleicher Maßstab, Füße unten mittig:
+## `<id>_idle.png` (wechselt mit dem Grundbild) und `<id>_attack.png` (darf größer sein).
+## Ohne sie wird das Grundbild versetzt, gestaucht und beim Sprung vergrößert.
+## Abschaltbar über die Option `enemy_anim`.
 
 const OPTION := "enemy_anim"
 const IDLE_PERIOD := 1.0
@@ -27,6 +28,8 @@ const ATTACK_STEPS := [
 	[0.28, 1.2, 5.0, 1.0],
 	[0.35, 1.06, 2.0, 1.0],
 ]
+## Mit eigenem Ruhebild: so lange steht jedes der beiden Bilder.
+const FRAME_HOLD := 0.75
 const NO_LUNGE := ["defend", "wait", "flee", "item"]
 
 var _units: Dictionary = {}
@@ -73,6 +76,18 @@ static func attack_rect(size: Vector2, step: Array) -> Rect2:
 	return Rect2(Vector2(floorf((size.x - s.x) / 2.0), size.y - s.y + float(step[2])), s)
 
 
+## Steht zur Zeit `t` das zweite Ruhebild? Je Gegner versetzt.
+static func idle_frame_on(t: float, index: int) -> bool:
+	var hold := FRAME_HOLD + 0.05 * (index % 3)
+	return int(t / hold + 0.37 * index) % 2 == 1
+
+
+## Eigenes Bild im Maßstab des Grundbilds (`size` auf dem Schirm), unten mittig.
+static func frame_rect(size: Vector2, rest: Texture2D, tex: Texture2D) -> Rect2:
+	var s := (size * tex.get_size() / rest.get_size()).round()
+	return Rect2(Vector2(floorf((size.x - s.x) / 2.0), size.y - s.y), s)
+
+
 func clear() -> void:
 	_units.clear()
 	_order.clear()
@@ -86,8 +101,8 @@ func add(e: CombatUnit, sprite: TextureRect) -> void:
 		"sprite": sprite,
 		"size": sprite.size,
 		"rest": sprite.texture,
-		"idle": _frame(path, "idle", sprite.texture),
-		"attack": _frame(path, "attack", sprite.texture),
+		"idle": _frame(path, "idle"),
+		"attack": _frame(path, "attack"),
 		"index": _units.size(),
 		"time": 0.0,
 		"attack_time": -1.0,
@@ -95,9 +110,10 @@ func add(e: CombatUnit, sprite: TextureRect) -> void:
 	_order.append(sprite.get_parent())
 
 
-static func _frame(path: String, suffix: String, fallback: Texture2D) -> Texture2D:
+## Zusatzbild oder null, wenn es keines gibt.
+static func _frame(path: String, suffix: String) -> Texture2D:
 	var p := "%s_%s.png" % [path.get_basename(), suffix]
-	return load(p) as Texture2D if ResourceLoader.exists(p) else fallback
+	return load(p) as Texture2D if ResourceLoader.exists(p) else null
 
 
 ## Kampf-Ereignis: handelnder Gegner springt vor.
@@ -120,14 +136,31 @@ func step(delta: float) -> void:
 			var now := attack_step(float(u["attack_time"])) if on else []
 			u["attack_time"] += delta
 			if not now.is_empty():
-				_apply(u, attack_rect(u["size"], now), u["attack"], float(now[3]))
+				_apply_attack(u, now)
 				continue
 			u["attack_time"] = -1.0
 			_restore_order()
-		var pose := REST
-		if on and not CombatStatus.is_helpless(u["unit"]):
-			pose = idle_pose(float(u["time"]), int(u["index"]))
-		_apply(u, pose_rect(u["size"], pose), u["rest"] if pose == REST else u["idle"], 1.0)
+		_apply_idle(u, on and not CombatStatus.is_helpless(u["unit"]))
+
+
+func _apply_idle(u: Dictionary, moving: bool) -> void:
+	var t := float(u["time"])
+	var index := int(u["index"])
+	if moving and u["idle"] != null:
+		var tex: Texture2D = u["idle"] if idle_frame_on(t, index) else u["rest"]
+		_apply(u, frame_rect(u["size"], u["rest"], tex), tex, 1.0)
+		return
+	_apply(u, pose_rect(u["size"], idle_pose(t, index) if moving else REST), u["rest"], 1.0)
+
+
+func _apply_attack(u: Dictionary, now: Array) -> void:
+	var light := float(now[3])
+	if u["attack"] == null or float(now[1]) < 1.0:
+		_apply(u, attack_rect(u["size"], now), u["rest"], light)
+		return
+	var rect := frame_rect(u["size"], u["rest"], u["attack"])
+	rect.position.y += float(now[2])
+	_apply(u, rect, u["attack"], light)
 
 
 func _apply(u: Dictionary, rect: Rect2, tex: Texture2D, light: float) -> void:
