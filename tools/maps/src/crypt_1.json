@@ -1,0 +1,387 @@
+{
+  "format": 1,
+  "id": "crypt_1",
+  "name": "Die Gruft der Totenwache",
+  "biome": "vault",
+  "start": {
+    "x": 7,
+    "y": 14,
+    "facing": "N"
+  },
+  "legend": {
+    "o": {
+      "type": "deco",
+      "props": {
+        "sprite": "res://assets/gfx/deco/vault/sarcophagus.png",
+        "blocks": true
+      }
+    },
+    "b": {
+      "type": "deco",
+      "props": {
+        "sprite": "res://assets/gfx/deco/vault/bones.png",
+        "blocks": true
+      }
+    },
+    "z": {
+      "type": "monster_spawn",
+      "id": "crypt_dead",
+      "props": {
+        "group": "vault_crypt_dead",
+        "sprite": "res://assets/gfx/monsters/vault/zombie.png",
+        "blocks": true,
+        "level": 3
+      }
+    },
+    "s": {
+      "type": "monster_spawn",
+      "id": "crypt_bones",
+      "props": {
+        "group": "vault_crypt_bones",
+        "sprite": "res://assets/gfx/monsters/vault/skeleton.png",
+        "blocks": true,
+        "level": 3
+      }
+    },
+    "w": {
+      "type": "monster_spawn",
+      "id": "boss_crypt_warden",
+      "props": {
+        "group": "vault_crypt_warden",
+        "sprite": "res://assets/gfx/monsters/vault/wraith.png",
+        "blocks": true,
+        "boss": true,
+        "level": 4
+      }
+    },
+    "J": {
+      "type": "gate",
+      "id": "gate_back",
+      "cell": "G",
+      "props": {
+        "text": "Rostige Gitterstäbe. Eine Kette läuft nach Süden zu den Hebeln."
+      }
+    },
+    "L": {
+      "type": "gate",
+      "id": "gate_front",
+      "cell": "G",
+      "props": {
+        "text": "Rostige Gitterstäbe. Eine Kette läuft nach Süden zu den Hebeln."
+      }
+    },
+    "K": {
+      "type": "door",
+      "id": "door_burial",
+      "cell": "D",
+      "props": {
+        "locked": true,
+        "key": "crypt_key",
+        "consume_key": true,
+        "locked_text": "Eine Bronzetür. Im Schloss steckt Grünspan, aber kein Schlüssel.",
+        "unlock_text": "Der Gruftschlüssel dreht sich und bricht ab. Die Tür ist offen."
+      }
+    },
+    "1": {
+      "type": "chest",
+      "id": "chest_crypt_treasure",
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "crypt_mace",
+          "potion_heal",
+          "gold:80"
+        ]
+      }
+    },
+    "2": {
+      "type": "chest",
+      "id": "chest_crypt_secret",
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "crypt_ring",
+          "gem:2",
+          "gold:40"
+        ]
+      }
+    },
+    "3": {
+      "type": "chest",
+      "id": "chest_crypt_key",
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "crypt_key",
+          "antidote",
+          "gold:20"
+        ]
+      }
+    }
+  },
+  "blocks": [
+    "################",
+    "######.1.#######",
+    "######...###.2.#",
+    "#.3.###w####...#",
+    "#...#.....##...#",
+    "#.s.#.....###.##",
+    "##J##.....###.##",
+    "##.####K#####.##",
+    "##L##.....#....#",
+    "#...#o...o#....#",
+    "#.........z....#",
+    "#...#o...o#b...#",
+    "#####.....######",
+    "#######.########",
+    "#######.########",
+    "#######<########",
+    "################"
+  ],
+  "edges": [
+    [
+      13,
+      8,
+      "N",
+      "S"
+    ]
+  ],
+  "entities": [
+    {
+      "id": "stairs_up_forest",
+      "type": "stairs",
+      "x": 7,
+      "y": 15,
+      "props": {
+        "target_map": "forest_1",
+        "target_x": 5,
+        "target_y": 8,
+        "target_facing": "S",
+        "text": "Ihr klettert durch den Sarkophag zurück in den Wald."
+      }
+    },
+    {
+      "id": "gate_middle",
+      "type": "gate",
+      "x": 2,
+      "y": 7,
+      "facing": "N",
+      "props": {
+        "text": "Rostige Gitterstäbe. Eine Kette läuft nach Süden zu den Hebeln."
+      }
+    },
+    {
+      "id": "lever_first",
+      "type": "lever",
+      "x": 1,
+      "y": 9,
+      "facing": "W",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/common/lever_up.png",
+        "sprite_on": "res://assets/gfx/deco/common/lever_down.png",
+        "targets": [
+          "gate_front",
+          "gate_middle"
+        ],
+        "text": "Ketten rasseln: Das vordere und das mittlere Gitter bewegen sich."
+      }
+    },
+    {
+      "id": "lever_second",
+      "type": "lever",
+      "x": 1,
+      "y": 10,
+      "facing": "W",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/common/lever_up.png",
+        "sprite_on": "res://assets/gfx/deco/common/lever_down.png",
+        "targets": [
+          "gate_middle"
+        ],
+        "text": "Eine Kette rasselt: Nur das mittlere Gitter bewegt sich."
+      }
+    },
+    {
+      "id": "lever_third",
+      "type": "lever",
+      "x": 1,
+      "y": 11,
+      "facing": "W",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/common/lever_up.png",
+        "sprite_on": "res://assets/gfx/deco/common/lever_down.png",
+        "targets": [
+          "gate_middle",
+          "gate_back"
+        ],
+        "text": "Ketten rasseln: Das mittlere und das hintere Gitter bewegen sich."
+      }
+    },
+    {
+      "id": "sign_levers",
+      "type": "sign",
+      "x": 3,
+      "y": 11,
+      "facing": "S",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png",
+        "text": "Eine Inschrift: \"Drei Brüder hielten das Tor. Zwei genügen. Der mittlere stört.\""
+      }
+    },
+    {
+      "id": "sign_ossuary",
+      "type": "sign",
+      "x": 9,
+      "y": 8,
+      "facing": "N",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png",
+        "text": "Eine Inschrift: \"Sechs senken den Blick. Der Siebte schaut nach Norden und hütet, was wir verschweigen.\""
+      }
+    },
+    {
+      "id": "sign_burial",
+      "type": "sign",
+      "x": 5,
+      "y": 8,
+      "facing": "N",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/common/sign.png",
+        "text": "Eine Tafel mit zwölf Zeilen. Jeder Name ist herausgekratzt. Darunter: \"Die Totenwache. Unvergessen.\""
+      }
+    },
+    {
+      "id": "niche_watcher",
+      "type": "secret",
+      "x": 13,
+      "y": 11,
+      "facing": "S",
+      "props": {
+        "edge": [
+          13,
+          8,
+          "N"
+        ],
+        "reveal": "button",
+        "wall_sprite": "res://assets/gfx/deco/vault/niche.png",
+        "text": "Ein Schädel blickt an euch vorbei nach Norden. Ihr dreht ihn, und gegenüber gleitet die leere Wand zur Seite!"
+      }
+    },
+    {
+      "id": "niche_1",
+      "type": "sign",
+      "x": 11,
+      "y": 8,
+      "facing": "N",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/vault/niche.png",
+        "text": "Schädel, sauber gestapelt. Alle blicken zu Boden."
+      }
+    },
+    {
+      "id": "niche_2",
+      "type": "sign",
+      "x": 12,
+      "y": 8,
+      "facing": "N",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/vault/niche.png",
+        "text": "Alte Knochen und Schädel mit gesenktem Blick."
+      }
+    },
+    {
+      "id": "niche_3",
+      "type": "sign",
+      "x": 14,
+      "y": 8,
+      "facing": "N",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/vault/niche.png",
+        "text": "Jemand hat die Schädel poliert. Sie schauen zu Boden."
+      }
+    },
+    {
+      "id": "niche_4",
+      "type": "sign",
+      "x": 14,
+      "y": 9,
+      "facing": "E",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/vault/niche.png",
+        "text": "Schädel, sauber gestapelt. Alle blicken zu Boden."
+      }
+    },
+    {
+      "id": "niche_5",
+      "type": "sign",
+      "x": 14,
+      "y": 10,
+      "facing": "E",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/vault/niche.png",
+        "text": "Alte Knochen und Schädel mit gesenktem Blick."
+      }
+    },
+    {
+      "id": "niche_6",
+      "type": "sign",
+      "x": 12,
+      "y": 11,
+      "facing": "S",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/vault/niche.png",
+        "text": "Jemand hat die Schädel poliert. Sie schauen zu Boden."
+      }
+    },
+    {
+      "id": "trigger_hall",
+      "type": "trigger",
+      "x": 7,
+      "y": 12,
+      "props": {
+        "text": "Vier Särge, und auf keinem steht ein Name. Aus dem Osten kommt ein Schlurfen."
+      }
+    },
+    {
+      "id": "trigger_warden",
+      "type": "trigger",
+      "x": 7,
+      "y": 6,
+      "props": {
+        "text": "Ein Schatten in Mönchskutte hebt den Kopf: \"Wer ... war ich?\"",
+        "category": "warning"
+      }
+    },
+    {
+      "id": "trigger_treasure",
+      "type": "trigger",
+      "x": 7,
+      "y": 2,
+      "props": {
+        "text": "Hinter dem Wächter liegt die Waffenkammer der Totenwache. Endlich ist es still.",
+        "set_flag": "forest_crypt_cleared"
+      }
+    }
+  ],
+  "meta": {
+    "author": "levels",
+    "level": 2,
+    "recommended_party_level": [
+      2,
+      4
+    ],
+    "enter_text": "Die Gruft der Totenwache. Es riecht nach kaltem Wachs, und die Stille hört zu.",
+    "ambience": {
+      "light_full": 0.9,
+      "tint": "#c4d6cc",
+      "fog_color": "#080c0c"
+    },
+    "notes": "Paket A (docs/gruft-entwurf.md): optional, Hebel wechseln drei Gitter (Lösung 1+3) -> crypt_key -> Grabkammer mit Gruftwächter; Beinhaus mit sieben Knochennischen, die siebte öffnet die Geheimkammer."
+  }
+}

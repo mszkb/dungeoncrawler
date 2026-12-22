@@ -10,13 +10,21 @@ const SHOTS := [
 	# [Name, Karte, x, y, Blick]
 	["forest_camp", "forest_1", 3, 20, Dir.N],
 	["forest_ruin_gate", "forest_1", 14, 4, Dir.E],
+	["forest_secret_thicket", "forest_1", 1, 9, Dir.E],
+	["forest_graveyard", "forest_1", 5, 10, Dir.N],
+	["crypt_hall", "crypt_1", 7, 12, Dir.N],
+	["crypt_levers", "crypt_1", 3, 10, Dir.W],
+	["crypt_gates", "crypt_1", 2, 10, Dir.N],
+	["crypt_ossuary", "crypt_1", 11, 9, Dir.E],
+	["crypt_niche", "crypt_1", 13, 10, Dir.S],
+	["crypt_warden", "crypt_1", 7, 6, Dir.N],
 	["cellar_hall", "cellar_1", 2, 2, Dir.E],
 	["cellar_levers", "cellar_1", 19, 15, Dir.E],
 	["sewers_dark", "cellar_2", 6, 3, Dir.E],
 	["vault_hub", "vault_1", 12, 15, Dir.E],
 	["vault_seal_door", "vault_1", 15, 13, Dir.N],
 ]
-const MAPS := ["forest_1", "cellar_1", "cellar_2", "vault_1"]
+const MAPS := ["forest_1", "crypt_1", "cellar_1", "cellar_2", "vault_1"]
 
 var out_dir := "user://screenshots/levels"
 
