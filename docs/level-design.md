@@ -14,6 +14,7 @@ forest_1 ──Brunnen──> cellar_1 ──Treppe──> cellar_2 ──Treppe
 | Karte | Name | Biom | Größe | Party-Level | Gegnergruppen | Mini-/Endboss | Neue Mechanik |
 |---|---|---|---|---|---|---|---|
 | `forest_1` | Der Düsterwald | forest | 24×24 | 1–3 | `forest_wolves`, `forest_bandits`, `forest_boars`, `forest_spiders` | `forest_ogre` (Oger) | Schlüssel/Tür, Hebel→Gatter, Geheimpfade (Suchen) |
+| `crypt_1` | Die Gruft der Totenwache (optional) | vault | 16×17 | 2–4 | `vault_crypt_dead`, `vault_crypt_bones` | `vault_crypt_warden` (Gruftwächter) | Hebel, die mehrere Gitter wechseln; Knochennische als Schalter |
 | `cellar_1` | Der alte Keller | cellar | 24×24 | 3–5 | `cellar_rats`, `cellar_slimes` | `cellar_rat_king` | Druckplatte, versteckte Fallen, Fallgrube, Wandknopf, Dietrich, Hebel-Reihenfolge |
 | `cellar_2` | Die Kanäle | cellar (dunkel) | 20×20 | 4–6 | `cellar_skeletons`, `cellar_bats`, `cellar_cultists` | – | Dunkelheit (Licht nützlich), Platte→Geheimtür, Giftgas, Gewölbetor mit `vault_key` (Dialog) |
 | `vault_1` | Das Gewölbe der Siegel | vault | 32×32 | 6–9 | `vault_zombies`, `vault_ghosts`, `vault_golems` | Magister Velmor (Endboss, Begegnung `vault_boss`) | Runen-Reihenfolge, Teleporter-Rätsel, Illusionswand, Tor mit drei Siegeln |
@@ -55,6 +56,27 @@ rot: Gegner/Start, dunkelgrün: Rastplatz) erzeugt
 - **Mini-Boss:** Oger (`boss_forest_ogre`, Gruppe `forest_ogre`) im Hof der Ruine.
 - **Ziel:** Brunnen in der Ruine (`stairs_well`, setzt `area_cleared_forest_1`) → `cellar_1`.
 - Drei Nebelkräuter (`fog_herb`, Quest `forest_herbs` von Bruder Moos) als Bodengegenstände.
+
+### Nebenverlies – Die Gruft der Totenwache (`crypt_1`)
+
+![crypt_1](images/levels/map_crypt_1.png)
+
+Optional, Entwurf und Annahmen: [`docs/gruft-entwurf.md`](gruft-entwurf.md).
+
+- **Zugang:** Geheimgang (Dickicht) am Westpfad des Waldes bei (1, 9), angekündigt durch
+  einen Trigger-Text. Dahinter der Friedhof mit dem Sarkophag (`stairs_crypt`). Er liegt
+  im Karteninneren, ringsum bleibt mindestens eine Baumreihe.
+- **Hebelraum (West):** drei Gitter hintereinander, drei Hebel wechseln sie. Lösung: der
+  erste und der dritte. Dahinter Skelette und die Truhe mit `crypt_key`.
+- **Beinhaus (Ost):** sieben Knochennischen (`deco/vault/niche.png`, 96×96, Wand-Sprite).
+  Sechs sind `sign`-Entities, die siebte (`niche_watcher`) ist ein `secret` mit
+  `reveal: "button"` und öffnet die leere Wand gegenüber (Truhe mit `crypt_ring`).
+- **Grabkammer (Nord):** Tür mit `crypt_key`, Gruftwächter vor der Waffenkammer (`crypt_mace`).
+- **Flags:** `forest_crypt_found` (Friedhof), `forest_crypt_cleared` (Waffenkammer).
+
+| Dickicht | Friedhof | Beinhaus | Nische |
+|---|---|---|---|
+| ![](images/levels/level_forest_secret_thicket.png) | ![](images/levels/graveyard_n.png) | ![](images/levels/level_crypt_ossuary.png) | ![](images/levels/level_crypt_niche.png) |
 
 ### Level 2 – Der alte Keller (`cellar_1`, #52)
 
@@ -125,6 +147,9 @@ vorbei, der Gegner bleibt stehen. Ein Test hält das fest
 | Wald | Wildschweine (16, 11) | Wiese mit Gatter-Hebel |
 | Wald | Spinnen (21, 18) | Furt (Kontakt beim Vorbeigehen) |
 | Wald | Wölfe (11, 16) | einen von zwei Wegen nach Norden |
+| Gruft | Leichname (10, 10) | Beinhaus |
+| Gruft | Skelette (2, 5) | Schlüsseltruhe hinter den Gittern |
+| Gruft | Gruftwächter (7, 3) | Waffenkammer |
 | Keller | Ratten (8, 3) | Gang vom Eingang in den übrigen Keller |
 | Keller | Schleime (7, 15) | Zisterne mit Ulf |
 | Kanäle | Skelette (14, 8) | Gang aus der Eingangshalle |

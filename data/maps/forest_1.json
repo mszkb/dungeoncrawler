@@ -26,13 +26,13 @@
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
     " # . # # # # # # # # # # . # # # # . . . . . . # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
-    " # . # # # # # # # # # # . # # # # # # # # # # # ",
+    " # . # . . > . # # # # # . # # # # # # # # # # # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
-    " # . # # # # # # # # # # . # # # # # # # # # # # ",
+    " # . # . . . . # # # # # . # # # # # # # # # # # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
-    " # . # # # # # # # . . . . . . # # # . . . . . # ",
+    " # .S. . . . . # # . . . . . . # # # . . . . . # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
-    " # . # # # # # # # . . . . . . # # # . . . . . # ",
+    " # . # . . . . # # . . . . . . # # # . . . . . # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
     " # . # # # # # # # . . . . . . . . . . . . . . # ",
     "+ + + + + + + + + + + + + + + + + + + + + + + + +",
@@ -184,6 +184,16 @@
         "group": "forest_wolves",
         "sprite": "res://assets/gfx/monsters/forest/wolf.png",
         "blocks": true
+      }
+    },
+    {
+      "id": "secret_graveyard",
+      "type": "secret",
+      "x": 2,
+      "y": 9,
+      "facing": "W",
+      "props": {
+        "text": "Ihr biegt die Zweige auseinander. Dahinter liegt ein vergessener Friedhof."
       }
     },
     {
@@ -438,6 +448,59 @@
         "text": "Ein Oger bewacht den alten Brunnen der Ruine!",
         "category": "warning"
       }
+    },
+    {
+      "id": "stairs_crypt",
+      "type": "stairs",
+      "x": 5,
+      "y": 7,
+      "props": {
+        "target_map": "crypt_1",
+        "target_x": 7,
+        "target_y": 14,
+        "target_facing": "N",
+        "sprite": "res://assets/gfx/deco/vault/sarcophagus.png",
+        "text": "Der Deckel ist zur Seite geschoben. Darunter führen Stufen in die Tiefe."
+      }
+    },
+    {
+      "id": "graveyard_statue",
+      "type": "deco",
+      "x": 3,
+      "y": 7,
+      "props": {
+        "sprite": "res://assets/gfx/deco/vault/statue.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "graveyard_rock",
+      "type": "deco",
+      "x": 6,
+      "y": 10,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/rock.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "trigger_graveyard_hint",
+      "type": "trigger",
+      "x": 1,
+      "y": 9,
+      "props": {
+        "text": "Kalter Moderhauch zieht durch das Dickicht im Osten. Dort ist etwas."
+      }
+    },
+    {
+      "id": "trigger_graveyard",
+      "type": "trigger",
+      "x": 3,
+      "y": 9,
+      "props": {
+        "text": "Ein verwilderter Friedhof. Die Statue hat kein Gesicht mehr, und jemand hat alle Namen abgekratzt.",
+        "set_flag": "forest_crypt_found"
+      }
     }
   ],
   "meta": {
@@ -448,6 +511,6 @@
       3
     ],
     "enter_text": "Der Düsterwald. Irgendwo hier soll der Eingang zum alten Keller liegen.",
-    "notes": "Level 1 (#51): Lager mit Wegweiser Pfahl (Weggabelung), Einsiedler Bruder Moos an der Lichtung, Banditenlager mit Gefangenem (Käfigschlüssel droppen die forest_bandits) und Waldschlüssel, Hebel-Gatter, 2 Geheimpfade, Mini-Boss Oger, Brunnen -> cellar_1. Wasser (#81): Fluss mit Furt auf der Spinnenwiese, Truhe auf der Insel (nur mit Boot/Schwimmen)."
+    "notes": "Level 1 (#51): Lager mit Wegweiser Pfahl (Weggabelung), Einsiedler Bruder Moos an der Lichtung, Banditenlager mit Gefangenem (Käfigschlüssel droppen die forest_bandits) und Waldschlüssel, Hebel-Gatter, 2 Geheimpfade, Mini-Boss Oger, Brunnen -> cellar_1. Wasser (#81): Fluss mit Furt auf der Spinnenwiese, Truhe auf der Insel (nur mit Boot/Schwimmen). Paket A: Friedhof hinter Geheimgang am Westpfad, Sarkophag -> crypt_1 (optional)."
   }
 }

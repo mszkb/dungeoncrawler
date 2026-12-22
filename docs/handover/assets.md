@@ -99,5 +99,5 @@ nutzen. Verbrauch deshalb aus den Einzelpreisen zählen.
 ## Nächste Schritte
 
 1. Alles nach `main`, nur mit ausdrücklicher Freigabe des Users.
-2. `deco/vault/niche.png` liegt bereit, steht aber noch auf keiner Karte.
+2. Erledigt: `deco/vault/niche.png` hängt siebenmal im Beinhaus der Gruft (`crypt_1`).
 3. Offen: Porträts und Icons im düsteren Stil?

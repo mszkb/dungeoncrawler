@@ -1,9 +1,13 @@
 extends GutTest
 ## Inhaltliche Kartenprüfung (#4, #50) – für alle ausgelieferten Karten und Negativfälle.
 
-const LEVEL_MAPS := ["forest_1", "cellar_1", "cellar_2", "vault_1"]
+const LEVEL_MAPS := ["forest_1", "cellar_1", "cellar_2", "vault_1", "crypt_1"]
 const BIOMES := {
-	"forest_1": "forest", "cellar_1": "cellar", "cellar_2": "cellar", "vault_1": "vault"
+	"forest_1": "forest",
+	"cellar_1": "cellar",
+	"cellar_2": "cellar",
+	"vault_1": "vault",
+	"crypt_1": "vault",
 }
 
 ## Kleine Karte: Start links, Ausgang rechts hinter verschlossener Tür.
@@ -42,6 +46,12 @@ const BLOCKERS := {
 		[Vector2i(8, 10), Vector2i(14, 15)],
 		[Vector2i(8, 18), Vector2i(3, 18)],
 		[Vector2i(15, 21), Vector2i(12, 23)],
+	],
+	"crypt_1":
+	[
+		[Vector2i(10, 10), Vector2i(12, 10)],
+		[Vector2i(2, 5), Vector2i(1, 3)],
+		[Vector2i(7, 3), Vector2i(7, 2)],
 	],
 }
 

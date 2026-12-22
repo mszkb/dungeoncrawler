@@ -252,7 +252,7 @@ func test_same_seed_same_fights() -> void:
 func test_shipped_rules() -> void:
 	var r := RandomNumberGenerator.new()
 	var totals := {}
-	for id: String in ["forest_1", "cellar_1", "cellar_2", "vault_1"]:
+	for id: String in ["forest_1", "crypt_1", "cellar_1", "cellar_2", "vault_1"]:
 		d = EncounterDirector.new()
 		d.setup_map(MapLoader.load_map(id))
 		totals[id] = 0.0
@@ -267,6 +267,7 @@ func test_shipped_rules() -> void:
 				assert_between(float(s["chance"]), 0.0, 0.2)
 				assert_ne(CombatData.pick_group(str(s["table"]), r), "", str(s))
 	assert_eq(totals["forest_1"], 0.0)
+	assert_eq(totals["crypt_1"], 0.0)
 	assert_gt(totals["cellar_1"], 0.0)
 	assert_gt(totals["cellar_2"], totals["cellar_1"])
 	assert_gt(totals["vault_1"], totals["cellar_1"])
