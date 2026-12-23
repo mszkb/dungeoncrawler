@@ -45,6 +45,10 @@ func _on_map_loaded(map: DungeonMap) -> void:
 	_seen.clear()
 	_steps = 0
 	_last_text_step = 0
+	_use_biome(map)
+
+
+func _use_biome(map: DungeonMap) -> void:
 	if map.biome != _biome:
 		_biome = map.biome
 		_bags.clear()
@@ -144,9 +148,12 @@ func _say(text: String) -> void:
 ## Besonderer Ort (Rastplatz, Orts-Trigger): Anzeige nur beim ersten Mal je Spielstand,
 ## das Log schreibt der Aufrufer jedes Mal. Szenentext aus `places`, sonst `log_text`.
 func show_place(entity_id: String, log_text: String) -> void:
+	if Game.map == null:
+		return
+	_use_biome(Game.map)  # beim Kartenwechsel kommt der Rastplatz vor _on_map_loaded
 	var own: Array = data.get("places", {}).get(entity_id, [])
 	var text := log_text if own.is_empty() else PAGE.join(PackedStringArray(own))
-	if Game.map == null or text.is_empty():
+	if text.is_empty():
 		return
 	var flag := "scene_seen/%s/%s" % [Game.map.id, entity_id]
 	if not Game.get_flag(flag, false):

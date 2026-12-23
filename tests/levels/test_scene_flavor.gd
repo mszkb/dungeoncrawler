@@ -181,6 +181,18 @@ func test_place_texts_belong_to_map_entities() -> void:
 		assert_false(Game.map.get_entity(id).is_empty(), id)
 
 
+## DungeonObjects meldet den Rastplatz, bevor SceneFlavor den Kartenwechsel mitbekommt.
+func test_place_text_after_coming_from_another_biome() -> void:
+	Game.load_map("inn_1")
+	flavor.flush()
+	texts.clear()
+	Game.set_flag("scene_seen/forest_1/safe_camp", false)
+	Game.load_map("forest_1")
+	flavor.flush()
+	assert_eq(texts.size(), 1)
+	assert_string_contains("".join(texts), "knistert ein Feuer")
+
+
 ## Kurze Zeilen zum Weiterklicken, und keine Glocke (die wäre ein Zeichen).
 func test_lines_are_short() -> void:
 	# Die Stimme lenkt nicht und entscheidet nicht für die Gruppe (docs/story.md)
