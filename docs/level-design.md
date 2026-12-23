@@ -18,7 +18,7 @@ forest_1 ──Brunnen──> cellar_1 ──Treppe──> cellar_2 ──Treppe
 | `cellar_1` | Der alte Keller | cellar | 24×24 | 3–5 | `cellar_rats`, `cellar_slimes` | `cellar_rat_king` | Druckplatte, versteckte Fallen, Fallgrube, Wandknopf, Dietrich, Hebel-Reihenfolge |
 | `cellar_2` | Die Kanäle | cellar (dunkel) | 20×20 | 4–6 | `cellar_skeletons`, `cellar_bats`, `cellar_cultists` | – | Dunkelheit (Licht nützlich), Platte→Geheimtür, Giftgas, Gewölbetor mit `vault_key` (Dialog) |
 | `vault_1` | Das Gewölbe der Siegel | vault | 32×32 | 6–9 | `vault_zombies`, `vault_ghosts`, `vault_golems` | Magister Velmor (Endboss, Begegnung `vault_boss`) | Runen-Reihenfolge, Teleporter-Rätsel, Illusionswand, Tor mit drei Siegeln |
-| `tower_1` | Der Turm (Name offen) | vault | 9×11 | 6–9 | – | – | Tor mit zwei Teilen, löst die erste Nacht aus |
+| `tower_1` | Kölner Dom (erster Turm) | vault | 9×11 | 6–9 | – | – | Tor mit zwei Teilen, löst die erste Nacht aus |
 
 Kurve: Jede Ebene führt höchstens zwei neue Mechaniken ein und kombiniert sie mit
 bekannten. Fallen werden ab `cellar_1` schmerzhaft (6–8 Schaden), im Gewölbe
@@ -135,7 +135,7 @@ Optional, Entwurf und Annahmen: [`docs/gruft-entwurf.md`](gruft-entwurf.md).
   (`meta.clear_on_flag`). Dahinter der Altar (Text, Flag). Velmors Lineal öffnet
   danach den Turm im Wald, das Outro folgt bei Berta.
 
-### Der Turm (`tower_1`)
+### Kölner Dom, der erste Turm (`tower_1`)
 
 ![tower_1](images/levels/map_tower_1.png)
 

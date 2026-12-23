@@ -39,7 +39,7 @@
     {
       "id": "tower_gate",
       "title": "Tor ohne Griff",
-      "place": "Turm im Wald",
+      "place": "Dom im Wald",
       "image": "res://assets/gfx/deco/forest/tower.png",
       "note": "Fuge rechts vom Tor, daumenbreit, innen blank. Moos überall, nur dort nicht.",
       "tags": [

@@ -8,7 +8,7 @@ Neues Spiel und ein alter Spielstand. Zahlen in Klammern sind Kartenfelder.
 - [ ] Der Turm ist von der Lichtung (11, 21) aus zu sehen. Passt er zum Wald, oder wirkt er fremd?
 - [ ] Tor benutzen (von 9, 18 nach Norden): Der Stab füllt die Fuge nur zur Hälfte.
 - [ ] Im Buch stehen „Eisenstab“ und „Tor ohne Griff“.
-- [ ] Wegweiser nach dem Turm fragen.
+- [ ] Wegweiser nach den zwei Türmen fragen: Er nennt den Dom.
 
 ## Öffnen und Rückweg
 
@@ -27,5 +27,5 @@ Neues Spiel und ein alter Spielstand. Zahlen in Klammern sind Kartenfelder.
 
 ## Noch offen
 
-- [ ] Name des Turms (jetzt „Der Turm“).
+- [ ] Name: „Kölner Dom“ fällt erst bei Selene (nach dem Lineal fragen) und innen am Kompass. Früh genug?
 - [ ] Bilder: neu gemalt (Turm, Tor, Durchgang, Tisch, Scharte, Ritzlinien, eigener Innenraum). Passt der Eindruck am Tag, in der Nacht und innen?

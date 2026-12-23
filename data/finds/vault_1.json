@@ -114,6 +114,21 @@
         "iron_ruler"
       ],
       "text": "Keine Inschrift."
+    },
+    {
+      "id": "st_dom",
+      "title": "Selene: Kölner Dom",
+      "place": "Gewölbe, Haupthalle",
+      "image": "res://assets/gfx/portraits/npc_chronicler.png",
+      "note": "Ein Dom, mitten im Wald. Den Ort Köln kennt hier niemand.",
+      "tags": [
+        "person:archivist",
+        "place:tower"
+      ],
+      "nodes": [
+        "vault_chronicler:ruler"
+      ],
+      "text": "„Damit hat er gestrichen, immer von links nach rechts. Es stammt aus dem Wald, vom Tor des Kölner Doms. So nennt ihn unser ältestes Buch. Was Köln ist, steht nicht darin. Es sei nur die Hälfte, hat er gesagt. Wovon, hat er nie herausgefunden.“"
     }
   ]
 }

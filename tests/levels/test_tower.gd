@@ -97,6 +97,18 @@ func test_tower_leaves_an_open_question() -> void:
 	assert_eq(Research.reading("four_pins"), "")
 
 
+func test_name_comes_from_selene_and_the_place() -> void:
+	assert_false(Research.has_find("st_dom"))
+	Game.set_flag("velmor_defeated")
+	Game.load_map("vault_1")
+	Dialog.start("vault_chronicler", "")
+	Dialog.choose(0)
+	assert_string_contains(Dialog.current_node().text, "Kölner Dom")
+	assert_true(Research.has_find("st_dom"))
+	Game.load_map("tower_1")
+	assert_eq(Game.map.display_name, "Kölner Dom")
+
+
 func test_berta_ends_the_story_only_after_the_tower() -> void:
 	Quests.start("main_names")
 	Game.set_flag("velmor_defeated")
