@@ -47,6 +47,10 @@ Läuft man gegen etwas, erklärt das Log, was im Weg ist und welche Taste hilft
 | F4 | **Bug-Info kopieren**: Build, Karte, Position, Entity vor dir, Party, Flags, Quests, letzte Meldungen → Zwischenablage und Dialog zum Markieren | immer |
 | F1 | Tastenübersicht | immer |
 | F6 | Dev-Cheats: Teleport (`karte x y` oder `x y`), Item geben (`id anzahl`), Unverwundbar, Kämpfe aus, Noclip, Karte aufdecken | nur Debug: Debug-Build, `--debug` oder Web-URL mit `?debug=1` |
+| G | **Im Kampf: sofort gewinnen**, auch per Klick auf „[G] Kampf gewinnen“ oben rechts. Erfahrung, Gold, Beute und Aufgaben laufen wie bei einem echten Sieg | nur Debug, wie F6 |
+
+Im Browser schaltest du die Debug-Tasten ein, indem du `/?debug=1` an die Adresse hängst.
+Spielstände bleiben dieselben. Ohne den Zusatz ist alles aus.
 
 Cheat-Zustände sind Flags in `Game.flags`: `debug_god`, `debug_no_combat`,
 `debug_noclip`. Code: `scripts/debug/debug_tools.gd`, `scripts/debug/debug_overlay.gd`.

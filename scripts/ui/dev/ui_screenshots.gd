@@ -23,6 +23,7 @@ var contrast := false
 
 
 func _ready() -> void:
+	DebugTools.force_cheats(0)
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--out="):
 			out_dir = arg.substr(6)
@@ -146,6 +147,7 @@ func _run() -> void:
 		UiSettings.set_value("high_contrast", true, true)
 		await _shot("contrast")
 		UiSettings.set_value("high_contrast", false, true)
+	# Normale Bilder ohne Cheat-Schalter, „combat_cheat“ zeigt ihn
 	if _wanted("combat"):
 		# Echter Kampf, falls Kampf + Kampf-UI vorhanden, sonst nur der HUD-Modus
 		if layout.combat_ui and UiData.autoload("Combat").has_method("start_encounter"):
@@ -155,6 +157,11 @@ func _run() -> void:
 		else:
 			Game.mode = Game.Mode.COMBAT
 		await _shot("combat")
+		if only.has("combat_cheat"):
+			DebugTools.force_cheats(1)
+			var cheat := layout.combat_ui.find_child("WinCheat", true, false) as CombatWinCheat
+			cheat.refresh()
+			await _shot("combat_cheat")
 		if anim_frames > 0:
 			await _record_combat()
 		var combat := UiData.autoload("Combat")

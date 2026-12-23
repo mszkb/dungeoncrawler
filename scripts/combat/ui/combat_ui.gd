@@ -151,6 +151,7 @@ func _build() -> void:
 	_auto_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_auto_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	CombatUiWidgets.outline([_round_label, _auto_label], C_DARK)
+	CombatWinCheat.attach(_auto_label, _win_now)
 	_target_label = _label(self, view_rect.position + Vector2(0, 2 + _lh), C_GOLD)
 	_target_label.size = Vector2(view_rect.size.x, _lh)
 	_target_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -681,6 +682,18 @@ func _resolve() -> void:
 	_events = Combat.resolve_round()
 	_event_timer = 0.0
 	_update_party()
+
+
+## Debug: Sieg abspielen. Noch nicht gezeigte Texte der letzten Runde entfallen.
+func _win_now() -> void:
+	var events := Combat.win_now()
+	if not events.is_empty():
+		phase = Phase.PLAYBACK
+		_menu_panel.visible = false
+		_target_label.text = ""
+		_actor = null
+		_events = events
+		_event_timer = 0.0
 
 
 # --- Abspielen -------------------------------------------------------------------------------

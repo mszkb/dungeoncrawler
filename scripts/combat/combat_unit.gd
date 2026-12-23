@@ -288,6 +288,12 @@ func take_damage(amount: int, damage_type: String = "physical") -> int:
 	return dealt
 
 
+## Sofort besiegt, ohne Resistenz und Verteidigung (Debug: Kampf gewinnen).
+func defeat() -> void:
+	if is_alive():
+		_on_zero_hp(0)
+
+
 func heal(amount: int) -> int:
 	if amount <= 0 or status.has("dead"):
 		return 0

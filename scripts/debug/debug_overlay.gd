@@ -7,6 +7,7 @@ extends CanvasLayer
 ##   F1  Tastenübersicht
 ## Nur bei aktiven Cheats (Debug-Build, --debug, Web: ?debug=1):
 ##   F6  Cheat-Panel (Teleport, Item, Unverwundbar, Kämpfe aus, Noclip, Karte aufdecken)
+##   G   im Kampf: sofort gewinnen (CombatWinCheat)
 
 const CONTROLS := [
 	["move_forward", "Vorwärts"],
@@ -226,6 +227,8 @@ static func controls_text() -> String:
 	lines.append("Text unten (Dialog, Schild, Truhe): Leertaste/F/Enter = weiter,")
 	lines.append("  1–9 oder W/S + Enter = Antwort, Maus = Klick")
 	lines.append("Kampf: Befehle unten links, Pfeile/Enter oder Maus, T = Auto-Kampf")
+	if DebugTools.cheats_enabled():
+		lines.append("Kampf (Debug): G = sofort gewinnen")
 	return "\n".join(lines)
 
 

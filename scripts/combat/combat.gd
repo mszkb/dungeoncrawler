@@ -186,6 +186,19 @@ func resolve_round() -> Array:
 	return events
 
 
+## Debug (#71): Kampf sofort gewinnen. Belohnung und Folgen wie bei einem echten Sieg.
+func win_now() -> Array:
+	if engine == null or not DebugTools.cheats_enabled():
+		return []
+	var events := engine.win_now()
+	if not events.is_empty():
+		Events.log_message("[Debug] Kampf gewonnen.", "system")
+		round_resolved.emit(events)
+		if presenter == null:
+			finish()
+	return events
+
+
 ## Kampfende: Belohnung, Entity-Zustand, Modus zurück, combat_ended.
 func finish() -> void:
 	if engine == null or not engine.is_over():

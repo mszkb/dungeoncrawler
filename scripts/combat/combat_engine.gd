@@ -765,6 +765,20 @@ func _check_end(events: Array[Dictionary]) -> void:
 		_next_round()
 
 
+## Debug: alle Gegner fallen, danach läuft der normale Sieg (EP, Gold, Beute).
+func win_now() -> Array[Dictionary]:
+	var events: Array[Dictionary] = []
+	if state != State.COMMAND:
+		return events
+	for e in alive(enemies):
+		var lost := e.hp
+		e.defeat()
+		var hit := CombatRules.make_hit(e, "damage", lost)
+		_emit(events, {"type": "tick", "actor": e.id, "text": _fall_text(e), "hits": [hit]})
+	_check_end(events)
+	return events
+
+
 func _finish_victory(events: Array[Dictionary]) -> void:
 	rewards = CombatLoot.roll(enemies, party, rng)
 	for u in party:
