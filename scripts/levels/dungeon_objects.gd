@@ -672,7 +672,14 @@ func _on_map_loaded(m: DungeonMap) -> void:
 	_last_map_id = m.id
 	# Auch nach dem Laden oder einer Treppe sagen, dass man hier sicher ist (Paket D)
 	if LevelRules.is_safe(m, _last_cell):
-		_say(LevelRules.safe_text(m, _last_cell))
+		_say_safe(m, _last_cell)
+
+
+## Rastplatz: jedes Mal ins Log, beim ersten Mal auch als Fenster.
+func _say_safe(m: DungeonMap, cell: Vector2i) -> void:
+	var text := LevelRules.safe_text(m, cell)
+	_say(text)
+	flavor.show_place(str(LevelRules.safe_zone_at(m, cell).get("id", "")), text)
 
 
 ## Stände, in denen Velmor vor Einführung des Turms besiegt wurde: Das Lineal steckt im Buch.
@@ -695,7 +702,7 @@ func _on_cell_entered(cell: Vector2i) -> void:
 				_release_plate(e)
 	_last_map_id = map.id
 	if LevelRules.is_safe(map, cell) and not LevelRules.is_safe(map, prev):
-		_say(LevelRules.safe_text(map, cell))
+		_say_safe(map, cell)
 	elif not LevelRules.is_safe(map, prev) and LevelRules.is_beside_camp(map, cell):
 		_say("Feuerschein nebenan. Sicherer Rastplatz.")
 	var floating := is_levitating()
@@ -763,6 +770,7 @@ func _fire_trigger(e: Dictionary, forced: bool) -> void:
 	e["props"] = p
 	if p.has("text"):
 		_say(str(p["text"]), str(p.get("category", "info")))
+		flavor.show_place(str(e.get("id", "")), str(p["text"]))
 	Events.entity_examined.emit(str(e.get("id", "")))
 	if p.has("set_flag"):
 		Game.set_flag(str(p["set_flag"]), p.get("flag_value", true))

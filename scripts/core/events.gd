@@ -91,8 +91,9 @@ signal entity_examined(entity_id: String)
 signal first_night_began
 
 # --- Beobachtungen ----------------------------------------------------------------------
-## Kurzer Satz unterwegs (SceneFlavor): Gegner erblickt oder etwas am Weg. Steht auch im Log.
-signal scene_text(text: String)
+## Beobachtung für das Fenster in der Ansicht (UiSceneWindow): Gegner erblickt, besonderer
+## Ort, etwas am Weg. Steht auch im Log. `enemy`: Fenster so legen, dass man Gegner sieht.
+signal scene_text(text: String, enemy: bool)
 
 
 func log_message(text: String, category: String = "info") -> void:

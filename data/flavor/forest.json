@@ -2,10 +2,9 @@
   "comment": "Stimmungstexte im Wald (docs/story.md, Abschnitt Beobachtungen). any gilt immer, die anderen Schlüssel sind World-Tags (time:day, time:night, weather:rain …). Nur Sichtbares, keine Zahl der Gegner: Wie viele es sind, zeigt erst der Kampf.",
   "sight_depth": 3,
   "sight_depth_night": 2,
-  "sight_gap": 3,
-  "sight_again": 80,
-  "walk_min_steps": 16,
-  "walk_chance": 0.12,
+  "sight_again": 150,
+  "walk_min_steps": 40,
+  "walk_chance": 0.06,
   "sight": {
     "forest_wolves": {
       "any": [

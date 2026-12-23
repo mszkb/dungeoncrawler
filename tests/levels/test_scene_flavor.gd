@@ -20,6 +20,7 @@ func before_each() -> void:
 	Events.scene_text.connect(_on_text)
 	Game.mode = Game.Mode.EXPLORE
 	Game.load_map("forest_1")
+	texts.clear()  # Lagerfeuer am Start
 
 
 func after_each() -> void:
@@ -30,7 +31,7 @@ func after_each() -> void:
 	Game.reset()
 
 
-func _on_text(t: String) -> void:
+func _on_text(t: String, _enemy: bool) -> void:
 	texts.append(t)
 
 
@@ -70,25 +71,44 @@ func test_enemy_behind_or_far_is_not_described() -> void:
 	assert_eq(texts.size(), 1, "Umdrehen genügt")
 
 
-func test_random_fight_brings_its_text_and_seen_enemy_does_not_repeat() -> void:
-	Combat.start_encounter({"group": "forest_boars", "source": "random"})
+func test_random_fight_brings_its_text_once() -> void:
+	var enc := {"group": "forest_boars", "source": "random"}
+	Combat.start_encounter(enc)
 	assert_eq(texts.size(), 1)
 	assert_has(_all("forest_boars"), texts[0])
 	_end_combat()
 	Game.mode = Game.Mode.EXPLORE
-	for i in 4:
-		_put(Vector2i(11, 21), Dir.S)
+	Combat.start_encounter(enc)
+	assert_eq(texts.size(), 1, "dieselbe Art nicht bei jedem Kampf")
+
+
+func test_seen_enemy_does_not_repeat_in_combat() -> void:
 	_put(Vector2i(11, 19), Dir.N)
-	assert_eq(texts.size(), 2)
 	Combat.start_encounter(
 		{"group": "forest_wolves", "source": "map", "entity_id": "monster_spawn_11_16"}
 	)
+	assert_eq(texts.size(), 1)
+
+
+func test_camp_and_places_open_once_per_save() -> void:
+	Game.load_map("forest_1", Vector2i(3, 17), Dir.S)
+	texts.clear()
+	Game.set_flag("scene_seen/forest_1/safe_camp", false)
+	objects._on_cell_entered(Vector2i(3, 18))
+	assert_eq(texts.size(), 1)
+	assert_string_contains(texts[0], "Lagerfeuer")
+	objects._on_cell_entered(Vector2i(3, 17))
+	objects._on_cell_entered(Vector2i(3, 18))
+	assert_eq(texts.size(), 1, "zweites Mal nur im Log")
+	assert_string_contains(objects.last_messages[-1], "Lagerfeuer")
+	objects._on_cell_entered(Vector2i(3, 9))
 	assert_eq(texts.size(), 2)
+	assert_string_contains(texts[1], "Grabsteine")
 
 
 func test_walking_is_sparse() -> void:
 	flavor.data["walk_chance"] = 1.0
-	for i in 32:
+	for i in 80:
 		_put(Vector2i(3, 13), Dir.N)
 	assert_eq(texts.size(), 2, "höchstens alle walk_min_steps Schritte")
 
@@ -116,7 +136,7 @@ func test_every_text_once_before_repeating() -> void:
 	assert_eq(got.size(), 3)
 
 
-func test_silent_without_file() -> void:
+func test_no_enemy_texts_without_file() -> void:
 	Game.load_map("cellar_1")
 	assert_true(flavor.data.is_empty())
 

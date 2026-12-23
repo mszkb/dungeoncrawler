@@ -1,8 +1,8 @@
 class_name SceneFlavor
 extends Node
-## Beobachtungen unterwegs (docs/story.md): ein kurzer Satz beim Erblicken von Gegnern und,
-## selten, beim Gehen. Texte je Biom in data/flavor/<biom>.json; ohne Datei bleibt es still.
-## Sendet Events.scene_text und schreibt ins Log. Bewegung und Kampf bleiben unberührt.
+## Beobachtungen unterwegs (docs/story.md): ein Satz beim Erblicken von Gegnern, an
+## besonderen Orten und, selten, beim Gehen. Texte je Biom in data/flavor/<biom>.json; ohne
+## Datei gibt es nur die Orte. Sendet Events.scene_text (Fenster) und schreibt ins Log.
 
 const DIR := "res://data/flavor/%s.json"
 
@@ -10,11 +10,10 @@ var rng := RandomNumberGenerator.new()
 var data: Dictionary = {}
 
 var _biome := ""
-## Entity-ID -> Schrittzahl der letzten Sichtung
+## Gruppen-ID -> Schrittzahl, als diese Art zuletzt beschrieben oder im Blick war
 var _seen: Dictionary = {}
 var _steps := 0
 var _last_text_step := 0
-var _last_sight_step := -1000
 ## Textliste -> schon gezeigte Texte (jeder einmal, bevor sich einer wiederholt)
 var _bags: Dictionary = {}
 
@@ -41,7 +40,6 @@ func _on_map_loaded(map: DungeonMap) -> void:
 	_seen.clear()
 	_steps = 0
 	_last_text_step = 0
-	_last_sight_step = -1000
 	if map.biome != _biome:
 		_biome = map.biome
 		_bags.clear()
@@ -58,38 +56,37 @@ func _on_player_moved(_pos: Vector2i, _facing: int) -> void:
 
 ## Zufallskämpfe und Überfälle von der Seite: Der Satz kommt dann mit dem Kampf.
 func _on_combat_started(encounter: Dictionary) -> void:
-	if data.is_empty():
-		return
-	var id := str(encounter.get("entity_id", ""))
-	if str(encounter.get("source", "")) == "map" and _seen.has(id):
-		return
-	if _say_sight(str(encounter.get("group", ""))) and not id.is_empty():
-		_seen[id] = _steps
+	var group := str(encounter.get("group", ""))
+	if not data.is_empty() and not _known(group):
+		_say_sight(group)
 
 
-## Nächster sichtbarer, noch nicht beschriebener Gegner. true = ein Gegner ist im Blick.
+## Dieselbe Art wird erst nach `sight_again` Schritten erneut beschrieben.
+func _known(group: String) -> bool:
+	return _seen.has(group) and _steps - int(_seen[group]) < int(data.get("sight_again", 150))
+
+
+## Nächster sichtbarer Gegner einer noch nicht beschriebenen Art. true = Gegner im Blick.
 func _look() -> bool:
 	if data.is_empty() or Game.map == null or Game.mode != Game.Mode.EXPLORE:
 		return false
-	var fresh := {}
+	var fresh := ""
 	var best := 1000
 	var in_view := false
 	for e in visible_enemies(Game.map, Game.mover.pos, Game.mover.facing, _depth()):
 		in_view = true
-		var id := str(e.get("id", ""))
-		var again := int(data.get("sight_again", 80))
-		if _seen.has(id) and _steps - int(_seen[id]) < again:
-			_seen[id] = _steps  # wer im Blick bleibt, wird nicht neu beschrieben
+		var group := str(e.get("props", {}).get("group", ""))
+		if _known(group):
+			_seen[group] = _steps
 			continue
 		var d := Vector2i(int(e["x"]), int(e["y"])) - Game.mover.pos
 		var dist := absi(d.x) + absi(d.y)
 		if dist < best:
 			best = dist
-			fresh = e
-	if fresh.is_empty() or _steps - _last_sight_step < int(data.get("sight_gap", 3)):
+			fresh = group
+	if fresh.is_empty():
 		return in_view
-	if _say_sight(str(fresh.get("props", {}).get("group", ""))):
-		_seen[str(fresh.get("id", ""))] = _steps
+	_say_sight(fresh)
 	return true
 
 
@@ -125,17 +122,30 @@ func _say_sight(group: String) -> bool:
 	var text := pick("sight/" + group, data.get("sight", {}).get(group, {}))
 	if text.is_empty():
 		return false
-	_last_sight_step = _steps
-	_say(text)
+	_seen[group] = _steps
+	_say(text, true)
 	return true
 
 
-func _say(text: String) -> void:
+func _say(text: String, enemy: bool = false) -> void:
 	if text.is_empty():
 		return
 	_last_text_step = _steps
 	Events.log_message(text)
-	Events.scene_text.emit(text)
+	Events.scene_text.emit(text, enemy)
+
+
+## Besonderer Ort (Rastplatz, Orts-Trigger): Fenster nur beim ersten Mal je Spielstand,
+## das Log schreibt der Aufrufer jedes Mal.
+func show_place(entity_id: String, text: String) -> void:
+	if Game.map == null or text.is_empty() or Game.mode == Game.Mode.IDLE:
+		return
+	var flag := "scene_seen/%s/%s" % [Game.map.id, entity_id]
+	if Game.get_flag(flag, false):
+		return
+	Game.set_flag(flag)
+	_last_text_step = _steps
+	Events.scene_text.emit(text, false)
 
 
 ## Zufälliger Text aus `any` und allen Listen, deren Tag gerade gilt.

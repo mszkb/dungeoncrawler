@@ -421,10 +421,15 @@ Siehe ADR 0003 (Wasser). Zellen `DungeonMap.Cell.WATER_DEEP` (`~`) und `WATER_SH
 
 ## Beobachtungen (Besitz: Story/Levels) – Nachtrag
 
-- `Events.scene_text(text)`: kurzer Satz unterwegs, gesendet von `SceneFlavor` (Kind von
-  `DungeonObjects`), gezeigt von `UiSceneCaption` (`GameLayout.scene_caption`). Ohne Eingabesperre;
-  derselbe Text geht als `info` ins Log.
+- `Events.scene_text(text, enemy)`: Beobachtung für das Fenster `UiSceneWindow`
+  (`GameLayout.scene_window`). Der Sender schreibt sie selbst ins Log. Das Fenster sperrt die
+  Eingabe (`scene_text`), wartet auf Dialoge und andere Fenster, fasst Texte desselben Schritts
+  zusammen und nimmt in den ersten 0,4 s keine Eingabe an. Auto-Kampf und Auto-Erkundung hält es
+  nicht an, dort bleibt der Text im Log.
+- `SceneFlavor` (Kind von `DungeonObjects`) sendet Gegner und Weg-Texte;
+  `show_place(entity_id, text)` zeigt einen Ort einmal je Spielstand (Flag
+  `scene_seen/<karte>/<id>`). Rastplätze und Trigger mit `text` nutzen das.
 - `data/flavor/<biom>.json`: `sight` je Gruppen-ID aus `data/encounters`, `walk` für unterwegs.
   Listen heißen `any` oder wie ein Tag aus `World.tags()` (`time:night`, `weather:rain` …).
-  Ohne Datei für ein Biom bleibt es still. Regler: `sight_depth`, `sight_depth_night` (Felder),
-  `sight_gap`, `sight_again`, `walk_min_steps` (Schritte), `walk_chance` (0..1 je Schritt).
+  Regler: `sight_depth`, `sight_depth_night` (Felder), `sight_again`, `walk_min_steps` (Schritte),
+  `walk_chance` (0..1 je Schritt).

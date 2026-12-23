@@ -26,6 +26,7 @@ func before_each() -> void:
 	add_child_autofree(main)
 	await wait_process_frames(2)
 	layout = main.get_node("GameLayout")
+	layout.scene_window.close()  # Lagerfeuer am Start
 
 
 func after_each() -> void:

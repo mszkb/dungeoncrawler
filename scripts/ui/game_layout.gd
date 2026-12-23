@@ -49,8 +49,8 @@ var dialog_box: Node = null
 var journal: Node = null
 ## Wetter-Partikel über der Ego-Ansicht (#77)
 var weather_overlay: WeatherOverlay = null
-## Beobachtungen mittig in der Ansicht (Events.scene_text)
-var scene_caption: UiSceneCaption = null
+## Fenster für Beobachtungen (Events.scene_text)
+var scene_window: UiSceneWindow = null
 ## Charaktere mit Stufenaufstieg, deren Dialog noch aussteht (z. B. nach dem Kampf).
 var pending_level_ups: Array = []
 
@@ -413,13 +413,13 @@ func _mount_overlays() -> void:
 		journal.name = "Journal"
 		# Das aufgeschlagene Buch (400×250) füllt genau die Mitte
 		overlay_host.add_child(journal)
-		journal.connect("opened", func() -> void: scene_caption.clear())
-	scene_caption = UiSceneCaption.new()
-	scene_caption.name = "SceneCaption"
-	scene_caption.position = dungeon_view.position
-	scene_caption.size = dungeon_view.size
-	full_overlay.add_child(scene_caption)  # über der Kampf-UI
-	screens.screen_opened.connect(func(_n: String) -> void: scene_caption.clear())
+	scene_window = UiSceneWindow.new()
+	scene_window.name = "SceneWindow"
+	scene_window.set_anchors_preset(Control.PRESET_FULL_RECT)
+	scene_window.view_rect = Rect2(dungeon_view.position, dungeon_view.size)
+	scene_window.can_open = func() -> bool:
+		return is_visible_in_tree() and not screens.any_open() and not (journal and journal.visible)
+	full_overlay.add_child(scene_window)  # über der Kampf-UI
 
 
 ## Kampf-Feld einer Einheit im Party-Slot (für die Kampf-UI), sonst leer.
