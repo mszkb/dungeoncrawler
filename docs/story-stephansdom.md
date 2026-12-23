@@ -46,6 +46,9 @@ Forscherbuch bleibt eine letzte Frage ohne Deutung stehen: der Anschluss an die 
 - Grafik: Turmfuß mit Tor als großes Bild im Wald, dazu Innenwände. Von Weitem ist er nach der geltenden
   Sichtregel nicht zu sehen; eine Ausnahme bräuchte eine eigene Entscheidung.
 
+**Schluss (entschieden): mit Rückweg.** Das Spiel endet nicht im Turm. Die Gruppe geht danach zu Fuß durch
+bekannte Karten zurück.
+
 **Offen:** Name des ersten Turms. Hier wird bewusst keiner erfunden.
 
 ## Kurzfassung
