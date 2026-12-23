@@ -28,4 +28,4 @@ Neues Spiel und ein alter Spielstand. Zahlen in Klammern sind Kartenfelder.
 ## Noch offen
 
 - [ ] Name des Turms (jetzt „Der Turm“).
-- [ ] Bilder: neu gemalt (Turm, Tor, Durchgang, Tisch, Scharte, Ritzlinien, eigener Innenraum). Passt der Eindruck am Tag, in der Nacht und innen?
+- [ ] Bilder: der Turm ist jetzt der Kölner Dom (Doppeltürme, Tor, Durchgang, Tisch, Scharte, Ritzlinien, eigener Innenraum). Passt der Eindruck am Tag, in der Nacht und innen?

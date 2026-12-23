@@ -250,8 +250,8 @@ TOWER_INTERIOR = {
     "ceiling": {**_wall, "cell": 3, "bright": 0.12},
     "stairs_up": {**_wall, "cell": 3, "bright": 0.12, "part": IN + "dark_1.png", "part_cell": 4,
                   "grid": 3, "size": 116, "mute": (0.5, 0.5)},
-    "arch": {**_wall, "part": IN + "dark_1.png", "part_cell": 1, "grid": 3, "wide": True,
-             "mute": (0.15, 0.6)},
+    "arch": {**_wall, "part": IN + "dark_1.png", "part_cell": 7, "grid": 3, "wide": True,
+             "mute": (0.15, 0.8)},
     "pillar": {**_wall, "pillar": {"w": 48}},
 }
 for _n, _spec in TOWER_INTERIOR.items():

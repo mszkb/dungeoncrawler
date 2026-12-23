@@ -100,10 +100,10 @@ Der Name ist noch offen. Bis dahin heißt er „Der Turm“ (`name` in `tower_1.
 
 Die Frage `four_pins` („Wofür stehen die vier anderen Stifte?“) bleibt absichtlich ohne Deutung.
 Das gilt auch für alte Spielstände: Beim Laden wird es wieder Tag, bis der Turm offen ist.
-Das Aussehen: Der Turm weitet sich nach oben und ragt aus dem Bild, die Scharten bleiben schwarz.
-Bewusst kein Auge, kein Gesicht, kein Zeichen am Mauerwerk.
+Das Aussehen: Der Turm ist der Kölner Dom, rußschwarz und verlassen, alle Fenster dunkel. Vom Rand der
+Lichtung sieht man beide Turmspitzen, davor ragt er aus dem Bild. Kein Auge, kein Gesicht, kein Zeichen.
 
-![Turm am Tag](images/ui_tower_day.png) ![Erste Nacht](images/ui_tower_night.png)
+![Vom Rand der Lichtung](images/ui_tower_far.png) ![Turm am Tag](images/ui_tower_day.png) ![Erste Nacht](images/ui_tower_night.png)
 ![Tor](images/ui_tower_gate.png) ![Tor offen](images/ui_tower_open.png)
 ![Innen](images/ui_tower_inside.png)
 
