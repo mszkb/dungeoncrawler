@@ -99,11 +99,14 @@ Der Name ist noch offen. Bis dahin heißt er „Der Turm“ (`name` in `tower_1.
 | Rückweg | Wald, Keller | nachts; Wegweiser, Moos, Fährmann, Ulf und Griselda sprechen darüber |
 
 Die Frage `four_pins` („Wofür stehen die vier anderen Stifte?“) bleibt absichtlich ohne Deutung.
+Das Aussehen: Der Turm weitet sich nach oben und ragt aus dem Bild, die Scharten bleiben schwarz.
+Bewusst kein Auge, kein Gesicht, kein Zeichen am Mauerwerk.
 Alte Spielstände behalten Tag und Nacht. Dort ist es nicht die erste Nacht (`first_night` fehlt),
 und niemand wundert sich darüber.
 
 ![Turm am Tag](images/ui_tower_day.png) ![Erste Nacht](images/ui_tower_night.png)
-![Tor](images/ui_tower_gate.png) ![Innen](images/ui_tower_inside.png)
+![Tor](images/ui_tower_gate.png) ![Tor offen](images/ui_tower_open.png)
+![Innen](images/ui_tower_inside.png)
 
 ## Forscherbuch
 

@@ -570,6 +570,34 @@ def icon_cell(src_path, cell, n, without=(), thin=False, grid=4, lift=(1.6, 0.28
     return quantize(Image.fromarray(out, "RGBA"), np.delete(PAL, list(without), axis=0))
 
 
+def shrink_painted(a, w, h):
+    """Gemaltes Bild (float, RGBA) weich auf w×h verkleinert, Lichter und Farbe leicht
+    angehoben, harte Alpha."""
+    a = a.copy()
+    a[..., :3] *= a[..., 3:] / 255  # vormultipliziert, sonst franst der Rand aus
+    ch = np.stack([np.array(Image.fromarray(a[..., c]).resize((w, h), Image.LANCZOS))
+                   for c in range(4)], axis=-1)
+    solid = ch[..., 3] > 128
+    rgb = np.clip(ch[..., :3] / np.clip(ch[..., 3:], 1, 255) * 255, 0, 255)
+    lum = rgb @ np.array([0.3, 0.59, 0.11], np.float32)
+    up = 255 * np.clip(lum / 255 * 1.35, 0, 1) ** 0.95
+    rgb = up[..., None] + (rgb - lum[..., None]) * (up / np.maximum(lum, 1))[..., None] * 1.35
+    out = np.zeros((h, w, 4), np.uint8)
+    out[solid, :3] = np.clip(rgb[solid], 0, 255)
+    out[solid, 3] = 255
+    return out
+
+
+def calm_rim(img, keep):
+    """Roter Randschein der Vorlage auf den Anteil `keep` zurückgenommen, der Rest wird grau."""
+    a = np.array(img)
+    rgb = a[..., :3].astype(np.float32)
+    red = rgb[..., 0] - 1.15 * rgb[..., 1:].max(axis=-1)
+    part = np.clip(red / 12, 0, 1)[..., None] * (1 - keep)
+    a[..., :3] = rgb * (1 - part) + rgb.min(axis=-1, keepdims=True) * 1.2 * part
+    return Image.fromarray(a, "RGBA")
+
+
 def painted_cell(src_path, cell, n, grid=2, fill=None, wide=None, top=None, left=None):
     """Gemalte Figur (Feld `cell` eines grid×grid-Bogens) -> n×n, Füße unten: weich
     verkleinert statt Median, Lichter und Farbe leicht angehoben, Schatten bleiben schwarz.
@@ -582,17 +610,8 @@ def painted_cell(src_path, cell, n, grid=2, fill=None, wide=None, top=None, left
     a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     f = wide / a.shape[1] if wide else (fill or n) / max(a.shape[:2])
     w, h = max(1, round(a.shape[1] * f)), max(1, round(a.shape[0] * f))
-    a[..., :3] *= a[..., 3:] / 255  # vormultipliziert, sonst franst der Rand aus
-    ch = np.stack([np.array(Image.fromarray(a[..., c]).resize((w, h), Image.LANCZOS))
-                   for c in range(4)], axis=-1)
-    solid = ch[..., 3] > 128
-    rgb = np.clip(ch[..., :3] / np.clip(ch[..., 3:], 1, 255) * 255, 0, 255)
-    lum = rgb @ np.array([0.3, 0.59, 0.11], np.float32)
-    up = 255 * np.clip(lum / 255 * 1.35, 0, 1) ** 0.95
-    rgb = up[..., None] + (rgb - lum[..., None]) * (up / np.maximum(lum, 1))[..., None] * 1.35
-    out = np.zeros((h, w, 4), np.uint8)
-    out[solid, :3] = np.clip(rgb[solid], 0, 255)
-    out[solid, 3] = 255
+    out = shrink_painted(a, w, h)
+    solid = out[..., 3] > 0
     ys = np.nonzero(solid.any(axis=1))[0]  # dünne Reste am Rand fallen beim Verkleinern weg
     out = out[ys.min():ys.max() + 1]
     img = Image.new("RGBA", (n, n))
@@ -786,15 +805,26 @@ def interior(r, n):
         pack, rel = ref.split(":", 1)
         return os.path.join(SRC, pack, "files", rel)
 
-    base = surface_tile(path(r["interior"]), r["cell"], n, r["bright"]) if "bright" in r else None
+    base = (surface_tile(path(r["interior"]), r["cell"], n, r["bright"], r.get("surfaces", 3))
+            if "bright" in r else None)
     if "pillar" in r:
         return pillar(base, n, **r["pillar"])
     if "part" not in r:
         return base
     if r.get("wide"):
-        return wide_arch(base, path(r["part"]), r["part_cell"], n, r["grid"])
-    return built_in(base, path(r["part"]), r["part_cell"], n, r["grid"], r.get("size", n),
-                    r.get("stands", False), r.get("opening", False))
+        img = wide_arch(base, path(r["part"]), r["part_cell"], n, r["grid"])
+    else:
+        img = built_in(base, path(r["part"]), r["part_cell"], n, r["grid"], r.get("size", n),
+                       r.get("stands", False), r.get("opening", False))
+    if "mute" in r:  # Bauteil eines anderen Innenraums: Farbe und Helligkeit angleichen
+        color, light = r["mute"]
+        a, wall = np.array(img), np.array(base)
+        rgb = a[..., :3].astype(np.float32)
+        lum = (rgb @ LUM)[..., None]
+        part = (a != wall).any(axis=-1)
+        a[part, :3] = ((lum + (rgb - lum) * color) * light)[part]
+        img = Image.fromarray(a, "RGBA")
+    return img
 
 
 def pose_scale(base, src_path, cell, grid, measure):
@@ -897,9 +927,14 @@ def run_recipe(path, r, size):
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)
         return img
+    if "tower" in r:  # erster Turm, Tor zu oder offen
+        import tower  # noqa: PLC0415
+        img = quantize(tower.tower(r["tower"] == "open"), dark_palette("tower-dark"))
+        img.save(_mk(path))
+        return img
     if "interior" in r or "pose" in r:
         if "interior" in r:  # Keller und Gewölbe
-            img = quantize(interior(r, size[1]), dark_palette("interior-dark"))
+            img = quantize(interior(r, size[1]), dark_palette(r.get("pal", "interior-dark")))
         else:  # weitere Pose eines Monsters
             pack, rel = r["pose"].split(":", 1)
             base = Image.open(res_to_fs(r["base"])).convert("RGBA")
@@ -923,6 +958,8 @@ def run_recipe(path, r, size):
             a = np.array(img).astype(np.float32)
             a[..., :3] *= r["gain"]
             img = Image.fromarray(a.astype(np.uint8), "RGBA")
+        if "rim" in r:
+            img = calm_rim(img, r["rim"])
         img = quantize(img, dark_palette(r["pal"]))
         out = res_to_fs(path)
         os.makedirs(os.path.dirname(out), exist_ok=True)

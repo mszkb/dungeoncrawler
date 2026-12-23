@@ -1,7 +1,9 @@
 extends GutTest
 ## Biome nutzen echte Assets (keine Platzhalter) und verweisen auf vorhandenes Audio.
 
-const BIOMES := ["forest", "cellar", "vault"]
+const BIOMES := ["forest", "cellar", "vault", "tower"]
+## Im Turm spielt keine Musik (docs/story.md)
+const SILENT := ["tower"]
 ## Kantenlänge der gemalten Flächen (#80); wall und floor im Wald sind noch 64 px
 const TILE := 128
 const OLD_TILES := ["forest/wall.png", "forest/floor.png"]
@@ -34,6 +36,8 @@ func test_biome_audio_paths_exist() -> void:
 	for id: String in BIOMES:
 		var t := BiomeTheme.load_biome(id)
 		for path: String in [t.music, t.ambient_sound, t.step_sfx]:
+			if path == "" and path == t.music and id in SILENT:
+				continue
 			assert_ne(path, "", id)
 			assert_true(ResourceLoader.exists(path), "%s: %s" % [id, path])
 

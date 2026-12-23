@@ -2,7 +2,7 @@
   "format": 1,
   "id": "tower_1",
   "name": "Der Turm",
-  "biome": "vault",
+  "biome": "tower",
   "start": {
     "x": 4,
     "y": 8,

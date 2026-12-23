@@ -53,6 +53,7 @@ Regeln:
 | **Wald** (`forest`) | Grün 29/30/35/36, Rinde 24/25, Akzent Moosgrün 31 | Nebelgrün `#1a2b26`, kein Deckel (Himmel) | weich, weiter Abfall (`light_full` 1.2), kein Flackern |
 | **Keller** (`cellar`) | Feldstein graubraun, Schimmel, Rost, schwarze Eiche (`interior-dark`) | fast schwarz `#0c0a0e` | Fackel, Flackern 0.05 |
 | **Gewölbe** (`vault`) | blauschwarzer Quader, matte Runen, Bronze (`interior-dark`) | Blauschwarz `#0a0a1a` | kalt, kurzer Vollicht-Bereich (0.6), leichtes Flackern |
+| **Turm** (`tower`) | große glatte Quader, Rost, schwarze Balkendecke (`tower-dark`) | fast schwarz `#06080c` (Karte) | wie Gewölbe, keine Musik |
 
 Neue Biome: `BiomeTheme`-Resource in `data/biomes/<id>.tres` anlegen.
 

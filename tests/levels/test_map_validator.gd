@@ -8,7 +8,7 @@ const BIOMES := {
 	"cellar_2": "cellar",
 	"vault_1": "vault",
 	"crypt_1": "vault",
-	"tower_1": "vault",
+	"tower_1": "tower",
 }
 
 ## Kleine Karte: Start links, Ausgang rechts hinter verschlossener Tür.

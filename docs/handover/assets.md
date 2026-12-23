@@ -1,6 +1,6 @@
 # Übergabe: Assets-Session (Grafik und Ton)
 
-Stand 2026-12-22. Für eine frische Session, die Assets für #80/#81 oder Neues übernimmt.
+Stand 2026-12-23. Für eine frische Session, die Assets für #80/#81 oder Neues übernimmt.
 Regeln stehen in `CLAUDE.md`, Verträge in `docs/assets.md`, `docs/ui-skins.md` (Branch
 `claude/ui-skin`) und `docs/adr/0003-water.md` (Branch `claude/plans-water-ui`).
 
@@ -16,7 +16,9 @@ Regeln stehen in `CLAUDE.md`, Verträge in `docs/assets.md`, `docs/ui-skins.md` 
 | 3 Monster (#80) | zweite Serie, düster gemalt, vom User gewählt, Größen nach Körpergröße; mit v0.8.2 auf `main` |
 | Paket E: Porträts, Icons düster, Bögen und Säulen | mit v0.10.0 auf `main` |
 | Story-Grafiken, Waldtor, Waldtreppe, Elfenhaut | mit v0.10.2 auf `main` |
-| Kampfeffekte, Zeit- und Wettersymbole | fertig auf `claude/kampfeffekte`, noch nicht auf `main` |
+| Kampfeffekte, Zeit- und Wettersymbole | mit v0.10.3 auf `main` |
+| Fernsicht im Wald, Nebelwetter, Ufer | mit v0.11.0 auf `main` |
+| Erster Turm: Turm, Tor, Einzelteile, Biom `tower` | fertig auf `claude/turm-bilder`, noch nicht auf `main` |
 | 3 NPC-Figuren, Deko (#80) | Serie fertig im selben Stil, vom User gewählt; in `claude/ui-npc`, noch nicht auf `main` |
 | Innenräume Keller/Gewölbe (#80) | Serie fertig, noch nicht auf `main` |
 | Kampfposen (#80) | alle 24 Gegner fertig; noch nicht auf `main` |
@@ -70,7 +72,7 @@ Prompt-Rahmen, die funktionieren (vollständige Beispiele in `CREDITS.md`):
 `pipeline.py build <Filter>` → `godot --headless --import`. Ton: `audio_build.py <Filter>`.
 Selbst Gezeichnetes: `selfmade.py`. Rezept-Schlüssel: `ai_sprite` (`part`, `fill`, `bright`),
 `alpha_tile`, `panorama`, `clouds`, `shore`, `nine` (`margin`, `gain`, `grey`, `fill`,
-`without`), `sheet` (`quadrant` 0–3, `bright`, `without`), `painted` (`cell`, `grid`, dunkle Palette), `icon` (`cell`, `without`, `thin`, `grid`, `lift`, `foot`), `stone` (`box`, `ramp`, `cuts`, `wrap`), sonst `src` mit `box`, `seam`, `levels`.
+`without`), `sheet` (`quadrant` 0–3, `bright`, `without`), `painted` (`cell`, `grid`, `rim`, dunkle Palette), `interior` (`surfaces` = Raster, `mute`), `tower` (`tower.py`), `icon` (`cell`, `without`, `thin`, `grid`, `lift`, `foot`), `stone` (`box`, `ramp`, `cuts`, `wrap`), sonst `src` mit `box`, `seam`, `levels`.
 
 UI ändern: bauen, importieren, `godot --headless -s res://scripts/ui/theme_builder_cli.gd`,
 Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
@@ -97,7 +99,7 @@ Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
 Verbraucht für dieses Projekt: Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon eins
 verworfen), Spielrahmen 98, Icons 588, Monster 588 (ersetzt) und 490, NPC und Deko 392,
 Innenräume 294 (3 Bilder), Kampfposen 2 387 (7 Bearbeitungen),
-Story-Grafiken 98, Effekte und Symbole 392; dazu die
+Story-Grafiken 98, Effekte und Symbole 392, erster Turm 277 (3 Bilder); dazu die
 Serien vor #80. Verbrauch aus den
 Einzelpreisen zählen, nicht aus dem Kontostand.
 

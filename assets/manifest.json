@@ -1671,11 +1671,11 @@
    64
   ],
   "res://assets/gfx/deco/forest/tower.png": [
-   208,
+   222,
    416
   ],
   "res://assets/gfx/deco/forest/tower_open.png": [
-   208,
+   222,
    416
   ],
   "res://assets/gfx/deco/vault/pin_table.png": [
@@ -1697,6 +1697,34 @@
   "res://assets/gfx/icons/items/iron_ruler.png": [
    24,
    24
+  ],
+  "res://assets/gfx/biomes/tower/wall.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/tower/wall_2.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/tower/floor.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/tower/ceiling.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/tower/stairs_up.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/tower/arch.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/tower/pillar.png": [
+   48,
+   128
   ],
   "res://assets/gfx/weather/rain_1.png": [
    2,
