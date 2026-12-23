@@ -1,6 +1,6 @@
 # Übergabe: Integrations-Session (Engine/Renderer/UI/Welt)
 
-Stand: 2026-12-22. Veröffentlicht ist **v0.11.0**. Ab v0.3.0 kommen
+Stand: 2026-12-22. Veröffentlicht ist **v0.12.0**. Ab v0.3.0 kommen
 die Releases aus dieser Session.
 
 ## Releases (alle auf `main`, Tag automatisch per `release-tag.yml`)
@@ -29,7 +29,8 @@ die Releases aus dieser Session.
 | 0.10.2 | Grafik-Nachlieferung zu Story und Wald (`claude/letzte-grafiken`) |
 | 0.10.3 | Zaubereffekte (`claude/kampfeffekte`), Effekte im Kampf nacheinander und auf dem Ziel |
 | 0.11.0 | Fernsicht im Wald, Seeufer, Wetter „Nebel“ (`claude/wald-fernsicht`), Wolken in einfacher Größe über den Baumkronen |
-| 0.12.0 | Schrift Alegreya, Bild füllt das Fenster, Party-Felder ohne „TP“/„MP“ (`claude/schrift-lesbarkeit`); wartet auf Freigabe |
+| 0.12.0 | Schrift Alegreya, Bild füllt das Fenster, Party-Felder ohne „TP“/„MP“ (`claude/schrift-lesbarkeit`) |
+| 0.13.0 | Erzähler entfernt, Forscherbuch statt Journal (`claude/story-forscherbuch`); wartet auf Freigabe |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 

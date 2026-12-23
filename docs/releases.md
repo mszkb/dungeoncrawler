@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.13.0 | 2026-12-23 | Forscherbuch statt Journal: Funde sammeln, zu Fragen auflegen und selbst deuten, falsche Deutungen werden durchgestrichen. Kein Erzähler und kein Intro mehr, das Spiel beginnt still im Wald mit einem Aushang. Neue Option „Offene Spuren auf der Karte“. Fix: „Neues Spiel“ setzt Dialoge und Aufgaben zurück |
 | v0.12.0 | 2026-12-23 | Neue, gut lesbare Schrift (Alegreya) im ganzen Spiel. Das Bild füllt jetzt jedes Fenster, vorher blieb es unter 1280×720 klein mit schwarzem Rand. Party-Felder: größere Porträts, rote und blaue Balken mit Zahl statt „TP“/„MP“, auch im Kampf |
 | v0.11.0 | 2026-12-22 | Fernsicht im Wald: Bäume wachsen beim Näherkommen, unregelmäßiges Seeufer, neues Wetter Nebel |
 | v0.10.3 | 2026-12-22 | Neue Zaubereffekte, die erst mit ihrer Meldung und auf dem Ziel erscheinen; neue Zeit- und Wettersymbole |
