@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.14.3 | 2026-12-23 | Der erste Turm ist jetzt der Kölner Dom: neue Außenbilder mit zwei Türmen, Spitzbogen innen, Name im Spiel und ein neuer Fund bei Selene |
 | v0.14.2 | 2026-12-23 | Zum Testen: Mit `/?debug=1` an der Adresse gewinnt die Taste G jeden Kampf sofort, mit normaler Erfahrung, Beute und allen Folgen. Ohne den Zusatz ist der Schalter unsichtbar und aus |
 | v0.14.1 | 2026-12-23 | Neu gemalte Bilder für den ersten Turm, außen und innen, und ruhigere Geräusche im Turm. Auch in alten Spielständen bleibt es jetzt immer Tag, bis der Turm offen ist |
 | v0.14.0 | 2026-12-23 | Erster Turm im Wald: Sein Tor öffnet sich mit Eisenstab und Lineal. Bis dahin bleibt es in neuen Spielen immer Tag, mit dem Öffnen beginnt die erste Nacht. Neue Karte im Turm, Gespräche auf dem Rückweg, das Ende der Geschichte spielt jetzt bei Berta im Keller |

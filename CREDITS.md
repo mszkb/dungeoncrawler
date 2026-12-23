@@ -230,17 +230,17 @@ orthographic, no perspective … muted dirty colors, deep blacks, no black outli
 ### KI-generierte Grafik: Erster Turm (ElevenLabs)
 
 Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, **2026-12-23**, drei
-Bilder: Turm 2:3 transparent, Einzelteile 1:1 transparent (2×2), Flächen 1:1 deckend (2×2).
+Bilder: Dom 2:3 transparent, Einzelteile 1:1 transparent (2×2), Flächen 1:1 deckend (2×2).
 Prompt-Rahmen wie bei den Monstern, dazu *„No eyes, no faces, no symbols … original design“*.
 Palette `assets/palettes/tower-dark.hex`, aus diesen Bildern berechnet.
 
 | Datei | Motiv |
 |---|---|
-| `assets/gfx/deco/forest/tower.png` | one single huge ancient stone watchtower … swells outward again toward the top, so that it seems to lean over the viewer … one column of three tall, very narrow, completely black arrow slits … round-arched gateway closed by a single flat plate of black iron, no handle … one thin perfectly straight vertical slot |
-| `assets/gfx/deco/forest/tower_open.png` | derselbe Turm; Durchgang aus dem Bogen der Einzelteile, Torflügel und Stab in der Fuge zusammengesetzt (`tools/assets/tower.py`) |
+| `assets/gfx/deco/forest/tower.png` | Kölner Dom, Westfassade, eigene gemalte Deutung des realen Bauwerks ohne Bildvorlage: the west front of Cologne Cathedral … two enormous identical Gothic towers … soot-blackened sandstone … all windows completely black and dead … one very large pointed-arch portal closed by one flat plate of black iron, no handle … one thin perfectly straight vertical slot … not a copy of any photograph |
+| `assets/gfx/deco/forest/tower_open.png` | derselbe Dom; Durchgang aus dem Bogen der Einzelteile, Torflügel und Stab in der Fuge zusammengesetzt (`tools/assets/tower.py`) |
 | `assets/gfx/deco/vault/{pin_table,slit_window,wall_marks}.png` | massive low round table with five iron pins, one driven completely into the stone · arrow slit, night sky, sill worn hollow · slab with horizontal scratched lines at equal distances |
 | `assets/gfx/biomes/tower/{wall,wall_2,floor,ceiling}.png` | enormous smooth fitted stone blocks · same with crack and iron clamp · worn slabs in curved segments · black-brown timber beams |
-| `assets/gfx/biomes/tower/{arch,pillar,stairs_up}.png` | keine neue Generierung: Bogen und Luke aus dem Keller-Bogen, Säule aus dem Mauerwerk |
+| `assets/gfx/biomes/tower/{arch,pillar,stairs_up}.png` | keine neue Generierung: Spitzbogen und Luke aus den Bögen von Gewölbe und Keller, Säule aus dem Mauerwerk |
 
 ### KI-generierte Grafik: NPC-Figuren und Deko (ElevenLabs, #80)
 

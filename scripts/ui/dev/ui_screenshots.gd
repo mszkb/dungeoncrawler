@@ -183,6 +183,8 @@ func _record_tower() -> void:
 	main.start_game()
 	_put(Vector2i(11, 21), Dir.N)
 	await _shot("tower_path")
+	_put(Vector2i(9, 22), Dir.N)
+	await _shot("tower_far")
 	_put(Vector2i(9, 20), Dir.N)
 	await _shot("tower_day")
 	_put(Vector2i(9, 18), Dir.N)
@@ -192,6 +194,7 @@ func _record_tower() -> void:
 	layout.dialog_box.call("confirm")
 	Party.inventory.add_item("iron_ruler", 1)
 	Events.interact_requested.emit(Game.mover.front_cell(), Dir.N)
+	World.set_weather("clear", 10000)  # der Sprung in die Nacht würfelt neues Wetter
 	layout.dialog_box.call("_finish_typing")
 	await _shot("tower_open")
 	layout.dialog_box.call("confirm")

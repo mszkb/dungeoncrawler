@@ -1,6 +1,6 @@
-"""Erster Turm (docs/story.md): Tor geschlossen und offen aus einem gemalten Bild.
+"""Erster Turm, der Kölner Dom (docs/story.md): Tor zu und offen aus einem gemalten Bild.
 
-Vorlagen: build/asset_src/elevenlabs/files/tower/{tower,parts}.png. Maße in Vorlagen-Pixeln.
+Vorlagen: build/asset_src/elevenlabs/files/tower/{dom,parts}.png. Maße in Vorlagen-Pixeln.
 """
 import os
 
@@ -10,11 +10,12 @@ from PIL import Image, ImageDraw
 import pipeline
 
 DIR = os.path.join(pipeline.SRC, "elevenlabs", "files", "tower")
-SIZE = (222, 416)  # rund 112 px je Feld bei sprite_size 3.7
-PAINTED = 333  # Höhe des gemalten Teils, darüber läuft das Mauerwerk ins Dunkle
-DOOR = (384, 1010, 642, 1528)  # Eisenplatte samt Rundbogen
-SLOT = (723, 1058, 746, 1364)
-CROWN = 46  # oberste Zeilen (glatte Mauer), gespiegelt aneinandergesetzt: Rippen laufen weiter
+SIZE = (280, 416)  # rund 141 px je Feld bei sprite_size 2.95
+GROUND = 1520  # Unterkante des Bauwerks
+DOOR = (429, 1142, 590, GROUND)  # Eisenplatte samt Spitzbogen
+SPRING = 108  # Höhe des Spitzbogens über dem geraden Teil
+SLOT = (695, 1246, 710, 1420)
+LIGHT = 1.35  # Ruß bleibt dunkel, hebt sich aber von den Bäumen ab
 
 
 def _passage():
@@ -41,29 +42,28 @@ def _open(img):
     gate.paste(leaf, (0, 0), cut)
     mask = Image.new("L", (w, h))
     d = ImageDraw.Draw(mask)
-    d.ellipse([0, 0, w - 1, w * 0.9], fill=255)
-    d.rectangle([0, w * 0.45, w - 1, h], fill=255)
-    img.paste(gate.convert("RGB"), DOOR[:2], mask)
+    radius = (SPRING ** 2 + (w / 2) ** 2) / w
+    for y in range(h):
+        half = w / 2
+        if y < SPRING:
+            half += (radius ** 2 - (SPRING - y) ** 2) ** 0.5 - radius
+        d.line([(w / 2 - half, y), (w / 2 + half, y)], fill=255)
+    inside = Image.new("RGBA", (w, h), (4, 3, 5, 255))
+    inside.alpha_composite(gate)
+    img.paste(inside, DOOR[:2], mask)
     # Stab und Lineal füllen die Fuge, in der Mitte die Nahtstelle
     d = ImageDraw.Draw(img)
     x0, y0, x1, y1 = SLOT
-    d.rectangle([x0 + 5, y0 + 6, x1 - 3, y1 - 6], fill=(112, 118, 128, 255))
-    d.rectangle([x0 + 5, y0 + 6, x0 + 10, y1 - 6], fill=(176, 184, 196, 255))
-    d.rectangle([x0 + 5, (y0 + y1) // 2 - 3, x1 - 3, (y0 + y1) // 2 + 3], fill=(18, 19, 24, 255))
+    d.rectangle([x0 + 2, y0 + 8, x1 - 2, y1 - 8], fill=(112, 118, 128, 255))
+    d.rectangle([x0 + 2, y0 + 8, x0 + 6, y1 - 8], fill=(176, 184, 196, 255))
+    d.rectangle([x0 + 2, (y0 + y1) // 2 - 3, x1 - 2, (y0 + y1) // 2 + 3], fill=(18, 19, 24, 255))
 
 
 def tower(is_open=False):
-    img = Image.open(os.path.join(DIR, "tower.png")).convert("RGBA")
+    img = Image.open(os.path.join(DIR, "dom.png")).convert("RGBA")
     if is_open:
         _open(img)
-    extra = round(img.height * (SIZE[1] / PAINTED - 1))
-    full = Image.new("RGBA", (img.width, img.height + extra))
-    crown = img.crop((0, 0, img.width, CROWN))
-    for i in range(-(-extra // CROWN)):
-        full.paste(crown if i % 2 else crown.transpose(Image.FLIP_TOP_BOTTOM),
-                   (0, extra - (i + 1) * CROWN))
-    full.alpha_composite(img, (0, extra))
-    a = pipeline.shrink_painted(np.asarray(full).astype(np.float32), *SIZE)
-    dark = np.clip(np.arange(SIZE[1]) / (SIZE[1] - PAINTED) * 0.75 + 0.25, 0, 1)
-    a[..., :3] = a[..., :3] * dark[:, None, None]
-    return pipeline.calm_rim(Image.fromarray(a, "RGBA"), 0.45)
+    img = img.crop((0, 0, img.width, GROUND))
+    out = pipeline.shrink_painted(np.asarray(img).astype(np.float32), *SIZE)
+    out[..., :3] = np.clip(out[..., :3] * LIGHT, 0, 255)
+    return pipeline.calm_rim(Image.fromarray(out, "RGBA"), 0.45)

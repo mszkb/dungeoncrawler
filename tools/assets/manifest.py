@@ -124,7 +124,7 @@ WATER_GFX = {"water/water_1": [128, 128], "water/water_2": [128, 128],
 WATER_GFX.update({f"biomes/forest/clutter/{m}_{i}": [64, 64]
                   for m in ("reeds", "water_stones") for i in range(1, 4)})
 # v1.13 (additiv): erster Turm (docs/story.md)
-WATER_GFX.update({"deco/forest/tower": [222, 416], "deco/forest/tower_open": [222, 416],
+WATER_GFX.update({"deco/forest/tower": [280, 416], "deco/forest/tower_open": [280, 416],
                   "deco/vault/pin_table": [96, 96], "deco/vault/slit_window": [96, 96],
                   "deco/vault/wall_marks": [96, 96],
                   "icons/items/iron_rod": [24, 24], "icons/items/iron_ruler": [24, 24]})

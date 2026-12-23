@@ -637,7 +637,7 @@
         "target_facing": "N",
         "sprite": "res://assets/gfx/deco/forest/tower.png",
         "sprite_open": "res://assets/gfx/deco/forest/tower_open.png",
-        "sprite_size": 3.7,
+        "sprite_size": 2.95,
         "blocks": true,
         "locked": true,
         "key": [

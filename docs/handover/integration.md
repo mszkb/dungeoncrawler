@@ -34,6 +34,7 @@ die Releases aus dieser Session.
 | 0.14.0 | Erster Turm, Dauertag und erste Nacht (`claude/story-erster-turm`) |
 | 0.14.1 | Neue Turmbilder und eigenes Biom `tower` (`claude/turm-bilder`), Dauertag auch in alten Spielständen (`claude/story-erster-turm`) |
 | 0.14.2 | Debug: Kampf auf Knopfdruck gewinnen (`claude/debug-kampf-gewinnen`); wartet auf Freigabe |
+| 0.14.3 | Erster Turm ist der Kölner Dom: Name und Texte (`claude/story-koelner-dom`), Bilder (`claude/turm-dom`); wartet auf Freigabe |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 
