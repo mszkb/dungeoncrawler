@@ -1,0 +1,303 @@
+{
+  "comment": "Szenentexte (docs/story.md, Abschnitt Szenentexte), Aufbau wie data/flavor/forest.json.",
+  "sight_depth": 3,
+  "sight_depth_night": 3,
+  "sight_again": 150,
+  "walk_min_steps": 40,
+  "walk_chance": 0.06,
+  "sight": {
+    "vault_crypt_bones": {
+      "any": [
+        [
+          "Knochen klappern, eine ganze Reihe entlang...",
+          "Einer nach dem anderen steht stramm.",
+          "Der letzte sucht noch seinen Arm."
+        ],
+        [
+          "Eine Sehne spannt sich knarrend...",
+          "Dahinter grinst ein Schädel. Er kann nicht anders.",
+          "Der Pfeil zeigt auf euch."
+        ],
+        [
+          "Speerschäfte schlagen auf Stein. Im Gleichtakt...",
+          "Dann verstummen sie.",
+          "Die Totenwache hat euch bemerkt."
+        ]
+      ]
+    },
+    "vault_crypt_dead": {
+      "any": [
+        [
+          "Etwas schlurft. Zieht nach. Schlurft...",
+          "Erde fällt von Schultern.",
+          "Die Augen sind zu. Es kommt trotzdem genau auf euch zu."
+        ],
+        [
+          "Ein Deckel schabt über Stein...",
+          "Eine Hand legt sich auf den Rand.",
+          "Dann noch eine. Sie passen nicht zusammen."
+        ],
+        [
+          "Jemand stöhnt, als hätte man ihn geweckt...",
+          "Man hat ihn geweckt."
+        ]
+      ]
+    },
+    "vault_crypt_warden": {
+      "any": [
+        [
+          "Kälte kriecht euch in die Finger...",
+          "Schwerter heben sich, von keinem Atem begleitet.",
+          "Dazwischen steht ein Schatten, den niemand wirft."
+        ],
+        [
+          "Eine Rüstung richtet sich auf, Stück für Stück...",
+          "Unter dem Helm ist es leer.",
+          "Der Helm neigt sich zu euch."
+        ],
+        [
+          "Ein Seufzen geht durch die Grabkammer...",
+          "Die Knochen am Boden setzen sich in Reih und Glied.",
+          "Vor ihnen verdichtet sich das Dunkel."
+        ]
+      ]
+    },
+    "vault_skeletons": {
+      "any": [
+        [
+          "Es klappert um die Ecke. Im Gleichschritt...",
+          "Der Gleichschritt hält an.",
+          "Leere Augenhöhlen drehen sich zu euch. Zugleich."
+        ],
+        [
+          "Ein Pfeil springt vor euch vom Stein...",
+          "Der Schütze legt schon den nächsten auf.",
+          "Seine Finger klicken dabei."
+        ],
+        [
+          "Eine Kinnlade fällt herunter und klappt wieder zu...",
+          "Es sollte wohl ein Befehl sein.",
+          "Die anderen haben ihn verstanden."
+        ]
+      ]
+    },
+    "vault_zombies": {
+      "any": [
+        [
+          "Der Gestank ist zuerst da...",
+          "Dann das Schlurfen.",
+          "Dann ein Arm. Der Rest kommt nach."
+        ],
+        [
+          "Etwas Nasses klatscht auf den Boden...",
+          "Der Leichnam bleibt stehen und sieht hinunter.",
+          "Dann geht er ohne es weiter."
+        ],
+        [
+          "Ein Mund öffnet sich, und heraus fällt Erde...",
+          "Er schließt sich.",
+          "Er öffnet sich weiter als vorher."
+        ]
+      ]
+    },
+    "vault_ghosts": {
+      "any": [
+        [
+          "Euer Atem wird weiß...",
+          "Die Kälte geht durch euch hindurch und bleibt vor euch stehen.",
+          "Sie hat ein Gesicht."
+        ],
+        [
+          "Jemand weint. Leise, gleich nebenan...",
+          "Nebenan ist eine Wand.",
+          "Das Weinen kommt durch sie hindurch."
+        ],
+        [
+          "Ein Kleid streift über den Boden...",
+          "Es ist kein Kleid zu sehen und keine Füße.",
+          "Dann doch. Ein wenig über dem Boden."
+        ]
+      ]
+    },
+    "vault_guard": {
+      "any": [
+        [
+          "Metall schleift über Stein, eine lange Linie...",
+          "Es kommt näher, ohne Eile.",
+          "Hinter den Klingen schwebt etwas, das kein Licht mag."
+        ],
+        [
+          "Eine Lanze senkt sich. Dahinter Knochen...",
+          "Hinter den Knochen steht die Kälte selbst.",
+          "Sie hebt eine Hand."
+        ],
+        [
+          "Eure Flammen werden kleiner...",
+          "Im letzten Rest Licht glänzen Schwerter.",
+          "Darüber zwei Augen, die keinem Schädel gehören."
+        ]
+      ]
+    },
+    "vault_golem": {
+      "any": [
+        [
+          "Stein mahlt auf Stein...",
+          "Eine Säule hebt den Fuß."
+        ],
+        [
+          "Zeichen glimmen auf, eines nach dem anderen...",
+          "Sie sitzen auf einer Brust aus Fels.",
+          "Die Brust dreht sich zu euch."
+        ],
+        [
+          "Der Boden stößt euch in die Knie. Einmal. Zweimal...",
+          "Ein Kopf aus Granit schrammt an der Decke entlang.",
+          "Es regnet Kiesel."
+        ]
+      ]
+    },
+    "vault_golems": {
+      "any": [
+        [
+          "Ein Dröhnen, tief im Boden...",
+          "Die Wand vor euch bekommt Schultern.",
+          "In den Fugen glimmt es blau."
+        ],
+        [
+          "Es knirscht, als kaue jemand Mühlsteine...",
+          "Runen flackern auf und werden hell.",
+          "Eine Faust, groß wie ein Amboss, schließt sich."
+        ],
+        [
+          "Kiesel hüpfen über die Platten...",
+          "Bei jedem Schritt etwas höher.",
+          "Dann steht der Golem still. Die Kiesel nicht."
+        ]
+      ]
+    },
+    "vault_guardians": {
+      "any": [
+        [
+          "Knochen und Fels, im selben Takt...",
+          "Die einen klappern, der andere dröhnt.",
+          "Dann bleiben alle zugleich stehen."
+        ],
+        [
+          "Runen werfen blaues Licht über leere Schädel...",
+          "Die Schädel grinsen.",
+          "Der Stein dahinter nicht."
+        ],
+        [
+          "Ein Schwert fällt um...",
+          "Eine Steinfaust hebt es auf und reicht es einem Skelett.",
+          "Beide wenden sich euch zu."
+        ]
+      ]
+    }
+  },
+  "places": {
+    "camp_entry": [
+      "Funken steigen auf und verlöschen an der Decke...",
+      "Ein Wachfeuer brennt. Im Staub ringsum ist kein einziger Tritt.",
+      "Ein Scheit rutscht nach."
+    ],
+    "camp_burial": [
+      "Rötliches Licht leckt an den Wänden...",
+      "In einer Nische brennt ein Wachfeuer.",
+      "Es knistert. Sonst knistert hier nichts mehr."
+    ],
+    "trigger_hall": [
+      "Die Decke verschwindet nach oben...",
+      "Ein Kiesel löst sich unter eurem Tritt und springt davon.",
+      "Hinten im Saal springt er zurück."
+    ],
+    "trigger_treasure": [
+      "Goldenes Licht fällt auf eure Gesichter...",
+      "Staub wirbelt auf, dick wie Mehl.",
+      "Jemand niest. Der Hall sagt nicht Gesundheit."
+    ],
+    "safe_entry": [
+      "Kalte Luft drückt von unten gegen eure Brust...",
+      "Im Torraum hält ein Feuer dagegen.",
+      "Die Flammen neigen sich nach innen, tiefer ins Gewölbe."
+    ],
+    "camp_hub": [
+      "Ein Knistern, gedämpft, wie hinter Wolle...",
+      "Tief in der Nische brennt ein Feuer.",
+      "Draußen schleift etwas vorbei. Es wird nicht langsamer."
+    ],
+    "camp_star": [
+      "Eine Platte knirscht unter euch. Dann noch eine...",
+      "Im Winkel dahinter flackert ein Feuer.",
+      "Die Platten knirschen nach. Von allein."
+    ],
+    "camp_seals": [
+      "Warmes Licht zittert auf kaltem Stein...",
+      "Ein Wachfeuer, in eine Nische gezwängt.",
+      "An der Wand darüber sitzt Ruß in der Form einer Hand."
+    ],
+    "trigger_star_room": [
+      "Der Boden kippt. Nur einen Fingerbreit...",
+      "Unter der Platte rasselt etwas.",
+      "Es rasselt noch, als die Platte wieder still liegt."
+    ],
+    "trigger_lich": [
+      "Eine Feder kratzt über Papier...",
+      "Sie hört nicht auf, als ihr eintretet.",
+      "Sie wird nur langsamer."
+    ]
+  },
+  "walk": {
+    "any": [
+      [
+        "Etwas fährt mit kalten Fingern über eure Nacken...",
+        "Einer nach dem anderen.",
+        "Dann seufzt es."
+      ],
+      [
+        "Eine Kerze entzündet sich, weit vorn...",
+        "Eine zweite dahinter.",
+        "Dann bläst jemand beide aus."
+      ],
+      [
+        "Der Staub vor euch wirbelt auf...",
+        "Darin zeichnet sich ein Fuß ab.",
+        "Darin zeichnet sich ein zweiter ab. Näher."
+      ],
+      [
+        "Stimmen, hinter dicken Mauern...",
+        "Sie lachen über etwas.",
+        "Sie wiederholen eure letzten Worte."
+      ],
+      [
+        "Ein Tausendfüßler läuft quer über den Gang...",
+        "Er läuft noch immer.",
+        "Das Ende kommt nach einer Weile. Es hat auch einen Kopf."
+      ],
+      [
+        "Ihr atmet aus, und es klingt nach Kirche...",
+        "Der Hall atmet ein."
+      ],
+      [
+        "Eine Spinnwebe legt sich über eure Gesichter...",
+        "Sie ist frisch.",
+        "Sie zieht sich langsam nach oben."
+      ],
+      [
+        "Wachs tropft auf eure Schultern...",
+        "Es ist noch heiß.",
+        "Über euch ist nur Stein."
+      ],
+      [
+        "Kalter Weihrauch hängt in der Luft...",
+        "Darunter riecht es nach nassem Hund.",
+        "Der Hund ist lange tot. Er riecht nur noch nach."
+      ],
+      [
+        "Etwas Schweres wird über euch verschoben...",
+        "Es stockt.",
+        "Es wird genau bis über eure Köpfe geschoben."
+      ]
+    ]
+  }
+}

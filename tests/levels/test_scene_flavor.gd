@@ -1,5 +1,7 @@
 extends GutTest
-## Beobachtungen im Wald: Gegner erblicken, sparsam unterwegs, Tag/Nacht, Textregeln.
+## Szenentexte: Gegner erblicken, sparsam unterwegs, Tag/Nacht, Textregeln.
+
+const BIOMES := ["forest", "cellar", "vault", "inn", "tower"]
 
 var objects: DungeonObjects
 var flavor: SceneFlavor
@@ -157,28 +159,57 @@ func test_every_text_once_before_repeating() -> void:
 	assert_eq(got.size(), 3)
 
 
-func test_no_enemy_texts_without_file() -> void:
-	Game.load_map("cellar_1")
-	assert_true(flavor.data.is_empty())
+func test_no_texts_without_file() -> void:
+	assert_true(SceneFlavor.load_data("gibt_es_nicht").is_empty())
 
 
-## Jede Gruppe, der man im Wald begegnen kann, hat genug Varianten für Tag und Nacht.
-func test_all_forest_groups_have_texts() -> void:
+## Nach einem Kartenwechsel ist die Eingabe kurz gesperrt: Der Text wartet, statt zu verfallen.
+func test_text_waits_while_input_is_blocked() -> void:
+	Game.push_input_block("test")
+	flavor.show_place("a", "Eins")
+	flavor.flush()
+	var early := texts.size()
+	Game.pop_input_block("test")
+	flavor.flush()
+	assert_eq(early, 0)
+	assert_eq(Array(texts), ["Eins"])
+
+
+func test_cellar_and_vault_have_their_own_texts() -> void:
+	for spec: Array in [["cellar_1", "cellar_rats"], ["vault_1", "vault_golems"]]:
+		Game.load_map(spec[0])
+		assert_true(flavor.data["sight"].has(spec[1]), spec[0])
+		assert_false(flavor.data["walk"].is_empty(), spec[0])
+
+
+## Jede Gruppe, der man begegnen kann, hat genug Varianten; im Wald auch für Tag und Nacht.
+## Velmor spricht selbst.
+func test_all_groups_have_texts() -> void:
 	for f in DirAccess.get_files_at("res://data/encounters"):
-		if not f.begins_with("forest_"):
-			continue
 		var id := f.get_basename()
-		if not CombatData.group(id).has("monsters"):
-			continue  # Zufallstabelle
-		var lists: Dictionary = flavor.data["sight"].get(id, {})
+		var g := CombatData.group(id)
+		if str(g.get("id", id)) != id:  # nur ein Alias
+			continue
+		var file := SceneFlavor.load_data(str(g.get("biome", "")))
+		if not g.has("monsters") or id.begins_with("vault_boss") or file.is_empty():
+			continue
+		var lists: Dictionary = file["sight"].get(id, {})
 		assert_gte(lists.get("any", []).size(), 3, id)
-		assert_gte(lists.get("time:day", []).size(), 1, id)
-		assert_gte(lists.get("time:night", []).size(), 2, id)
+		if g["biome"] == "forest":
+			assert_gte(lists.get("time:day", []).size(), 1, id)
+			assert_gte(lists.get("time:night", []).size(), 2, id)
 
 
 func test_place_texts_belong_to_map_entities() -> void:
-	for id: String in flavor.data["places"]:
-		assert_false(Game.map.get_entity(id).is_empty(), id)
+	var ids := {}
+	for map_id: String in [
+		"forest_1", "cellar_1", "cellar_2", "crypt_1", "vault_1", "inn_1", "tower_1"
+	]:
+		for e in MapLoader.load_map(map_id).entities:
+			ids[str(e.get("id", ""))] = true
+	for biome: String in BIOMES:
+		for id: String in SceneFlavor.load_data(biome)["places"]:
+			assert_true(ids.has(id), "%s: %s" % [biome, id])
 
 
 ## Kurze Zeilen zum Weiterklicken, und keine Glocke (die wäre ein Zeichen).
@@ -191,12 +222,15 @@ func test_lines_are_short() -> void:
 			+ "|\\b(rastet|flieht|kehrt um|geht nach|folgt)\\b"
 		)
 	)
-	var texts_all: Array = flavor.data["places"].values()
-	var lists: Array = flavor.data["sight"].values()
-	lists.append(flavor.data["walk"])
-	for l: Dictionary in lists:
-		for t: Array in l.values():
-			texts_all.append_array(t)
+	var texts_all: Array = []
+	for biome: String in BIOMES:
+		var file := SceneFlavor.load_data(biome)
+		texts_all.append_array(file["places"].values())
+		var lists: Array = file["sight"].values()
+		lists.append(file["walk"])
+		for l: Dictionary in lists:
+			for t: Array in l.values():
+				texts_all.append_array(t)
 	for lines: Array in texts_all:
 		assert_between(lines.size(), 2, 4, str(lines))
 		for s: String in lines:

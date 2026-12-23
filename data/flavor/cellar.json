@@ -1,0 +1,240 @@
+{
+  "comment": "Szenentexte (docs/story.md, Abschnitt Szenentexte), Aufbau wie data/flavor/forest.json.",
+  "sight_depth": 3,
+  "sight_depth_night": 3,
+  "sight_again": 150,
+  "walk_min_steps": 40,
+  "walk_chance": 0.06,
+  "sight": {
+    "cellar_rats": {
+      "any": [
+        [
+          "Es trippelt. Viele kleine Füße...",
+          "Dann hört es auf. Alle Füße zugleich.",
+          "Der Boden vor euch hat Augen."
+        ],
+        [
+          "Etwas nagt...",
+          "Es klingt nach Holz. Dann klingt es nach Knochen.",
+          "Die Ratten sehen auf. Die Schnauzen sind nass."
+        ],
+        [
+          "Ein Fiepen, so hoch, dass die Zähne schmerzen...",
+          "Aus dem Loch in der Wand quillt Fell.",
+          "Es hört nicht auf zu quellen."
+        ]
+      ]
+    },
+    "cellar_slimes": {
+      "any": [
+        [
+          "Platsch...",
+          "Platsch. Es tropft von der Decke, nur dicker als Wasser.",
+          "Die Pfütze kriecht auf euch zu."
+        ],
+        [
+          "Es riecht nach Essig und altem Fisch...",
+          "Der Boden vor euch glänzt grün.",
+          "Dann wölbt er sich."
+        ],
+        [
+          "Ein Schmatzen. Langsam, zufrieden...",
+          "In dem grünen Klumpen treibt ein Schuh.",
+          "Der Schuh löst sich gerade auf."
+        ]
+      ]
+    },
+    "cellar_bats": {
+      "any": [
+        [
+          "Staub rieselt euch auf die Köpfe...",
+          "Die Decke bewegt sich.",
+          "Dann lässt die Decke los."
+        ],
+        [
+          "Leder knistert über euch...",
+          "Etwas streift ein Ohr. Etwas anderes beißt hinein.",
+          "Die Luft ist voller Flügel."
+        ],
+        [
+          "Es stinkt so scharf, dass die Augen tränen...",
+          "Oben öffnen sich kleine Mäuler.",
+          "Ihr hört nichts. Sie hören euch."
+        ]
+      ]
+    },
+    "cellar_ghouls": {
+      "any": [
+        [
+          "Fingernägel auf Stein...",
+          "Sie kratzen nicht. Sie ziehen sich voran.",
+          "Ein Ghul hebt das Gesicht und schnuppert."
+        ],
+        [
+          "Etwas kaut im Dunkeln. Gründlich...",
+          "Es schluckt.",
+          "Es riecht den nächsten Gang."
+        ],
+        [
+          "Süßlicher Gestank, zum Schneiden dick...",
+          "Ein Kichern, dem die Zunge fehlt.",
+          "Dann kommt es auf allen vieren."
+        ]
+      ]
+    },
+    "cellar_skeletons": {
+      "any": [
+        [
+          "Klack...",
+          "Klack. Klack. Wie Würfel in einem Becher.",
+          "Dann stehen die Würfel auf."
+        ],
+        [
+          "Ein Schädel rollt euch vor die Füße...",
+          "Er dreht sich um und sieht euch an.",
+          "Der Rest kommt ihn holen."
+        ],
+        [
+          "Rost knirscht auf Rost...",
+          "Eine Hand ohne Fleisch zieht ein Schwert aus der Scheide.",
+          "Sie braucht zwei Versuche. Dann sitzt der Griff."
+        ]
+      ]
+    },
+    "cellar_cultists": {
+      "any": [
+        [
+          "Gemurmel. Viele Stimmen, ein Atem...",
+          "Dann bricht es ab, mitten im Wort.",
+          "Kapuzen drehen sich zu euch um."
+        ],
+        [
+          "Kerzenwachs und kalter Schweiß...",
+          "„Ihr stört“, sagt jemand sanft.",
+          "Unter den Kutten scharrt etwas mit Krallen."
+        ],
+        [
+          "Eine Stimme zählt leise...",
+          "Sie kommt bis zu euch.",
+          "Dann zählt sie euch mit."
+        ]
+      ]
+    },
+    "cellar_rat_king": {
+      "any": [
+        [
+          "Ein Quieken, so tief, dass der Boden mitschwingt...",
+          "Ein Berg aus Fell wälzt sich herum.",
+          "Auf dem Berg sitzt eine Krone aus Knochen."
+        ],
+        [
+          "Hundert Schwänze schleifen über Stein...",
+          "Es klingt wie ein nasses Tau.",
+          "Am Ende des Taus sitzt der Rattenkönig und zeigt die Zähne."
+        ],
+        [
+          "Es wird still. Kein Trippeln, kein Nagen...",
+          "Die kleinen Ratten weichen zur Wand.",
+          "Was in der Mitte sitzt, ist nicht klein."
+        ]
+      ]
+    }
+  },
+  "places": {
+    "safe_inn": [
+      "Fett zischt in einer Pfanne. Jemand singt, laut und falsch...",
+      "Als ihr eintretet, bricht das Lied ab.",
+      "Dann geht es weiter. Noch falscher."
+    ],
+    "safe_merchant": [
+      "Es riecht nach Rauch und Räucherschinken...",
+      "Im Vorratsraum knackt ein Feuer.",
+      "Die Tür fällt hinter euch zu, dick wie ein Fass."
+    ],
+    "camp_corridor": [
+      "Ein warmer Hauch zieht durch den Gang...",
+      "In einer Nische glimmt eine Feuerstelle.",
+      "Die Glut hebt und senkt sich, als würde sie schlafen."
+    ],
+    "camp_levers": [
+      "Ein Holzscheit fällt um, Funken stieben...",
+      "Ein altes Wachfeuer. Daneben liegt ein Würfelspiel, mitten im Wurf.",
+      "Die Wache fehlt."
+    ],
+    "trigger_lair": [
+      "Unter euren Stiefeln knackt es. Bei jedem Schritt...",
+      "Kleine Knochen. Sehr viele kleine Knochen.",
+      "Weiter hinten atmet etwas Großes."
+    ],
+    "trigger_dark": [
+      "Die Dunkelheit schluckt erst die Wände, dann eure Hände...",
+      "Irgendwo tropft es.",
+      "Etwas trinkt mit."
+    ],
+    "camp_north": [
+      "Wasser gluckst von allen Seiten...",
+      "Nur dieser Winkel ist trocken. Darin brennt ein Feuer.",
+      "Sein Licht reicht bis zum Wasser. Dort taucht etwas unter."
+    ],
+    "camp_gate": [
+      "Schatten zucken über nasse Steine...",
+      "In der Mauernische brennt ein Wachfeuer.",
+      "Der Topf darüber kocht. Es ist nur Wasser darin."
+    ],
+    "trigger_cultists": [
+      "Wein tropft auf Stein. Langsam...",
+      "Dann hört ihr Stimmen, alle im selben Takt.",
+      "Der Takt wird schneller."
+    ]
+  },
+  "walk": {
+    "any": [
+      [
+        "Ein Tropfen fällt euch in den Nacken...",
+        "Er ist warm."
+      ],
+      [
+        "Es klopft. Dreimal, tief unter euren Füßen...",
+        "Der Staub hüpft im Takt.",
+        "Dann klopft es noch dreimal, tiefer."
+      ],
+      [
+        "Ein Fass rollt langsam quer durch das Dunkel...",
+        "Es stößt gegen die Wand.",
+        "Dann rollt es zurück."
+      ],
+      [
+        "Eure Schritte hallen...",
+        "Ein Schritt hallt mehr."
+      ],
+      [
+        "Etwas huscht über einen Handrücken...",
+        "Als ihr hinseht, ist da nur Staub.",
+        "Im Staub sind winzige Tritte. Nur von hinten nach vorn."
+      ],
+      [
+        "Der Gang riecht plötzlich nach Wein...",
+        "Dann nach Essig.",
+        "Dann nach jemandem, der beides getrunken hat."
+      ],
+      [
+        "Ein Kettenglied fällt zu Boden und springt davon...",
+        "Es klingelt die Treppen hinab.",
+        "Hier gibt es keine Treppe."
+      ],
+      [
+        "Die Flammen legen sich flach...",
+        "Es ist kein Luftzug zu spüren.",
+        "Dann richten sie sich wieder auf, eine nach der anderen."
+      ],
+      [
+        "Etwas rülpst in der Tiefe. Lang und hohl...",
+        "Der Gang riecht danach."
+      ],
+      [
+        "Eine Kellerassel läuft über eure Stiefelspitze...",
+        "Sie ist so lang wie der Stiefel."
+      ]
+    ]
+  }
+}

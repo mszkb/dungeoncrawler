@@ -1,0 +1,11 @@
+{
+  "comment": "Szenentexte (docs/story.md, Abschnitt Szenentexte), Aufbau wie data/flavor/forest.json.",
+  "sight": {},
+  "places": {
+    "inn_rest": [
+      "Ein Bett knarrt...",
+      "Es liegt niemand darin."
+    ]
+  },
+  "walk": {}
+}

@@ -1,0 +1,12 @@
+{
+  "comment": "Szenentexte (docs/story.md, Abschnitt Szenentexte), Aufbau wie data/flavor/forest.json.",
+  "sight": {},
+  "places": {
+    "tower_rest": [
+      "Euer erster Schritt hallt nach oben...",
+      "Es dauert, bis er ankommt.",
+      "Dann kommt er wieder herunter. Leiser."
+    ]
+  },
+  "walk": {}
+}

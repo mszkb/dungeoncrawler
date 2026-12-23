@@ -69,7 +69,7 @@ Die Geschichte liegt in der Welt, die Gruppe findet sie. Niemand erzählt oder d
 **Fotoprobe** (alles außer Szenentexten)**:** Beschrieben wird nur, was auf einem Foto zu sehen wäre. „Kratzspuren, alle von
 links nach rechts“ geht, „ein unheimlicher Ort“ nicht.
 
-**Szenentexte** (`data/flavor/<biom>.json`, bisher nur Wald) erscheinen unten wie ein Schild oder
+**Szenentexte** (`data/flavor/<biom>.json`) erscheinen unten wie ein Schild oder
 Dialog: Die Steuerung verschwindet, man klickt sich durch zwei bis vier kurze Zeilen.
 
 - **Es passiert etwas**, statt dass etwas beschrieben wird: Geräusch, Bewegung, Beben.

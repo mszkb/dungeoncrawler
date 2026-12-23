@@ -273,9 +273,17 @@ func _record_scene() -> void:
 	World.set_weather("clear", 10000)
 	_put(Vector2i(21, 20), Dir.N)
 	await _shot_scene("scene_night")
+	Game.load_map("cellar_1", Vector2i(18, 18), Dir.S)
+	flavor._look()
+	await _shot_scene("scene_cellar")
+	Game.load_map("vault_1", Vector2i(15, 19), Dir.S)
+	flavor._look()
+	await _shot_scene("scene_vault")
 
 
 func _shot_scene(shot: String) -> void:
+	while Game.is_input_blocked():  # Kartenwechsel
+		await get_tree().process_frame
 	_flavor().flush()
 	layout.dialog_box.call("_finish_typing")
 	await _shot(shot)
