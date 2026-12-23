@@ -33,7 +33,7 @@ Prüfen: `MapLoader.last_errors` bzw. Test `test_all_shipped_maps_valid`.
 |---|---|---|
 | `format` | nein (1) | Formatversion |
 | `id` | ja | eindeutige Karten-ID = Dateiname |
-| `biome` | ja | ID eines `BiomeTheme` in `data/biomes/` (`forest`, `cellar`, `vault`) |
+| `biome` | ja | ID eines `BiomeTheme` in `data/biomes/` (`forest`, `cellar`, `vault`, `tower`) |
 | `width`/`height` | empfohlen | sonst aus `layout` abgeleitet |
 | `start` | ja | Startposition + Blickrichtung |
 | `layout` | ja | Zeichenraster, s. u. |

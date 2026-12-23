@@ -12,17 +12,19 @@ const VFX_PALETTE := "res://assets/palettes/vfx-dark.hex"
 const PAPER_PALETTE := "res://assets/palettes/paper.hex"
 const BOOK_PAGE := "res://assets/gfx/ui/book_page.png"
 const INTERIOR_PALETTE := "res://assets/palettes/interior-dark.hex"
+const TOWER_PALETTE := "res://assets/palettes/tower-dark.hex"
 ## Der erste passende Pfad gilt; Boden-Clutter bleibt bei Resurrect 64.
 const DARK := {
 	"res://assets/gfx/biomes/cellar/clutter/": PALETTE,
 	"res://assets/gfx/biomes/vault/clutter/": PALETTE,
 	"res://assets/gfx/biomes/cellar/": INTERIOR_PALETTE,
 	"res://assets/gfx/biomes/vault/": INTERIOR_PALETTE,
+	"res://assets/gfx/biomes/tower/": TOWER_PALETTE,
 	"res://assets/gfx/deco/vault/niche.png": INTERIOR_PALETTE,
-	"res://assets/gfx/deco/forest/tower": INTERIOR_PALETTE,
-	"res://assets/gfx/deco/vault/pin_table.png": INTERIOR_PALETTE,
-	"res://assets/gfx/deco/vault/slit_window.png": INTERIOR_PALETTE,
-	"res://assets/gfx/deco/vault/wall_marks.png": INTERIOR_PALETTE,
+	"res://assets/gfx/deco/forest/tower": TOWER_PALETTE,
+	"res://assets/gfx/deco/vault/pin_table.png": TOWER_PALETTE,
+	"res://assets/gfx/deco/vault/slit_window.png": TOWER_PALETTE,
+	"res://assets/gfx/deco/vault/wall_marks.png": TOWER_PALETTE,
 	"res://assets/gfx/monsters/": MONSTER_PALETTE,
 	"res://assets/gfx/portraits/": UI_PALETTE,
 	"res://assets/gfx/icons/": UI_PALETTE,
@@ -47,7 +49,9 @@ var _dark := {}  # Palettenpfad -> Farben
 
 func before_all() -> void:
 	_colors = _read(PALETTE)
-	for path: String in [MONSTER_PALETTE, DECO_PALETTE, INTERIOR_PALETTE, UI_PALETTE, VFX_PALETTE]:
+	for path: String in [
+		MONSTER_PALETTE, DECO_PALETTE, INTERIOR_PALETTE, UI_PALETTE, VFX_PALETTE, TOWER_PALETTE
+	]:
 		_dark[path] = _read(path)
 
 

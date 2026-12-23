@@ -18,7 +18,7 @@ BLACK = [4, 3, 5]
 
 
 def cells(name):
-    if name in ("interior-dark", "ui-dark", "vfx-dark"):
+    if name in ("interior-dark", "ui-dark", "vfx-dark", "tower-dark"):
         return
     if name == "monster-dark":
         for path, (sheet, grid, cell) in recipes.MONSTER_CELLS.items():
@@ -39,6 +39,15 @@ def main(name):
     if name == "interior-dark":  # Keller und Gewölbe: ganze Flächen statt Figuren
         for spec in recipes.INTERIOR.values():
             a = np.array(pipeline.interior(spec, 128))
+            seen.append(np.unique(a[a[..., 3] > 0][:, :3] // 6 * 6, axis=0))
+    if name == "tower-dark":
+        import tower  # noqa: PLC0415
+        parts = os.path.join(pipeline.SRC, "elevenlabs", "files", "tower", "parts.png")
+        imgs = [tower.tower(), tower.tower(True)]
+        imgs += [pipeline.painted_cell(parts, c, 96, 2, **p)
+                 for c, p in recipes.TOWER_PARTS.values()]
+        imgs += [pipeline.interior(spec, 128) for spec in recipes.TOWER_INTERIOR.values()]
+        for a in map(np.array, imgs):
             seen.append(np.unique(a[a[..., 3] > 0][:, :3] // 6 * 6, axis=0))
     if name == "ui-dark":
         for spec in recipes.RECIPES.values():

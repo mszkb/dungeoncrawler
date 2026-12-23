@@ -332,6 +332,40 @@
         "weight": 1,
         "cooldown": 360
       }
+    ],
+    "tower": [
+      {
+        "id": "vault_draft",
+        "file": "res://assets/sfx/random/vault_draft.ogg",
+        "volume_db": 1.2,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "vault_stonedrop",
+        "file": "res://assets/sfx/random/vault_stonedrop.ogg",
+        "volume_db": 8.0,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "vault_sigh",
+        "file": "res://assets/sfx/random/vault_sigh.ogg",
+        "volume_db": 1.1,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      },
+      {
+        "id": "vault_stone",
+        "file": "res://assets/sfx/random/vault_stone.ogg",
+        "volume_db": 0.8,
+        "pan": "random",
+        "weight": 3,
+        "cooldown": 90
+      }
     ]
   }
 }

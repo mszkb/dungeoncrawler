@@ -240,6 +240,31 @@ for _id, _spec in INTERIOR.items():
 r("res://assets/gfx/deco/vault/niche.png", painted=IN + "dark_2.png", cell=3, grid=2,
   place={"fill": 84, "top": 6}, pal="interior-dark")
 
+# ------------------------------------------------------------------ Erster Turm (KI)
+# Turm mit Tor (tower.py), Einzelteile als 2×2-Bogen, Flächen des Inneren als 2×2-Bogen ohne
+# Lücken. Eigene Palette tower-dark.hex.
+TW = "elevenlabs:tower/"
+_wall = dict(interior=TW + "surfaces.png", surfaces=2, cell=0, bright=0.2, pal="tower-dark")
+TOWER_INTERIOR = {
+    "wall": _wall, "wall_2": {**_wall, "cell": 1}, "floor": {**_wall, "cell": 2, "bright": 0.19},
+    "ceiling": {**_wall, "cell": 3, "bright": 0.12},
+    "stairs_up": {**_wall, "cell": 3, "bright": 0.12, "part": IN + "dark_1.png", "part_cell": 4,
+                  "grid": 3, "size": 116, "mute": (0.5, 0.5)},
+    "arch": {**_wall, "part": IN + "dark_1.png", "part_cell": 1, "grid": 3, "wide": True,
+             "mute": (0.15, 0.6)},
+    "pillar": {**_wall, "pillar": {"w": 48}},
+}
+for _n, _spec in TOWER_INTERIOR.items():
+    r(B + f"tower/{_n}.png", **_spec)
+TOWER_PARTS = {"pin_table": (0, {"fill": 92}), "slit_window": (1, {"fill": 88, "top": 4}),
+               "wall_marks": (2, {"fill": 92, "top": 2})}
+for _n, (_c, _place) in TOWER_PARTS.items():
+    r(f"res://assets/gfx/deco/vault/{_n}.png", painted=TW + "parts.png", cell=_c, grid=2,
+      place=_place, pal="tower-dark", rim=0.4 if _n == "pin_table" else 0.0,
+      gain=1.0 if _n == "pin_table" else 0.68)
+r("res://assets/gfx/deco/forest/tower.png", tower="closed")
+r("res://assets/gfx/deco/forest/tower_open.png", tower="open")
+
 # ------------------------------------------------------------------ NPCs & Portraits
 # Gemalte NPC-Figuren und Deko (#80, KI) im Stil der Monster: 3×3-Bögen
 # (build/asset_src/elevenlabs/files/npc/<bogen>.png), Reihenfolge zeilenweise, je Motiv die

@@ -28,4 +28,4 @@ Neues Spiel und ein alter Spielstand. Zahlen in Klammern sind Kartenfelder.
 ## Noch offen
 
 - [ ] Name des Turms (jetzt „Der Turm“).
-- [ ] Bilder: aus vorhandenen Texturen zusammengesetzt. Reicht das, oder soll die Asset-Session neue malen?
+- [ ] Bilder: neu gemalt (Turm, Tor, Durchgang, Tisch, Scharte, Ritzlinien, eigener Innenraum). Passt der Eindruck am Tag, in der Nacht und innen?

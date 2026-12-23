@@ -11,6 +11,9 @@ const SEAMLESS := [
 	"res://assets/gfx/biomes/vault/wall.png",
 	"res://assets/gfx/biomes/vault/wall_2.png",
 	"res://assets/gfx/biomes/vault/floor.png",
+	"res://assets/gfx/biomes/tower/wall.png",
+	"res://assets/gfx/biomes/tower/wall_2.png",
+	"res://assets/gfx/biomes/tower/floor.png",
 ]
 
 

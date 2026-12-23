@@ -1,6 +1,6 @@
 # Übergabe: Integrations-Session (Engine/Renderer/UI/Welt)
 
-Stand: 2026-12-22. Veröffentlicht ist **v0.13.0**. Ab v0.3.0 kommen
+Stand: 2026-12-22. Veröffentlicht ist **v0.14.0**. Ab v0.3.0 kommen
 die Releases aus dieser Session.
 
 ## Releases (alle auf `main`, Tag automatisch per `release-tag.yml`)
@@ -31,7 +31,8 @@ die Releases aus dieser Session.
 | 0.11.0 | Fernsicht im Wald, Seeufer, Wetter „Nebel“ (`claude/wald-fernsicht`), Wolken in einfacher Größe über den Baumkronen |
 | 0.12.0 | Schrift Alegreya, Bild füllt das Fenster, Party-Felder ohne „TP“/„MP“ (`claude/schrift-lesbarkeit`) |
 | 0.13.0 | Erzähler entfernt, Forscherbuch statt Journal (`claude/story-forscherbuch`) |
-| 0.14.0 | Erster Turm, Dauertag und erste Nacht (`claude/story-erster-turm`); wartet auf Freigabe |
+| 0.14.0 | Erster Turm, Dauertag und erste Nacht (`claude/story-erster-turm`) |
+| 0.14.1 | Neue Turmbilder und eigenes Biom `tower` (`claude/turm-bilder`), Dauertag auch in alten Spielständen (`claude/story-erster-turm`); wartet auf Freigabe |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 
