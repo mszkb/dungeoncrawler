@@ -48,14 +48,14 @@
       "text": "Genug! Tintenschemen, zu mir! Wir werden ja sehen, wer hier wen aus dem Register streicht!",
       "effects": [{
         "encounter": "vault_boss",
-        "on_victory": [{"set_flag": "velmor_defeated"}, {"give_item": "names_book"}, {"start_dialog": "outro"}]
+        "on_victory": [{"set_flag": "velmor_defeated"}, {"give_item": "names_book"}, {"give_item": "iron_ruler"}, {"quest_stage": "main_names", "stage": 5}]
       }]
     },
     "fight": {
       "text": "Gewalt. Wie banal. Nun gut: Ich notiere eure Niederlage in Schönschrift.",
       "effects": [{
         "encounter": "vault_boss",
-        "on_victory": [{"set_flag": "velmor_defeated"}, {"give_item": "names_book"}, {"start_dialog": "outro"}]
+        "on_victory": [{"set_flag": "velmor_defeated"}, {"give_item": "names_book"}, {"give_item": "iron_ruler"}, {"quest_stage": "main_names", "stage": 5}]
       }]
     }
   }

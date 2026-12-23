@@ -97,6 +97,23 @@
         "vault_chronicler:grey_told"
       ],
       "text": "„Das Fieber kam. Der Abt glaubte, der Tod lese aus unserem Buch vor. Also ließ er die Kranken streichen. Sie starben nicht. Sie hörten nur auf, jemand zu sein. Die ersten Schemen hat das Mitleid gemacht.“"
+    },
+    {
+      "id": "iron_ruler",
+      "title": "Eisernes Lineal",
+      "place": "Velmors Schreibpult",
+      "image": "res://assets/gfx/icons/items/iron_ruler.png",
+      "note": "Eisen, genau eine Elle, keine Teilstriche. Am Ende ein Zapfen, daumenlang. An der Kante Tinte, viele Schichten.",
+      "tags": [
+        "sign:iron",
+        "sign:struck",
+        "number:ell",
+        "person:archivist"
+      ],
+      "items": [
+        "iron_ruler"
+      ],
+      "text": "Keine Inschrift."
     }
   ]
 }

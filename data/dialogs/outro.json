@@ -1,23 +1,109 @@
 {
   "id": "outro",
-  "start": "p2",
+  "start": "root",
   "speaker": "berta",
   "speakers": {
-    "berta": {"name": "Berta Krummkrug", "portrait": "res://assets/gfx/portraits/npc_innkeeper.png"},
-    "anselm": {"name": "Dorfvorsteher Anselm", "portrait": "res://assets/gfx/portraits/npc_mayor.png"}
+    "berta": {
+      "name": "Berta Krummkrug",
+      "portrait": "res://assets/gfx/portraits/npc_innkeeper.png"
+    },
+    "anselm": {
+      "name": "Dorfvorsteher Anselm",
+      "portrait": "res://assets/gfx/portraits/npc_mayor.png"
+    }
   },
   "nodes": {
-    "p2": {"text": "Knurrhahn! Der Hund heißt Knurrhahn!", "next": "p2b"},
-    "p2b": {"branch": [
-      {"if": {"quest": "cellar_empty_bed", "state": "inactive"}, "node": "p3"},
-      {"node": "p_line"}
-    ]},
-    "p_line": {"text": "Und da, am Waldrand … Kind, wo sind deine Schuhe? Line! LINE!", "next": "p3"},
+    "root": {
+      "branch": [
+        {
+          "if": {
+            "flag": "first_night"
+          },
+          "node": "p1"
+        },
+        {
+          "node": "p2_old"
+        }
+      ]
+    },
+    "p1": {
+      "text": "Draußen ist alles schwarz. Ich war dreimal an der Tür, ob jemand etwas davorgestellt hat.",
+      "next": "p2"
+    },
+    "p2": {
+      "text": "Knurrhahn liegt quer davor und knurrt hinaus. Der kommt mir heute nicht mehr vom Fleck.",
+      "next": "p2b"
+    },
+    "p2b": {
+      "branch": [
+        {
+          "if": {
+            "quest": "cellar_empty_bed",
+            "state": "inactive"
+          },
+          "node": "pay"
+        },
+        {
+          "node": "p_line"
+        }
+      ]
+    },
+    "p_line": {
+      "text": "Und Line sitzt oben am Fenster. Sie hat gar keine Angst. Sie zählt die kleinen Lichter über den Bäumen.",
+      "next": "pay"
+    },
     "p3": {
       "speaker": "anselm",
-      "text": "Meine Helden! Hier sind die versprochenen 300 Gold. Habt Dank, Gunther, Hilde, und … ihr anderen beiden.",
-      "effects": [{"quest_complete": "main_names"}, {"set_flag": "game_won"}],
-      "choices": [{"text": "Ende", "next": "end"}]
+      "text": "Das wart ihr? Das war nicht vereinbart! … Nun gut. 300 Gold, wie versprochen. Habt Dank, Gunther, Hilde, und … ihr anderen beiden. Und wann geht es wieder an?",
+      "effects": [
+        {
+          "quest_complete": "main_names"
+        },
+        {
+          "set_flag": "game_won"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Ende",
+          "next": "end"
+        }
+      ]
+    },
+    "p2_old": {
+      "text": "Knurrhahn! So heißt er. Liegt quer vor der Tür und knurrt hinaus, seit es im Wald geläutet hat.",
+      "next": "p2b"
+    },
+    "pay": {
+      "branch": [
+        {
+          "if": {
+            "flag": "first_night"
+          },
+          "node": "p3"
+        },
+        {
+          "node": "p3_old"
+        }
+      ]
+    },
+    "p3_old": {
+      "speaker": "anselm",
+      "text": "Der Turm ist offen? Das war nicht vereinbart! … Nun gut. 300 Gold, wie versprochen. Habt Dank, Gunther, Hilde, und … ihr anderen beiden.",
+      "effects": [
+        {
+          "quest_complete": "main_names"
+        },
+        {
+          "set_flag": "game_won"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Ende",
+          "next": "end"
+        }
+      ]
     }
   }
 }

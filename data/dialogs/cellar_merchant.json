@@ -11,7 +11,9 @@
     "brecheisen": "crowbar"
   },
   "nodes": {
+    "night": {"text": "Fackeln! Heute sehr gefragt. Ich erhöhe die Preise nicht. Ich denke nur laut darüber nach.", "next": "root"},
     "root": {"branch": [
+      {"if": [{"flag": "first_night"}, {"not": {"seen": "night"}}], "node": "night"},
       {"if": {"seen": "hello"}, "node": "menu"},
       {"node": "hello"}
     ]},

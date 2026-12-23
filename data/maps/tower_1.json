@@ -1,0 +1,112 @@
+{
+  "format": 1,
+  "id": "tower_1",
+  "name": "Der Turm",
+  "biome": "vault",
+  "width": 9,
+  "height": 11,
+  "start": {
+    "x": 4,
+    "y": 8,
+    "facing": "N"
+  },
+  "layout": [
+    "+ + + + + + + + + +",
+    " # # # # # # # # # ",
+    "+ + + + + + + + + +",
+    " # # . . . . . # # ",
+    "+ + + + + + + + + +",
+    " # . . . . . . . # ",
+    "+ + + + + + + + + +",
+    " # . . . . . . . # ",
+    "+ + + + + + + + + +",
+    " # . . . . . . . # ",
+    "+ + + + + + + + + +",
+    " # # . . . . . # # ",
+    "+ + + + + + + + + +",
+    " # # # # . # # # # ",
+    "+ + + + + + + + + +",
+    " # # # # . # # # # ",
+    "+ + + + + + + + + +",
+    " # # # # . # # # # ",
+    "+ + + + + + + + + +",
+    " # # # # < # # # # ",
+    "+ + + + + + + + + +",
+    " # # # # # # # # # ",
+    "+ + + + + + + + + +"
+  ],
+  "entities": [
+    {
+      "id": "stairs_forest",
+      "type": "stairs",
+      "x": 4,
+      "y": 9,
+      "props": {
+        "target_map": "forest_1",
+        "target_x": 9,
+        "target_y": 18,
+        "target_facing": "S"
+      }
+    },
+    {
+      "id": "tower_table",
+      "type": "sign",
+      "x": 4,
+      "y": 3,
+      "props": {
+        "sprite": "res://assets/gfx/deco/vault/pin_table.png",
+        "blocks": true,
+        "text": "Steintisch. Fünf Stifte aus Eisen. Vier stehen, einer ist bis zum Kopf versenkt."
+      }
+    },
+    {
+      "id": "tower_window",
+      "type": "sign",
+      "x": 1,
+      "y": 3,
+      "facing": "W",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/vault/slit_window.png",
+        "text": "Eine Scharte in der Mauer, eine Hand breit. Der Sims ist blank, daneben Staub."
+      }
+    },
+    {
+      "id": "tower_marks",
+      "type": "sign",
+      "x": 7,
+      "y": 3,
+      "facing": "E",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/vault/wall_marks.png",
+        "text": "Ritzlinien in der Wand, jede zwei Ellen über der nächsten, bis hinauf ins Dunkle."
+      }
+    },
+    {
+      "id": "tower_rest",
+      "type": "safe_zone",
+      "x": 1,
+      "y": 1,
+      "props": {
+        "w": 7,
+        "h": 5,
+        "kind": "camp",
+        "text": "Ein Raum, ein Zugang. Sicherer Rastplatz."
+      }
+    }
+  ],
+  "meta": {
+    "author": "levels",
+    "level": 3,
+    "recommended_party_level": [
+      6,
+      9
+    ],
+    "music": "",
+    "ambience": {
+      "light_full": 0.8,
+      "tint": "#c8ccd8",
+      "fog_color": "#06080c"
+    },
+    "notes": "Innenraum des ersten Turms (docs/story.md): keine Gegner, keine Musik. Drei Funde, offene Frage nach den übrigen Türmen."
+  }
+}

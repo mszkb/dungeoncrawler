@@ -123,6 +123,11 @@ WATER_GFX = {"water/water_1": [128, 128], "water/water_2": [128, 128],
              **{f"icons/items/crypt_{i}": [24, 24] for i in ("mace", "key", "ring")}}
 WATER_GFX.update({f"biomes/forest/clutter/{m}_{i}": [64, 64]
                   for m in ("reeds", "water_stones") for i in range(1, 4)})
+# v1.13 (additiv): erster Turm (docs/story.md), selfmade.py
+WATER_GFX.update({"deco/forest/tower": [208, 416], "deco/forest/tower_open": [208, 416],
+                  "deco/vault/pin_table": [96, 96], "deco/vault/slit_window": [96, 96],
+                  "deco/vault/wall_marks": [96, 96],
+                  "icons/items/iron_rod": [24, 24], "icons/items/iron_ruler": [24, 24]})
 WATER_SFX = ["ambient/water_lake", "splash_1", "splash_2"]
 # v1.8 (additiv): UI-Skin (#80), 9-Slice-Texturen für data/ui/skin.tres und Titelbild
 UI_SKIN = {"panel": [32, 32], "window": [32, 32], "dialog_box": [32, 32],

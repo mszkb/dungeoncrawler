@@ -7,6 +7,9 @@ extends Node
 ## - `phase()` = "dawn" | "day" | "dusk" | "night"; `tags()` liefert Bedingungen für
 ##   datengetriebene Regeln (Kampf #78, Skills/Items #79, Umgebungsgeräusche #75),
 ##   z. B. ["time:night"].
+## - Bis zum Öffnen des ersten Turms ist immer Tag (`night_free` = false): Die Uhr läuft, aber
+##   `phase()` bleibt "day" und das Licht auf `eternal_day_hour`. Das Flag `night_flag`
+##   (time.json) gibt die Nacht frei. Speicherstände ohne die Angabe behalten Tag und Nacht.
 ## - `atmosphere()` = zyklisch interpolierte Farben/Werte für den Renderer.
 ## - Wetter: `weather()` = "clear" | "wind" | "rain" | "snow" | "fog" (data/world/weather.json), je
 ##   Biom gewichtet, Dauer zufällig per Seed (deterministisch), Wechsel beim Zeitfortschritt.
@@ -28,6 +31,9 @@ var weather_until := 0
 ## Seed für die Wetterfolge (neues Spiel = neuer Seed, im Speicherstand).
 var weather_seed := 0
 
+## Gibt es Tag und Nacht? Neue Spiele beginnen im Dauertag.
+var night_free := false
+
 var _keyframes: Array = []
 var _phases: Array = []
 
@@ -41,6 +47,7 @@ func _ready() -> void:
 	Events.player_turned.connect(func(_f: int) -> void: _on_action("turn"))
 	Events.combat_ended.connect(_on_combat_ended)
 	Events.idle_report_ready.connect(_on_idle_report)
+	Events.flag_changed.connect(_on_flag_changed)
 	var party := get_node_or_null("/root/Party")
 	if party and party.has_signal("rested"):
 		party.connect(
@@ -70,6 +77,7 @@ func load_config(path: String = DATA_PATH) -> void:
 
 
 func reset(seed_value: int = -1) -> void:
+	night_free = false
 	weather_seed = seed_value if seed_value >= 0 else randi()
 	weather_id = str(weather_config.get("start", "clear"))
 	weather_until = int(config.get("start_minutes", 480)) + _weather_duration(0)
@@ -90,8 +98,10 @@ func set_minutes(value: int) -> void:
 	Events.world_time_changed.emit(minutes, phase())
 
 
-## Uhrzeit setzen (Debug/Playtests), Tag bleibt gleich.
+## Uhrzeit setzen (Debug/Playtests), Tag bleibt gleich. Beendet den Dauertag, damit jede
+## Uhrzeit auch zu sehen ist.
 func set_time_of_day(hour: float) -> void:
+	night_free = true
 	set_minutes(day() * DAY_MINUTES + roundi(fposmod(hour, 24.0) * 60.0))
 
 
@@ -109,7 +119,24 @@ func clock_text() -> String:
 	return "Tag %d, %02d:%02d" % [day() + 1, m / 60, m % 60]
 
 
+## Beendet den Dauertag: Es wird sofort Nacht (nächste `first_night_hour`).
+func release_night() -> void:
+	if night_free:
+		return
+	night_free = true
+	var target := day() * DAY_MINUTES + roundi(float(config.get("first_night_hour", 22.0)) * 60.0)
+	if phase() != "night":
+		if target < minutes:
+			target += DAY_MINUTES
+		set_minutes(target)
+	else:
+		set_minutes(minutes)
+	Events.first_night_began.emit()
+
+
 func phase() -> String:
+	if not night_free:
+		return "day"
 	var h := hour()
 	var current := "day"
 	for p: Dictionary in _phases:
@@ -148,7 +175,9 @@ func has_tag(tag: String) -> bool:
 ## Farben/Werte der aktuellen Uhrzeit, zwischen den Keyframes linear interpoliert.
 ## Schlüssel: sky_top, sky_bottom, fog, tint, backdrop_tint (Color), light_scale, stars.
 func atmosphere(at_hour: float = -1.0) -> Dictionary:
-	var h := hour() if at_hour < 0.0 else fposmod(at_hour, 24.0)
+	var h := fposmod(at_hour, 24.0)
+	if at_hour < 0.0:
+		h = hour() if night_free else float(config.get("eternal_day_hour", 12.0))
 	if _keyframes.is_empty():
 		return {}
 	var a: Dictionary = _keyframes[-1]
@@ -253,6 +282,13 @@ func _on_action(kind: String) -> void:
 	advance(int(config.get("minutes_per_" + kind, 0)))
 
 
+func _on_flag_changed(flag: String, value: Variant) -> void:
+	if value and flag == str(config.get("night_flag", "")):
+		if not night_free:
+			Game.set_flag("first_night")
+		release_night()
+
+
 func _on_combat_ended(result: Dictionary) -> void:
 	var per := int(config.get("combat_minutes_per_round", 1))
 	var rounds := int(result.get("rounds", 0))
@@ -274,10 +310,12 @@ func save_data() -> Dictionary:
 		"weather": weather_id,
 		"weather_until": weather_until,
 		"weather_seed": weather_seed,
+		"night_free": night_free,
 	}
 
 
 func load_data(data: Dictionary) -> void:
+	night_free = bool(data.get("night_free", true))
 	weather_seed = int(data.get("weather_seed", weather_seed))
 	weather_id = str(data.get("weather", "clear"))
 	weather_until = int(data.get("weather_until", 0))

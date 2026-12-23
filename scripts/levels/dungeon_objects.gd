@@ -239,6 +239,10 @@ func _use_floor_object(e: Dictionary) -> bool:
 			_say(str(e.get("props", {}).get("text", "...")))
 			Events.entity_examined.emit(str(e.get("id", "")))
 			return true
+		"stairs":
+			if e.get("props", {}).get("locked", false):
+				try_open_passage(e)
+				return true
 		"campfire":
 			Events.rest_requested.emit()
 			return true
@@ -255,6 +259,33 @@ func _use_floor_object(e: Dictionary) -> bool:
 				activate_switch(e)
 				return true
 	return false
+
+
+## Verschlossener Durchgang (stairs mit locked + blocks, z. B. das Turmtor): braucht alle
+## Gegenstände aus `key` im Gepäck. `partial_text` = nur ein Teil davon vorhanden.
+## Beim Öffnen: `sprite_open` und `open_effects` (Dialog-Effekte). true = jetzt offen.
+func try_open_passage(e: Dictionary) -> bool:
+	var p: Dictionary = e.get("props", {})
+	var keys := LevelRules.required_keys(p)
+	var owned := keys.filter(func(k: String) -> bool: return party.has_item(k)).size()
+	Events.entity_examined.emit(str(e.get("id", "")))
+	if owned < keys.size():
+		var text := str(p.get("locked_text", "Verschlossen."))
+		_say(str(p.get("partial_text", text)) if owned > 0 else text)
+		_sfx("door_locked")
+		return false
+	p["locked"] = false
+	p["blocks"] = false
+	if p.has("sprite_open"):
+		p["sprite"] = p["sprite_open"]
+	e["props"] = p
+	_sfx("grate")
+	if p.has("open_sfx"):
+		Audio.play_sfx(str(p["open_sfx"]))
+	_say(str(p.get("unlock_text", "Aufgeschlossen.")))
+	Dialog.apply_effects(p.get("open_effects", []))
+	_changed(e)
+	return true
 
 
 # --- Schalter, Hebel, Platten, Sequenzen ------------------------------------------------
@@ -632,11 +663,20 @@ func _on_player_moved(_pos: Vector2i, _facing: int) -> void:
 
 
 func _on_map_loaded(m: DungeonMap) -> void:
+	_give_missing_ruler()
 	_last_cell = Game.mover.pos
 	_last_map_id = m.id
 	# Auch nach dem Laden oder einer Treppe sagen, dass man hier sicher ist (Paket D)
 	if LevelRules.is_safe(m, _last_cell):
 		_say(LevelRules.safe_text(m, _last_cell))
+
+
+## Stände, in denen Velmor vor Einführung des Turms besiegt wurde: Das Lineal steckt im Buch.
+func _give_missing_ruler() -> void:
+	if not Game.get_flag("velmor_defeated") or party.has_item("iron_ruler"):
+		return
+	if party.add_item("iron_ruler", 1):
+		_say("Im Buch der Namen steckt ein Lineal aus Eisen.", "loot", false)
 
 
 func _on_cell_entered(cell: Vector2i) -> void:

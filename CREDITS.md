@@ -22,7 +22,7 @@ Datei/Ordner · Autor · Quelle · Lizenz · Änderungen.
 | Datei | Autor | Quelle | Lizenz | Änderungen |
 |---|---|---|---|---|
 | `assets/gfx/placeholder/*` | Projekt (generiert) | `tools/gen_placeholders.py`, `tools/gen_water_placeholder.py` | CC0 | Platzhalter (nur noch von Testkarten genutzt) |
-| übrige Dateien unter `assets/gfx/` (Waldwand, Regen, Schnee, Laub, Staub, Buchseite `ui/book_page.png`) | Projekt (prozedural) | `tools/assets/selfmade.py` | CC0 | – |
+| übrige Dateien unter `assets/gfx/` (Waldwand, Regen, Schnee, Laub, Staub, Buchseite `ui/book_page.png`, Eisenstab und Lineal `icons/items/iron_{rod,ruler}.png`) | Projekt (prozedural) | `tools/assets/selfmade.py` | CC0 | – |
 | `assets/palettes/paper.hex` | Projekt | – | CC0 | Farben der Buchseite |
 | `icon.svg` | Projekt | – | CC0 | – |
 
@@ -226,6 +226,7 @@ orthographic, no perspective … muted dirty colors, deep blacks, no black outli
 | `assets/gfx/biomes/vault/{door,door_open,grate,stairs_down,stairs_up,pit}.png` | pointed-arch frame with closed metal double door · same, empty · bronze lattice · carved stairwell · ceiling shaft with bronze ladder · broken slabs |
 | `assets/gfx/biomes/{cellar,vault}/{arch,pillar}.png` | keine neue Generierung: Bogen aus dem leeren Türrahmen (`wide_arch`), Säule aus dem Mauerwerk (`pillar`) |
 | `assets/gfx/deco/vault/niche.png` | burial niche filled with stacked skulls and bones |
+| `assets/gfx/deco/forest/{tower,tower_open}.png`, `assets/gfx/deco/vault/{pin_table,slit_window,wall_marks}.png` | keine neue Generierung: aus den Flächen und Türrahmen oben zusammengesetzt (`tools/assets/selfmade.py`) |
 
 ### KI-generierte Grafik: NPC-Figuren und Deko (ElevenLabs, #80)
 

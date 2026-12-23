@@ -86,6 +86,10 @@ signal rest_requested
 ## Schild gelesen oder Orts-Trigger ausgelöst (Entity-ID auf der aktuellen Karte).
 signal entity_examined(entity_id: String)
 
+# --- Welt (Dauertag, docs/story.md) ----------------------------------------------------
+## Der erste Turm ist offen, der Dauertag vorbei: Es ist zum ersten Mal Nacht.
+signal first_night_began
+
 
 func log_message(text: String, category: String = "info") -> void:
 	message_logged.emit(text, category)

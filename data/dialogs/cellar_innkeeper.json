@@ -17,7 +17,9 @@
     "graues jahr|das graue jahr": "grey"
   },
   "nodes": {
+    "back": {"text": "Da seid ihr ja! Kommt rauf, schnell. Anselm ist auch da.", "effects": [{"start_dialog": "outro"}]},
     "root": {"branch": [
+      {"if": [{"flag": "tower_open"}, {"not": {"flag": "game_won"}}], "node": "back"},
       {"if": {"flag": "velmor_defeated"}, "node": "after_win"},
       {"if": {"seen": "hello"}, "node": "menu"},
       {"node": "hello"}
@@ -52,7 +54,7 @@
       "effects": [{"quest_stage": "main_names", "stage": 2}],
       "next": "menu"
     },
-    "dog": {"text": "Mein Hund! Er heißt … er heißt … Verflixt! Seit Neumond weiß ich's nicht mehr. Wer meinem Hund den Namen klaut, kriegt's mit mir zu tun!", "next": "menu"},
+    "dog": {"text": "Mein Hund! Er heißt … er heißt … Verflixt! Seit drei Wochen weiß ich's nicht mehr. Wer meinem Hund den Namen klaut, kriegt's mit mir zu tun!", "next": "menu"},
     "dog_kw": {"branch": [
       {"if": {"flag": "velmor_defeated"}, "node": "after_win"},
       {"node": "dog"}
@@ -105,7 +107,7 @@
       {"if": {"quest": "cellar_empty_bed", "state": "inactive"}, "node": "after_win"},
       {"node": "bed_home"}
     ]},
-    "bed_home": {"text": "Line schläft. Sie ist barfuß aus dem Wald gekommen und redet noch nicht viel. Ihr erstes Wort war „Knurrhahn“. Nachts lasse ich jetzt eine Kerze brennen. Zwei.", "next": "after_win"},
+    "bed_home": {"text": "Line schläft. Sie ist barfuß aus dem Wald gekommen und redet noch nicht viel. Ihr erstes Wort war „Knurrhahn“. Ich lasse jetzt immer eine Kerze brennen. Zwei.", "next": "after_win"},
     "shop_after": {"shop": "innkeeper", "next": "after_win"},
     "rest_free": {"text": "Für euch umsonst! Euer Zimmer hat einen Riegel, und Knurrhahn bewacht eure Stiefel. Hier greift euch nie jemand an.", "next": "after_win"}
   }

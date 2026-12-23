@@ -42,6 +42,8 @@ func _ready() -> void:
 	Events.combat_ended.connect(_on_combat_ended)
 	Events.light_bonus_changed.connect(func(_b: float) -> void: _update_light())
 	Events.idle_report_ready.connect(func(_r: Dictionary) -> void: _seen_minutes = World.minutes)
+	# Der Zeitsprung in die erste Nacht macht nicht hungrig
+	Events.first_night_began.connect(func() -> void: _seen_minutes = World.minutes)
 	Events.game_loaded.connect(_on_game_loaded)
 	Party.rested.connect(_on_rested)
 

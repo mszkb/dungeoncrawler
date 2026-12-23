@@ -1,0 +1,12 @@
+{
+  "id": "four_pins",
+  "title": "Wofür stehen die vier anderen Stifte?",
+  "open": true,
+  "appears": {
+    "count": 1,
+    "finds": [
+      "pin_table"
+    ]
+  },
+  "readings": []
+}

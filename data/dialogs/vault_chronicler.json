@@ -60,7 +60,11 @@
     "after": {
       "text": "Die Namen sind zurück. Ich kann sie hören wie Regen auf dem Dach. Danke. Jetzt kann auch ich ruhen.",
       "effects": [{"set_flag": "chronicler_rests"}],
-      "next": "end"
-    }
+      "choices": [
+        {"text": "Er hatte ein Lineal aus Eisen.", "if": {"item": "iron_ruler"}, "next": "ruler"},
+        {"text": "Ruh dich aus.", "next": "end"}
+      ]
+    },
+    "ruler": {"text": "Damit hat er gestrichen, immer von links nach rechts. Es stammt aus dem Wald, von dem verschlossenen Tor. Es sei nur die Hälfte, hat er gesagt. Wovon, hat er nie herausgefunden.", "next": "end"}
   }
 }

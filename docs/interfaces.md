@@ -401,3 +401,13 @@ Siehe ADR 0003 (Wasser). Zellen `DungeonMap.Cell.WATER_DEEP` (`~`) und `WATER_SH
 - Audio: `BiomeTheme.water_loop` spielt in bis zu 3 Feldern Abstand zum Wasser
   (`Audio.water_level_at(map, pos)` → 1,0/0,6/0,3); Schritte im Wasser `splash_1..2`.
 - Item-Feld `"traverse": ["water"]` (z. B. `boat`, „Faltboot“; im Wald in der Spinnentruhe).
+
+## Dauertag und erste Nacht (Besitz: Welt/Story) – Nachtrag
+
+- `World.night_free: bool`, `World.release_night()`. Solange `false`, liefern `phase()`, `tags()`
+  und `atmosphere()` immer Tag. Auslöser ist das Flag `night_flag` aus `data/world/time.json`.
+- `Events.first_night_began()`: einmal, nur wenn vorher Dauertag war. Flag `first_night`.
+- `stairs` mit `props.locked`: siehe `docs/level-design.md`.
+- Funde können `items` als Auslöser haben (`data/finds/README.md`), Fragen `open: true`.
+- `keepsakes` in `data/classes/progression.json`: Gegenstände, die jede Gruppe besitzt, auch in
+  alten Spielständen.

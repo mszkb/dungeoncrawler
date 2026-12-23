@@ -144,6 +144,15 @@ func start_new_party(new_members: Array, with_start_items := true) -> void:
 		inventory.add_item("ration", int(_cfg().get("start_rations", 2)) * members.size())
 		inventory.add_item("torch", int(_cfg().get("start_torches", 0)))
 		set_gold(int(_cfg().get("start_gold", 100)))
+		_ensure_keepsakes()
+
+
+## Gegenstände, die jede Gruppe von Anfang an bei sich trägt (progression.json); ältere
+## Spielstände bekommen sie beim Laden.
+func _ensure_keepsakes() -> void:
+	for id: String in _cfg().get("keepsakes", []):
+		if not members.is_empty() and inventory.count(id) == 0:
+			inventory.add_item(id, 1)
 
 
 func get_front_row() -> Array[Character]:
@@ -575,6 +584,7 @@ func load_data(data: Dictionary) -> void:
 	for d: Dictionary in data.get("members", []):
 		add_member(Character.from_dict(d))
 	inventory.from_dict(data.get("inventory", {}))
+	_ensure_keepsakes()
 	set_gold(int(data.get("gold", 0)))
 	_wiped = is_wiped()
 	Events.party_changed.emit()

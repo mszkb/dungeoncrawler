@@ -3,6 +3,21 @@
   "order": 1,
   "finds": [
     {
+      "id": "iron_rod",
+      "title": "Eisenstab",
+      "place": "Im Gepäck",
+      "image": "res://assets/gfx/icons/items/iron_rod.png",
+      "note": "Eisen, genau eine Elle. Kein Rost. Ein Ende rund und blank, das andere hohl, daumentief.",
+      "tags": [
+        "sign:iron",
+        "number:ell"
+      ],
+      "items": [
+        "iron_rod"
+      ],
+      "text": "Keine Inschrift."
+    },
+    {
       "id": "notice",
       "title": "Aushang",
       "place": "Wegrand, beim Wegweiser",
@@ -20,6 +35,22 @@
         }
       ],
       "text": "„Mutige gesucht. Belohnung: 300 Gold. Und ein Name, falls noch übrig. Anselm, Dorfvorsteher.“"
+    },
+    {
+      "id": "tower_gate",
+      "title": "Tor ohne Griff",
+      "place": "Turm im Wald",
+      "image": "res://assets/gfx/deco/forest/tower.png",
+      "note": "Fuge rechts vom Tor, daumenbreit, innen blank. Moos überall, nur dort nicht.",
+      "tags": [
+        "sign:iron",
+        "number:ell",
+        "place:tower"
+      ],
+      "entities": [
+        "tower_gate"
+      ],
+      "text": "Ein Tor aus Eisen, ohne Griff. Daneben eine Fuge, zwei Ellen hoch."
     },
     {
       "id": "border_stone",

@@ -91,8 +91,10 @@ static func check(m: DungeonMap, map_dir := MapLoader.MAP_DIR) -> Dictionary:
 					errors.append("'%s' (%s) liegt auf Fels %s" % [eid, t, cell])
 
 	for key in ["music", "ambient"]:
-		if m.meta.has(key) and not ResourceLoader.exists(str(m.meta[key])):
-			assets.append("meta.%s: %s" % [key, m.meta[key]])
+		# "" = bewusst still
+		var path := str(m.meta.get(key, ""))
+		if not path.is_empty() and not ResourceLoader.exists(path):
+			assets.append("meta.%s: %s" % [key, path])
 
 	var sim := simulate(m)
 	var reach: Dictionary = sim["reachable"]
@@ -337,6 +339,9 @@ static func _blocked_by_entity(m: DungeonMap, cell: Vector2i) -> bool:
 		if p.get("blocks", false):
 			# besiegbare Gegner und NPCs, die per Flag verschwinden (Boss, Gefangener)
 			if str(e.get("type", "")) in LevelRules.DEFEATABLE_TYPES or p.has("hidden_flag"):
+				continue
+			# verschlossener Durchgang (Turmtor): öffnet sich mit Gegenständen anderer Karten
+			if str(e.get("type", "")) == "stairs" and p.get("locked", false):
 				continue
 			return true
 	return false

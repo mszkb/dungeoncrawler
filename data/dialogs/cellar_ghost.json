@@ -15,7 +15,9 @@
     "hopfenseele": "after"
   },
   "nodes": {
+    "night": {"text": "Dunkel ist es geworden, sagt ihr? Hier unten ist es das immer. Man gewöhnt sich. Man stolpert nur mehr.", "next": "root"},
     "root": {"branch": [
+      {"if": [{"flag": "first_night"}, {"not": {"seen": "night"}}], "node": "night"},
       {"if": {"quest": "cellar_ghost", "state": "done"}, "node": "after"},
       {"if": {"item": "ulf_ring"}, "node": "ring"},
       {"if": {"quest": "cellar_ghost"}, "node": "waiting"},
@@ -43,7 +45,7 @@
     },
     "ring_desc": {"text": "Er ist golden, mit einem Hopfenblatt darauf. Ihr erkennt ihn, er riecht nach Malz. Noch immer.", "next": "end"},
     "abbey": {"text": "Das Siegel der Abtei öffnet sich nur mit Schlüssel und Losungswort. Das Wort kenne ich, von den Mönchen. Ich verrate es aber nur dem, der mir meinen Ring zurückbringt. Auch Geister müssen verhandeln.", "next": "menu"},
-    "monks": {"text": "Leer? Sie kamen jede Nacht die Kellertreppe herauf, grau wie Asche, und haben getrunken, ohne dass die Krüge leerer wurden. Bezahlt haben sie immer. Mit Münzen, die keiner mehr kannte.", "next": "menu"},
+    "monks": {"text": "Leer? Sie kamen immer, wenn das Haus schlief, die Kellertreppe herauf, grau wie Asche, und haben getrunken, ohne dass die Krüge leerer wurden. Bezahlt haben sie immer. Mit Münzen, die keiner mehr kannte.", "next": "menu"},
     "hemmo": {"text": "Der Krug am dritten Haken. Den spült man nicht, hat mein Meister gesagt, den stellt man voll hin. Morgens war er immer noch voll. Aber warm.", "next": "menu"},
     "waiting": {
       "text": "Mein Ring … habt ihr ihn? Golden, mit Hopfenblatt, riecht nach Malz.",

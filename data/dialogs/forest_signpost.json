@@ -15,7 +15,9 @@
     "bitte|danke": "way_polite"
   },
   "nodes": {
+    "night": {"text": "Wer war das? Ich sehe meine eigenen Arme nicht. Vier Stück, und keiner zeigt mehr irgendwohin.", "next": "root"},
     "root": {"branch": [
+      {"if": [{"flag": "first_night"}, {"not": {"seen": "night"}}], "node": "night"},
       {"if": {"any": [{"seen": "hello"}, {"seen": "look"}]}, "node": "again"},
       {"node": "hello"}
     ]},
@@ -28,6 +30,7 @@
         {"text": "Verzeiht, werter Herr Pfahl, wo geht es bitte zum Krummen Krug?", "next": "way_polite"},
         {"text": "Was weißt du über die grauen Gestalten?", "next": "shades"},
         {"text": "Gibt es hier einen Fluss?", "next": "ferryman"},
+        {"text": "Und der Turm?", "next": "tower"},
         {"text": "Wer hat dich verzaubert?", "next": "who", "once": true},
         {"text": "Weitergehen.", "next": "end"}
       ]
@@ -38,7 +41,8 @@
       "effects": [{"set_flag": "forest_way_known"}],
       "next": "menu"
     },
-    "shades": {"text": "Graue Gestalten ohne Gesicht. Laufen nachts an mir vorbei und murmeln Namen, die ihnen nicht gehören. Unhöflich, die Bande. Grüßen nie.", "next": "menu"},
+    "tower": {"text": "Der stand schon da, als ich noch eine Eiche war. Geklopft haben viele. Aufgemacht hat keiner.", "next": "menu"},
+    "shades": {"text": "Graue Gestalten ohne Gesicht. Laufen an mir vorbei und murmeln Namen, die ihnen nicht gehören. Unhöflich, die Bande. Grüßen nie.", "next": "menu"},
     "ferryman": {"text": "Im Osten, hinter dem Gatter, bei den Spinnen. Am Ufer steht einer mit einem Kahn. Er grüßt mich als Einziger. Mir wäre lieber, er ließe es.", "next": "menu"},
     "grey": {"text": "Das Graue Jahr? Da war ich noch ein Baum. Unter mir haben sie Leute verabschiedet, die danach einfach stehen geblieben sind.", "next": "menu"},
     "who": {"text": "Ein Zauberlehrling. Wollte einen Wegweiser, der den Weg kennt. Jetzt kenne ich ihn, habe aber keine Lust, ihn zu verraten. Das nennt man Ironie.", "next": "menu"},

@@ -8,8 +8,13 @@
     "Zwei Zeugen, ein Mann: dürr, ohne Kerze, mit großem Buch. Ziel: Keller des Krummen Krugs.",
     "Unter dem Keller liegt die Abtei Sankt Ambrosius. Das Siegel braucht Schlüssel und Losungswort.",
     "Rigo: erst mit der Chronistin sprechen, dann mit dem Magister.",
-    "Selene: Der Magister hieß Wendelin Krötenfuß."
+    "Selene: Der Magister hieß Wendelin Krötenfuß.",
+    "Velmors Lineal: Eisen, eine Elle lang, am Ende ein Zapfen. Unser Stab ist am Ende hohl.",
+    "Das Tor im Wald ist offen. Zurück zu Berta."
   ],
   "done_text": "Anselm hat 300 Gold gezahlt.",
-  "rewards": {"gold": 300, "xp": 500}
+  "rewards": {
+    "gold": 300,
+    "xp": 500
+  }
 }

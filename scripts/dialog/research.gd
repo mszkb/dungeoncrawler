@@ -33,6 +33,7 @@ var _unread: Dictionary = {}
 var _open: Dictionary = {}
 var _by_entity: Dictionary = {}
 var _by_node: Dictionary = {}
+var _by_item: Dictionary = {}
 var _from_save := false
 
 
@@ -42,6 +43,8 @@ func _ready() -> void:
 	Events.entity_examined.connect(_on_entity_examined)
 	Events.world_time_changed.connect(func(_m: int, _p: String) -> void: _rethink())
 	Events.game_loaded.connect(_on_game_loaded)
+	Events.map_loaded.connect(func(_m: DungeonMap) -> void: _check_items())
+	Party.inventory.changed.connect(func(_i: String, _n: int) -> void: _check_items())
 	Dialog.node_changed.connect(_on_dialog_node)
 
 
@@ -53,6 +56,7 @@ func load_definitions() -> void:
 	questions.clear()
 	_by_entity.clear()
 	_by_node.clear()
+	_by_item.clear()
 	var files: Array[Dictionary] = []
 	for file_id in DialogData.list_ids(FIND_DIR):
 		files.append(DialogData.read_json(FIND_DIR + file_id + ".json"))
@@ -76,6 +80,8 @@ func register_find(find: Dictionary, map_id: String) -> void:
 		_by_entity["%s:%s" % [map_id, e]] = f["id"]
 	for n: String in f.get("nodes", []):
 		_by_node[n] = f["id"]
+	for i: String in f.get("items", []):
+		_by_item[i] = f["id"]
 
 
 func get_find(find_id: String) -> Dictionary:
@@ -281,6 +287,15 @@ func _on_entity_examined(entity_id: String) -> void:
 	var id := str(_by_entity.get("%s:%s" % [Game.map.id, entity_id], ""))
 	if not id.is_empty():
 		add_find(id)
+
+
+## Gegenstände im Gepäck, die ein Fund sind (erst, wenn das Spiel läuft).
+func _check_items() -> void:
+	if Game.map == null:
+		return
+	for i: String in _by_item:
+		if not _found.has(_by_item[i]) and Party.inventory.count(i) > 0:
+			add_find(_by_item[i])
 
 
 func _on_dialog_node(node: Dictionary) -> void:

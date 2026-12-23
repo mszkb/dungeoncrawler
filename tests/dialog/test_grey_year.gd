@@ -186,13 +186,21 @@ func test_empty_bed_resolved_after_victory() -> void:
 
 func test_outro_variants_reach_the_end() -> void:
 	Quests.start("cellar_empty_bed")
-	Game.set_flag("ferryman_has_name")
+	assert_eq(_play_outro(), ["p2_old", "p_line", "p3_old"], "alter Spielstand: Nacht ist bekannt")
+	Game.reset()
+	Quests.reset()
+	Game.set_flag("first_night")
+	assert_eq(_play_outro(), ["p1", "p2", "p3"])
+	assert_true(Game.get_flag("game_won"))
+
+
+func _play_outro() -> Array:
 	assert_true(Dialog.start("outro", ""))
-	var seen: Array[String] = []
+	var seen := []
 	while Dialog.is_active():
 		seen.append(_node_id())
 		Dialog.choose(0)
-	assert_eq(seen, ["p2", "p_line", "p3"] as Array[String])
+	return seen
 
 
 func test_notes_on_maps_are_picked_up_once() -> void:

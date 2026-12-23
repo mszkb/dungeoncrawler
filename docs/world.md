@@ -16,6 +16,11 @@ Autoload **`World`** (`scripts/core/world.gd`), Daten in `data/world/`.
   | Idle-Abwesenheit | 1:1 |
 
   Dialoge, Menüs und Kampf-Eingaben halten die Zeit an. Schritte zählen nur im Modus `EXPLORE`.
+- **Immer Tag:** In einem neuen Spiel gelten Licht und Phase von `eternal_day_hour`, bis das
+  Flag `night_flag` (`tower_open`) gesetzt ist. Die Uhr läuft weiter. Dann springt sie auf
+  `first_night_hour` vor, `Events.first_night_began` kommt und `first_night` ist gesetzt.
+  Der Sprung macht nicht hungrig. Spielstände ohne `night_free` haben Tag und Nacht wie bisher.
+  `World.set_time_of_day()` (Debug, Werkzeuge) gibt die Nacht ebenfalls frei.
 - Phasen `dawn`, `day`, `dusk` und `night` (Grenzen in `phases`). `World.tags()` liefert
   z. B. `["time:night"]`. Diese Tags sind die Bedingungen für datengetriebene Regeln: Kampf #78,
   Skills/Items #79, Umgebungsgeräusche #75.

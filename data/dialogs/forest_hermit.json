@@ -18,7 +18,9 @@
     "fährmann|fluss|kahn": "ferryman"
   },
   "nodes": {
+    "night": {"text": "Die Pilze leuchten! Habt ihr das gewusst? Ich wohne seit Jahren neben ihnen, und sie haben kein Wort gesagt.", "next": "root"},
     "root": {"branch": [
+      {"if": [{"flag": "first_night"}, {"not": {"seen": "night"}}], "node": "night"},
       {"if": {"flag": "hermit_told"}, "node": "goodbye"},
       {"if": {"quest": "forest_herbs", "state": "done"}, "node": "after"},
       {"if": [{"quest": "forest_herbs"}, {"item": "fog_herb", "count": 3}], "node": "herbs_ready"},

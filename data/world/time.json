@@ -1,6 +1,9 @@
 {
-  "comment": "Spielzeit und Tageszeit (#76). Zeiten in Spielminuten bzw. Stunden (0–24). Keyframes werden zyklisch interpoliert; Farben als Hex, Werte als Zahlen.",
+  "comment": "Spielzeit und Tageszeit (#76). Zeiten in Spielminuten bzw. Stunden (0–24). Keyframes werden zyklisch interpoliert; Farben als Hex, Werte als Zahlen. Bis night_flag gesetzt ist, bleibt es Tag (Licht von eternal_day_hour); dann springt die Uhr auf first_night_hour.",
   "start_minutes": 480,
+  "night_flag": "tower_open",
+  "eternal_day_hour": 12.0,
+  "first_night_hour": 22.0,
   "minutes_per_step": 2,
   "minutes_per_turn": 0,
   "rest_minutes": 480,

@@ -441,6 +441,8 @@ func _page_question() -> void:
 	var struck := Research.struck(_question)
 	var ready := Research.can_interpret(_question)
 	var n := 0
+	if q.get("open", false):
+		_text("Noch keine Deutung.", _soft())
 	for r: Dictionary in q["readings"]:
 		n += 1
 		var id := str(r["id"])

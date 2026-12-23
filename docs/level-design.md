@@ -18,6 +18,7 @@ forest_1 ──Brunnen──> cellar_1 ──Treppe──> cellar_2 ──Treppe
 | `cellar_1` | Der alte Keller | cellar | 24×24 | 3–5 | `cellar_rats`, `cellar_slimes` | `cellar_rat_king` | Druckplatte, versteckte Fallen, Fallgrube, Wandknopf, Dietrich, Hebel-Reihenfolge |
 | `cellar_2` | Die Kanäle | cellar (dunkel) | 20×20 | 4–6 | `cellar_skeletons`, `cellar_bats`, `cellar_cultists` | – | Dunkelheit (Licht nützlich), Platte→Geheimtür, Giftgas, Gewölbetor mit `vault_key` (Dialog) |
 | `vault_1` | Das Gewölbe der Siegel | vault | 32×32 | 6–9 | `vault_zombies`, `vault_ghosts`, `vault_golems` | Magister Velmor (Endboss, Begegnung `vault_boss`) | Runen-Reihenfolge, Teleporter-Rätsel, Illusionswand, Tor mit drei Siegeln |
+| `tower_1` | Der Turm (Name offen) | vault | 9×11 | 6–9 | – | – | Tor mit zwei Teilen, löst die erste Nacht aus |
 
 Kurve: Jede Ebene führt höchstens zwei neue Mechaniken ein und kombiniert sie mit
 bekannten. Fallen werden ab `cellar_1` schmerzhaft (6–8 Schaden), im Gewölbe
@@ -131,8 +132,15 @@ Optional, Entwurf und Annahmen: [`docs/gruft-entwurf.md`](gruft-entwurf.md).
 - **Finale:** hinter dem Siegeltor blockiert **Magister Velmor** (`npc_vault_boss`,
   Dialog `vault_boss` startet die Begegnung `vault_boss`, verschwindet bei
   `velmor_defeated`) den Gang. `velmor_defeated` setzt `area_cleared_vault_1`
-  (`meta.clear_on_flag`). Dahinter der Altar (Text, Flag). Das Outro startet der
-  Dialog-Bereich selbst.
+  (`meta.clear_on_flag`). Dahinter der Altar (Text, Flag). Velmors Lineal öffnet
+  danach den Turm im Wald, das Outro folgt bei Berta.
+
+### Der Turm (`tower_1`)
+
+![tower_1](images/levels/map_tower_1.png)
+
+Ein Raum ohne Gegner und Musik, erreichbar durch `tower_gate` (Wald, 9, 17). Man sieht den Turm
+von der ganzen Lichtung östlich des Startlagers aus. Ablauf: [`story.md`](story.md), „Der erste Turm“.
 
 ## Gegner als Wegsperren (#83)
 
@@ -209,7 +217,7 @@ Betreten eines Feldes: Treppe/Teleporter, Falle, Druckplatte, Gegenstand
 | `chest` | Boden, `blocks` | `loot`, `locked`, `key`, `difficulty`, `trap` ({`kind`,`damage`}), `sprite`, `sprite_open` |
 | `item` | Boden | `item`, `count`, `name`, `auto_pickup` (Standard true), `sprite` |
 | `trap` | Boden | `kind` (`spikes` vordere Reihe, `arrow` ein Opfer, `gas` alle + Gift, `fire` vordere Reihe, `pit` alle + optional Sturz `target_map`/`target_x`/`target_y`/`target_facing`, `alarm` → `group`), `damage`, `hidden`, `difficulty`, `once` (Standard true, Gruben bleiben scharf), `armed` |
-| `stairs`, `teleporter` | Boden | `target_map` (Teleporter: Standard aktuelle Karte), `target_x`, `target_y`, `target_facing`, `active`, `text` |
+| `stairs`, `teleporter` | Boden | `target_map` (Teleporter: Standard aktuelle Karte), `target_x`, `target_y`, `target_facing`, `active`, `text`; verschlossen (nur `stairs`): `locked`, `blocks`, `key` (ID oder Liste, alle nötig, werden nicht verbraucht), `locked_text`, `partial_text`, `unlock_text`, `sprite_open`, `open_sfx`, `open_effects` (Dialog-Effekte) |
 | `trigger` | Boden | `text`, `category`, `set_flag`, `flag_value`, `dialog`, `speaker`, `encounter` (Gruppe), `targets`, `once` (Standard true), `requires_flag` |
 | `safe_zone` | Rechteck `x`,`y`,`props.w`,`props.h` | – (`DungeonObjects.can_rest_here()`, `LevelRules.is_safe(map, cell)`) |
 | `sign` | Wand (`facing`, `wall_sprite`) oder Boden (`sprite`) | `text` |

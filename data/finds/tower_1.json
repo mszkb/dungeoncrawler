@@ -1,0 +1,52 @@
+{
+  "comment": "Funde des Forscherbuchs auf dieser Karte. Format: README.md",
+  "order": 6,
+  "finds": [
+    {
+      "id": "pin_table",
+      "title": "Tisch mit fünf Stiften",
+      "place": "Turm, Mitte",
+      "image": "res://assets/gfx/deco/vault/pin_table.png",
+      "note": "Platte aus einem Stück. Die Stifte stehen nicht im Kreis, die Abstände sind ungleich.",
+      "tags": [
+        "sign:iron",
+        "place:tower",
+        "number:five"
+      ],
+      "entities": [
+        "tower_table"
+      ],
+      "text": "Steintisch. Fünf Stifte aus Eisen. Vier stehen, einer ist bis zum Kopf versenkt."
+    },
+    {
+      "id": "slit_window",
+      "title": "Scharte",
+      "place": "Turm, Westwand",
+      "image": "res://assets/gfx/deco/vault/slit_window.png",
+      "note": "Der Sims ist an zwei Stellen eingedrückt, nebeneinander, wie von Ellenbogen.",
+      "tags": [
+        "place:tower",
+        "sign:watch"
+      ],
+      "entities": [
+        "tower_window"
+      ],
+      "text": "Eine Scharte in der Mauer, eine Hand breit. Der Sims ist blank, daneben Staub."
+    },
+    {
+      "id": "wall_marks",
+      "title": "Ritzlinien",
+      "place": "Turm, Ostwand",
+      "image": "res://assets/gfx/deco/vault/wall_marks.png",
+      "note": "Gerade, tief, von einer Hand. Der Abstand ist die Länge von Stab und Lineal zusammen.",
+      "tags": [
+        "place:tower",
+        "number:ell"
+      ],
+      "entities": [
+        "tower_marks"
+      ],
+      "text": "Ritzlinien in der Wand, jede zwei Ellen über der nächsten, bis hinauf ins Dunkle."
+    }
+  ]
+}

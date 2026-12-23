@@ -140,6 +140,8 @@ func _run() -> void:
 		Events.interact_requested.emit(Game.mover.front_cell(), Dir.E)
 		layout.dialog_box.call("_finish_typing")
 		await _shot("start_notice")
+	if _wanted("tower"):
+		await _record_tower()
 	if _wanted("contrast"):
 		UiSettings.set_value("high_contrast", true, true)
 		await _shot("contrast")
@@ -169,6 +171,48 @@ func _run() -> void:
 
 ## Bildfolge: erst Ruhe, dann verteidigt sich die Gruppe jede Runde und die Gegner greifen an.
 ## Forscherbuch mit Funden aus allen Gebieten, einer offenen und einer gestrichenen Deutung.
+## Erster Turm: Weg vom Lager, Tor am Tag, erste Nacht, Innenraum, Rückweg.
+func _record_tower() -> void:
+	main.start_game()
+	_put(Vector2i(11, 21), Dir.N)
+	await _shot("tower_path")
+	_put(Vector2i(9, 20), Dir.N)
+	await _shot("tower_day")
+	_put(Vector2i(9, 18), Dir.N)
+	Events.interact_requested.emit(Game.mover.front_cell(), Dir.N)
+	layout.dialog_box.call("_finish_typing")
+	await _shot("tower_gate")
+	layout.dialog_box.call("confirm")
+	Party.inventory.add_item("iron_ruler", 1)
+	Events.interact_requested.emit(Game.mover.front_cell(), Dir.N)
+	layout.dialog_box.call("_finish_typing")
+	await _shot("tower_open")
+	layout.dialog_box.call("confirm")
+	_put(Vector2i(9, 20), Dir.N)
+	await _shot("tower_night")
+	Events.map_change_requested.emit("tower_1", Vector2i(4, 5), Dir.N)
+	await get_tree().create_timer(0.5).timeout
+	await _shot("tower_inside")
+	_put(Vector2i(1, 3), Dir.W)
+	await _shot("tower_window")
+	_put(Vector2i(7, 3), Dir.E)
+	await _shot("tower_marks")
+	Events.map_change_requested.emit("forest_1", Vector2i(10, 20), Dir.E)
+	await get_tree().create_timer(0.5).timeout
+	await _shot("tower_way_back")
+	for id: String in ["pin_table", "slit_window", "wall_marks", "tower_gate"]:
+		Research.add_find(id, true)
+	layout.open_journal()
+	layout.journal.call("show_tab", 1)
+	await _shot("tower_book")
+	layout.journal.call("close")
+
+
+func _put(cell: Vector2i, facing: int) -> void:
+	Game.mover.place(cell, facing)
+	Events.player_moved.emit(cell, facing)
+
+
 func _record_book() -> void:
 	Research.reset()
 	for id: String in Research.finds:
@@ -178,7 +222,7 @@ func _record_book() -> void:
 		Quests.start(q)
 	layout.open_journal()
 	var book := layout.journal
-	book.call("select", 3)
+	book.call("select", 5)
 	await _shot("journal")
 	Research.toggle_laid("grey_year", "well_slab")
 	Research.toggle_laid("grey_year", "tablet_112")
@@ -187,7 +231,7 @@ func _record_book() -> void:
 	Research._strike("grey_year", "fever", "brew_page")
 	Research.choose_reading("grey_year", "struck")
 	book.call("show_tab", 1)
-	book.call("select", 5)
+	book.call("select", 8)
 	await _shot("journal_question")
 	book.call("show_tab", 2)
 	await _shot("journal_promises")

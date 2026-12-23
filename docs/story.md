@@ -12,7 +12,7 @@ Keller, und noch tiefer das **Gewölbe** der aufgegebenen Abtei Sankt Ambrosius.
 Dort lagerten die Mönche einst das *Namensbuch* der Mark, das Register aller
 Geborenen.
 
-**Das Problem.** Seit dem letzten Neumond vergessen die Menschen der Mark ihre
+**Das Problem.** Seit drei Wochen vergessen die Menschen der Mark ihre
 Namen. Zuerst die Kleinigkeiten (die Wirtin weiß nicht mehr, wie ihr Hund heißt),
 dann sich selbst. Wer seinen Namen ganz verliert, wird zum *Schemen*: eine
 graue Gestalt, die durch den Wald irrt und Reisende anfällt.
@@ -45,7 +45,11 @@ zurück. Entwurf und Entscheidungen: [`story-paket-b.md`](story-paket-b.md).
 | **Keller** (Krummer Krug) | `cellar_1` | Durch den verfallenen Keller zur Abtei-Treppe | Der Geist des Braumeisters und die verschüttete Wache verraten, wie man das Siegel des Gewölbes öffnet: mit dem **Gewölbeschlüssel** der Wache und dem **Losungswort**, das der Geist kennt. |
 | **Gewölbe** (Abtei) | `vault_1` | Velmor stellen, das Namensbuch zurückgewinnen | Die Chronistin verrät Velmors Schwäche: Er kann nicht ertragen, wenn man ihn bei seinem eigenen, längst vergessenen Namen nennt (**„Wendelin“**). Mit ihm geschwächt, kommt es zum Endkampf. |
 
-**Finale/Outro.** Velmor zerfällt zu Staub und Tintenflecken. Die Namen
+**Immer Tag.** In der Mark ist es nie dunkel. Niemand kennt die Nacht, also vermisst sie auch
+niemand. Das ändert sich, sobald die Gruppe den ersten Turm öffnet.
+
+**Finale/Outro.** Velmor zerfällt zu Staub und Tintenflecken. Sein eisernes Lineal ist die zweite
+Hälfte dessen, was den Turm im Wald öffnet. Es wird Nacht, und die Gruppe geht zurück zu Berta. Die Namen
 fließen ins Namensbuch zurück, und oben im Wirtshaus erinnert sich die Wirtin an
 den Namen ihres Hundes (Knurrhahn). Der Dorfvorsteher zahlt, verwechselt aber die
 Namen der Party. Ende mit Augenzwinkern.
@@ -73,11 +77,33 @@ links nach rechts“ geht, „ein unheimlicher Ort“ nicht.
 - **Anfang:** kein Intro. Die Gruppe steht im Wald, neben dem Weg hängt ein Aushang
   (`sign_notice`). Er ist der erste Fund und startet `main_names`. Wer ihn übersieht,
   bekommt die Zusage später über Moos, Gerold oder Berta.
-- **Ende:** Nach dem Sieg sprechen nur Figuren (`outro`): Berta fällt der Name ihres Hundes
-  ein (und Line steht am Waldrand, wenn `cellar_empty_bed` begonnen ist), Anselm zahlt und
-  verwechselt die Namen.
+- **Ende:** Nach dem Sieg über Velmor spricht niemand; die Gruppe hat sein Lineal. Damit geht
+  der Turm auf, die erste Nacht beginnt, und der Rückweg zu Berta ist dunkel. Dort sprechen nur
+  Figuren (`outro`): Berta, die keine Nacht kennt, und Anselm, der zahlt und die Namen
+  verwechselt. Line kommt vor, wenn `cellar_empty_bed` begonnen ist.
 
 ![Spielanfang](images/ui_start.png) ![Aushang](images/ui_start_notice.png)
+
+## Der erste Turm
+
+Der Name ist noch offen. Bis dahin heißt er „Der Turm“ (`name` in `tower_1.json`, `place` in
+`data/finds/forest_1.json`).
+
+| Schritt | Wo | Was |
+|---|---|---|
+| Stab | Gepäck ab Spielbeginn | `iron_rod`, eine Elle, ein Ende hohl (`keepsakes` in `data/classes/progression.json`) |
+| Tor | `forest_1` (9, 17) | `tower_gate`, ohne Griff; die Fuge daneben misst zwei Ellen |
+| Lineal | nach dem Sieg über Velmor | `iron_ruler`, eine Elle, mit Zapfen; Selene kennt seine Herkunft |
+| Öffnen | am Tor mit beidem | eine Glocke, Flag `tower_open`, die Uhr springt auf 22:00 |
+| Innen | `tower_1` | Tisch mit fünf Stiften (einer versenkt), Scharte, Ritzlinien |
+| Rückweg | Wald, Keller | nachts; Wegweiser, Moos, Fährmann, Ulf und Griselda sprechen darüber |
+
+Die Frage `four_pins` („Wofür stehen die vier anderen Stifte?“) bleibt absichtlich ohne Deutung.
+Alte Spielstände behalten Tag und Nacht. Dort ist es nicht die erste Nacht (`first_night` fehlt),
+und niemand wundert sich darüber.
+
+![Turm am Tag](images/ui_tower_day.png) ![Erste Nacht](images/ui_tower_night.png)
+![Tor](images/ui_tower_gate.png) ![Innen](images/ui_tower_inside.png)
 
 ## Forscherbuch
 
@@ -163,7 +189,7 @@ ignoriert solche NPCs selbst; Levels muss nur die Props setzen:
 
 | Dialog-ID | Auslöser |
 |---|---|
-| `outro` | wird automatisch nach dem Sieg über Velmor gestartet |
+| `outro` | startet bei Berta, sobald der Turm offen ist |
 | `note_*` | Notiz am Boden: `trigger` mit `dialog` und `sprite`. Der Dialog gibt das gleichnamige Item und entfernt die Entity (Notiz-ID = Dialog-ID = Item-ID) |
 | `demo` | Testdialog für `scenes/dialog/dialog_box.tscn` (eigenständig lauffähig) |
 
@@ -216,7 +242,9 @@ spielt die Story vom Aushang bis zum Outro durch.
 | 2 | Berta („Wohin führt der Keller?“) oder Ulf (Ring zurück) |
 | 3 | Hauptmann Rigo nach der Befreiung |
 | 4 | Selene verrät Velmors wahren Namen |
-| erledigt | Outro nach dem Sieg über Velmor (300 Gold, 500 XP) |
+| 5 | Sieg über Velmor, Lineal erhalten |
+| 6 | Turm geöffnet |
+| erledigt | Outro bei Berta (300 Gold, 500 XP) |
 
 Stufen gehen nur vorwärts, deshalb dürfen Hinweise in beliebiger Reihenfolge kommen.
 
@@ -241,4 +269,4 @@ Stufen gehen nur vorwärts, deshalb dürfen Hinweise in beliebiger Reihenfolge k
   Flag `velmor_weakened` gesetzt. Der Kampf-Bereich kann es auswerten, z. B. mit
   weniger HP oder einer schwächeren Verteidigung für Velmor. Nach dem Sieg
   (`Events.combat_ended`, `result: "victory"`, `entity_id: "npc_vault_boss"`)
-  setzt Dialog `velmor_defeated`, gibt `names_book` und startet das Outro.
+  setzt Dialog `velmor_defeated` und gibt `names_book` und `iron_ruler`.

@@ -18,7 +18,9 @@
     "oda|oda sommerlicht": "call_oda"
   },
   "nodes": {
+    "night": {"text": "Setzt euch. So still war der Fluss noch nie. Man hört, wie breit er ist.", "next": "root"},
     "root": {"branch": [
+      {"if": [{"flag": "first_night"}, {"not": {"seen": "night"}}], "node": "night"},
       {"if": {"quest": "forest_ferryman", "state": "done"}, "node": "farewell"},
       {"if": {"quest": "forest_ferryman"}, "node": "waiting"},
       {"if": {"seen": "hello"}, "node": "menu"},
@@ -106,7 +108,7 @@
       {"if": {"flag": "ferryman_has_name"}, "node": "name_back"},
       {"node": "farewell"}
     ]},
-    "name_back": {"text": "Und hier ist euer Pfand. Ein guter Name. Ich habe ihn nur einmal ausgesprochen, nachts, um zu hören, wie das klingt.", "effects": [{"clear_flag": "ferryman_has_name"}], "next": "farewell"},
+    "name_back": {"text": "Und hier ist euer Pfand. Ein guter Name. Ich habe ihn nur einmal ausgesprochen, leise, um zu hören, wie das klingt.", "effects": [{"clear_flag": "ferryman_has_name"}], "next": "farewell"},
     "farewell": {
       "text": "Das Wasser trägt euch von heute an. Irgendwann trage ich euch. Beeilt euch nicht.",
       "choices": [{"text": "(Dem Kahn nachsehen)", "effects": [{"set_flag": "ferryman_gone"}], "next": "end"}]

@@ -68,10 +68,16 @@ func test_finds_point_to_real_things() -> void:
 		assert_not_null(FindPlate.texture_of(f), "%s: Bild" % id)
 		for t: String in f["tags"]:
 			assert_true(FindSlots.KINDS.has(t.get_slice(":", 0)), "%s: %s" % [id, t])
-		assert_eq(f.get("entities", []).size() + f.get("nodes", []).size(), 1, "%s: Quelle" % id)
+		var sources := 0
+		for key in ["entities", "nodes", "items"]:
+			sources += f.get(key, []).size()
+		assert_eq(sources, 1, "%s: Quelle" % id)
+		for i: String in f.get("items", []):
+			assert_false(ItemDB.get_item(i).is_empty(), "%s: %s" % [id, i])
 		var m := MapLoader.load_map(f["map"])
 		for e: String in f.get("entities", []):
-			assert_eq(str(m.get_entity(e)["props"]["text"]), str(f["text"]), "%s wörtlich" % id)
+			var p: Dictionary = m.get_entity(e)["props"]
+			assert_eq(str(p.get("text", p.get("locked_text"))), str(f["text"]), "%s wörtlich" % id)
 		for n: String in f.get("nodes", []):
 			var parts := n.split(":")
 			var node: Dictionary = DialogData.load_dialog(parts[0])["nodes"][parts[1]]
@@ -85,6 +91,9 @@ func test_finds_point_to_real_things() -> void:
 func test_questions_are_solvable_and_wrong_readings_fall() -> void:
 	for qid: String in Research.questions:
 		var q := Research.get_question(qid)
+		if q.get("open", false):  # bewusst ohne Antwort
+			assert_eq(q["readings"], [], qid)
+			continue
 		var open := 0
 		for r: Dictionary in q["readings"]:
 			open += int(not r.has("contradicted_by"))
