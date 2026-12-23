@@ -148,6 +148,7 @@ func test_embedded_main_skips_title() -> void:
 	assert_false(m2.force_title)
 	add_child_autofree(m2)
 	await wait_process_frames(1)
+	Dialog.end()  # Beobachtung am Startplatz schließen
 	assert_eq(Game.mode, Game.Mode.EXPLORE)
 
 

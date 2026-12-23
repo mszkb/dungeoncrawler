@@ -16,22 +16,24 @@ func before_each() -> void:
 	objects.ambience.fade_enabled = false
 	flavor = objects.flavor
 	flavor.rng.seed = 3
+	flavor.set_process(false)  # Tests rufen flush() selbst
 	texts = []
-	Events.scene_text.connect(_on_text)
+	Events.flavor_text.connect(_on_text)
 	Game.mode = Game.Mode.EXPLORE
 	Game.load_map("forest_1")
-	texts.clear()  # Lagerfeuer am Start
+	flavor.flush()  # Lagerfeuer am Start
+	texts.clear()
 
 
 func after_each() -> void:
-	Events.scene_text.disconnect(_on_text)
+	Events.flavor_text.disconnect(_on_text)
 	_end_combat()
 	Party.reset()
 	World.reset(1)
 	Game.reset()
 
 
-func _on_text(t: String, _enemy: bool) -> void:
+func _on_text(t: String, _speaker: String) -> void:
 	texts.append(t)
 
 
@@ -43,6 +45,7 @@ func _end_combat() -> void:
 func _put(cell: Vector2i, facing: int) -> void:
 	Game.mover.place(cell, facing)
 	flavor._on_player_moved(cell, facing)
+	flavor.flush()
 
 
 func _all(group: String) -> Array:
@@ -68,42 +71,59 @@ func test_enemy_behind_or_far_is_not_described() -> void:
 	Game.mover.place(Vector2i(11, 19), Dir.S)
 	Game.mover.perform(GridMover.Action.TURN_LEFT)
 	Game.mover.perform(GridMover.Action.TURN_LEFT)
+	flavor.flush()
 	assert_eq(texts.size(), 1, "Umdrehen genügt")
 
 
-func test_random_fight_brings_its_text_once() -> void:
-	var enc := {"group": "forest_boars", "source": "random"}
-	Combat.start_encounter(enc)
-	assert_eq(texts.size(), 1)
-	assert_has(_all("forest_boars"), texts[0])
-	_end_combat()
-	Game.mode = Game.Mode.EXPLORE
-	Combat.start_encounter(enc)
-	assert_eq(texts.size(), 1, "dieselbe Art nicht bei jedem Kampf")
-
-
-func test_seen_enemy_does_not_repeat_in_combat() -> void:
-	_put(Vector2i(11, 19), Dir.N)
-	Combat.start_encounter(
-		{"group": "forest_wolves", "source": "map", "entity_id": "monster_spawn_11_16"}
-	)
-	assert_eq(texts.size(), 1)
+func test_random_fight_text_stays_in_the_log() -> void:
+	watch_signals(Events)
+	Combat.start_encounter({"group": "forest_boars", "source": "random"})
+	flavor.flush()
+	assert_eq(texts.size(), 0, "der untere Rand gehört dem Kampf")
+	var logged := false
+	for i in get_signal_emit_count(Events, "message_logged"):
+		var line: String = get_signal_parameters(Events, "message_logged", i)[0]
+		logged = logged or _all("forest_boars").has(line)
+	assert_true(logged)
 
 
 func test_camp_and_places_open_once_per_save() -> void:
-	Game.load_map("forest_1", Vector2i(3, 17), Dir.S)
-	texts.clear()
 	Game.set_flag("scene_seen/forest_1/safe_camp", false)
+	objects._last_cell = Vector2i(3, 17)
 	objects._on_cell_entered(Vector2i(3, 18))
+	flavor.flush()
 	assert_eq(texts.size(), 1)
 	assert_string_contains(texts[0], "Lagerfeuer")
 	objects._on_cell_entered(Vector2i(3, 17))
 	objects._on_cell_entered(Vector2i(3, 18))
+	flavor.flush()
 	assert_eq(texts.size(), 1, "zweites Mal nur im Log")
 	assert_string_contains(objects.last_messages[-1], "Lagerfeuer")
 	objects._on_cell_entered(Vector2i(3, 9))
+	flavor.flush()
 	assert_eq(texts.size(), 2)
 	assert_string_contains(texts[1], "Grabsteine")
+
+
+func test_one_step_gives_one_text_and_waits_for_dialogs() -> void:
+	flavor.show_place("a", "Eins")
+	flavor.show_place("b", "Zwei")
+	Game.mode = Game.Mode.DIALOG
+	flavor.flush()
+	assert_eq(texts.size(), 0)
+	Game.mode = Game.Mode.EXPLORE
+	flavor.flush()
+	assert_eq(Array(texts), ["Eins\nZwei"])
+
+
+func test_auto_run_is_not_stopped() -> void:
+	flavor.show_place("a", "Eins")
+	Game.mode = Game.Mode.IDLE
+	flavor.flush()
+	Game.mode = Game.Mode.EXPLORE
+	flavor.flush()
+	assert_eq(texts.size(), 0)
+	assert_false(Game.get_flag("scene_seen/forest_1/a", false), "später noch zu sehen")
 
 
 func test_walking_is_sparse() -> void:

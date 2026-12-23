@@ -58,7 +58,7 @@ func _run() -> void:
 	add_child(main)
 	await _settle()
 	layout = main.get_node("GameLayout")
-	layout.scene_window.set_process(false)  # Fenster nur in _record_scene
+	_flavor().set_process(false)  # Beobachtungen nur in _record_scene
 	if hour >= 0.0:
 		World.set_time_of_day(hour)
 	if not weather.is_empty():
@@ -251,11 +251,14 @@ func _record_tower() -> void:
 	layout.journal.call("close")
 
 
-## Fenster im Wald: Lagerfeuer, Gegner am Tag und in der Nacht, etwas am Weg, Zufallskampf.
+func _flavor() -> SceneFlavor:
+	return main.find_child("SceneFlavor", true, false) as SceneFlavor
+
+
+## Beobachtungen im Wald: Lagerfeuer, Gegner am Tag und in der Nacht, etwas am Weg.
 func _record_scene() -> void:
-	layout.scene_window.set_process(true)
 	main.start_game()
-	var flavor := main.find_child("SceneFlavor", true, false) as SceneFlavor
+	var flavor := _flavor()
 	flavor.rng.seed = 7
 	await _shot_scene("scene_camp")
 	_put(Vector2i(11, 19), Dir.N)
@@ -270,19 +273,13 @@ func _record_scene() -> void:
 	World.set_weather("clear", 10000)
 	_put(Vector2i(21, 20), Dir.N)
 	await _shot_scene("scene_night")
-	Events.encounter_triggered.emit({"group": "forest_boars", "source": "random"})
-	await _shot_scene("scene_combat")
-	layout.scene_window.set_process(false)
-	Combat.win_now()
-	Combat.finish()
-	Game.mode = Game.Mode.EXPLORE
 
 
-## Erst nach der Eingabesperre, dann ist auch „Weiter“ zu sehen.
 func _shot_scene(shot: String) -> void:
-	await get_tree().create_timer(UiSceneWindow.GUARD + 0.4).timeout
+	_flavor().flush()
+	layout.dialog_box.call("_finish_typing")
 	await _shot(shot)
-	layout.scene_window.dismiss()
+	layout.dialog_box.call("confirm")
 
 
 func _put(cell: Vector2i, facing: int) -> void:

@@ -98,6 +98,7 @@ func test_level_up_signal_opens_dialog() -> void:
 	add_child_autofree(main)
 	await wait_process_frames(2)
 	var layout: GameLayout = main.get_node("GameLayout")
+	Dialog.end()  # Beobachtung am Startplatz schließen
 	var c: Character = Party.members[0]
 	c.add_xp(ClassRegistry.xp_for_level(2))
 	await wait_process_frames(2)
@@ -110,6 +111,7 @@ func test_party_wiped_shows_game_over() -> void:
 	add_child_autofree(main)
 	await wait_process_frames(2)
 	var layout: GameLayout = main.get_node("GameLayout")
+	Dialog.end()  # Beobachtung am Startplatz schließen
 	Events.party_wiped.emit()
 	assert_true(layout.screens.is_open("game_over"))
 	var go: UiGameOverScreen = layout.screens.get_screen("game_over")
@@ -122,6 +124,7 @@ func test_rest_uses_party_and_spells() -> void:
 	add_child_autofree(main)
 	await wait_process_frames(2)
 	var layout: GameLayout = main.get_node("GameLayout")
+	Dialog.end()  # Beobachtung am Startplatz schließen
 	warrior.hp = 1
 	layout.rest()
 	assert_true(layout.screens.is_open("rest"), "erst das Rast-Fenster")
@@ -168,6 +171,7 @@ func test_layout_mounts_dialog_and_journal() -> void:
 	add_child_autofree(main)
 	await wait_process_frames(2)
 	var layout: GameLayout = main.get_node("GameLayout")
+	Dialog.end()  # Beobachtung am Startplatz schließen
 	assert_not_null(layout.dialog_box)
 	assert_not_null(layout.journal)
 	assert_eq(layout.dialog_box.get_parent(), layout.text_host, "Dialog im unteren Rand")
@@ -181,6 +185,7 @@ func test_combat_defeat_shows_game_over() -> void:
 	add_child_autofree(main)
 	await wait_process_frames(2)
 	var layout: GameLayout = main.get_node("GameLayout")
+	Dialog.end()  # Beobachtung am Startplatz schließen
 	assert_not_null(layout.combat_ui, "Kampf-UI eingebunden")
 	assert_eq(layout.combat_ui.get_parent(), layout.full_overlay)
 	assert_eq(layout.combat_ui.get("view_rect"), Rect2(120, 36, 400, 218))
@@ -208,6 +213,7 @@ func test_combat_bar_without_combat_is_harmless() -> void:
 	add_child_autofree(main)
 	await wait_process_frames(2)
 	var layout: GameLayout = main.get_node("GameLayout")
+	Dialog.end()  # Beobachtung am Startplatz schließen
 	if Combat.in_combat():
 		Combat.finish()
 	if Combat.in_combat():
