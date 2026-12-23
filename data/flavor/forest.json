@@ -38,8 +38,8 @@
       "time:night": [
         [
           "Zwei Lichter, kniehoch...",
-          "Laternen blinzeln nicht.",
-          "Diese hier schon."
+          "Sie blinzeln.",
+          "Darunter werden Zähne hell."
         ],
         [
           "Pfoten im Laub. Langsam. Geduldig...",
@@ -77,7 +77,7 @@
         [
           "Ein Schnauben im Dunkeln. Ganz nah...",
           "Warmer Atem streift eure Knie.",
-          "Und ihr habt gedacht, das wäre ein Felsen."
+          "Der Felsen vor euch hat Borsten."
         ],
         [
           "Holz splittert. Etwas Schweres hat es eilig...",
@@ -293,9 +293,9 @@
       ],
       "time:day": [
         [
-          "Endlich ein wenig Schatten...",
-          "Der Schatten bewegt sich.",
-          "Er beugt sich zu euch herunter."
+          "Ein Schatten legt sich über euch. Kühl...",
+          "Er bewegt sich.",
+          "Dann beugt sich der Baum zu euch herunter."
         ]
       ],
       "time:night": [
@@ -315,27 +315,27 @@
     "safe_camp": [
       "Rauch steigt euch in die Nase. Dann Wärme...",
       "Vor euch knistert ein Feuer. Niemand sitzt daran.",
-      "Umso besser. Hier könnt ihr rasten."
+      "Das Holz ist frisch nachgelegt."
     ],
     "camp_ruin": [
       "Zwischen den Stämmen flackert es...",
-      "Ihr schleicht näher, die Hand am Griff.",
-      "Nur ein Feuer. Hier kommt nichts in euren Rücken. Rastet."
+      "Schatten springen über die Rinde, größer als ihr.",
+      "Ein Feuer, sonst nichts. Die Stämme stehen so dicht wie eine Mauer."
     ],
     "camp_meadow": [
       "Dornen zerren an euren Mänteln. Dann seid ihr durch...",
       "In der Hecke brennt ein Hirtenfeuer.",
-      "Vom Hirten keine Spur. Von seinem Feuer habt ihr mehr. Rastet."
+      "Vom Hirten ist nur der Hut geblieben."
     ],
     "trigger_clearing": [
       "Der Wald tritt zurück, und auf einmal ist da Himmel...",
-      "Ihr atmet auf.",
-      "Zu früh. Im hohen Gras raschelt es."
+      "Wind fährt durch das hohe Gras.",
+      "An einer Stelle bewegt es sich gegen den Wind."
     ],
     "trigger_ruin_tracks": [
-      "Einer von euch tritt in ein Loch und flucht...",
+      "Der Boden sackt weg, bis zum Knie...",
       "Es ist kein Loch.",
-      "Es hat Zehen. Und es führt zur Ruine."
+      "Es hat Zehen."
     ],
     "trigger_ruin_inside": [
       "Der Gestank trifft euch wie eine Faust...",
@@ -344,35 +344,35 @@
     ],
     "trigger_graveyard_hint": [
       "Kalte Luft streicht euch über die Hände...",
-      "Sie kommt aus dem Dickicht im Osten.",
-      "Dahinter muss etwas sein."
+      "Sie riecht nach nassem Stein.",
+      "Das Dickicht atmet sie aus."
     ],
     "trigger_graveyard": [
       "Das Dickicht gibt nach, und ihr stolpert zwischen Steine...",
       "Grabsteine.",
-      "Ihr wollt die Namen lesen. Jemand hat sie zerkratzt."
+      "Wo die Namen standen, sind nur Kratzer."
     ]
   },
   "walk": {
     "any": [
       [
         "Ein Ast knackt...",
-        "Ihr bleibt stehen. Ihr lauscht.",
-        "Nichts. Das ist fast schlimmer."
+        "Danach ist es still. Kein Vogel, kein Blatt.",
+        "Dann knackt der nächste. Auf der anderen Seite."
       ],
       [
         "Etwas kichert im Gebüsch...",
-        "Ihr beschließt, dass es ein Vogel war."
+        "Vögel kichern nicht."
       ],
       [
         "Der Boden unter euch gibt nach. Nur eine Handbreit...",
         "Dann hält er wieder.",
-        "Ihr geht jetzt etwas schneller."
+        "Darunter gluckst es."
       ],
       [
         "Es riecht nach frischem Brot...",
-        "Weit und breit steht kein Ofen.",
-        "Euren Mägen ist das egal."
+        "Weit und breit steht kein Haus.",
+        "Eure Mägen knurren. Etwas im Gebüsch knurrt mit."
       ],
       [
         "Etwas plumpst euch vor die Füße. Ein Tannenzapfen...",
@@ -381,8 +381,8 @@
       ],
       [
         "Ein Flüstern, dicht am Ohr...",
-        "Ihr fahrt herum. Alle zugleich.",
-        "Keiner von euch hat etwas gesagt."
+        "Warme Luft, ein halbes Wort.",
+        "Keiner von euch hat gesprochen."
       ],
       [
         "Die Schritte hinter euch klingen wie eure...",
@@ -391,11 +391,11 @@
       [
         "Eine Krähe landet vor euch und legt den Kopf schief...",
         "Sie sieht euch der Reihe nach an.",
-        "Als würde sie sich etwas aussuchen."
+        "Dann noch einmal, langsamer."
       ],
       [
-        "Euch juckt der Nacken...",
-        "Etwas sieht euch zu. Schon eine Weile."
+        "Zwischen den Blättern glänzt etwas Feuchtes...",
+        "Es blinzelt."
       ],
       [
         "Tief im Wald fällt ein Baum. Es dauert lange, bis er liegt...",
@@ -404,34 +404,34 @@
       [
         "Etwas Kleines huscht über eure Stiefel...",
         "Etwas Größeres huscht hinterher.",
-        "Ihr wartet lieber nicht auf das Nächste."
+        "Das Gebüsch wackelt schon wieder."
       ],
       [
         "Das Moos schmatzt unter euren Stiefeln...",
-        "Ihr hebt den Fuß. Es schmatzt weiter."
+        "Eure Stiefel stehen still. Es schmatzt weiter."
       ]
     ],
     "time:day": [
       [
-        "Die Sonne wärmt euch das Gesicht. Einen Augenblick lang ist es schön...",
+        "Die Sonne wärmt euch das Gesicht...",
         "Dann beißt euch etwas in den Hals."
       ],
       [
         "Eine Fliege summt um euch herum. Dann hundert...",
-        "Was sie hergelockt hat, wollt ihr nicht wissen.",
-        "Ihr riecht es trotzdem."
+        "Unter dem Laub liegt, was sie hergelockt hat.",
+        "Es riecht süß."
       ],
       [
         "Ein Hase sitzt am Weg und starrt euch an...",
         "Er läuft nicht weg.",
-        "Ihr geht zuerst."
+        "Er kaut. Hasen haben sonst kleinere Zähne."
       ]
     ],
     "time:night": [
       [
         "Ihr hört euren eigenen Atem. Und noch einen...",
-        "Dann haltet ihr alle die Luft an.",
-        "Einer atmet weiter."
+        "Für einen Moment atmet keiner von euch.",
+        "Etwas atmet weiter."
       ],
       [
         "Etwas fliegt lautlos über eure Köpfe...",
@@ -439,17 +439,17 @@
         "Es war nicht klein."
       ],
       [
-        "Ihr stolpert. Über eine Wurzel, sagt ihr euch...",
-        "Die Wurzel zieht sich zurück."
+        "Eine Wurzel schlingt sich um einen Stiefel...",
+        "Dann lässt sie los und kriecht zurück ins Laub."
       ],
       [
-        "Lichter tanzen zwischen den Stämmen. Sie locken...",
-        "Ihr seid klug genug, nicht hinzugehen.",
-        "Heute."
+        "Lichter tanzen zwischen den Stämmen...",
+        "Eines nach dem anderen dreht sich zu euch um.",
+        "Dann sind alle aus."
       ],
       [
         "Ein Schrei im Dunkeln...",
-        "Eine Eule. Bestimmt eine Eule."
+        "Er endet mitten im Atemzug."
       ]
     ],
     "weather:rain": [
@@ -472,14 +472,14 @@
       ],
       [
         "Jemand steht im Nebel und wartet...",
-        "Ihr zieht blank und schleicht heran.",
-        "Ihr habt soeben einen Baumstumpf gestellt."
+        "Der Nebel reißt auf.",
+        "Ein Baumstumpf. Jemand hat ihm einen Hut aufgesetzt."
       ]
     ],
     "weather:snow": [
       [
         "Der Schnee knirscht unter euren Stiefeln...",
-        "Ihr bleibt stehen.",
+        "Eure Schritte verstummen.",
         "Es knirscht noch zweimal."
       ]
     ],

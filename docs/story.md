@@ -76,6 +76,9 @@ Dialog: Die Steuerung verschwindet, man klickt sich durch zwei bis vier kurze Ze
 - **Erst hören oder riechen, dann sehen.** Die erste Zeile endet meist mit „...“.
 - **Die Gruppe wird angesprochen** („ihr“, „euch“), trockener Humor ist erlaubt. Sie erleidet
   dabei nichts, was die Regeln nicht kennen (kein Schaden, kein Verlust).
+- **Die Stimme lenkt nicht.** Sie beschreibt nur, was geschieht und was die Gruppe wahrnimmt. Keine
+  Ziele, Hinweise, Aufforderungen oder Wegweisung („ihr solltet“, „hier könnt ihr“), und keine
+  Entscheidungen oder Gefühle, die der Gruppe in den Mund gelegt werden („ihr beschließt“).
 - **Geheimnisse bleiben zu:** Türme, Velmor, Namen und der ewige Tag werden nie erklärt oder gedeutet.
 - **Nie eine Zahl der Gegner** nennen, sie steht erst im Kampf fest.
 

@@ -183,6 +183,14 @@ func test_place_texts_belong_to_map_entities() -> void:
 
 ## Kurze Zeilen zum Weiterklicken, und keine Glocke (die wäre ein Zeichen).
 func test_lines_are_short() -> void:
+	# Die Stimme lenkt nicht und entscheidet nicht für die Gruppe (docs/story.md)
+	var steering := RegEx.create_from_string(
+		(
+			"(?i)\\b(soll(te)?t|müsst|könnt|dürft|wollt|beschließt|fürchtet|hofft) (ihr|euch)\\b"
+			+ "|\\bihr (soll(te)?t|müsst|könnt|dürft|wollt|beschließt|fürchtet|hofft)\\b"
+			+ "|\\b(rastet|flieht|kehrt um|geht nach|folgt)\\b"
+		)
+	)
 	var texts_all: Array = flavor.data["places"].values()
 	var lists: Array = flavor.data["sight"].values()
 	lists.append(flavor.data["walk"])
@@ -194,3 +202,4 @@ func test_lines_are_short() -> void:
 		for s: String in lines:
 			assert_lte(s.length(), 95, s)
 			assert_false("glocke" in s.to_lower(), s)
+			assert_null(steering.search(s), "lenkt die Gruppe: " + s)
