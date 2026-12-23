@@ -19,7 +19,8 @@ Regeln stehen in `CLAUDE.md`, Verträge in `docs/assets.md`, `docs/ui-skins.md` 
 | Kampfeffekte, Zeit- und Wettersymbole | mit v0.10.3 auf `main` |
 | Fernsicht im Wald, Nebelwetter, Ufer | mit v0.11.0 auf `main` |
 | Erster Turm: Einzelteile, Biom `tower` | mit v0.14.1 auf `main` |
-| Erster Turm als Kölner Dom (`dom.png`) | fertig auf `claude/turm-dom`, noch nicht auf `main` |
+| Erster Turm als Kölner Dom (`dom.png`) | mit v0.14.3 auf `main` |
+| Spielstart: Zimmer der Herberge, Türschwelle | fertig auf `claude/spielstart-bilder` für `claude/story-spielstart` |
 | 3 NPC-Figuren, Deko (#80) | Serie fertig im selben Stil, vom User gewählt; in `claude/ui-npc`, noch nicht auf `main` |
 | Innenräume Keller/Gewölbe (#80) | Serie fertig, noch nicht auf `main` |
 | Kampfposen (#80) | alle 24 Gegner fertig; noch nicht auf `main` |
@@ -100,7 +101,7 @@ Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
 Verbraucht für dieses Projekt: Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon eins
 verworfen), Spielrahmen 98, Icons 588, Monster 588 (ersetzt) und 490, NPC und Deko 392,
 Innenräume 294 (3 Bilder), Kampfposen 2 387 (7 Bearbeitungen),
-Story-Grafiken 98, Effekte und Symbole 392, erster Turm 277 (3 Bilder, das Turmbild ersetzt), Kölner Dom 81; dazu die
+Story-Grafiken 98, Effekte und Symbole 392, erster Turm 277 (3 Bilder, das Turmbild ersetzt), Kölner Dom 81, Spielstart 81; dazu die
 Serien vor #80. Verbrauch aus den
 Einzelpreisen zählen, nicht aus dem Kontostand.
 

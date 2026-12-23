@@ -598,6 +598,19 @@ def calm_rim(img, keep):
     return Image.fromarray(a, "RGBA")
 
 
+def dent(img, x0, y0, x1, y1, width=5):
+    """Länglicher Abdruck im Tuch von (x0, y0) nach (x1, y1): glatt gedrückte, etwas hellere
+    Fläche, oben Schattenkante, unten Lichtkante. Überdeckt, was dort gemalt ist."""
+    a = np.array(img)
+    base = np.median(a[y0 - 4:y0 - 1, x0:x1, :3].reshape(-1, 3), axis=0)
+    gains = [0.4] + [1.2] * (width - 2) + [1.75]
+    for x in range(x0, x1 + 1):
+        y = round(y0 + (y1 - y0) * (x - x0) / (x1 - x0)) - 1
+        for i, gain in enumerate(gains):
+            a[y + i, x, :3] = np.clip(base * (0.45 if x == x0 else gain), 0, 255)
+    return Image.fromarray(a, "RGBA")
+
+
 def painted_cell(src_path, cell, n, grid=2, fill=None, wide=None, top=None, left=None):
     """Gemalte Figur (Feld `cell` eines grid×grid-Bogens) -> n×n, Füße unten: weich
     verkleinert statt Median, Lichter und Farbe leicht angehoben, Schatten bleiben schwarz.
@@ -954,6 +967,8 @@ def run_recipe(path, r, size):
         if r.get("flip"):  # Hebel unten = Hebel oben gespiegelt
             img = img.transpose(Image.FLIP_TOP_BOTTOM)
             img = ImageChops.offset(img, 0, r["flip"])
+        if "dent" in r:
+            img = dent(img, *r["dent"])
         if "gain" in r:  # helle Motive (Marmor) dämpfen
             a = np.array(img).astype(np.float32)
             a[..., :3] *= r["gain"]
