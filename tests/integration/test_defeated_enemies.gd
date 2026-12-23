@@ -20,6 +20,7 @@ func before_each() -> void:
 	await wait_process_frames(2)
 	Game.load_map("cellar_1", Vector2i(6, 3), Dir.E)
 	await wait_process_frames(2)
+	Dialog.end()  # Beobachtung am Startplatz schließen
 
 
 func after_each() -> void:

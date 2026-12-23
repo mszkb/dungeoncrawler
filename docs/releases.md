@@ -60,7 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
-| v0.16.0 | 2026-12-23 | Beobachtungen als Fenster in der Ansicht: beim Erblicken von Gegnern im Wald, beim ersten Besuch von Rastplätzen und besonderen Orten und selten unterwegs. Schließen mit Taste, Klick oder Touch |
+| v0.16.0 | 2026-12-23 | Beobachtungen im Textbereich unten, wie bei einem Schild: beim Erblicken von Gegnern im Wald, beim ersten Besuch von Rastplätzen und besonderen Orten und selten unterwegs |
 | v0.15.0 | 2026-12-23 | Neuer Spielstart: Die Gruppe trägt sich in ein Gästebuch ein und wacht in einem fremden Zimmer auf. Die Tür führt in den Wald, dort liegt nur noch eine Türschwelle. Neue Funde im Zimmer |
 | v0.14.3 | 2026-12-23 | Der erste Turm ist jetzt der Kölner Dom: neue Außenbilder mit zwei Türmen, Spitzbogen innen, Name im Spiel und ein neuer Fund bei Selene |
 | v0.14.2 | 2026-12-23 | Zum Testen: Mit `/?debug=1` an der Adresse gewinnt die Taste G jeden Kampf sofort, mit normaler Erfahrung, Beute und allen Folgen. Ohne den Zusatz ist der Schalter unsichtbar und aus |

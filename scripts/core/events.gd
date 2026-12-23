@@ -90,11 +90,6 @@ signal entity_examined(entity_id: String)
 ## Der erste Turm ist offen, der Dauertag vorbei: Es ist zum ersten Mal Nacht.
 signal first_night_began
 
-# --- Beobachtungen ----------------------------------------------------------------------
-## Beobachtung für das Fenster in der Ansicht (UiSceneWindow): Gegner erblickt, besonderer
-## Ort, etwas am Weg. Steht auch im Log. `enemy`: Fenster so legen, dass man Gegner sieht.
-signal scene_text(text: String, enemy: bool)
-
 
 func log_message(text: String, category: String = "info") -> void:
 	message_logged.emit(text, category)

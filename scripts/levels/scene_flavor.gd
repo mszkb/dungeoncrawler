@@ -2,7 +2,8 @@ class_name SceneFlavor
 extends Node
 ## Beobachtungen unterwegs (docs/story.md): ein Satz beim Erblicken von Gegnern, an
 ## besonderen Orten und, selten, beim Gehen. Texte je Biom in data/flavor/<biom>.json; ohne
-## Datei gibt es nur die Orte. Sendet Events.scene_text (Fenster) und schreibt ins Log.
+## Datei gibt es nur die Orte. Zeigt den Text wie ein Schild im Text-Modus des unteren Rands
+## (Events.flavor_text: Steuerung weg, Text da, weiter mit Taste/Klick) und schreibt ins Log.
 
 const DIR := "res://data/flavor/%s.json"
 
@@ -16,6 +17,8 @@ var _steps := 0
 var _last_text_step := 0
 ## Textliste -> schon gezeigte Texte (jeder einmal, bevor sich einer wiederholt)
 var _bags: Dictionary = {}
+## Noch nicht gezeigte Texte: {text, flag, map}
+var _pending: Array[Dictionary] = []
 
 
 func _ready() -> void:
@@ -54,7 +57,8 @@ func _on_player_moved(_pos: Vector2i, _facing: int) -> void:
 		_walk()
 
 
-## Zufallskämpfe und Überfälle von der Seite: Der Satz kommt dann mit dem Kampf.
+## Zufallskämpfe und Überfälle von der Seite: Der untere Rand gehört dann dem Kampf, der
+## Satz steht nur im Log.
 func _on_combat_started(encounter: Dictionary) -> void:
 	var group := str(encounter.get("group", ""))
 	if not data.is_empty() and not _known(group):
@@ -123,29 +127,57 @@ func _say_sight(group: String) -> bool:
 	if text.is_empty():
 		return false
 	_seen[group] = _steps
-	_say(text, true)
+	_say(text)
 	return true
 
 
-func _say(text: String, enemy: bool = false) -> void:
+func _say(text: String) -> void:
 	if text.is_empty():
 		return
 	_last_text_step = _steps
 	Events.log_message(text)
-	Events.scene_text.emit(text, enemy)
+	_queue(text)
 
 
-## Besonderer Ort (Rastplatz, Orts-Trigger): Fenster nur beim ersten Mal je Spielstand,
+## Besonderer Ort (Rastplatz, Orts-Trigger): Anzeige nur beim ersten Mal je Spielstand,
 ## das Log schreibt der Aufrufer jedes Mal.
 func show_place(entity_id: String, text: String) -> void:
-	if Game.map == null or text.is_empty() or Game.mode == Game.Mode.IDLE:
+	if Game.map == null or text.is_empty():
 		return
 	var flag := "scene_seen/%s/%s" % [Game.map.id, entity_id]
-	if Game.get_flag(flag, false):
+	if not Game.get_flag(flag, false):
+		_queue(text, flag)
+
+
+func _queue(text: String, flag: String = "") -> void:
+	_pending.append({"text": text, "flag": flag, "map": Game.map.id})
+
+
+## Erst im nächsten Frame anzeigen: Ein Schritt bringt so nur einen Text, und Notizen oder
+## Kämpfe desselben Schritts gehen vor.
+func _process(_delta: float) -> void:
+	if not _pending.is_empty():
+		flush()
+
+
+func flush() -> void:
+	# Auto-Erkundung und Kampf hält der Text nicht an, dort genügt das Log
+	if Game.mode == Game.Mode.IDLE or Game.mode == Game.Mode.COMBAT:
+		_pending.clear()
 		return
-	Game.set_flag(flag)
-	_last_text_step = _steps
-	Events.scene_text.emit(text, false)
+	if Game.mode != Game.Mode.EXPLORE or Game.is_input_blocked() or Game.map == null:
+		return
+	var texts: PackedStringArray = []
+	for p in _pending:
+		if p["map"] != Game.map.id:
+			continue
+		texts.append(p["text"])
+		if p["flag"] != "":
+			Game.set_flag(p["flag"])
+	_pending.clear()
+	if not texts.is_empty():
+		_last_text_step = _steps
+		Events.flavor_text.emit("\n".join(texts), "")
 
 
 ## Zufälliger Text aus `any` und allen Listen, deren Tag gerade gilt.

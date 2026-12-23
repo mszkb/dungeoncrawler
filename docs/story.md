@@ -68,16 +68,17 @@ Es gibt **keinen Erzähler**. Die Geschichte liegt in der Welt, die Gruppe finde
 **Fotoprobe:** Beschrieben wird nur, was auf einem Foto zu sehen wäre. „Kratzspuren, alle von
 links nach rechts“ geht, „ein unheimlicher Ort“ nicht.
 
-**Beobachtungen** erscheinen als Fenster in der Ansicht, das man mit Taste oder Klick schließt:
-Gegner (sobald man sie erkennt, bei Zufallskämpfen mit dem Kampfbeginn), besondere Orte und
-Rastplätze, selten auch etwas am Weg. Nicht jedes Mal: ein Ort einmal je Spielstand, eine
-Gegnerart erst nach 150 Schritten wieder. Der Text steht zusätzlich im Log; nüchterne Meldungen
-stehen nur dort. Texte: `data/flavor/<biom>.json` (bisher nur Wald), Orte in den Karten. Die Regeln
-gelten genauso: nur Sichtbares, keine Deutung, keine Anrede. Nie eine Zahl der Gegner nennen (sie
-steht erst im Kampf fest) und keine Spuren vortäuschen, denen man folgen müsste.
+**Beobachtungen** erscheinen unten wie ein Schild oder Dialog: Die Steuerung verschwindet, der Text
+steht da, weiter mit Taste oder Klick. Es gibt sie bei Gegnern (sobald man sie erkennt), an
+besonderen Orten und Rastplätzen und selten am Weg. Nicht jedes Mal: ein Ort einmal je Spielstand,
+eine Gegnerart erst nach 150 Schritten wieder. Der Text steht zusätzlich im Log; nüchterne
+Meldungen stehen nur dort, ebenso der Satz zu einem Zufallskampf. Texte: `data/flavor/<biom>.json`
+(bisher nur Wald), Orte in den Karten. Die Regeln gelten genauso: nur Sichtbares, keine Deutung,
+keine Anrede. Nie eine Zahl der Gegner nennen (sie steht erst im Kampf fest) und keine Spuren
+vortäuschen, denen man folgen müsste.
 
 ![Lagerfeuer](images/ui_scene_camp.png) ![Gegner erblickt](images/ui_scene_ogre.png)
-![Unterwegs](images/ui_scene_walk.png) ![Zufallskampf](images/ui_scene_combat.png)
+![Unterwegs](images/ui_scene_walk.png) ![Nachts](images/ui_scene_night.png)
 
 **Klangregel:** Glocken läuten nie zufällig. Hört man eine, bedeutet sie etwas.
 

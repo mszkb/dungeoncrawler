@@ -36,7 +36,7 @@ die Releases aus dieser Session.
 | 0.14.2 | Debug: Kampf auf Knopfdruck gewinnen (`claude/debug-kampf-gewinnen`) |
 | 0.14.3 | Erster Turm ist der Kölner Dom: Name und Texte (`claude/story-koelner-dom`), Bilder (`claude/turm-dom`) |
 | 0.15.0 | Neuer Spielstart: Gästebuch, Zimmer `inn_1`, Türschwelle im Wald (`claude/story-spielstart`, `claude/spielstart-bilder`) |
-| 0.16.0 | Beobachtungen als Fenster in der Ansicht (`claude/story-wald-flavor`); wartet auf Freigabe |
+| 0.16.0 | Beobachtungen im Text-Modus des unteren Rands (`claude/story-wald-flavor`); wartet auf Freigabe |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 

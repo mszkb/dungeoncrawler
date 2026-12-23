@@ -29,6 +29,7 @@ func before_each() -> void:
 	await wait_process_frames(2)
 	layout = main.get_node("GameLayout")
 	bar = layout.bottom
+	Dialog.end()  # Beobachtung am Startplatz schließen
 	modes.clear()
 	bar.mode_changed.connect(func(m: int) -> void: modes.append(m))
 
