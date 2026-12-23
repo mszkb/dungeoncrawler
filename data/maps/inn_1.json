@@ -93,6 +93,7 @@
       "y": 1,
       "props": {
         "sprite": "res://assets/gfx/deco/inn/bed.png",
+        "sprite_size": 0.95,
         "blocks": true,
         "text": "Sechs Betten, frisch bezogen. Auf dem Boden dicker Staub, ohne eine einzige Fußspur."
       }
@@ -104,6 +105,7 @@
       "y": 1,
       "props": {
         "sprite": "res://assets/gfx/deco/inn/bed.png",
+        "sprite_size": 0.95,
         "blocks": true,
         "text": "Sechs Betten, frisch bezogen. Auf dem Boden dicker Staub, ohne eine einzige Fußspur."
       }
@@ -115,6 +117,7 @@
       "y": 2,
       "props": {
         "sprite": "res://assets/gfx/deco/inn/bed.png",
+        "sprite_size": 0.95,
         "blocks": true,
         "text": "Sechs Betten, frisch bezogen. Auf dem Boden dicker Staub, ohne eine einzige Fußspur."
       }
@@ -126,6 +129,7 @@
       "y": 2,
       "props": {
         "sprite": "res://assets/gfx/deco/inn/bed.png",
+        "sprite_size": 0.95,
         "blocks": true,
         "text": "Sechs Betten, frisch bezogen. Auf dem Boden dicker Staub, ohne eine einzige Fußspur."
       }
@@ -137,6 +141,7 @@
       "y": 3,
       "props": {
         "sprite": "res://assets/gfx/deco/inn/bed.png",
+        "sprite_size": 0.95,
         "blocks": true,
         "text": "Sechs Betten, frisch bezogen. Auf dem Boden dicker Staub, ohne eine einzige Fußspur."
       }
@@ -148,6 +153,7 @@
       "y": 3,
       "props": {
         "sprite": "res://assets/gfx/deco/inn/bed.png",
+        "sprite_size": 0.95,
         "blocks": true,
         "text": "Sechs Betten, frisch bezogen. Auf dem Boden dicker Staub, ohne eine einzige Fußspur."
       }
