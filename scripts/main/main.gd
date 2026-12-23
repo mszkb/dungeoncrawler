@@ -56,6 +56,11 @@ func get_start_map() -> String:
 	return ProjectSettings.get_setting("game/start_map", start_map)
 
 
+## Karte nach der Gruppenerstellung (docs/story.md). `game/start_map` bleibt der Heimatort.
+func get_opening_map() -> String:
+	return ProjectSettings.get_setting("game/opening_map", get_start_map())
+
+
 # --- Titel ------------------------------------------------------------------------------
 
 
@@ -138,11 +143,11 @@ func _on_party_ready() -> void:
 	_free_creation()
 	if UiData.members().is_empty():
 		UiData.create_default_party()
-	start_game(false)
+	start_game(false, get_opening_map())
 
 
-## Startet ein Spiel auf der Startkarte. `default_party`: Standard-Party anlegen.
-func start_game(default_party := true) -> void:
+## Startet ein Spiel auf `map_id` ("" = Startkarte). `default_party`: Standard-Party anlegen.
+func start_game(default_party := true, map_id := "") -> void:
 	Game.reset()
 	# Vor dem Laden der Karte: Gespräche, Zusagen und Buch gehören zum alten Spiel
 	Dialog.reset()
@@ -153,7 +158,7 @@ func start_game(default_party := true) -> void:
 	UiAutomapNotes.get_instance().clear()
 	menus.close_all()
 	Game.mode = Game.Mode.EXPLORE
-	Game.load_map(get_start_map())
+	Game.load_map(get_start_map() if map_id.is_empty() else map_id)
 	_enter_game()
 
 

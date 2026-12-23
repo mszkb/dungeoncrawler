@@ -121,7 +121,7 @@ func _use_wall_object(e: Dictionary) -> bool:
 			activate_switch(e)
 			return true
 		"sign":
-			_say(str(e.get("props", {}).get("text", "...")))
+			_say(Party.fill_names(str(e.get("props", {}).get("text", "..."))))
 			Events.entity_examined.emit(str(e.get("id", "")))
 			return true
 		"secret":
@@ -236,7 +236,7 @@ func _use_floor_object(e: Dictionary) -> bool:
 			open_chest(e)
 			return true
 		"sign":
-			_say(str(e.get("props", {}).get("text", "...")))
+			_say(Party.fill_names(str(e.get("props", {}).get("text", "..."))))
 			Events.entity_examined.emit(str(e.get("id", "")))
 			return true
 		"stairs":

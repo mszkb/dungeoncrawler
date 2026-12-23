@@ -58,6 +58,14 @@ func size() -> int:
 	return members.size()
 
 
+## Namen der Gruppe für Texte mit `{gruppe}` (Gästebuch am Spielstart).
+func fill_names(text: String) -> String:
+	if not text.contains("{gruppe}"):
+		return text
+	var names := members.map(func(c: Character) -> String: return c.display_name)
+	return text.replace("{gruppe}", ", ".join(names))
+
+
 func is_full() -> bool:
 	return members.size() >= max_size()
 

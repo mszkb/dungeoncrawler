@@ -13,6 +13,8 @@ signal party_created(members: Array[Character])
 signal cancelled
 
 const PORTRAITS_PER_CLASS := 4
+const PAGE_TEXTURE := "res://assets/gfx/ui/book_page.png"
+const INK := Color("2a1a12")
 const CLASS_COLORS := {
 	"warrior": Color("#a93b3b"),
 	"mage": Color("#4d65b4"),
@@ -256,6 +258,42 @@ func _framed(column: Control, ratio: float) -> PanelContainer:
 	return panel
 
 
+## Linke Buchseite: Papier wie im Forscherbuch, Schrift in Tinte.
+func _page(column: Control, ratio: float) -> PanelContainer:
+	var panel := _framed(column, ratio)
+	if UiPalette.high_contrast or not ResourceLoader.exists(PAGE_TEXTURE):
+		return panel
+	var sb := StyleBoxTexture.new()
+	sb.texture = load(PAGE_TEXTURE)
+	sb.region_rect = Rect2(Vector2.ZERO, sb.texture.get_size() * Vector2(0.48, 1.0))
+	sb.set_content_margin_all(8)
+	panel.add_theme_stylebox_override("panel", sb)
+	return panel
+
+
+func _ink_label(text: String) -> Label:
+	var l := _label(text)
+	if not UiPalette.high_contrast:
+		l.add_theme_color_override("font_color", INK)
+	return l
+
+
+## Namenszeile im Buch: Tinte auf Papier, darunter ein Strich; gewählt = unterlegt.
+func _style_line(b: Button, marked: bool) -> void:
+	if UiPalette.high_contrast:
+		return
+	var line := StyleBoxFlat.new()
+	line.bg_color = Color(INK, 0.16 if marked else 0.0)
+	line.border_color = Color(INK, 0.45)
+	line.border_width_bottom = 1
+	line.content_margin_left = 3
+	line.content_margin_bottom = 1
+	for state: String in ["normal", "hover", "pressed"]:
+		b.add_theme_stylebox_override(state, line)
+	for prop: String in ["font_color", "font_hover_color", "font_pressed_color"]:
+		b.add_theme_color_override(prop, INK)
+
+
 func _draft_label(d: Dictionary) -> String:
 	var n := str(d["name"]).strip_edges()
 	return n if n != "" else "(ohne Namen)"
@@ -289,7 +327,7 @@ func _build_ui() -> void:
 	add_child(root)
 
 	var title := Label.new()
-	title.text = "Gruppe zusammenstellen"
+	title.text = "Gästebuch"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_color", Color("#f9c22b"))
 	root.add_child(title)
@@ -299,7 +337,7 @@ func _build_ui() -> void:
 	body.add_theme_constant_override("separation", 6)
 	root.add_child(body)
 	# Spalten in Rahmen wie im Spiel (#72: gleicher Stil wie der Spielrahmen)
-	body.add_child(_framed(_build_left(), 1.0))
+	body.add_child(_page(_build_left(), 1.0))
 	body.add_child(_framed(_build_editor(), 1.6))
 	body.add_child(_framed(_build_attributes(), 1.2))
 
@@ -313,7 +351,7 @@ func _build_ui() -> void:
 	_message_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	bottom.add_child(_message_label)
 	bottom.add_child(_button("Abbrechen", cancel))
-	_confirm_button = _button("Abenteuer beginnen", func() -> void: confirm())
+	_confirm_button = _button("Eintragen", func() -> void: confirm())
 	bottom.add_child(_confirm_button)
 
 
@@ -321,7 +359,7 @@ func _build_left() -> Control:
 	var box := VBoxContainer.new()
 	box.custom_minimum_size = Vector2(112, 0)
 	box.add_theme_constant_override("separation", 2)
-	box.add_child(_label("Gruppe"))
+	box.add_child(_ink_label("Wer übernachtet?"))
 	_slot_box = VBoxContainer.new()
 	_slot_box.add_theme_constant_override("separation", 1)
 	_slot_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -332,7 +370,7 @@ func _build_left() -> Control:
 	row.add_child(_add_button)
 	row.add_child(_remove_button)
 	box.add_child(row)
-	box.add_child(_label("Schnellstart"))
+	box.add_child(_ink_label("Schnellstart"))
 	_preset_select = OptionButton.new()
 	for pid: String in _preset_ids:
 		_preset_select.add_item(str(ClassRegistry.get_preset(pid).get("name", pid)))
@@ -534,6 +572,7 @@ func _refresh_slots() -> void:
 		b.custom_minimum_size = Vector2(112, 0)
 		if i == selected:
 			b.add_theme_color_override("font_color", Color("#f9c22b"))
+		_style_line(b, i == selected)
 		_slot_box.add_child(b)
 	_add_button.disabled = drafts.size() >= 6
 	_remove_button.disabled = drafts.size() <= 1

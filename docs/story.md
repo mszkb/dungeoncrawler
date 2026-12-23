@@ -74,8 +74,9 @@ links nach rechts“ geht, „ein unheimlicher Ort“ nicht.
 
 ## Anfang und Ende
 
-- **Anfang:** kein Intro. Die Gruppe steht im Wald, neben dem Weg hängt ein Aushang
-  (`sign_notice`). Er ist der erste Fund und startet `main_names`. Wer ihn übersieht,
+- **Anfang:** kein Intro. Die Gruppe trägt sich in ein Gästebuch ein (Gruppenerstellung) und
+  steht danach in einem Zimmer (`inn_1`, nächster Abschnitt). Draußen im Wald hängt neben dem
+  Weg ein Aushang (`sign_notice`). Er ist der erste Fund und startet `main_names`. Wer ihn übersieht,
   bekommt die Zusage später über Moos, Gerold oder Berta.
 - **Ende:** Nach dem Sieg über Velmor spricht niemand; die Gruppe hat sein Lineal. Damit geht
   der Turm auf, die erste Nacht beginnt, und der Rückweg zu Berta ist dunkel. Dort sprechen nur
@@ -83,6 +84,26 @@ links nach rechts“ geht, „ein unheimlicher Ort“ nicht.
   verwechselt. Line kommt vor, wenn `cellar_empty_bed` begonnen ist.
 
 ![Spielanfang](images/ui_start.png) ![Aushang](images/ui_start_notice.png)
+
+## Der Spielstart: ein Zimmer
+
+Niemand erklärt etwas, aber der nächste Schritt steht auf dem Tisch. Karte `inn_1`, nur im neuen
+Spiel (`game/opening_map`); Heimatort für Zauber bleibt der Wald (`game/start_map`).
+
+| Was man findet | Was es sagt |
+|---|---|
+| Tisch, Zettel | „Das Zimmer ist bezahlt. Der Stab gehört zum Tor im Wald.“ Das ist das Ziel |
+| Gästebuch neben der Tür | Die eigenen Namen (`{gruppe}`), alles davor ist ausgeschabt: dieselbe Hand wie bei Velmor |
+| Fenster | Mit Decken vernagelt, am Rand hell: Wer hier schläft, muss den Tag aussperren |
+| Kreidestriche | Fünf, unter dem ersten steht „Wald“: fünf Türme, einer hat einen Ort |
+| Betten | Frisch bezogen, der Staub davor ohne Fußspuren |
+| Schwelle im Wald | Hinter der Tür liegt `forest_1`. Zurück bleibt eine Türschwelle im Gras, kein Haus |
+
+Wer das Zimmer bezahlt hat und wohin das Haus verschwunden ist, bleibt offen. Alte Spielstände
+laden wie bisher; dort liegt im Startlager zusätzlich die Schwelle.
+
+![Gästebuch](images/ui_inn_creation.png) ![Zimmer](images/ui_inn_start.png)
+![Zettel](images/ui_inn_note.png) ![Schwelle](images/ui_inn_threshold.png)
 
 ## Der erste Turm
 

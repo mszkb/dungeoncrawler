@@ -70,7 +70,7 @@ func test_finds_point_to_real_things() -> void:
 			assert_true(FindSlots.KINDS.has(t.get_slice(":", 0)), "%s: %s" % [id, t])
 		var sources := 0
 		for key in ["entities", "nodes", "items"]:
-			sources += f.get(key, []).size()
+			sources += int(not f.get(key, []).is_empty())
 		assert_eq(sources, 1, "%s: Quelle" % id)
 		for i: String in f.get("items", []):
 			assert_false(ItemDB.get_item(i).is_empty(), "%s: %s" % [id, i])

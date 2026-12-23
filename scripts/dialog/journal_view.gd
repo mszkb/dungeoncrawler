@@ -424,7 +424,7 @@ func _page_find(f: Dictionary) -> void:
 	side.add_child(place)
 	top.add_child(side)
 	_page.add_child(top)
-	_text(DialogData.localize(f["text"]), _ink(), "Quote")
+	_text(Party.fill_names(DialogData.localize(f["text"])), _ink(), "Quote")
 	_text(DialogData.localize(f["note"]), _soft(), "Note")
 
 

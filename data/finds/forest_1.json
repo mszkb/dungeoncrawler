@@ -3,19 +3,19 @@
   "order": 1,
   "finds": [
     {
-      "id": "iron_rod",
-      "title": "Eisenstab",
-      "place": "Im Gepäck",
-      "image": "res://assets/gfx/icons/items/iron_rod.png",
-      "note": "Eisen, genau eine Elle. Kein Rost. Ein Ende rund und blank, das andere hohl, daumentief.",
+      "id": "threshold",
+      "title": "Türschwelle",
+      "place": "Lager, im Gras",
+      "image": "res://assets/gfx/deco/forest/threshold.png",
+      "note": "Granit, drei Ellen breit. Keine Mauer, kein Schutt, kein Balken. Die Tür ging nach außen auf.",
       "tags": [
-        "sign:iron",
+        "place:inn",
         "number:ell"
       ],
-      "items": [
-        "iron_rod"
+      "entities": [
+        "stone_threshold"
       ],
-      "text": "Keine Inschrift."
+      "text": "Eine Türschwelle aus Stein, blank getreten. Dahinter Gras. Kein Haus."
     },
     {
       "id": "notice",

@@ -1,0 +1,99 @@
+{
+  "comment": "Funde des Forscherbuchs auf dieser Karte. Format: README.md",
+  "order": 0,
+  "finds": [
+    {
+      "id": "iron_rod",
+      "title": "Eisenstab",
+      "place": "Im Gepäck",
+      "image": "res://assets/gfx/icons/items/iron_rod.png",
+      "note": "Eisen, genau eine Elle. Kein Rost. Ein Ende rund und blank, das andere hohl, daumentief.",
+      "tags": [
+        "sign:iron",
+        "number:ell"
+      ],
+      "items": [
+        "iron_rod"
+      ],
+      "text": "Keine Inschrift."
+    },
+    {
+      "id": "inn_note",
+      "title": "Zettel auf dem Tisch",
+      "place": "Zimmer, Tisch",
+      "image": "res://assets/gfx/deco/inn/table.png",
+      "note": "Eine Zeile, saubere Schrift. Der Abdruck im Tuch passt genau zum Eisenstab.",
+      "tags": [
+        "place:inn",
+        "number:ell"
+      ],
+      "entities": [
+        "inn_table"
+      ],
+      "text": "„Das Zimmer ist bezahlt. Der Stab gehört zum Tor im Wald.“ Keine Unterschrift. Daneben ein Tuch mit einem Abdruck, eine Elle lang."
+    },
+    {
+      "id": "inn_guestbook",
+      "title": "Gästebuch",
+      "place": "Zimmer, neben der Tür",
+      "image": "res://assets/gfx/deco/inn/guestbook.png",
+      "note": "Das Papier ist an den geschabten Stellen dünn, gegen das Licht fast durchsichtig.",
+      "tags": [
+        "place:inn",
+        "sign:struck"
+      ],
+      "entities": [
+        "inn_book"
+      ],
+      "text": "„{gruppe}“. Die Tinte ist noch feucht. Alle Zeilen davor sind ausgeschabt, von links nach rechts."
+    },
+    {
+      "id": "inn_window",
+      "title": "Verhängtes Fenster",
+      "place": "Zimmer, Nordwand",
+      "image": "res://assets/gfx/deco/inn/window.png",
+      "note": "Die Nägel sind rostig. Hinter den Decken scheint die Sonne.",
+      "tags": [
+        "place:inn"
+      ],
+      "entities": [
+        "inn_window"
+      ],
+      "text": "Drei Decken vor dem Fenster, ringsum festgenagelt. An den Rändern ist es hell."
+    },
+    {
+      "id": "inn_chalk",
+      "title": "Kreidestriche",
+      "place": "Zimmer, Nordwand",
+      "image": "res://assets/gfx/deco/inn/chalk.png",
+      "note": "Fünf Striche, gleiche Hand. Keiner ist durchgestrichen.",
+      "tags": [
+        "place:inn",
+        "number:five"
+      ],
+      "entities": [
+        "inn_chalk"
+      ],
+      "text": "Fünf Kreidestriche. Unter dem ersten steht „Wald“, unter den anderen nichts."
+    },
+    {
+      "id": "inn_beds",
+      "title": "Sechs Betten",
+      "place": "Zimmer",
+      "image": "res://assets/gfx/deco/inn/bed.png",
+      "note": "Das Leinen riecht nach Seife. Der Staub liegt auch unter den Betten gleichmäßig.",
+      "tags": [
+        "place:inn"
+      ],
+      "entities": [
+        "inn_bed_1",
+        "inn_bed_2",
+        "inn_bed_3",
+        "inn_bed_4",
+        "inn_bed_5",
+        "inn_bed_6"
+      ],
+      "text": "Sechs Betten, frisch bezogen. Auf dem Boden dicker Staub, ohne eine einzige Fußspur."
+    }
+  ]
+}

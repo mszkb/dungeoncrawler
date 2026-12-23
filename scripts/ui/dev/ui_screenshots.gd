@@ -141,6 +141,8 @@ func _run() -> void:
 		Events.interact_requested.emit(Game.mover.front_cell(), Dir.E)
 		layout.dialog_box.call("_finish_typing")
 		await _shot("start_notice")
+	if _wanted("inn"):
+		await _record_inn()
 	if _wanted("tower"):
 		await _record_tower()
 	if _wanted("contrast"):
@@ -178,6 +180,34 @@ func _run() -> void:
 
 ## Bildfolge: erst Ruhe, dann verteidigt sich die Gruppe jede Runde und die Gegner greifen an.
 ## Forscherbuch mit Funden aus allen Gebieten, einer offenen und einer gestrichenen Deutung.
+## Spielstart: Gästebuch, Zimmer, Schwelle im Wald.
+func _record_inn() -> void:
+	main.call("begin_new_game")
+	await _shot("inn_creation")
+	main.creation_scene.confirm()
+	await get_tree().create_timer(1.0).timeout  # Einblenden aus Schwarz
+	await _shot("inn_start")
+	_put(Vector2i(3, 3), Dir.N)
+	Events.interact_requested.emit(Game.mover.front_cell(), Dir.N)
+	layout.dialog_box.call("_finish_typing")
+	await _shot("inn_note")
+	layout.dialog_box.call("confirm")
+	_put(Vector2i(3, 4), Dir.E)
+	Events.interact_requested.emit(Game.mover.front_cell(), Dir.E)
+	layout.dialog_box.call("_finish_typing")
+	await _shot("inn_book")
+	layout.dialog_box.call("confirm")
+	_put(Vector2i(3, 3), Dir.S)
+	await _shot("inn_door")
+	_put(Vector2i(4, 2), Dir.N)
+	await _shot("inn_chalk")
+	Events.map_change_requested.emit("forest_1", Vector2i(3, 20), Dir.N)
+	await get_tree().create_timer(0.5).timeout
+	await _shot("inn_outside")
+	_put(Vector2i(3, 20), Dir.S)
+	await _shot("inn_threshold")
+
+
 ## Erster Turm: Weg vom Lager, Tor am Tag, erste Nacht, Innenraum, Rückweg.
 func _record_tower() -> void:
 	main.start_game()
@@ -232,7 +262,7 @@ func _record_book() -> void:
 		Quests.start(q)
 	layout.open_journal()
 	var book := layout.journal
-	book.call("select", 5)
+	book.call("select", 11)
 	await _shot("journal")
 	Research.toggle_laid("grey_year", "well_slab")
 	Research.toggle_laid("grey_year", "tablet_112")
@@ -241,7 +271,7 @@ func _record_book() -> void:
 	Research._strike("grey_year", "fever", "brew_page")
 	Research.choose_reading("grey_year", "struck")
 	book.call("show_tab", 1)
-	book.call("select", 8)
+	book.call("select", 14)
 	await _shot("journal_question")
 	book.call("show_tab", 2)
 	await _shot("journal_promises")

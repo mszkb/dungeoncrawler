@@ -658,6 +658,16 @@
           }
         ]
       }
+    },
+    {
+      "id": "stone_threshold",
+      "type": "sign",
+      "x": 3,
+      "y": 21,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/threshold.png",
+        "text": "Eine Türschwelle aus Stein, blank getreten. Dahinter Gras. Kein Haus."
+      }
     }
   ],
   "meta": {

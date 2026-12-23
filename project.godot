@@ -53,6 +53,7 @@ enabled=PackedStringArray("res://addons/gut/plugin.cfg")
 [game]
 
 start_map="forest_1"
+opening_map="inn_1"
 
 [gui]
 

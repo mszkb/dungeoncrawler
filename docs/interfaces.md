@@ -411,3 +411,10 @@ Siehe ADR 0003 (Wasser). Zellen `DungeonMap.Cell.WATER_DEEP` (`~`) und `WATER_SH
 - Funde können `items` als Auslöser haben (`data/finds/README.md`), Fragen `open: true`.
 - `keepsakes` in `data/classes/progression.json`: Gegenstände, die jede Gruppe besitzt, auch in
   alten Spielständen.
+
+## Spielstart (Besitz: Story/UI) – Nachtrag
+
+- `game/opening_map` (`inn_1`): Karte nach der Gruppenerstellung. `game/start_map` bleibt der
+  Heimatort (Zauber, Werkzeuge) und der Start ohne Menü.
+- `{gruppe}` in Schild- und Fundtexten wird durch die Namen der Gruppe ersetzt (`Party.fill_names`).
+- Ein Fund darf mehrere `entities` haben, wenn sie denselben Text tragen (Betten).

@@ -13,6 +13,7 @@ forest_1 ──Brunnen──> cellar_1 ──Treppe──> cellar_2 ──Treppe
 
 | Karte | Name | Biom | Größe | Party-Level | Gegnergruppen | Mini-/Endboss | Neue Mechanik |
 |---|---|---|---|---|---|---|---|
+| `inn_1` | Ein Zimmer (Spielstart) | inn | 7×8 | 1 | – | – | keine; Tür führt nur hinaus |
 | `forest_1` | Der Düsterwald | forest | 24×24 | 1–3 | `forest_wolves`, `forest_bandits`, `forest_boars`, `forest_spiders` | `forest_ogre` (Oger) | Schlüssel/Tür, Hebel→Gatter, Geheimpfade (Suchen) |
 | `crypt_1` | Die Gruft der Totenwache (optional) | vault | 16×17 | 2–4 | `vault_crypt_dead`, `vault_crypt_bones` | `vault_crypt_warden` (Gruftwächter) | Hebel, die mehrere Gitter wechseln; Knochennische als Schalter |
 | `cellar_1` | Der alte Keller | cellar | 24×24 | 3–5 | `cellar_rats`, `cellar_slimes` | `cellar_rat_king` | Druckplatte, versteckte Fallen, Fallgrube, Wandknopf, Dietrich, Hebel-Reihenfolge |

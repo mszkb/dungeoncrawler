@@ -1,0 +1,181 @@
+{
+  "format": 1,
+  "id": "inn_1",
+  "name": "Ein Zimmer",
+  "biome": "inn",
+  "start": {
+    "x": 3,
+    "y": 4,
+    "facing": "N"
+  },
+  "legend": {},
+  "blocks": [
+    "#######",
+    "#.....#",
+    "#.....#",
+    "#.....#",
+    "#.....#",
+    "###D###",
+    "###.###",
+    "#######"
+  ],
+  "entities": [
+    {
+      "id": "inn_door",
+      "type": "stairs",
+      "x": 3,
+      "y": 6,
+      "props": {
+        "target_map": "forest_1",
+        "target_x": 3,
+        "target_y": 20,
+        "target_facing": "N"
+      }
+    },
+    {
+      "id": "inn_table",
+      "type": "sign",
+      "x": 3,
+      "y": 2,
+      "props": {
+        "sprite": "res://assets/gfx/deco/inn/table.png",
+        "blocks": true,
+        "text": "„Das Zimmer ist bezahlt. Der Stab gehört zum Tor im Wald.“ Keine Unterschrift. Daneben ein Tuch mit einem Abdruck, eine Elle lang."
+      }
+    },
+    {
+      "id": "inn_window",
+      "type": "sign",
+      "x": 2,
+      "y": 1,
+      "facing": "N",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/inn/window.png",
+        "text": "Drei Decken vor dem Fenster, ringsum festgenagelt. An den Rändern ist es hell."
+      }
+    },
+    {
+      "id": "inn_chalk",
+      "type": "sign",
+      "x": 4,
+      "y": 1,
+      "facing": "N",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/inn/chalk.png",
+        "text": "Fünf Kreidestriche. Unter dem ersten steht „Wald“, unter den anderen nichts."
+      }
+    },
+    {
+      "id": "inn_book",
+      "type": "sign",
+      "x": 4,
+      "y": 4,
+      "props": {
+        "sprite": "res://assets/gfx/deco/inn/guestbook.png",
+        "blocks": true,
+        "text": "„{gruppe}“. Die Tinte ist noch feucht. Alle Zeilen davor sind ausgeschabt, von links nach rechts."
+      }
+    },
+    {
+      "id": "inn_bed_1",
+      "type": "sign",
+      "x": 1,
+      "y": 1,
+      "props": {
+        "sprite": "res://assets/gfx/deco/inn/bed.png",
+        "sprite_size": 0.95,
+        "blocks": true,
+        "text": "Sechs Betten, frisch bezogen. Auf dem Boden dicker Staub, ohne eine einzige Fußspur."
+      }
+    },
+    {
+      "id": "inn_bed_2",
+      "type": "sign",
+      "x": 5,
+      "y": 1,
+      "props": {
+        "sprite": "res://assets/gfx/deco/inn/bed.png",
+        "sprite_size": 0.95,
+        "blocks": true,
+        "text": "Sechs Betten, frisch bezogen. Auf dem Boden dicker Staub, ohne eine einzige Fußspur."
+      }
+    },
+    {
+      "id": "inn_bed_3",
+      "type": "sign",
+      "x": 1,
+      "y": 2,
+      "props": {
+        "sprite": "res://assets/gfx/deco/inn/bed.png",
+        "sprite_size": 0.95,
+        "blocks": true,
+        "text": "Sechs Betten, frisch bezogen. Auf dem Boden dicker Staub, ohne eine einzige Fußspur."
+      }
+    },
+    {
+      "id": "inn_bed_4",
+      "type": "sign",
+      "x": 5,
+      "y": 2,
+      "props": {
+        "sprite": "res://assets/gfx/deco/inn/bed.png",
+        "sprite_size": 0.95,
+        "blocks": true,
+        "text": "Sechs Betten, frisch bezogen. Auf dem Boden dicker Staub, ohne eine einzige Fußspur."
+      }
+    },
+    {
+      "id": "inn_bed_5",
+      "type": "sign",
+      "x": 1,
+      "y": 3,
+      "props": {
+        "sprite": "res://assets/gfx/deco/inn/bed.png",
+        "sprite_size": 0.95,
+        "blocks": true,
+        "text": "Sechs Betten, frisch bezogen. Auf dem Boden dicker Staub, ohne eine einzige Fußspur."
+      }
+    },
+    {
+      "id": "inn_bed_6",
+      "type": "sign",
+      "x": 5,
+      "y": 3,
+      "props": {
+        "sprite": "res://assets/gfx/deco/inn/bed.png",
+        "sprite_size": 0.95,
+        "blocks": true,
+        "text": "Sechs Betten, frisch bezogen. Auf dem Boden dicker Staub, ohne eine einzige Fußspur."
+      }
+    },
+    {
+      "id": "inn_rest",
+      "type": "safe_zone",
+      "x": 1,
+      "y": 1,
+      "props": {
+        "w": 5,
+        "h": 4,
+        "kind": "inn",
+        "text": "Ein Zimmer mit Betten. Sicherer Rastplatz."
+      }
+    }
+  ],
+  "meta": {
+    "author": "levels",
+    "level": 1,
+    "dark": false,
+    "recommended_party_level": [
+      1,
+      1
+    ],
+    "music": "",
+    "ambient": "",
+    "ambience": {
+      "light_full": 1.6,
+      "tint": "#fff0d8",
+      "fog_color": "#1a120c"
+    },
+    "notes": "Spielstart (docs/story.md): Zimmer einer Herberge, die es draußen nicht gibt. Einbahnstraße nach forest_1; dort liegt nur die Schwelle (stone_threshold). Keine Gegner."
+  }
+}

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="BiomeTheme" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/render/biome_theme.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/wall.png" id="2_wall"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/floor.png" id="3_floor"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/ceiling.png" id="4_ceiling"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/door.png" id="5_door"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/door_open.png" id="6_door_open"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/grate.png" id="7_grate"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/stairs_down.png" id="8_stairs_down"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/stairs_up.png" id="9_stairs_up"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/pit.png" id="10_pit"]
+
+[resource]
+script = ExtResource("1_script")
+id = "inn"
+display_name = "Zimmer"
+wall = ExtResource("2_wall")
+floor_tex = ExtResource("3_floor")
+ceiling = ExtResource("4_ceiling")
+door = ExtResource("5_door")
+door_open = ExtResource("6_door_open")
+grate = ExtResource("7_grate")
+stairs_down = ExtResource("8_stairs_down")
+stairs_up = ExtResource("9_stairs_up")
+pit = ExtResource("10_pit")
+has_ceiling = true
+sky_color = Color(0, 0, 0, 1)
+fog_color = Color(0.0471, 0.0392, 0.0549, 1)
+light_radius = 5.0
+light_full = 1.2
+ambient = 0.0
+light_steps = 5
+light_curve = 1.1
+flicker = 0.05
+tint = Color(1, 0.92, 0.82, 1)
+step_sfx = "res://assets/sfx/step_cellar.ogg"
