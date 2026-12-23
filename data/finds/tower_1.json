@@ -5,7 +5,7 @@
     {
       "id": "pin_table",
       "title": "Tisch mit fünf Stiften",
-      "place": "Turm, Mitte",
+      "place": "Kölner Dom, Mitte",
       "image": "res://assets/gfx/deco/vault/pin_table.png",
       "note": "Platte aus einem Stück. Die Stifte stehen nicht im Kreis, die Abstände sind ungleich.",
       "tags": [
@@ -21,7 +21,7 @@
     {
       "id": "slit_window",
       "title": "Scharte",
-      "place": "Turm, Westwand",
+      "place": "Kölner Dom, Westwand",
       "image": "res://assets/gfx/deco/vault/slit_window.png",
       "note": "Der Sims ist an zwei Stellen eingedrückt, nebeneinander, wie von Ellenbogen.",
       "tags": [
@@ -36,7 +36,7 @@
     {
       "id": "wall_marks",
       "title": "Ritzlinien",
-      "place": "Turm, Ostwand",
+      "place": "Kölner Dom, Ostwand",
       "image": "res://assets/gfx/deco/vault/wall_marks.png",
       "note": "Gerade, tief, von einer Hand. Der Abstand ist die Länge von Stab und Lineal zusammen.",
       "tags": [

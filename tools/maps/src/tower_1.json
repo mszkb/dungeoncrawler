@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "tower_1",
-  "name": "Der Turm",
+  "name": "Kölner Dom",
   "biome": "tower",
   "start": {
     "x": 4,
@@ -94,6 +94,6 @@
       "tint": "#c8ccd8",
       "fog_color": "#06080c"
     },
-    "notes": "Innenraum des ersten Turms (docs/story.md): keine Gegner, keine Musik. Drei Funde, offene Frage nach den übrigen Türmen."
+    "notes": "Innenraum des ersten Turms, des Kölner Doms (docs/story.md): keine Gegner, keine Musik. Drei Funde, offene Frage nach den übrigen Türmen."
   }
 }

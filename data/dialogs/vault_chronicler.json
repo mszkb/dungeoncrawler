@@ -65,6 +65,6 @@
         {"text": "Ruh dich aus.", "next": "end"}
       ]
     },
-    "ruler": {"text": "Damit hat er gestrichen, immer von links nach rechts. Es stammt aus dem Wald, von dem verschlossenen Tor. Es sei nur die Hälfte, hat er gesagt. Wovon, hat er nie herausgefunden.", "next": "end"}
+    "ruler": {"text": "Damit hat er gestrichen, immer von links nach rechts. Es stammt aus dem Wald, vom Tor des Kölner Doms. So nennt ihn unser ältestes Buch. Was Köln ist, steht nicht darin. Es sei nur die Hälfte, hat er gesagt. Wovon, hat er nie herausgefunden.", "next": "end"}
   }
 }

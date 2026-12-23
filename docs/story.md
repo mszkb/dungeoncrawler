@@ -86,8 +86,9 @@ links nach rechts“ geht, „ein unheimlicher Ort“ nicht.
 
 ## Der erste Turm
 
-Der Name ist noch offen. Bis dahin heißt er „Der Turm“ (`name` in `tower_1.json`, `place` in
-`data/finds/forest_1.json`).
+Der erste Turm ist der **Kölner Dom**, mitten im Wald. Der Wegweiser nennt ihn nur „der Dom“. Den
+vollen Namen kennt Selene aus dem ältesten Buch der Abtei (Fund `st_dom`); was Köln ist, weiß in der
+Mark niemand. Innen steht der Name als Ortsname am Kompass (`name` in `tower_1.json`).
 
 | Schritt | Wo | Was |
 |---|---|---|
