@@ -27,15 +27,26 @@ Dokuments stammt aus der Zeit davor und wird nach den offenen Antworten umgeschr
 | 1 Wer die Expedition ist | „Sie war schon einmal im Turm“ passt nicht mehr zu einem Turm, der zum ersten Mal aufgeht; entfällt |
 | 2 Archäologie, Forscherbuch | bleibt unverändert |
 | 3 Spielstart | bleibt, ohne die verklebte Seite mit den eigenen Namen |
-| 4 Reise | Stadt → Wald → Keller → Kanäle → Gewölbe → **erster Turm**. `plain_1`, `city_1`, `dom_1` bis `dom_3` entfallen |
+| 4 Reise | Stadt → Wald (Turm, verschlossen) → Keller → Kanäle → Gewölbe → zurück in den Wald → **erster Turm**. `plain_1`, `city_1`, `dom_1` bis `dom_3` entfallen |
 | 6 Etappen | 5 und 6 werden zu einer: Turm und Rückweg. Das Spiel wird deutlich kleiner |
 
-**Vorschlag für den Schluss.** Der Turm ist keine weitere lange Karte, sondern ein kurzer, stiller Ort nach
-Velmor. Der Spieler setzt den Stab selbst ein, ohne Rückfrage und ohne Text. Danach geht er zu Fuß durch
+**Vorschlag für den Schluss.** Der Turm ist keine weitere lange Karte, sondern ein kurzer, stiller Ort, den man
+nach Velmor betritt. Der Spieler setzt den Stab selbst ein, ohne Rückfrage und ohne Text. Danach geht er zu Fuß durch
 bekannte Karten zurück, die sich verändert haben. Was sich ändert, liest er an Orten und Figuren ab. Im
 Forscherbuch bleibt eine letzte Frage ohne Deutung stehen: der Anschluss an die übrigen Türme.
 
-**Offen:** Name und Ort des ersten Turms. Hier wird bewusst nichts dazu erfunden.
+**Ort (entschieden): Der erste Turm steht im Wald.** Vorschläge, was daraus folgt:
+
+- Man kommt früh an ihm vorbei und kann nichts tun. Das Tor ist zu, daneben eine Fuge. Er wird zum ersten
+  großen Fund im Buch und zum Ziel, ohne dass es jemand ausspricht.
+- Damit er nicht sofort aufgeht, fehlt etwas, das erst im Gewölbe liegt. Was das ist, ist offen.
+- Nach Velmor führt der Weg zurück durch bekannte Karten. Der Wald ist Anfang und Schluss.
+- Auf `forest_1` (24×24, Größe bleibt wegen alter Spielstände) stehen nur Fuß und Tor. Innen ist er eine
+  eigene kleine Karte.
+- Grafik: Turmfuß mit Tor als großes Bild im Wald, dazu Innenwände. Von Weitem ist er nach der geltenden
+  Sichtregel nicht zu sehen; eine Ausnahme bräuchte eine eigene Entscheidung.
+
+**Offen:** Name des ersten Turms. Hier wird bewusst keiner erfunden.
 
 ## Kurzfassung
 
