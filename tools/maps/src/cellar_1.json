@@ -84,7 +84,7 @@
           "gate_niche"
         ],
         "once": true,
-        "text": "Klick – eine Platte senkt sich. Seitlich hebt sich ein Gitter."
+        "text": "Klick. Seitlich hebt sich ein Gitter."
       }
     },
     "=": {
@@ -97,7 +97,7 @@
       "id": "gate_lair",
       "cell": "G",
       "props": {
-        "text": "Ein schweres Eisengitter. Dahinter quieken unzählige Ratten."
+        "text": "Eisengitter. Dahinter Quieken."
       }
     },
     "L": {
@@ -107,7 +107,7 @@
       "props": {
         "locked": true,
         "key": "cellar_key",
-        "locked_text": "Eine eisenbeschlagene Tür. Das Schlüsselloch ist rostig, aber intakt."
+        "locked_text": "Verschlossen. Eisenbeschläge, das Schlüsselloch rostig."
       }
     },
     "6": {
@@ -123,7 +123,7 @@
         ],
         "locked": true,
         "difficulty": 2,
-        "locked_text": "Die Waffentruhe ist verschlossen. Ein geschickter Dieb könnte sie öffnen."
+        "locked_text": "Verschlossen. Schmales Schloss, Kratzer von Dietrichen."
       }
     },
     "7": {
@@ -277,7 +277,7 @@
       "y": 16,
       "facing": "W",
       "props": {
-        "text": "Eine Reihe Haken für Bierkrüge, darunter Namen. Unter dem dritten Haken ist das Holz blank gescheuert. Der Krug daran ist voll.",
+        "text": "Bierkrüge an Haken, darunter Namen. Dritter Haken: kein Name, das Holz ist blank gescheuert. Der Krug ist voll.",
         "wall_sprite": "res://assets/gfx/deco/common/sign.png"
       }
     },
@@ -288,7 +288,7 @@
       "y": 6,
       "facing": "E",
       "props": {
-        "text": "Kerben im Türpfosten, jede ein Stück höher, daneben Jahreszahlen. Wessen Größe hier gemessen wurde, steht nicht mehr da.",
+        "text": "Kerben im Türpfosten, jede ein Stück höher, daneben Jahreszahlen. Kein Name.",
         "wall_sprite": "res://assets/gfx/deco/common/sign.png"
       }
     },
@@ -299,7 +299,7 @@
       "y": 20,
       "facing": "E",
       "props": {
-        "text": "Ein Brett voller Striche in Fünferbündeln. Die Wand daneben auch, bis zur Decke. Darunter: „Ablösung verspätet. Rigo.“",
+        "text": "Striche in Fünferbündeln, auf dem Brett, auf der Wand, bis zur Decke. Darunter: „Ablösung verspätet. Rigo.“",
         "wall_sprite": "res://assets/gfx/deco/common/inscription.png"
       }
     },
@@ -312,8 +312,7 @@
         "target_map": "forest_1",
         "target_x": 21,
         "target_y": 2,
-        "target_facing": "S",
-        "text": "Ihr klettert zurück ans Tageslicht."
+        "target_facing": "S"
       }
     },
     {
@@ -326,7 +325,6 @@
         "target_x": 2,
         "target_y": 2,
         "target_facing": "E",
-        "text": "Eine glitschige Treppe führt hinab in die Kanäle.",
         "clears_area": true
       }
     },
@@ -344,7 +342,7 @@
         ],
         "reveal": "button",
         "wall_sprite": "res://assets/gfx/deco/common/button.png",
-        "text": "Ihr drückt den losen Stein. Ein Stück Wand gleitet zur Seite!"
+        "text": "Der lose Stein gibt nach. Ein Stück Wand gleitet zur Seite."
       }
     },
     {
@@ -355,7 +353,7 @@
       "facing": "N",
       "props": {
         "wall_sprite": "res://assets/gfx/deco/common/inscription.png",
-        "text": "Gekritzelt: \"Erst die Mitte, dann der Norden, zuletzt der Süden.\""
+        "text": "„Erst die Mitte, dann der Norden, zuletzt der Süden.“"
       }
     },
     {
@@ -411,8 +409,8 @@
         "targets": [
           "gate_lair"
         ],
-        "text": "Mit lautem Rasseln hebt sich das Eisengitter im Süden!",
-        "fail_text": "Ein Klacken – dann fallen alle Hebel in ihre Ausgangslage zurück."
+        "text": "Rasseln. Im Süden hebt sich ein Eisengitter.",
+        "fail_text": "Klacken. Alle Hebel fallen zurück."
       }
     },
     {
@@ -424,7 +422,7 @@
         "w": 5,
         "h": 5,
         "kind": "camp",
-        "text": "Ein Lagerfeuer im alten Vorratsraum. Dicke Mauern und nur eine Tür: Hier überrascht euch niemand. Hier könnt ihr sicher rasten."
+        "text": "Lagerfeuer im Vorratsraum: dicke Mauern, eine Tür. Sicherer Rastplatz."
       }
     },
     {
@@ -445,7 +443,6 @@
       "x": 20,
       "y": 19,
       "props": {
-        "text": "Ein fetter, gekrönter Rattenleib erhebt sich aus dem Unrat!",
         "category": "warning"
       }
     },
@@ -458,7 +455,7 @@
         "w": 2,
         "h": 1,
         "kind": "camp",
-        "text": "Eine Feuerstelle in einer Mauernische. Drei Wände, ein Zugang: Eine Wache genügt. Hier könnt ihr sicher rasten."
+        "text": "Feuerstelle in einer Mauernische: drei Wände, ein Zugang. Sicherer Rastplatz."
       }
     },
     {
@@ -480,7 +477,7 @@
         "w": 2,
         "h": 1,
         "kind": "camp",
-        "text": "Ein altes Wachfeuer in einer engen Nische. Hier kommt immer nur einer durch, überraschen kann euch keiner. Hier könnt ihr sicher rasten."
+        "text": "Altes Wachfeuer in einer engen Nische, ein Zugang. Sicherer Rastplatz."
       }
     },
     {
@@ -502,7 +499,7 @@
         "w": 5,
         "h": 5,
         "kind": "inn",
-        "text": "Der Krumme Krug, Bertas Gasthaus. Die Wirtin lässt nichts Böses über die Schwelle, hier greift euch nie jemand an. Hier könnt ihr sicher rasten."
+        "text": "Der Krumme Krug, Gasthaus. Riegel an jeder Tür. Sicherer Rastplatz."
       }
     },
     {
@@ -523,7 +520,6 @@
       3,
       5
     ],
-    "enter_text": "Der alte Keller. Moder, Fässer und das Trippeln kleiner Füße.",
     "notes": "Level 2 (#52): Wirtin Berta nahe der Ankunft, Händler Gerold (erst nach prisoner_freed), Geist Ulf in der Zisterne (Ring liegt beim Rattenkönig), Hauptmann Rigo vor der Treppe nach unten (gibt vault_key), Druckplatte+Gitter (Nische mit Brecheisen für Rigo), versteckte Fallen, Fallgrube nach cellar_2, Wandknopf, Waffenkammer (Dietrich), Hebelrätsel, Mini-Boss Rattenkönig."
   }
 }

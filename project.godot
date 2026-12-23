@@ -30,6 +30,7 @@ Quests="*res://scripts/dialog/quests.gd"
 Idle="*res://scripts/idle/idle.gd"
 World="*res://scripts/core/world.gd"
 Survival="*res://scripts/survival/survival.gd"
+Research="*res://scripts/dialog/research.gd"
 
 [debug]
 

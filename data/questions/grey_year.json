@@ -1,0 +1,50 @@
+{
+  "id": "grey_year",
+  "title": "Was geschah im Grauen Jahr?",
+  "appears": {
+    "count": 2,
+    "finds": [
+      "flood_stone",
+      "well_slab",
+      "letter_jorun",
+      "brew_page",
+      "st_signpost",
+      "st_list",
+      "letter_abbot",
+      "tablet_112",
+      "st_selene"
+    ]
+  },
+  "readings": [
+    {
+      "id": "fever",
+      "text": "Die Kranken starben.",
+      "contradicted_by": [
+        "brew_page",
+        "tablet_112",
+        "well_slab"
+      ]
+    },
+    {
+      "id": "river",
+      "text": "Die Kranken ertranken.",
+      "contradicted_by": [
+        "flood_stone"
+      ]
+    },
+    {
+      "id": "struck",
+      "text": "Man strich die Kranken aus dem Buch. Sie starben nicht."
+    },
+    {
+      "id": "left",
+      "text": "Die Kranken zogen fort.",
+      "contradicted_by": [
+        "brew_page",
+        "mugs",
+        "st_ulf",
+        "st_signpost"
+      ]
+    }
+  ]
+}

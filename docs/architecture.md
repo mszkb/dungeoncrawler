@@ -29,9 +29,10 @@ ui/                  Themes, Fonts-Ressourcen (Bereich UI)
 | `Spells` | `scripts/spells/spells.gd` | Zauber-DB, Mana, Wirkung | Zauber |
 | `Combat` | `scripts/combat/combat.gd` | Kampfablauf | Kampf |
 | `Dialog` | `scripts/dialog/dialog.gd` | Dialog-Engine | Dialoge |
-| `Quests` | `scripts/dialog/quests.gd` | Quests, Journal | Dialoge |
+| `Quests` | `scripts/dialog/quests.gd` | Quests (im Buch: „Zusagen“) | Dialoge |
 | `Idle` | `scripts/idle/idle.gd` | Ressourcen, Tick, Offline | Idle |
 | `Survival` | `scripts/survival/survival.gd` | Fackeln, Dunkelheit, Proviant, Rasten ([`survival.md`](survival.md)) | Überleben |
+| `Research` | `scripts/dialog/research.gd` | Forscherbuch: Funde, Fragen, Deutungen ([`story.md`](story.md)) | Dialoge |
 
 Bereichs-Autoloads sind in M0 **Stubs** (registriert, leer). Der zuständige
 Bereich füllt sie. Neue Autoloads nur, wenn unvermeidbar – dann in

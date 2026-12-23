@@ -22,14 +22,14 @@ Eine Datei pro Quest: `data/quests/<quest_id>.json`. Laufzeit: Autoload `Quests`
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `id`, `title` | ja | |
-| `stages` | ja | Journal-Text je Stufe (String oder `{"text": …}`, lokalisierbar wie Dialogtexte) |
-| `description` | nein | Kurzbeschreibung im Journal |
-| `main` | nein | Hauptquest (im Journal oben) |
-| `done_text` / `fail_text` | nein | Journal-Eintrag beim Abschluss/Scheitern |
+| `stages` | ja | Notiz im Forscherbuch je Stufe, sachlich (String oder `{"text": …}`, lokalisierbar wie Dialogtexte) |
+| `description` | nein | Kurzbeschreibung im Forscherbuch |
+| `main` | nein | Hauptquest (im Forscherbuch oben) |
+| `done_text` / `fail_text` | nein | Notiz beim Abschluss/Scheitern |
 | `rewards` | nein | `gold`, `xp`, `items` (`{"id", "count"}` oder ID), `flags` (Name → Wert) |
 
 Zustände: `inactive` → `active` (Stufe 0 … n-1) → `done` | `failed`.
 API: `Quests.start(id)`, `set_stage(id, n)`, `advance(id)`, `complete(id)`, `fail(id)`,
 `get_state(id)`, `get_stage(id)`, `is_active(id)`, `is_done(id)`, `active_quests()`,
-`journal_entries()` (für die Journal-Ansicht), Signal `Quests.journal_changed`,
+`journal_entries()` (für die Buch-Ansicht), Signal `Quests.journal_changed`,
 global `Events.quest_updated(id)`.

@@ -1,31 +1,23 @@
 {
   "id": "outro",
-  "start": "p1",
-  "speaker": "narrator",
+  "start": "p2",
+  "speaker": "berta",
   "speakers": {
-    "narrator": {"name": ""},
     "berta": {"name": "Berta Krummkrug", "portrait": "res://assets/gfx/portraits/npc_innkeeper.png"},
     "anselm": {"name": "Dorfvorsteher Anselm", "portrait": "res://assets/gfx/portraits/npc_mayor.png"}
   },
   "nodes": {
-    "p1": {"text": "Mit einem letzten, beleidigten Seufzer zerfällt Magister Velmor zu Staub und Tintenklecksen. Die Seiten des Namensbuchs flattern, und Name um Name kehrt zurück: geflüstert, gerufen, gelacht.", "next": "p2"},
-    "p2": {"speaker": "berta", "text": "Knurrhahn! Der Hund heißt Knurrhahn!", "next": "p2b"},
+    "p2": {"text": "Knurrhahn! Der Hund heißt Knurrhahn!", "next": "p2b"},
     "p2b": {"branch": [
       {"if": {"quest": "cellar_empty_bed", "state": "inactive"}, "node": "p3"},
       {"node": "p_line"}
     ]},
-    "p_line": {"text": "Dann verstummt sie. Am Waldrand steht ein Kind, barfuß, und blinzelt ins Licht. Berta lässt den Krug fallen.", "next": "p3"},
+    "p_line": {"text": "Und da, am Waldrand … Kind, wo sind deine Schuhe? Line! LINE!", "next": "p3"},
     "p3": {
       "speaker": "anselm",
       "text": "Meine Helden! Hier sind die versprochenen 300 Gold. Habt Dank, Gunther, Hilde, und … ihr anderen beiden.",
       "effects": [{"quest_complete": "main_names"}, {"set_flag": "game_won"}],
-      "next": "p3b"
-    },
-    "p3b": {"branch": [
-      {"if": {"flag": "ferryman_has_name"}, "node": "p_pledge"},
-      {"node": "p4"}
-    ]},
-    "p_pledge": {"text": "Einer von euch nickt und braucht einen Augenblick zu lange, bis ihm einfällt, wie er wirklich heißt. Irgendwo schlägt Wasser an einen Kahn.", "next": "p4"},
-    "p4": {"text": "Manche Dinge vergisst man eben trotzdem.", "choices": [{"text": "Ende", "next": "end"}]}
+      "choices": [{"text": "Ende", "next": "end"}]
+    }
   }
 }

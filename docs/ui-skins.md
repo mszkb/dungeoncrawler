@@ -8,7 +8,7 @@
   `SlotFrame`, `CombatPanel`, `CombatPanelSolid`, `CombatPanelActive`. Ohne Skin-Textur
   bleiben die bisherigen Farben, bei Hohem Kontrast werden nie Texturen genutzt. Mit Skin
   bekommen auch Buttons, Panels und LineEdit Texturen.
-- Umgestellt sind Dialog-Box und Journal (keine eigenen StyleBoxen mehr), Kampf-Panels
+- Umgestellt sind Dialog-Box (keine eigenen StyleBoxen mehr), Kampf-Panels
   (`CombatUiWidgets.panel(…, variation)`, aktiver Charakter über `CombatPanelActive`),
   die Rahmen des Spielrahmens, Fenster (`make_window`) und Party-Slots (`SlotFrame`).
 - Das Dialog-Portrait ist 64 px groß (64er-Master). Der Party-Slot skaliert auf 32 px.

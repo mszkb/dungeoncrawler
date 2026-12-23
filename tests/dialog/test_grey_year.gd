@@ -192,7 +192,7 @@ func test_outro_variants_reach_the_end() -> void:
 	while Dialog.is_active():
 		seen.append(_node_id())
 		Dialog.choose(0)
-	assert_eq(seen, ["p1", "p2", "p_line", "p3", "p_pledge", "p4"] as Array[String])
+	assert_eq(seen, ["p2", "p_line", "p3"] as Array[String])
 
 
 func test_notes_on_maps_are_picked_up_once() -> void:

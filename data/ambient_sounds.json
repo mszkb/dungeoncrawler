@@ -1,5 +1,5 @@
 {
-  "comment": "Zufällige Umgebungsgeräusche (#75). Pausen in Sekunden Echtzeit, nur beim Erkunden. when = alle Tags müssen gelten, when_any = mindestens einer (Tags aus World.tags(), z. B. time:night). pan: left|right|center|random. weight: relative Häufigkeit; cooldown: Mindestabstand für dasselbe Geräusch. volume_db gleicht die gemessene Lautheit (ebur128) auf ca. -24 LUFS an, seltene/schreckhafte Geräusche leiser und mit langem Cooldown.",
+  "comment": "Zufällige Umgebungsgeräusche (#75). Pausen in Sekunden Echtzeit, nur beim Erkunden. when = alle Tags müssen gelten, when_any = mindestens einer (Tags aus World.tags(), z. B. time:night). pan: left|right|center|random. weight: relative Häufigkeit; cooldown: Mindestabstand für dasselbe Geräusch. volume_db gleicht die gemessene Lautheit (ebur128) auf ca. -24 LUFS an, seltene/schreckhafte Geräusche leiser und mit langem Cooldown. Glocken fehlen mit Absicht (docs/story.md, Klangregel): forest_bell und vault_toll liegen nur noch als Dateien vor.",
   "pause_min": 25.0,
   "pause_max": 70.0,
   "first_pause": 12.0,
@@ -112,14 +112,6 @@
       }
     ],
     "forest": [
-      {
-        "id": "forest_bell",
-        "file": "res://assets/sfx/random/forest_bell.ogg",
-        "volume_db": -9.0,
-        "pan": "random",
-        "weight": 1,
-        "cooldown": 600
-      },
       {
         "id": "forest_branch",
         "file": "res://assets/sfx/random/forest_branch.ogg",
@@ -331,14 +323,6 @@
         "pan": "random",
         "weight": 3,
         "cooldown": 90
-      },
-      {
-        "id": "vault_toll",
-        "file": "res://assets/sfx/random/vault_toll.ogg",
-        "volume_db": -2.8,
-        "pan": "random",
-        "weight": 1,
-        "cooldown": 600
       },
       {
         "id": "vault_whispers",

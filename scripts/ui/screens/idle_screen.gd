@@ -33,7 +33,7 @@ func build() -> void:
 	_auto_btn.name = "AutoExplore"
 	left.add_child(_auto_btn)
 	left.add_child(
-		UiWidgets.label("Die Basis arbeitet weiter,\nauch wenn ihr fort seid.", UiPalette.MUTED)
+		UiWidgets.label("Die Basis arbeitet weiter,\nauch bei beendetem Spiel.", UiPalette.MUTED)
 	)
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL

@@ -70,7 +70,7 @@ func test_report_text() -> void:
 	assert_string_contains(text, "+1850 Gold")
 	assert_false(text.contains("Erz"), "0-Gewinne weglassen")
 	assert_string_contains(text, "• Ereignis")
-	assert_string_contains(UiOfflineReport.report_text({}), "nichts geschehen")
+	assert_string_contains(UiOfflineReport.report_text({}), "Keine Erträge")
 
 
 func test_report_event_opens_dialog() -> void:

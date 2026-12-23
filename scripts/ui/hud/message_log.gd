@@ -79,7 +79,7 @@ static func bump_text(p: Vector2i, d: int, reason: String) -> String:
 		"grate":
 			return "Ein Gitter versperrt den Weg – irgendwo muss ein Mechanismus sein."
 		"water":
-			return "Tiefes Wasser. Ohne Boot oder Schwimmkunst kommt ihr hier nicht weiter."
+			return "Tiefes Wasser. Nur mit Boot oder Schwimmkunst."
 		"blocker":
 			if map == null:
 				return ""

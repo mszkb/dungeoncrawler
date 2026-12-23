@@ -233,7 +233,7 @@ Levels eigene Fallbacks inkl. Vorrat (Savegame-Key `levels`). Gegenstände löse
   `Game.load_map` (Engine). Besuchte Karten bleiben mit Zustand in `Game.map_states`.
 - `LevelAmbience` (Kind von `DungeonObjects`) bei jedem Kartenwechsel:
   kurzer **Schwarz-Fade** (0,35 s, Eingabesperre `level_fade`; keine Kamera-Tweens),
-  **Übergangstext** im Log (`meta.enter_text`), **Musik/Ambient** aus
+  **Ortsname** im Log (kein Übergangstext, siehe `docs/story.md` „Wer spricht?“), **Musik/Ambient** aus
   `meta.music`/`meta.ambient` oder dem BiomeTheme (`Audio.play_music/play_ambient`),
   **Licht/Nebel-Overrides** aus `meta.ambience` (`fog_color`, `sky_color`, `tint`,
   `light_full`, `ambient`, `light_curve`, `light_steps`, `flicker`) als Kopie des

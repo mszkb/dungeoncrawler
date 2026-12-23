@@ -3,8 +3,7 @@
   "start": "root",
   "speaker": "moos",
   "speakers": {
-    "moos": {"name": "Bruder Moos", "portrait": "res://assets/gfx/portraits/npc_hermit.png"},
-    "narrator": {"name": ""}
+    "moos": {"name": "Bruder Moos", "portrait": "res://assets/gfx/portraits/npc_hermit.png"}
   },
   "keywords": {
     "name|wer|moos": "who",
@@ -98,7 +97,7 @@
     "age_early": {"text": "Alt genug für schlechte Knie. Genauer habe ich es nie ausgerechnet. Komisch eigentlich.", "next": "root"},
     "age_wait": {"text": "Die Liste muss im Gewölbe liegen. Ich versuche inzwischen, nicht weiterzuzählen.", "next": "after"},
     "age": {"text": "Na, so alt wie … Als die Abtei geschlossen wurde, war ich Novize. Das war, lasst mich rechnen …", "next": "age_count"},
-    "age_count": {"speaker": "narrator", "text": "Er zählt an den Fingern. Dann an den Pilzen. Dann hört er auf zu zählen und betrachtet seine Hände, als gehörten sie jemand anderem.", "next": "age_ask"},
+    "age_count": {"text": "Neun, zehn … jetzt sind die Finger alle. Ich nehme die Pilze dazu. Elf, zwölf … Nein. Das sind zu viele. Sind das meine Hände?", "next": "age_ask"},
     "age_ask": {
       "text": "Hundert Jahre. Das kann doch nicht stimmen. In der Abtei gab es eine Novizenliste. Wenn ihr sie findet … sagt mir, wer ich war.",
       "choices": [

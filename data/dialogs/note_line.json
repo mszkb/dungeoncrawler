@@ -1,11 +1,11 @@
 {
   "id": "note_line",
   "start": "read",
-  "speaker": "narrator",
-  "speakers": {"narrator": {"name": ""}},
+  "speaker": "sheet",
+  "speakers": {"sheet": {"name": "Holzschild"}},
   "nodes": {
     "read": {
-      "text": "Ein Holzschild an einer Schnur, in ungelenker Schrift: „LINE. Wenn verloren, bitte zum Krummen Krug bringen.“ Auf der Rückseite steht mit frischer Tinte, sehr ordentlich: „Freiwillig abgegeben.“",
+      "text": "„LINE. Wenn verloren, bitte zum Krummen Krug bringen.“ Rückseite: „Freiwillig abgegeben.“",
       "effects": [{"give_item": "note_line"}, {"remove_entity": "note_line"}],
       "choices": [{"text": "(Einstecken)", "next": "end"}]
     }

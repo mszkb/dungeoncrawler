@@ -131,7 +131,8 @@ UI_SKIN = {"panel": [32, 32], "window": [32, 32], "dialog_box": [32, 32],
            "title_bar": [36, 16], "line_edit": [32, 14], "button_normal": [36, 18],
            "button_hover": [36, 18], "button_pressed": [36, 18], "button_disabled": [36, 18],
            "view_frame": [48, 48], "title_bg": [640, 360],
-           "frame_pillar": [112, 250], "frame_ground": [128, 128]}
+           "frame_pillar": [112, 250], "frame_ground": [128, 128],
+           "book_page": [400, 250]}  # Forscherbuch, selfmade.py
 # v1.4 (additiv): Boden-Clutter je Biom, 3 Varianten pro Motiv (KI, ElevenLabs), 64×64
 CLUTTER = {
     "forest": ["stones", "mushrooms", "leaves", "twigs", "tufts", "roots", "moss"],

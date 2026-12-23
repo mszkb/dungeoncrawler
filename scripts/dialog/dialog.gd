@@ -18,6 +18,8 @@ const SAVE_KEY := "dialog"
 const INPUT_BLOCK := "dialog"
 const MAX_HOPS := 32
 const TEXT_DIALOG_ID := "_text"
+## Antwort des Gegenübers auf ein unbekanntes Stichwort (ohne eigenes keyword_unknown).
+const UNKNOWN_KEYWORD := "Dazu fällt mir nichts ein."
 
 ## Optionaler Party-Ersatz (Tests). null = Autoload "Party".
 var party: Object = null
@@ -175,13 +177,7 @@ func ask(keyword: String) -> bool:
 	if _dialog.has("keyword_unknown"):
 		_goto(str(_dialog["keyword_unknown"]))
 		return false
-	var who := str(_node.get("speaker", ""))
-	var text := (
-		"%s weiß dazu nichts zu sagen." % who
-		if not who.is_empty()
-		else "Darauf gibt es keine Antwort."
-	)
-	_show_virtual(text)
+	_show_virtual(UNKNOWN_KEYWORD)
 	return false
 
 
@@ -443,10 +439,20 @@ func _evaluate_dict(d: Dictionary) -> bool:
 			var key := str(d["seen"])
 			if not ":" in key:
 				key = "%s:%s" % [_dialog_id, key]
-			result = int(_seen.get(key, 0)) > 0
+			result = has_seen(key)
+		"reading":
+			var r := Research.reading(str(d["reading"]))
+			result = r == str(d["is"]) if d.has("is") else not r.is_empty()
+		"find":
+			result = Research.has_find(str(d["find"]))
 		_:
 			push_warning("Dialog: unbekannte Bedingung %s" % JSON.stringify(d))
 	return result
+
+
+## Wurde der Knoten "dialog:knoten" schon einmal gezeigt?
+func has_seen(key: String) -> bool:
+	return int(_seen.get(key, 0)) > 0
 
 
 static func _truthy(v: Variant) -> bool:
@@ -500,14 +506,14 @@ func apply_effect(e: Dictionary) -> void:
 			DialogPartyAccess.remove_item(p, str(e[key]), int(e.get("count", 1)))
 		"give_gold":
 			if DialogPartyAccess.add_gold(p, int(e[key])):
-				Events.log_message("Ihr erhaltet %d Gold." % int(e[key]), "loot")
+				Events.log_message("%d Gold erhalten" % int(e[key]), "loot")
 		"take_gold":
 			DialogPartyAccess.add_gold(p, -int(e[key]))
 		"give_xp":
 			DialogPartyAccess.give_xp(p, int(e[key]))
 		"heal_party":
 			DialogPartyAccess.heal_all(p, true)
-			Events.log_message("Die Party ist wieder bei Kräften.", "info")
+			Events.log_message("Leben und Mana voll.", "info")
 		"log":
 			Events.log_message(DialogData.localize(e[key]), str(e.get("category", "dialog")))
 		"encounter":
@@ -524,6 +530,8 @@ func apply_effect(e: Dictionary) -> void:
 			var eid := _speaker_id if e[key] is bool else str(e[key])
 			if Game.map != null and Game.map.remove_entity(eid):
 				Events.entity_changed.emit(eid)
+		"find":
+			Research.add_find(str(e[key]))
 		"end":
 			_end_requested = true
 		_:

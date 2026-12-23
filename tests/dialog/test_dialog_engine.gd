@@ -177,7 +177,7 @@ func test_keywords() -> void:
 	assert_true(Dialog.ask("  WER "))
 	assert_eq(Dialog.current_node().text, "Ich bin der Testwirt.")
 	assert_false(Dialog.ask("Drachen"))
-	assert_string_contains(Dialog.current_node().text, "nichts zu sagen")
+	assert_string_contains(Dialog.current_node().text, "fällt mir nichts ein")
 	Dialog.choose(0)
 	assert_eq(Dialog.current_node().text, "Ich bin der Testwirt.", "zurück zum Knoten")
 

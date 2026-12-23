@@ -20,7 +20,7 @@ const CONTROLS := [
 	["open_inventory", "Inventar"],
 	["open_character", "Charakter"],
 	["open_spellbook", "Zauberbuch"],
-	["open_journal", "Journal"],
+	["open_journal", "Forscherbuch"],
 	["rest", "Rasten"],
 	["toggle_torch", "Fackel anzünden / löschen"],
 	["pause", "Pause / Menü"],

@@ -1,0 +1,34 @@
+{
+  "comment": "Funde des Forscherbuchs auf dieser Karte. Format: README.md",
+  "order": 4,
+  "finds": [
+    {
+      "id": "watch",
+      "title": "Gedenktafel der Totenwache",
+      "place": "Gruft, Grabkammer",
+      "image": "res://assets/gfx/deco/vault/memorial.png",
+      "note": "Bronze. Zwölf Zeilen, mit demselben Werkzeug entfernt. „Unvergessen“ blieb stehen.",
+      "tags": [
+        "sign:struck"
+      ],
+      "entities": [
+        "sign_burial"
+      ],
+      "text": "Zwölf Zeilen, jede herausgekratzt. Darunter: „Die Totenwache. Unvergessen.“"
+    },
+    {
+      "id": "warden",
+      "title": "Stimme in der Halle",
+      "place": "Gruft, Halle",
+      "image": "res://assets/gfx/deco/vault/sarcophagus.png",
+      "note": "Gehört, nicht gelesen. Sie kam aus der Rüstung, nicht aus dem Sarg.",
+      "tags": [
+        "sign:no_name"
+      ],
+      "entities": [
+        "trigger_warden"
+      ],
+      "text": "„Wer ... war ich?“"
+    }
+  ]
+}

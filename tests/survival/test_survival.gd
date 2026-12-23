@@ -97,7 +97,7 @@ func test_last_torch_leaves_darkness() -> void:
 	_no_torches()
 	_steps(Survival.torch_left)
 	assert_false(Survival.torch_lit)
-	assert_has(_log, "Eure letzte Fackel erlischt.")
+	assert_has(_log, "Letzte Fackel abgebrannt.")
 	assert_eq(Game.light_bonus, 0.0)
 	assert_lt(Game.sight_limit, 3.0)
 	assert_eq(Game.mover.sight_depth, 2, "Karte zeichnet weniger mit")
@@ -315,7 +315,7 @@ func test_every_safe_place_is_safe_and_says_why() -> void:
 			World.set_time_of_day(23.0)
 			assert_eq(float(Survival.rest_info()["chance"]), 0.0, z["id"])
 			assert_true(Combat.director.random_source_at(pos).is_empty(), z["id"])
-			assert_string_contains(Survival.safety_text(), "sicher rasten")
+			assert_string_contains(Survival.safety_text(), "Sicherer Rastplatz")
 			assert_eq(Survival.safety_text(), str(z["props"]["text"]))
 			assert_has(_log, Survival.safety_text(), "%s beim Betreten" % z["id"])
 

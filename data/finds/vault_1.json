@@ -1,0 +1,102 @@
+{
+  "comment": "Funde des Forscherbuchs auf dieser Karte. Format: README.md",
+  "order": 5,
+  "finds": [
+    {
+      "id": "letter_abbot",
+      "title": "Brief des Abtes",
+      "place": "Gewölbe, Nordwesten",
+      "image": "res://assets/gfx/deco/common/note.png",
+      "note": "Büttenpapier, Siegel gebrochen. Abt Korvin an den Archivar. Kein Datum, aber es geht um Kranke.",
+      "tags": [
+        "person:abbot",
+        "person:archivist",
+        "time:grey_year",
+        "sign:struck"
+      ],
+      "nodes": [
+        "note_abbot:read"
+      ],
+      "text": "„Bruder Archivar! Der Tod liest aus unserem Buch. Also streicht, wen er holen will. Die Kranken. Die Kinder zuerst. Gott wird es verstehen. Und wenn nicht, streicht auch ihn. Korvin, Abt.“"
+    },
+    {
+      "id": "novices",
+      "title": "Novizenliste",
+      "place": "Westflügel",
+      "image": "res://assets/gfx/deco/common/notebook.png",
+      "note": "Leder, Goldschnitt. Ein einziger Eintrag durchgestrichen, mit Lineal.",
+      "tags": [
+        "person:moos",
+        "person:archivist",
+        "sign:struck"
+      ],
+      "nodes": [
+        "note_novices:read"
+      ],
+      "text": "„Aurel Lindgrund, genannt Moos, weil er lieber im Gras schläft als in der Zelle.“ Durchgestrichen. Am Rand: „Grund: Mitleid.“"
+    },
+    {
+      "id": "tablet_112",
+      "title": "Tafel „Gerettet“",
+      "place": "Gewölbe, Haupthalle",
+      "image": "res://assets/gfx/deco/vault/memorial.png",
+      "note": "Marmor, mannshoch. Hundertzwölf Zeilen, einzeln ausgemeißelt. Die Überschrift ist unversehrt und blank geputzt.",
+      "tags": [
+        "number:112",
+        "sign:struck",
+        "place:abbey"
+      ],
+      "entities": [
+        "sign_struck"
+      ],
+      "text": "„Gerettet“. Darunter hundertzwölf Zeilen, jede ausgemeißelt."
+    },
+    {
+      "id": "scratches",
+      "title": "Zerkratzter Name",
+      "place": "Gang vor der Bibliothek",
+      "image": "res://assets/gfx/deco/vault/tablet.png",
+      "note": "Fingernagel oder Griffel. Viele Male geschrieben, jedes Mal zerkratzt. Die Selbstlaute fehlen.",
+      "tags": [
+        "sign:struck",
+        "person:archivist"
+      ],
+      "entities": [
+        "sign_wendelin"
+      ],
+      "text": "In die Wand geritzt, viele Male übereinander zerkratzt: „W nd l n“."
+    },
+    {
+      "id": "st_selene",
+      "title": "Selene: der Abend",
+      "place": "Gewölbe, Haupthalle",
+      "image": "res://assets/gfx/portraits/npc_chronicler.png",
+      "note": "Aussage. Sie sah dabei zur Wand.",
+      "tags": [
+        "time:grey_year",
+        "number:112",
+        "sign:struck"
+      ],
+      "nodes": [
+        "vault_chronicler:grey_voice"
+      ],
+      "text": "„Hundertzwölf Zeilen an einem Abend. Ich habe eine klare Stimme, hieß es immer. Mehr sage ich dazu nicht. Es hängt alles an der Wand, ihr müsst nur lesen.“"
+    },
+    {
+      "id": "st_grey",
+      "title": "Selene: Graues Jahr",
+      "place": "Gewölbe, Haupthalle",
+      "image": "res://assets/gfx/portraits/npc_chronicler.png",
+      "note": "Aussage. Die Chronistin war dabei.",
+      "tags": [
+        "time:grey_year",
+        "sign:struck",
+        "person:abbot"
+      ],
+      "nodes": [
+        "vault_chronicler:grey_told"
+      ],
+      "text": "„Das Fieber kam. Der Abt glaubte, der Tod lese aus unserem Buch vor. Also ließ er die Kranken streichen. Sie starben nicht. Sie hörten nur auf, jemand zu sein. Die ersten Schemen hat das Mitleid gemacht.“"
+    }
+  ]
+}

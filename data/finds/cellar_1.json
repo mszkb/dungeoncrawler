@@ -1,0 +1,98 @@
+{
+  "comment": "Funde des Forscherbuchs auf dieser Karte. Format: README.md",
+  "order": 2,
+  "finds": [
+    {
+      "id": "brew_page",
+      "title": "Seite aus dem Braubuch",
+      "place": "Braugewölbe",
+      "image": "res://assets/gfx/deco/common/notebook.png",
+      "note": "Fettfleckiges Papier, Lohnliste. Der Eintrag steht zwischen Hopfen und Hefe.",
+      "tags": [
+        "person:hemmo",
+        "person:abbot",
+        "sign:struck",
+        "sign:stayed"
+      ],
+      "nodes": [
+        "note_hemmo:read"
+      ],
+      "text": "„Lehrling Hemmo Traut. Lohn gestrichen, denn der Abt hat den Namen gestrichen. Er kommt trotzdem jeden Morgen. Ich stelle ihm einen Krug hin. Er trinkt nicht. Er schaut nur.“"
+    },
+    {
+      "id": "mugs",
+      "title": "Der dritte Haken",
+      "place": "Braugewölbe",
+      "image": "res://assets/gfx/deco/common/sign.png",
+      "note": "Eichenholz. Der Name war eingebrannt und ist abgeschliffen. Staub auf allen Krügen, nur auf dem vollen nicht.",
+      "tags": [
+        "person:hemmo",
+        "sign:struck",
+        "sign:stayed"
+      ],
+      "entities": [
+        "sign_mugs"
+      ],
+      "text": "Bierkrüge an Haken, darunter Namen. Dritter Haken: kein Name, das Holz ist blank gescheuert. Der Krug ist voll."
+    },
+    {
+      "id": "heights",
+      "title": "Kerben im Türpfosten",
+      "place": "Durchgang im Keller",
+      "image": "res://assets/gfx/deco/common/sign.png",
+      "note": "Tannenholz. Die oberste Kerbe ist hell, höchstens ein Jahr alt. Höhe: ein Kind von sieben oder acht.",
+      "tags": [
+        "person:line",
+        "sign:no_name"
+      ],
+      "entities": [
+        "sign_heights"
+      ],
+      "text": "Kerben im Türpfosten, jede ein Stück höher, daneben Jahreszahlen. Kein Name."
+    },
+    {
+      "id": "tally",
+      "title": "Die Strichliste",
+      "place": "Wachstube",
+      "image": "res://assets/gfx/deco/common/inscription.png",
+      "note": "Kreide, später Kohle, zuletzt ein Nagel. Über viertausend Striche.",
+      "tags": [
+        "person:rigo",
+        "place:abbey"
+      ],
+      "entities": [
+        "sign_tally"
+      ],
+      "text": "Striche in Fünferbündeln, auf dem Brett, auf der Wand, bis zur Decke. Darunter: „Ablösung verspätet. Rigo.“"
+    },
+    {
+      "id": "st_ulf",
+      "title": "Ulf: der volle Krug",
+      "place": "Bierkeller",
+      "image": "res://assets/gfx/portraits/npc_ghost.png",
+      "note": "Aussage. Ulf hat den Krug jeden Abend selbst hingestellt.",
+      "tags": [
+        "person:hemmo",
+        "sign:stayed"
+      ],
+      "nodes": [
+        "cellar_ghost:hemmo"
+      ],
+      "text": "„Der Krug am dritten Haken. Den spült man nicht, hat mein Meister gesagt, den stellt man voll hin. Morgens war er immer noch voll. Aber warm.“"
+    },
+    {
+      "id": "st_berta",
+      "title": "Bertas Hund",
+      "place": "Schankraum",
+      "image": "res://assets/gfx/portraits/npc_innkeeper.png",
+      "note": "Aussage. Der Hund hört noch, wenn sie pfeift.",
+      "tags": [
+        "sign:no_name"
+      ],
+      "nodes": [
+        "cellar_innkeeper:dog"
+      ],
+      "text": "„Mein Hund! Er heißt … er heißt … Verflixt! Seit Neumond weiß ich's nicht mehr. Wer meinem Hund den Namen klaut, kriegt's mit mir zu tun!“"
+    }
+  ]
+}

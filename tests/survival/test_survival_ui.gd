@@ -80,7 +80,7 @@ func test_campfire_opens_rest_window_with_reason() -> void:
 	Events.interact_requested.emit(Vector2i(15, 9), Dir.E)
 	var s := layout.screens.get_screen("rest") as UiRestScreen
 	assert_true(s.is_open)
-	assert_string_contains(s._why.text, "sicher rasten")
+	assert_string_contains(s._why.text, "Sicherer Rastplatz")
 	assert_string_contains(s._values["Überfall"].text, "sicher")
 	assert_true(layout.dungeon_view.entity_nodes.has("campfire_corridor"))
 

@@ -9,8 +9,6 @@ extends Node
 const CHARACTER_CREATION := "res://scenes/party/character_creation.tscn"
 ## Mögliche Signalnamen des Charakter-Generators (#31) – Duck-Typing.
 const CREATION_DONE_SIGNALS := ["finished", "party_created", "completed", "confirmed", "done"]
-## Dialog, der nach der Party-Erstellung startet (Bereich Dialoge)
-const INTRO_DIALOG := "intro"
 const CREATION_CANCEL_SIGNALS := ["cancelled", "canceled", "back", "aborted"]
 
 @export var start_map: String = "test_16"
@@ -141,12 +139,15 @@ func _on_party_ready() -> void:
 	if UiData.members().is_empty():
 		UiData.create_default_party()
 	start_game(false)
-	Events.dialog_requested.emit(INTRO_DIALOG, "")
 
 
 ## Startet ein Spiel auf der Startkarte. `default_party`: Standard-Party anlegen.
 func start_game(default_party := true) -> void:
 	Game.reset()
+	# Vor dem Laden der Karte: Gespräche, Zusagen und Buch gehören zum alten Spiel
+	Dialog.reset()
+	Quests.reset()
+	Research.reset()
 	if default_party and (not UiData.has_real_party() or UiData.members().is_empty()):
 		UiData.create_default_party()
 	UiAutomapNotes.get_instance().clear()
@@ -154,7 +155,6 @@ func start_game(default_party := true) -> void:
 	Game.mode = Game.Mode.EXPLORE
 	Game.load_map(get_start_map())
 	_enter_game()
-	Events.log_message("Eure Gruppe betritt den Dungeon.", "system")
 
 
 func _enter_game() -> void:

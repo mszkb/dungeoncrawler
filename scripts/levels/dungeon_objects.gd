@@ -122,6 +122,7 @@ func _use_wall_object(e: Dictionary) -> bool:
 			return true
 		"sign":
 			_say(str(e.get("props", {}).get("text", "...")))
+			Events.entity_examined.emit(str(e.get("id", "")))
 			return true
 		"secret":
 			var p: Dictionary = e.get("props", {})
@@ -152,7 +153,7 @@ func _use_edge(here: Vector2i, dir: int) -> bool:
 			if sec.is_empty():
 				Game.set_edge(here, dir, DungeonMap.Edge.OPEN)
 				_sfx("secret")
-				_say("Ihr tastet die Wand ab ... ein verborgener Durchgang!")
+				_say("Ein Teil der Wand gibt nach: ein Durchgang.")
 				return true
 			var reveal := str(sec.get("props", {}).get("reveal", "search"))
 			if sec.get("type") == "secret" and reveal == "search":
@@ -210,7 +211,7 @@ func _unlock(e: Dictionary, what: String) -> bool:
 		if n > 1:
 			_say(
 				(
-					"Die %s hat %d Schlösser – euch fehlen noch %d Schlüssel."
+					"Verschlossen. %s mit %d Schlössern, %d Schlüssel fehlen."
 					% [what, n, missing.size()]
 				)
 			)
@@ -222,7 +223,7 @@ func _unlock(e: Dictionary, what: String) -> bool:
 		for k in keys:
 			if p.get("consume_key", false):
 				party.remove_item(k)
-		_say(str(p.get("unlock_text", "Ihr schließt die %s auf." % what)))
+		_say(str(p.get("unlock_text", "%s aufgeschlossen." % what)))
 	p["locked"] = false
 	e["props"] = p
 	_changed(e)
@@ -236,6 +237,7 @@ func _use_floor_object(e: Dictionary) -> bool:
 			return true
 		"sign":
 			_say(str(e.get("props", {}).get("text", "...")))
+			Events.entity_examined.emit(str(e.get("id", "")))
 			return true
 		"campfire":
 			Events.rest_requested.emit()
@@ -278,7 +280,7 @@ func activate_switch(e: Dictionary) -> void:
 	if p.has("text"):
 		_say(str(p["text"]))
 	elif e.get("type") == "lever":
-		_say("Ihr legt den Hebel um. Irgendwo rumpelt es.")
+		_say("Der Hebel ist umgelegt. Etwas rumpelt.")
 	else:
 		_say("Klick.", "info", false)
 	if p.has("sequence"):
@@ -295,7 +297,7 @@ func _activate_plate(e: Dictionary) -> void:
 	p["on"] = true
 	e["props"] = p
 	_sfx("lever")
-	_say(str(p.get("text", "Klick – eine Platte senkt sich unter euren Füßen.")))
+	_say(str(p.get("text", "Klick. Eine Bodenplatte senkt sich.")))
 	if p.has("sequence"):
 		_sequence_input(str(p["sequence"]), str(e.get("id", "")))
 	else:
@@ -452,7 +454,7 @@ func _on_player_bumped(pos: Vector2i, dir: int, reason: String) -> void:
 	p["revealed"] = true
 	ill["props"] = p
 	_changed(ill)
-	_say(str(p.get("text", "Eure Hand greift durch den Stein – eine Illusion!")))
+	_say(str(p.get("text", "Der Stein ist keiner. Die Hand geht hindurch.")))
 	Game.mover.step(dir)
 
 
@@ -502,7 +504,7 @@ func _give(loot: Array, display := "") -> void:
 		return
 	if item_id == "gold":
 		_sfx("pickup_gold")
-		_say("Ihr findet %d Gold." % n, "loot")
+		_say("%d Gold" % n, "loot")
 	else:
 		_sfx("pickup_item")
 		var label := display if not display.is_empty() else item_id
@@ -533,7 +535,7 @@ func _trap_effect(p: Dictionary, source_id: String) -> void:
 	match str(p.get("kind", "spikes")):
 		"pit":
 			_sfx("fall")
-			_say(str(p.get("text", "Der Boden gibt nach – ihr stürzt in die Tiefe!")), "warning")
+			_say(str(p.get("text", "Der Boden bricht ein.")), "warning")
 			party.damage(dmg, "physical", "all")
 			if p.has("target_map"):
 				Events.map_change_requested.emit(
@@ -571,7 +573,7 @@ func try_disarm(e: Dictionary, skill_override: int = -1) -> bool:
 	var p: Dictionary = e.get("props", {})
 	var difficulty := int(p.get("difficulty", 1))
 	var ok := false
-	var who_name := "Ihr"
+	var who_name := "Jemand"
 	if skill_override >= 0:
 		if skill_override == 0:
 			_say("Niemand in der Gruppe versteht sich aufs Entschärfen.")
@@ -651,9 +653,7 @@ func _on_cell_entered(cell: Vector2i) -> void:
 	if LevelRules.is_safe(map, cell) and not LevelRules.is_safe(map, prev):
 		_say(LevelRules.safe_text(map, cell))
 	elif not LevelRules.is_safe(map, prev) and LevelRules.is_beside_camp(map, cell):
-		_say(
-			"Feuerschein fällt aus einem geschützten Winkel neben euch. Dort könnt ihr sicher rasten."
-		)
+		_say("Feuerschein nebenan. Sicherer Rastplatz.")
 	var floating := is_levitating()
 	var has_trap := false
 	# Kopie, da Gegenstände beim Aufheben entfernt werden
@@ -678,7 +678,7 @@ func _on_cell_entered(cell: Vector2i) -> void:
 			"trigger":
 				_fire_trigger(e, false)
 	if not has_trap and not floating and map.get_cell(cell) == DungeonMap.Cell.PIT:
-		_say("Ihr stolpert in eine Grube.", "warning")
+		_say("Eine Grube.", "warning")
 		party.damage(PIT_DAMAGE, "physical", "all")
 
 
@@ -692,11 +692,16 @@ func _transport(e: Dictionary) -> void:
 		clear_area(map.id)
 	if e.get("type") == "teleporter":
 		_sfx("secret")
-		_say(str(p.get("text", "Die Welt verschwimmt – ihr steht woanders.")))
+		_say_if_text(p)
 	else:
 		_sfx("stairs")
-		_say(str(p.get("text", "Ihr nehmt die Treppe.")))
+		_say_if_text(p)
 	Events.map_change_requested.emit(target_map, target, facing)
+
+
+func _say_if_text(p: Dictionary) -> void:
+	if p.has("text"):
+		_say(str(p["text"]))
 
 
 ## Trigger: props.text, set_flag, dialog, encounter (Gruppe), once, requires_flag.
@@ -714,6 +719,7 @@ func _fire_trigger(e: Dictionary, forced: bool) -> void:
 	e["props"] = p
 	if p.has("text"):
 		_say(str(p["text"]), str(p.get("category", "info")))
+	Events.entity_examined.emit(str(e.get("id", "")))
 	if p.has("set_flag"):
 		Game.set_flag(str(p["set_flag"]), p.get("flag_value", true))
 	if p.has("dialog"):

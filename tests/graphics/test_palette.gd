@@ -9,6 +9,8 @@ const MONSTER_PALETTE := "res://assets/palettes/monster-dark.hex"
 const DECO_PALETTE := "res://assets/palettes/deco-dark.hex"
 const UI_PALETTE := "res://assets/palettes/ui-dark.hex"
 const VFX_PALETTE := "res://assets/palettes/vfx-dark.hex"
+const PAPER_PALETTE := "res://assets/palettes/paper.hex"
+const BOOK_PAGE := "res://assets/gfx/ui/book_page.png"
 const INTERIOR_PALETTE := "res://assets/palettes/interior-dark.hex"
 ## Der erste passende Pfad gilt; Boden-Clutter bleibt bei Resurrect 64.
 const DARK := {
@@ -56,6 +58,8 @@ func _read(path: String) -> Dictionary:
 func _palette_for(path: String) -> Dictionary:
 	if path in MONSTER_FIGURES:
 		return _dark[MONSTER_PALETTE]
+	if path == BOOK_PAGE:
+		return _read(PAPER_PALETTE)
 	if path in MIXED:
 		return _colors.merged(_dark[INTERIOR_PALETTE])
 	for dir: String in DARK:

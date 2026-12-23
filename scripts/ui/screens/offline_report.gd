@@ -43,12 +43,10 @@ static func report_text(r: Dictionary) -> String:
 		return "\n".join(lines)
 	var secs := int(r.get("seconds", r.get("offline_seconds", 0)))
 	if secs > 0:
-		lines.append("Ihr wart %s fort." % UiWidgets.format_duration(secs))
+		lines.append("Abwesend: %s" % UiWidgets.format_duration(secs))
 	var gains: Dictionary = r.get("gains", r.get("resources", {}))
 	if not gains.is_empty():
-		lines.append(
-			"[color=#%s]Eure Basis hat erwirtschaftet:[/color]" % UiPalette.GOLD.to_html(false)
-		)
+		lines.append("[color=#%s]Ertrag der Basis:[/color]" % UiPalette.GOLD.to_html(false))
 		for res: String in gains:
 			var v := float(gains[res])
 			if v != 0.0:
@@ -57,5 +55,5 @@ static func report_text(r: Dictionary) -> String:
 		for e: Variant in r.get(key, []):
 			lines.append("• " + str(e))
 	if lines.is_empty():
-		lines.append("In eurer Abwesenheit ist nichts geschehen.")
+		lines.append("Keine Erträge.")
 	return "\n".join(lines)

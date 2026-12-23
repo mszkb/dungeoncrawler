@@ -1,0 +1,50 @@
+{
+  "comment": "Funde des Forscherbuchs auf dieser Karte. Format: README.md",
+  "order": 3,
+  "finds": [
+    {
+      "id": "shield_line",
+      "title": "Holzschild",
+      "place": "Kanäle, Fasslager",
+      "image": "res://assets/gfx/deco/common/note.png",
+      "note": "Kinderschrift auf einem Fassdeckel. Die Rückseite ist von Erwachsenen beschrieben.",
+      "tags": [
+        "person:line",
+        "sign:given"
+      ],
+      "nodes": [
+        "note_line:read"
+      ],
+      "text": "„LINE. Wenn verloren, bitte zum Krummen Krug bringen.“ Rückseite: „Freiwillig abgegeben.“"
+    },
+    {
+      "id": "leaf_oda",
+      "title": "Feuchtes Blatt",
+      "place": "Kanäle, Osten",
+      "image": "res://assets/gfx/deco/common/note.png",
+      "note": "Feucht, gewellt. Jede Zeile kürzer als die vorige, die letzte fast ohne Tinte.",
+      "tags": [
+        "person:oda",
+        "sign:fading"
+      ],
+      "nodes": [
+        "note_oda:read"
+      ],
+      "text": "„Ich bin Oda Sommerlicht. Ich bin Oda Sommerlicht. Ich bin Oda Sommer. Ich bin Oda. Ich bin.“"
+    },
+    {
+      "id": "chalk",
+      "title": "Kreideschrift",
+      "place": "Kanäle, Fasslager",
+      "image": "res://assets/gfx/deco/common/inscription.png",
+      "note": "Kreide auf nassem Stein, oft erneuert. Darunter Kniespuren.",
+      "tags": [
+        "sign:given"
+      ],
+      "entities": [
+        "sign_cult"
+      ],
+      "text": "Kreide, über den Fässern: „Wer nichts mehr heißt, dem fehlt auch niemand. Gebt ab. Es tut nicht weh. Es tut nie wieder weh.“"
+    }
+  ]
+}

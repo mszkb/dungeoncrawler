@@ -3,8 +3,7 @@
   "start": "root",
   "speaker": "pfahl",
   "speakers": {
-    "pfahl": {"name": "Wegweiser „Pfahl“", "portrait": "res://assets/gfx/portraits/npc_signpost.png"},
-    "narrator": {"name": ""}
+    "pfahl": {"name": "Wegweiser „Pfahl“", "portrait": "res://assets/gfx/portraits/npc_signpost.png"}
   },
   "keywords": {
     "name|wer|pfahl": "who",
@@ -17,11 +16,10 @@
   },
   "nodes": {
     "root": {"branch": [
-      {"if": {"seen": "look"}, "node": "again"},
-      {"node": "look"}
+      {"if": {"any": [{"seen": "hello"}, {"seen": "look"}]}, "node": "again"},
+      {"node": "hello"}
     ]},
-    "look": {"speaker": "narrator", "text": "Ein schiefer Wegweiser. Auf allen vier Armen steht dasselbe: „Nicht hier.“ Dann räuspert er sich.", "next": "hello"},
-    "hello": {"text": "Was glotzt ihr so? Noch nie einen sprechenden Pfahl gesehen?", "next": "menu"},
+    "hello": {"text": "Ja, auf allen vier Armen steht „Nicht hier“. Das stimmt auch jedes Mal. Was glotzt ihr so? Noch nie einen sprechenden Pfahl gesehen?", "next": "menu"},
     "again": {"text": "Ihr schon wieder. Ich zeige immer noch in alle Richtungen gleichzeitig. Das ist eine Kunst.", "next": "menu"},
     "menu": {
       "text": "Also? Ich habe nicht ewig Zeit. Doch, eigentlich schon.",

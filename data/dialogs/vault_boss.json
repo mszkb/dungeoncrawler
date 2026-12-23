@@ -28,6 +28,7 @@
         {"text": "Gib die Namen zurück!", "next": "refuse"},
         {"text": "Warum tust du das?", "next": "why"},
         {"text": "Im Grauen Jahr hast du die Kranken gestrichen.", "if": {"any": [{"flag": "knows_grey_year"}, {"item": "note_abbot"}]}, "next": "grey"},
+        {"text": "Bruder Archivar.", "if": {"reading": "who_strikes", "is": "archivist"}, "once": true, "effects": [{"give_xp": 60}], "next": "archivist"},
         {"text": "Wendelin.", "if": {"flag": "knows_true_name"}, "next": "true_name"},
         {"text": "(Angreifen)", "next": "fight"}
       ]
@@ -35,6 +36,7 @@
     "refuse": {"text": "„Gebt die Namen zurück, bitte, Magister.“ So heißt das korrekt. Und nein.", "next": "menu"},
     "why": {"text": "Weil man sich an mich erinnern soll! Nur an mich. Hundert Jahre habe ich katalogisiert, und wer kennt meinen Namen? Niemand! Bald kennen alle nur noch einen einzigen Namen, nämlich meinen.", "next": "menu"},
     "grey": {"text": "Gerettet habe ich sie! Kein Einziger ist gestorben. Dass sie seitdem auch nicht leben, steht auf einem anderen Blatt. Ich habe es abgeheftet.", "next": "menu"},
+    "archivist": {"text": "So hat mich lange niemand genannt. Das war ein Amt, müsst ihr wissen, kein Name. Der Name steht hier irgendwo an der Wand. Ich habe ihn oft genug zerkratzt. Bemüht euch nicht, es fehlen die Selbstlaute.", "next": "menu"},
     "selene": {"text": "Sie hat mir die Namen diktiert, wisst ihr. Hundertzwölf Stück, ohne einen einzigen Versprecher. Beneidenswerte Diktion. Hat sie das nicht erwähnt?", "next": "menu"},
     "who": {"text": "Magister Velmor! Archivar, Kalligraph, Kerzenloser. Merkt es euch. Ihr werdet es ohnehin bald als Einziges wissen.", "next": "menu"},
     "true_name": {

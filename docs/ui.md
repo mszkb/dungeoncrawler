@@ -44,7 +44,7 @@ Rahmen im Wizardry-7-Stil (#72), Maße und Modi: [`docs/ui-layout.md`](ui-layout
 | Optionen, Speicherplätze, Credits (#21) | Pause / Titel | `options_screen.tscn`, `save_slots.tscn`, `credits_screen.tscn` |
 | Textbox (#23, veraltet) | – (API) | `textbox.tscn`; im Spiel stattdessen Text-Modus des unteren Rands |
 | Zauberbuch | B | `spellbook_screen.tscn` (rahmt `scenes/spells/spell_menu.tscn`) |
-| Journal | J / Pausemenü | `scenes/dialog/journal.tscn` (Bereich Dialoge) |
+| Forscherbuch | J / Pausemenü | `scenes/dialog/journal.tscn` (Bereich Dialoge) |
 | Game-Over | `Events.party_wiped` | `game_over_screen.tscn` |
 
 Schnellspeichern F5 / Schnellladen F9 (Platz 1), Autosave (Platz 0) beim
@@ -62,7 +62,7 @@ Im Spiel liegen alle Fenster in der **Mitte** (`UiScreenHost.content_rect` = 400
 | ![](images/ui_title.png) | ![](images/ui_pause.png) | ![](images/ui_options.png) |
 | **Dialog (Text-Modus)** | **Flavor-Text** | **Kampf** |
 | ![](images/ui_dialog.png) | ![](images/ui_flavor.png) | ![](images/ui_combat.png) |
-| **Journal** | **Hoher Kontrast** | **Zauberbuch** |
+| **Forscherbuch** | **Hoher Kontrast** | **Zauberbuch** |
 | ![](images/ui_journal.png) | ![](images/ui_contrast.png) | ![](images/ui_spellbook.png) |
 
 ## Spielablauf (#21)
@@ -85,8 +85,8 @@ Im Spiel liegen alle Fenster in der **Mitte** (`UiScreenHost.content_rect` = 400
   `UiBottomBar` schaltet über `Events.dialog_started`/`dialog_ended` um. Hinweise beim
   Benutzen (Schild, Truhe, verschlossene Tür) kommen über `Events.flavor_text` →
   `Dialog.show_text`; Anlaufen und Routine bleiben im Log.
-- **Journal (#47)**: im `OverlayHost` (Mitte); nach der Party-Erstellung startet
-  `Events.dialog_requested("intro", "")`.
+- **Forscherbuch (#47)**: im `OverlayHost` (Mitte), Papierseite `ui/book_page.png`, bei
+  hohem Kontrast Weiß auf Schwarz. Kein Intro nach der Party-Erstellung.
 - **Zauberbuch**: `scenes/spells/spell_menu.tscn` (`SpellMenu`), Taste B.
 - **Level-Up**: `Party.character_leveled_up` öffnet den Dialog, sobald wieder erkundet wird.
 - **Auto-Kampf (#39)**: Preset je Charakter im Charakterbogen (`Combat.set_auto_rules`).

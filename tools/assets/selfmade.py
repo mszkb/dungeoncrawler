@@ -171,6 +171,40 @@ def dust():
     return img
 
 
+def book_page(w=400, h=250):
+    """Aufgeschlagenes Forscherbuch (Mitte des Rahmens): Ledereinband, zwei Seiten, Falz.
+
+    Bewusst flach und hell, damit die Tinte darauf lesbar bleibt. Eigene Palette
+    (assets/palettes/paper.hex), weil Papier in Resurrect 64 nur grobe Stufen hätte.
+    """
+    import numpy as np  # noqa: PLC0415
+    rnd = np.random.default_rng(81)
+
+    def cloud(cell):
+        g = rnd.random((h // cell + 2, w // cell + 2)) * 255
+        big = Image.fromarray(g.astype("uint8")).resize(
+            ((w // cell + 2) * cell, (h // cell + 2) * cell), Image.BICUBIC)
+        return np.asarray(big, dtype=float)[:h, :w] / 255 - 0.5
+
+    y, x = np.mgrid[0:h, 0:w].astype(float)
+    light = 1 + cloud(48) * 0.07 + cloud(12) * 0.04 + (rnd.random((h, w)) - 0.5) * 0.025
+    edge = np.minimum.reduce([x - 5, w - 6 - x, y - 5, h - 6 - y])
+    light -= np.clip(1 - edge / 14, 0, 1) ** 2 * 0.16  # vergilbter Rand
+    fold = np.abs(x - (w - 1) / 2)
+    light -= np.clip(1 - fold / 12, 0, 1) ** 2 * 0.34  # Falz
+    img = np.clip(np.array([212, 190, 150], dtype=float) * light[..., None], 0, 255)
+    leather = np.array([74, 46, 32], dtype=float) * (1 + cloud(6) * 0.3)[..., None]
+    img[edge < 0] = leather[edge < 0]
+    img[(edge >= 0) & (edge < 1)] = (120, 96, 66)  # Schnitt der unteren Blätter
+    rim = np.minimum.reduce([x, w - 1 - x, y, h - 1 - y])
+    img[rim < 1] = (38, 24, 18)
+    with open(os.path.join(ROOT, "assets/palettes/paper.hex"), encoding="utf-8") as f:
+        pal = np.array([[int(s[i:i + 2], 16) for i in (0, 2, 4)] for s in f.read().split()])
+    near = ((img[:, :, None, :] - pal[None, None]) ** 2).sum(-1).argmin(-1)
+    out = np.dstack([pal[near], np.full((h, w), 255)]).astype("uint8")
+    return Image.fromarray(out, "RGBA")
+
+
 NAMED = {
     "forest_wall": forest_wall, "forest_wall_2": forest_wall_2,
 }
@@ -180,6 +214,7 @@ BY_PATH = {
     G + "weather/rain_2.png": lambda: rain(2, 12),
     G + "weather/rain_3.png": lambda: rain(3, 16),
     G + "weather/dust_1.png": dust,
+    G + "ui/book_page.png": book_page,
 }
 for _i, (_sz, _v) in enumerate([(2, 0), (2, 1), (3, 0), (3, 1), (5, 0), (5, 1)], 1):
     BY_PATH[G + f"weather/snow_{_i}.png"] = (lambda sz=_sz, v=_v: snow(sz, v))

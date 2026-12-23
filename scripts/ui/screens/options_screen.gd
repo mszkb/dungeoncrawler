@@ -188,6 +188,7 @@ func _build_text() -> void:
 	_check(page, "high_contrast", "Hoher Kontrast", "Schwarz/Weiß-Oberfläche")
 	_check(page, "large_text", "Große Schrift", "Log und Textboxen doppelt so groß")
 	_check(page, "enemy_anim", "Gegner bewegen sich im Kampf", "Zucken, Sprung und Aufblitzen")
+	_check(page, "open_traces", "Offene Spuren auf der Karte", "Punkte, wo noch ein Fund wartet")
 	var hb := _row(page, "Textgeschwindigkeit")
 	var s := HSlider.new()
 	s.min_value = 0
@@ -241,7 +242,9 @@ func _build_keys() -> void:
 func refresh() -> void:
 	for key: String in VOLUMES:
 		(_controls[key] as HSlider).set_value_no_signal(float(UiSettings.get_value(key)))
-	for key in ["palette", "fullscreen", "high_contrast", "large_text", "enemy_anim"]:
+	for key in [
+		"palette", "fullscreen", "high_contrast", "large_text", "enemy_anim", "open_traces"
+	]:
 		(_controls[key] as CheckBox).set_pressed_no_signal(bool(UiSettings.get_value(key)))
 	var ws := _controls["window_scale"] as OptionButton
 	ws.select(ws.get_item_index(int(UiSettings.get_value("window_scale"))))

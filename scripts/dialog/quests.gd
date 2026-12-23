@@ -97,7 +97,7 @@ func start(quest_id: String) -> bool:
 		return false
 	_order += 1
 	_states[quest_id] = {"state": ACTIVE, "stage": 0, "order": _order}
-	Events.log_message("Neue Aufgabe: %s" % get_title(quest_id), "dialog")
+	Events.log_message("Im Buch: %s" % get_title(quest_id), "dialog")
 	_add_log(quest_id, stage_text(quest_id, 0))
 	_changed(quest_id)
 	return true
@@ -117,7 +117,7 @@ func set_stage(quest_id: String, stage: int) -> bool:
 		return false
 	_states[quest_id]["stage"] = stage
 	_add_log(quest_id, stage_text(quest_id, stage))
-	Events.log_message("Aufgabe aktualisiert: %s" % get_title(quest_id), "dialog")
+	Events.log_message("Im Buch ergänzt: %s" % get_title(quest_id), "dialog")
 	_changed(quest_id)
 	return true
 
@@ -139,7 +139,7 @@ func complete(quest_id: String) -> bool:
 	_states[quest_id]["state"] = DONE
 	var q := get_quest(quest_id)
 	_add_log(quest_id, DialogData.localize(q.get("done_text", "Erledigt.")))
-	Events.log_message("Aufgabe erfüllt: %s" % get_title(quest_id), "dialog")
+	Events.log_message("Eingelöst: %s" % get_title(quest_id), "dialog")
 	_grant_rewards(q.get("rewards", {}))
 	_changed(quest_id)
 	return true
@@ -151,7 +151,7 @@ func fail(quest_id: String) -> bool:
 	_states[quest_id]["state"] = FAILED
 	var q := get_quest(quest_id)
 	_add_log(quest_id, DialogData.localize(q.get("fail_text", "Gescheitert.")))
-	Events.log_message("Aufgabe gescheitert: %s" % get_title(quest_id), "dialog")
+	Events.log_message("Nicht eingelöst: %s" % get_title(quest_id), "dialog")
 	_changed(quest_id)
 	return true
 
@@ -160,16 +160,16 @@ func _grant_rewards(rewards: Dictionary) -> void:
 	var p := DialogPartyAccess.resolve(party)
 	var gold := int(rewards.get("gold", 0))
 	if gold > 0 and DialogPartyAccess.add_gold(p, gold):
-		Events.log_message("Ihr erhaltet %d Gold." % gold, "loot")
+		Events.log_message("%d Gold erhalten" % gold, "loot")
 	for it: Variant in rewards.get("items", []):
 		var item_id := str(it.get("id", "")) if it is Dictionary else str(it)
 		var n := int(it.get("count", 1)) if it is Dictionary else 1
 		if DialogPartyAccess.add_item(p, item_id, n):
-			Events.log_message("Ihr erhaltet: %s ×%d" % [DialogData.item_name(item_id), n], "loot")
+			Events.log_message("Erhalten: %s ×%d" % [DialogData.item_name(item_id), n], "loot")
 	var xp := int(rewards.get("xp", 0))
 	if xp > 0:
 		DialogPartyAccess.give_xp(p, xp)
-		Events.log_message("Die Party erhält %d Erfahrung." % xp, "loot")
+		Events.log_message("%d Erfahrung" % xp, "loot")
 	var flags: Dictionary = rewards.get("flags", {})
 	for f: String in flags:
 		Game.set_flag(f, flags[f])

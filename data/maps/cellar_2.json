@@ -121,7 +121,7 @@
           "secret_sewer"
         ],
         "once": true,
-        "text": "Klick. Irgendwo im Osten schabt Stein über Stein."
+        "text": "Klick. Im Osten schabt Stein über Stein."
       }
     },
     {
@@ -144,7 +144,7 @@
       "props": {
         "locked": true,
         "key": "wine_key",
-        "locked_text": "Die Tür zum Weinkeller ist verschlossen."
+        "locked_text": "Verschlossen. Auf der Tür: „Weinkeller“."
       }
     },
     {
@@ -230,7 +230,7 @@
         "locked": true,
         "key": "vault_key",
         "consume_key": false,
-        "locked_text": "Das Tor zum Gewölbe. Hauptmann Rigo oben im Keller trägt den Schlüssel."
+        "locked_text": "Verschlossen. Ins Eisen gestanzt: „Schlüssel beim Hauptmann der Wache.“"
       }
     },
     {
@@ -277,7 +277,7 @@
       "y": 12,
       "facing": "W",
       "props": {
-        "text": "Mit Kreide über den Fässern: „Wer nichts mehr heißt, dem fehlt auch niemand. Gebt ab. Es tut nicht weh. Es tut nie wieder weh.“",
+        "text": "Kreide, über den Fässern: „Wer nichts mehr heißt, dem fehlt auch niemand. Gebt ab. Es tut nicht weh. Es tut nie wieder weh.“",
         "wall_sprite": "res://assets/gfx/deco/common/inscription.png"
       }
     },
@@ -290,8 +290,7 @@
         "target_map": "cellar_1",
         "target_x": 21,
         "target_y": 22,
-        "target_facing": "W",
-        "text": "Ihr steigt zurück in den Keller."
+        "target_facing": "W"
       }
     },
     {
@@ -304,7 +303,6 @@
         "target_x": 2,
         "target_y": 2,
         "target_facing": "E",
-        "text": "Uralte Stufen führen hinab in die Gewölbe ...",
         "clears_area": true
       }
     },
@@ -326,7 +324,7 @@
       "x": 5,
       "y": 3,
       "props": {
-        "text": "Hier unten ist es stockfinster. Ein Lichtzauber oder eine Fackel wäre hilfreich."
+        "text": "Kein Licht. Fackel oder Lichtzauber nötig."
       }
     },
     {
@@ -335,7 +333,6 @@
       "x": 3,
       "y": 12,
       "props": {
-        "text": "Vermummte Gestalten murmeln vor einem Altar aus Fässern!",
         "category": "warning"
       }
     },
@@ -348,7 +345,7 @@
         "w": 2,
         "h": 1,
         "kind": "camp",
-        "text": "Ein trockener Winkel mit Feuerstelle. Im Wasser der Kanäle hört ihr jeden Schritt, lange bevor jemand da ist. Hier könnt ihr sicher rasten."
+        "text": "Trockener Winkel mit Feuerstelle, ringsum Wasser. Sicherer Rastplatz."
       }
     },
     {
@@ -370,7 +367,7 @@
         "w": 2,
         "h": 1,
         "kind": "camp",
-        "text": "Ein Wachfeuer in einer Mauernische. Drei Wände, ein Zugang: Von hinten kommt hier niemand. Hier könnt ihr sicher rasten."
+        "text": "Wachfeuer in einer Mauernische: drei Wände, ein Zugang. Sicherer Rastplatz."
       }
     },
     {
@@ -391,7 +388,6 @@
       4,
       6
     ],
-    "enter_text": "Die Kanäle unter dem Keller. Wasser tropft, die Dunkelheit verschluckt jedes Licht.",
     "ambience": {
       "light_full": 0.3,
       "ambient": 0,

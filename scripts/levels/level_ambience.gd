@@ -5,7 +5,7 @@ extends Node
 ## Bei jedem `Events.map_loaded` einer ANDEREN Karte:
 ## - kurzer Schwarz-Fade (nur beim Ebenenwechsel, keine Kamera-Tweens) mit
 ##   Eingabesperre "level_fade"
-## - Übergangstext im Log (`meta.enter_text`, sonst "Ihr betretet: <Name>")
+## - Übergangstext im Log (`meta.enter_text`, sonst nur der Ortsname)
 ## - Musik/Ambient-Loop: `meta.music` / `meta.ambient`, sonst aus dem BiomeTheme
 ## - Licht/Nebel-Overrides: `meta.ambience` = {fog_color, sky_color, light_full,
 ##   ambient, light_curve, light_steps, flicker, tint} -> Kopie des BiomeTheme an
@@ -64,7 +64,7 @@ func _on_map_loaded(m: DungeonMap) -> void:
 	current_ambient = str(m.meta.get("ambient", theme.ambient_sound if theme else ""))
 	Audio.play_music(current_music)
 	Audio.play_ambient(current_ambient)
-	var text := str(m.meta.get("enter_text", "Ihr betretet: %s" % m.display_name))
+	var text := str(m.meta.get("enter_text", m.display_name))
 	Events.log_message(text, "system")
 	if not first and fade_enabled:
 		_fade_in()

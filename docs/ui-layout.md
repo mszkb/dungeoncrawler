@@ -59,7 +59,7 @@ entfallen Einzelrahmen von Ansicht, Slots und Log. Die Teilung unten hängt am M
 Zwischen den Party-Slots gibt es keine Trennlinien. Dahinter liegt `UiGameGround`:
 Steingrund (`UiSkin.frame_ground`, 128×128 gekachelt) und je Spalte eine Säule
 (`UiSkin.frame_pillar`, 112×250, rechts gespiegelt); ohne Textur einfarbig.
-Fenster in der Mitte (`UiScreen.fit_to`), Journal, Dialog und Kampf-Felder haben im
+Fenster in der Mitte (`UiScreen.fit_to`), Forscherbuch, Dialog und Kampf-Felder haben im
 Rahmen keinen eigenen Rand (`FrameInset`, `FieldInset`), sondern den Steingrund
 (`FrameGround`). Aktiver oder fokussierter Slot: weicher Goldschimmer (`FieldActive`).
 Die Gruppenerstellung nutzt denselben Grund mit reinem Außenrahmen (`UiGameFrame.outer_only`).
@@ -70,7 +70,7 @@ Die Gruppenerstellung nutzt denselben Grund mit reinem Außenrahmen (`UiGameFram
 
 - **Controls** (Standard): oben das Kurz-Log (3 Zeilen), darunter das Pfeilkreuz genau
   in der Mitte, links davon Benutzen, Inventar, Charakter, Zauber (`action_bar`), rechts
-  Karte, Rasten, Journal, Basis (`action_bar_right`).
+  Karte, Rasten, Forscherbuch, Basis (`action_bar_right`).
 - **Text**: Portrait links, daneben untereinander Name, Text (Schreibmaschine), Antworten
   und Stichwort-Feld. Lange Texte bekommen mehr Höhe, die Antworten scrollen dann.
   Quellen: Dialoge (`Dialog`), Flavor-Text/Schilder (`Dialog.show_text`),
@@ -90,13 +90,13 @@ damit Laufen nicht ständig unterbrochen wird.
 
 ## Mitte: Vollbild-Ansichten
 
-Inventar, Charakterbogen, Zauberbuch, Automap, Journal, Optionen, Basis/Idle,
+Inventar, Charakterbogen, Zauberbuch, Automap, Forscherbuch, Optionen, Basis/Idle,
 Level-Up ersetzen Balken und DungeonView in der Mitte (400×250); Party-Panels und
 unterer Rand bleiben sichtbar. Schließen mit Esc oder derselben Taste.
 Pause-, Speicher- und Game-Over-Menü ebenfalls in der Mitte.
 Technik: `UiScreenHost.content_rect` = Mitte; `UiScreen.fit_to(rect)` legt das Fenster
 hinein (große `Window`-Panels füllen die Mitte, kleine werden zentriert, Überstand
-wird abgeschnitten). Das Journal hängt im `OverlayHost` (ebenfalls die Mitte).
+wird abgeschnitten). Das Forscherbuch hängt im `OverlayHost` (ebenfalls die Mitte).
 
 ## Kampf
 
@@ -122,7 +122,7 @@ selben Stil (Palette, Rahmen, Alegreya).
 
 Tests: `tests/ui/test_bottom_bar.gd` (Moduswechsel, Dialog/Flavor im unteren Rand,
 Rückkehr der Controls), `tests/ui/test_center_views.gd` (Fenster in der Mitte,
-Journal, Kampf im Rahmen), `tests/ui/test_game_layout.gd` (Maße, Party-Aufteilung).
+Forscherbuch, Kampf im Rahmen), `tests/ui/test_game_layout.gd` (Maße, Party-Aufteilung).
 
 ![Rahmen](images/ui_layout.png) ![Dialog](images/ui_dialog.png)
 ![Flavor](images/ui_flavor.png) ![Kampf](images/ui_combat.png)

@@ -12,6 +12,7 @@ func before_each() -> void:
 	Dialog.reset()
 	Dialog.clear_cache()
 	Quests.reset()
+	Research.reset()
 	party = MockParty.new()
 	party.add_member_of_class("mage")
 	Dialog.party = party
@@ -56,9 +57,10 @@ func _talk(dialog_id: String, speaker := "") -> void:
 
 
 func test_full_story() -> void:
-	# Intro
-	_talk("intro")
-	_pick("Düsterforst")
+	# Kein Intro: Der Aushang am Weg ist der erste Fund und startet die Zusage
+	Game.load_map("forest_1")
+	assert_false(Quests.is_active("main_names"))
+	Events.entity_examined.emit("sign_notice")
 	assert_true(Quests.is_active("main_names"))
 	# Wald: Wegweiser (höflich), Einsiedler-Quest
 	_talk("forest_signpost")

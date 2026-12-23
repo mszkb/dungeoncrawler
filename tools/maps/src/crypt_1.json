@@ -59,7 +59,7 @@
       "id": "gate_back",
       "cell": "G",
       "props": {
-        "text": "Rostige Gitterstäbe. Eine Kette läuft nach Süden zu den Hebeln."
+        "text": "Rostige Gitterstäbe. Eine Kette läuft nach Süden."
       }
     },
     "L": {
@@ -67,7 +67,7 @@
       "id": "gate_front",
       "cell": "G",
       "props": {
-        "text": "Rostige Gitterstäbe. Eine Kette läuft nach Süden zu den Hebeln."
+        "text": "Rostige Gitterstäbe. Eine Kette läuft nach Süden."
       }
     },
     "K": {
@@ -78,8 +78,8 @@
         "locked": true,
         "key": "crypt_key",
         "consume_key": true,
-        "locked_text": "Eine Bronzetür. Im Schloss steckt Grünspan, aber kein Schlüssel.",
-        "unlock_text": "Der Gruftschlüssel dreht sich und bricht ab. Die Tür ist offen."
+        "locked_text": "Verschlossen. Bronze, im Schloss Grünspan.",
+        "unlock_text": "Aufgeschlossen. Der Gruftschlüssel ist abgebrochen."
       }
     },
     "1": {
@@ -164,8 +164,7 @@
         "target_map": "forest_1",
         "target_x": 5,
         "target_y": 8,
-        "target_facing": "S",
-        "text": "Ihr klettert durch den Sarkophag zurück in den Wald."
+        "target_facing": "S"
       }
     },
     {
@@ -175,7 +174,7 @@
       "y": 7,
       "facing": "N",
       "props": {
-        "text": "Rostige Gitterstäbe. Eine Kette läuft nach Süden zu den Hebeln."
+        "text": "Rostige Gitterstäbe. Eine Kette läuft nach Süden."
       }
     },
     {
@@ -191,7 +190,7 @@
           "gate_front",
           "gate_middle"
         ],
-        "text": "Ketten rasseln: Das vordere und das mittlere Gitter bewegen sich."
+        "text": "Ketten rasseln: vorderes und mittleres Gitter."
       }
     },
     {
@@ -206,7 +205,7 @@
         "targets": [
           "gate_middle"
         ],
-        "text": "Eine Kette rasselt: Nur das mittlere Gitter bewegt sich."
+        "text": "Eine Kette rasselt: mittleres Gitter."
       }
     },
     {
@@ -222,7 +221,7 @@
           "gate_middle",
           "gate_back"
         ],
-        "text": "Ketten rasseln: Das mittlere und das hintere Gitter bewegen sich."
+        "text": "Ketten rasseln: mittleres und hinteres Gitter."
       }
     },
     {
@@ -233,7 +232,7 @@
       "facing": "S",
       "props": {
         "wall_sprite": "res://assets/gfx/deco/vault/tablet.png",
-        "text": "Eine Inschrift: \"Drei Brüder hielten das Tor. Zwei genügen. Der mittlere stört.\""
+        "text": "„Drei Brüder hielten das Tor. Zwei genügen. Der mittlere stört.“"
       }
     },
     {
@@ -244,7 +243,7 @@
       "facing": "N",
       "props": {
         "wall_sprite": "res://assets/gfx/deco/vault/tablet.png",
-        "text": "Eine Inschrift: \"Sechs senken den Blick. Der Siebte schaut nach Norden und hütet, was wir verschweigen.\""
+        "text": "„Sechs senken den Blick. Der Siebte schaut nach Norden und hütet, was wir verschweigen.“"
       }
     },
     {
@@ -255,7 +254,7 @@
       "facing": "N",
       "props": {
         "wall_sprite": "res://assets/gfx/deco/vault/memorial.png",
-        "text": "Eine Tafel mit zwölf Zeilen. Jeder Name ist herausgekratzt. Darunter: \"Die Totenwache. Unvergessen.\""
+        "text": "Zwölf Zeilen, jede herausgekratzt. Darunter: „Die Totenwache. Unvergessen.“"
       }
     },
     {
@@ -272,7 +271,7 @@
         ],
         "reveal": "button",
         "wall_sprite": "res://assets/gfx/deco/vault/niche.png",
-        "text": "Ein Schädel blickt an euch vorbei nach Norden. Ihr dreht ihn, und gegenüber gleitet die leere Wand zur Seite!"
+        "text": "Ein Schädel, Blick nach Norden. Er lässt sich drehen. Gegenüber gleitet die Wand zur Seite."
       }
     },
     {
@@ -283,7 +282,7 @@
       "facing": "N",
       "props": {
         "wall_sprite": "res://assets/gfx/deco/vault/niche.png",
-        "text": "Schädel, sauber gestapelt. Alle blicken zu Boden."
+        "text": "Schädel, gestapelt. Blick zu Boden."
       }
     },
     {
@@ -294,7 +293,7 @@
       "facing": "N",
       "props": {
         "wall_sprite": "res://assets/gfx/deco/vault/niche.png",
-        "text": "Alte Knochen und Schädel mit gesenktem Blick."
+        "text": "Knochen und Schädel. Blick zu Boden."
       }
     },
     {
@@ -305,7 +304,7 @@
       "facing": "N",
       "props": {
         "wall_sprite": "res://assets/gfx/deco/vault/niche.png",
-        "text": "Jemand hat die Schädel poliert. Sie schauen zu Boden."
+        "text": "Schädel, poliert. Blick zu Boden."
       }
     },
     {
@@ -316,7 +315,7 @@
       "facing": "E",
       "props": {
         "wall_sprite": "res://assets/gfx/deco/vault/niche.png",
-        "text": "Schädel, sauber gestapelt. Alle blicken zu Boden."
+        "text": "Schädel, gestapelt. Blick zu Boden."
       }
     },
     {
@@ -327,7 +326,7 @@
       "facing": "E",
       "props": {
         "wall_sprite": "res://assets/gfx/deco/vault/niche.png",
-        "text": "Alte Knochen und Schädel mit gesenktem Blick."
+        "text": "Knochen und Schädel. Blick zu Boden."
       }
     },
     {
@@ -338,7 +337,7 @@
       "facing": "S",
       "props": {
         "wall_sprite": "res://assets/gfx/deco/vault/niche.png",
-        "text": "Jemand hat die Schädel poliert. Sie schauen zu Boden."
+        "text": "Schädel, poliert. Blick zu Boden."
       }
     },
     {
@@ -346,9 +345,7 @@
       "type": "trigger",
       "x": 7,
       "y": 12,
-      "props": {
-        "text": "Vier Särge, und auf keinem steht ein Name. Aus dem Osten kommt ein Schlurfen."
-      }
+      "props": {}
     },
     {
       "id": "trigger_warden",
@@ -356,7 +353,7 @@
       "x": 7,
       "y": 6,
       "props": {
-        "text": "Ein Schatten in Mönchskutte hebt den Kopf: \"Wer ... war ich?\"",
+        "text": "„Wer ... war ich?“",
         "category": "warning"
       }
     },
@@ -366,7 +363,6 @@
       "x": 7,
       "y": 2,
       "props": {
-        "text": "Hinter dem Wächter liegt die Waffenkammer der Totenwache. Endlich ist es still.",
         "set_flag": "forest_crypt_cleared"
       }
     },
@@ -379,7 +375,7 @@
         "w": 2,
         "h": 1,
         "kind": "camp",
-        "text": "Das Wachfeuer der Totenwache brennt noch. Um diesen Lichtkreis machen die Toten einen Bogen. Hier könnt ihr sicher rasten."
+        "text": "Wachfeuer, brennend. Keine Spuren im Umkreis. Sicherer Rastplatz."
       }
     },
     {
@@ -401,7 +397,7 @@
         "w": 2,
         "h": 1,
         "kind": "camp",
-        "text": "Eine Nische mit Wachfeuer. Ein einziger schmaler Zugang, und die Toten meiden die Flammen. Hier könnt ihr sicher rasten."
+        "text": "Nische mit Wachfeuer, ein schmaler Zugang. Sicherer Rastplatz."
       }
     },
     {
@@ -422,7 +418,6 @@
       2,
       4
     ],
-    "enter_text": "Die Gruft der Totenwache. Es riecht nach kaltem Wachs, und die Stille hört zu.",
     "ambience": {
       "light_full": 0.9,
       "tint": "#c4d6cc",

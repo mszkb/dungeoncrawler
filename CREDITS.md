@@ -22,7 +22,8 @@ Datei/Ordner · Autor · Quelle · Lizenz · Änderungen.
 | Datei | Autor | Quelle | Lizenz | Änderungen |
 |---|---|---|---|---|
 | `assets/gfx/placeholder/*` | Projekt (generiert) | `tools/gen_placeholders.py`, `tools/gen_water_placeholder.py` | CC0 | Platzhalter (nur noch von Testkarten genutzt) |
-| übrige Dateien unter `assets/gfx/` (Waldwand, Regen, Schnee, Laub, Staub) | Projekt (prozedural) | `tools/assets/selfmade.py` | CC0 | – |
+| übrige Dateien unter `assets/gfx/` (Waldwand, Regen, Schnee, Laub, Staub, Buchseite `ui/book_page.png`) | Projekt (prozedural) | `tools/assets/selfmade.py` | CC0 | – |
+| `assets/palettes/paper.hex` | Projekt | – | CC0 | Farben der Buchseite |
 | `icon.svg` | Projekt | – | CC0 | – |
 
 ### KI-generierte Grafik (ElevenLabs)

@@ -50,38 +50,56 @@ fließen ins Namensbuch zurück, und oben im Wirtshaus erinnert sich die Wirtin 
 den Namen ihres Hundes (Knurrhahn). Der Dorfvorsteher zahlt, verwechselt aber die
 Namen der Party. Ende mit Augenzwinkern.
 
-## Intro (Text)
+## Wer spricht? (Textregeln)
 
-> Die Hagenmark. Ein Landstrich, den selbst die Landkarten vergessen haben.
->
-> Seit dem letzten Neumond vergessen auch die Menschen hier: erst die Namen ihrer
-> Hunde, dann die ihrer Kinder, dann ihre eigenen. Wer seinen Namen ganz verliert,
-> wird zum Schemen und wandert grau und stumm durch den Düsterforst.
->
-> Die Alten sagen, das habe es schon einmal gegeben. Das Graue Jahr nennen sie es. Fragt
-> man nach, reden sie vom Wetter.
->
-> Am Dorfbrunnen hing ein Aushang: *„Mutige gesucht. Belohnung: 300 Gold. Und ein
-> Name, falls noch übrig.“*
->
-> Ihr seid fremd hier. Niemand kennt eure Namen. Vielleicht ist das euer Glück.
+Es gibt **keinen Erzähler**. Die Geschichte liegt in der Welt, die Gruppe findet sie.
 
-## Outro (Text)
+| Text | Wer spricht | Regel |
+|---|---|---|
+| Dialog | eine Figur mit Namen | nur, was sie weiß und sagen würde; kein Knoten ohne Sprecher |
+| Schild, Brief, Inschrift | wer es geschrieben hat | Zitat in „…“, dazu höchstens, was man sieht |
+| Fund im Buch | die Gruppe | Notiz: Material, Maß, Zustand. Keine Deutung |
+| Log, Türen, Hebel | niemand | nüchtern: „Verschlossen.“, „Kein Licht.“ Nie „ihr/euch/eure“ |
 
-> Mit einem letzten, beleidigten Seufzer zerfällt Magister Velmor zu Staub und
-> Tintenklecksen. Die Seiten des Namensbuchs flattern, und Name um Name kehrt
-> zurück: geflüstert, gerufen, gelacht.
->
-> Oben im Krummen Krug ruft Berta plötzlich: „Knurrhahn! Der Hund heißt Knurrhahn!“
->
-> Der Dorfvorsteher zahlt euch die versprochenen 300 Gold aus und bedankt sich
-> herzlich bei „Gunther, Hilde und den anderen beiden“.
->
-> Manche Dinge vergisst man eben trotzdem.
+**Fotoprobe:** Beschrieben wird nur, was auf einem Foto zu sehen wäre. „Kratzspuren, alle von
+links nach rechts“ geht, „ein unheimlicher Ort“ nicht.
 
-Zwei Einschübe je nach Spielverlauf: Line steht am Waldrand (Quest `cellar_empty_bed`
-begonnen), und einer aus der Party muss über seinen eigenen Namen nachdenken (Pfand noch
-beim Fährmann, Flag `ferryman_has_name`).
+**Klangregel:** Glocken läuten nie zufällig. Hört man eine, bedeutet sie etwas.
+
+`tests/dialog/test_no_narrator.gd` prüft das.
+
+## Anfang und Ende
+
+- **Anfang:** kein Intro. Die Gruppe steht im Wald, neben dem Weg hängt ein Aushang
+  (`sign_notice`). Er ist der erste Fund und startet `main_names`. Wer ihn übersieht,
+  bekommt die Zusage später über Moos, Gerold oder Berta.
+- **Ende:** Nach dem Sieg sprechen nur Figuren (`outro`): Berta fällt der Name ihres Hundes
+  ein (und Line steht am Waldrand, wenn `cellar_empty_bed` begonnen ist), Anselm zahlt und
+  verwechselt die Namen.
+
+![Spielanfang](images/ui_start.png) ![Aushang](images/ui_start_notice.png)
+
+## Forscherbuch
+
+Autoload `Research`, Ansicht `scenes/dialog/journal.tscn` (Taste J). Drei Register:
+
+- **Funde** entstehen von selbst: Schild gelesen, Ort betreten, Aussage gehört.
+- **Fragen** erscheinen, sobald zwei passende Funde da sind. Man legt zwei oder drei Funde
+  auf. Haben sie etwas gemeinsam, verbindet sie eine Linie (Zeit, Person, Ort, Zahl,
+  Zeichen); sind alle verbunden, kann man eine Deutung wählen. Ob sie stimmt, sagt das
+  Buch nicht. Die Welt antwortet: Selene, der Fährmann und Velmor reagieren darauf, und ein
+  widersprechender Fund streicht eine falsche Deutung durch.
+- **Zusagen** sind die Aufgaben aus `Quests`, als kurze Notizen.
+
+| Frage | Richtig | Belohnung in der Welt |
+|---|---|---|
+| `grey_year` Was geschah im Grauen Jahr? | `struck` | Selene erzählt alles, der Fährmann nennt genaue Fundorte (60 XP) |
+| `who_strikes` Wer streicht heute die Namen? | `archivist` | Velmor verrät, wo sein Name steht (60 XP) |
+
+Der Hauptweg hängt an keiner Frage. Formate: `data/finds/README.md`,
+`data/questions/README.md`.
+
+![Funde](images/ui_journal.png) ![Fragen](images/ui_journal_question.png)
 
 ## Figuren
 
@@ -97,7 +115,7 @@ beim Fährmann, Flag `ferryman_has_name`).
 | **Magister Velmor, der Kerzenlose** | Endboss im Gewölbe | eitel, pedantisch, korrigiert Grammatik; hält sich für den Helden |
 | **Der Fährmann** | setzt am Fluss im Wald die Toten über, wenn er ihren Namen kennt | müde, höflich, trocken; weder böse noch der Tod |
 | **Line** | Bertas vergessene Tochter (nur Texte) | hat Angst im Dunkeln |
-| **Dorfvorsteher Anselm** | Auftraggeber (nur Intro/Outro-Text) | wohlmeinend, vergesslich |
+| **Dorfvorsteher Anselm** | Auftraggeber (Aushang und Outro) | wohlmeinend, vergesslich |
 
 ## NPC-Liste (stabile IDs, für den Levels-Bereich)
 
@@ -145,7 +163,6 @@ ignoriert solche NPCs selbst; Levels muss nur die Props setzen:
 
 | Dialog-ID | Auslöser |
 |---|---|
-| `intro` | Spielstart (Bereich UI/Hauptablauf: `Events.dialog_requested.emit("intro", "")`) |
 | `outro` | wird automatisch nach dem Sieg über Velmor gestartet |
 | `note_*` | Notiz am Boden: `trigger` mit `dialog` und `sprite`. Der Dialog gibt das gleichnamige Item und entfernt die Entity (Notiz-ID = Dialog-ID = Item-ID) |
 | `demo` | Testdialog für `scenes/dialog/dialog_box.tscn` (eigenständig lauffähig) |
@@ -154,7 +171,7 @@ ignoriert solche NPCs selbst; Levels muss nur die Props setzen:
 
 | Quest-ID | Typ | Gegeben von | Ziel | Belohnung |
 |---|---|---|---|---|
-| `main_names` | Hauptquest | Intro | Die gestohlenen Namen: Velmor finden und besiegen | 300 Gold (Outro) |
+| `main_names` | Hauptquest | Aushang `sign_notice` (`forest_1`) | Die gestohlenen Namen: Velmor finden und besiegen | 300 Gold (Outro) |
 | `forest_herbs` | Nebenquest | Bruder Moos | 3× Nebelkraut (`fog_herb`) sammeln | Heiltränke, Hinweis zur Abtei |
 | `forest_prisoner` | Nebenquest | Gerold Krämer | Käfigschlüssel (`cage_key`) besorgen und ihn befreien | Händler im Keller, Rabatt |
 | `cellar_ghost` | Nebenquest | Der alte Ulf | Ulfs Siegelring (`ulf_ring`) im Keller finden | Losungswort „Hopfenseele“ |
@@ -174,7 +191,7 @@ ignoriert solche NPCs selbst; Levels muss nur die Props setzen:
 | `note_abbot` | `vault_1` (5, 1) | Erlass des Abtes; schaltet eine Frage an Velmor frei |
 | `note_novices` | `vault_1` (5, 20) | Novizenliste: Moos hieß Aurel Lindgrund |
 
-Inschriften (`sign`): `stone_border`, `stone_flood`, `stone_well` (Wald), `sign_mugs`,
+Inschriften (`sign`): `sign_notice`, `stone_border`, `stone_flood`, `stone_well` (Wald), `sign_mugs`,
 `sign_heights`, `sign_tally` (Keller), `sign_cult` (Kanäle), `sign_struck`,
 `sign_wendelin` (Gewölbe).
 
@@ -185,16 +202,16 @@ Inschriften (`sign`): `stone_border`, `stone_flood`, `stone_well` (Wald), `sign_
 Alle Dialoge liegen als Daten in `data/dialogs/`, die Quests in `data/quests/`,
 die Händler in `data/dialogs/shops/` (`innkeeper`, `merchant` mit 20 % Rabatt nach
 der Befreiung). Format: `data/dialogs/README.md`. `tests/dialog/test_story_flow.gd`
-spielt die Story von Intro bis Outro durch.
+spielt die Story vom Aushang bis zum Outro durch.
 
 ![Dialogfenster](images/dialog_box.png) ![Händler](images/dialog_shop.png)
-![Einsiedler](images/dialog_hermit.png) ![Journal](images/journal.png)
+![Einsiedler](images/dialog_hermit.png) ![Zusagen](images/ui_journal_promises.png)
 
 ### Ablauf der Hauptquest `main_names`
 
 | Stufe | Gesetzt durch |
 |---|---|
-| 0 | Intro |
+| 0 | Aushang gelesen |
 | 1 | Bruder Moos (nach dem Nebelkraut) oder Gerold („etwas Seltsames gesehen?“) |
 | 2 | Berta („Wohin führt der Keller?“) oder Ulf (Ring zurück) |
 | 3 | Hauptmann Rigo nach der Befreiung |

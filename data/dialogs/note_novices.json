@@ -1,11 +1,11 @@
 {
   "id": "note_novices",
   "start": "read",
-  "speaker": "narrator",
-  "speakers": {"narrator": {"name": ""}},
+  "speaker": "sheet",
+  "speakers": {"sheet": {"name": "Novizenliste"}},
   "nodes": {
     "read": {
-      "text": "Die Novizenliste der Abtei, hundert Jahre alt: „Aurel Lindgrund, genannt Moos, weil er lieber im Gras schläft als in der Zelle.“ Der Name ist durchgestrichen. Am Rand steht: „Grund: Mitleid.“",
+      "text": "„Aurel Lindgrund, genannt Moos, weil er lieber im Gras schläft als in der Zelle.“ Durchgestrichen. Am Rand: „Grund: Mitleid.“",
       "effects": [{"give_item": "note_novices"}, {"remove_entity": "note_novices"}],
       "choices": [{"text": "(Einstecken)", "next": "end"}]
     }

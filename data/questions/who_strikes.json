@@ -1,0 +1,46 @@
+{
+  "id": "who_strikes",
+  "title": "Wer streicht heute die Namen?",
+  "appears": {
+    "count": 2,
+    "finds": [
+      "st_gerold",
+      "st_moos",
+      "shield_line",
+      "chalk",
+      "scratches",
+      "letter_abbot",
+      "novices"
+    ]
+  },
+  "readings": [
+    {
+      "id": "cult",
+      "text": "Die Vermummten.",
+      "contradicted_by": [
+        "st_gerold",
+        "letter_abbot"
+      ]
+    },
+    {
+      "id": "archivist",
+      "text": "Der Archivar der Abtei."
+    },
+    {
+      "id": "death",
+      "text": "Der Tod selbst.",
+      "contradicted_by": [
+        "st_death"
+      ]
+    },
+    {
+      "id": "nobody",
+      "text": "Niemand. Man vergisst sie.",
+      "contradicted_by": [
+        "st_moos",
+        "novices",
+        "letter_abbot"
+      ]
+    }
+  ]
+}

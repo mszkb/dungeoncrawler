@@ -34,8 +34,8 @@
       "crypt_1": {"chance": 0.25, "table": "crypt_random"}
     },
     "texts": {
-      "unsafe": "Hier könnt ihr im Schlaf überfallen werden. Sicher rastet ihr nur im Gasthaus und an Lagerfeuern in geschützten Winkeln.",
-      "cleared": "Hier streift nichts mehr umher. Hier könnt ihr sicher rasten."
+      "unsafe": "Überfall im Schlaf möglich. Sicherer Rastplatz: Gasthaus oder Lagerfeuer in einer Nische.",
+      "cleared": "Keine Gegner mehr. Sicherer Rastplatz."
     },
     "risk_labels": [
       {"up_to": 0.0, "text": "sicher"},

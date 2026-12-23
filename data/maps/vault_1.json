@@ -94,7 +94,6 @@
       "x": 15,
       "y": 2,
       "props": {
-        "text": "Das Namensbuch liegt auf dem Altar. Die Gewölbe sind befreit.",
         "set_flag": "area_cleared_vault_1"
       }
     },
@@ -139,9 +138,7 @@
       "type": "trigger",
       "x": 15,
       "y": 5,
-      "props": {
-        "text": "Kerzenwachs und Tintengeruch. Am Ende des Gangs wartet jemand ..."
-      }
+      "props": {}
     },
     {
       "id": "secret_entry",
@@ -150,7 +147,7 @@
       "y": 6,
       "facing": "N",
       "props": {
-        "text": "Ein Stein gibt nach – eine verborgene Kammer!"
+        "text": "Ein Stein gibt nach. Dahinter eine Kammer."
       }
     },
     {
@@ -223,8 +220,8 @@
           "seal_star"
         ],
         "consume_key": true,
-        "locked_text": "Drei Vertiefungen – Sonne, Mond und Stern – zieren das Tor.",
-        "unlock_text": "Ihr setzt die drei Siegel ein. Das Tor schwingt lautlos auf."
+        "locked_text": "Verschlossen. Drei Vertiefungen: Sonne, Mond, Stern.",
+        "unlock_text": "Drei Siegel eingesetzt. Das Tor ist offen."
       }
     },
     {
@@ -279,8 +276,7 @@
         "target_x": 20,
         "target_y": 15,
         "target_facing": "E",
-        "sprite": "res://assets/gfx/deco/vault/portal.png",
-        "text": "Ihr steht wieder am Eingang des Ostflügels."
+        "sprite": "res://assets/gfx/deco/vault/portal.png"
       }
     },
     {
@@ -292,8 +288,7 @@
         "target_x": 25,
         "target_y": 23,
         "target_facing": "E",
-        "sprite": "res://assets/gfx/deco/vault/portal.png",
-        "text": "Silbernes Licht umfängt euch – die Kammer des Mondes."
+        "sprite": "res://assets/gfx/deco/vault/portal.png"
       }
     },
     {
@@ -345,7 +340,7 @@
       "y": 22,
       "facing": "N",
       "props": {
-        "text": "Ein Gitter aus goldenem Metall. Drei Runen leuchten schwach an der Westwand."
+        "text": "Gitter aus goldenem Metall. An der Westwand drei Runen."
       }
     },
     {
@@ -475,7 +470,7 @@
       "y": 16,
       "facing": "W",
       "props": {
-        "text": "Eine Marmortafel mit hundertzwölf Zeilen. Jede ist sauber ausgemeißelt. Nur die Überschrift blieb stehen: „Gerettet“.",
+        "text": "„Gerettet“. Darunter hundertzwölf Zeilen, jede ausgemeißelt.",
         "wall_sprite": "res://assets/gfx/deco/vault/memorial.png"
       }
     },
@@ -486,7 +481,7 @@
       "y": 8,
       "facing": "W",
       "props": {
-        "text": "Hier hat jemand einen Namen in die Wand geschrieben und wieder zerkratzt, viele Male übereinander. Lesbar ist nur noch: „W nd l n“.",
+        "text": "In die Wand geritzt, viele Male übereinander zerkratzt: „W nd l n“.",
         "wall_sprite": "res://assets/gfx/deco/vault/tablet.png"
       }
     },
@@ -499,8 +494,7 @@
         "target_map": "cellar_2",
         "target_x": 11,
         "target_y": 18,
-        "target_facing": "W",
-        "text": "Ihr steigt zurück in die Kanäle."
+        "target_facing": "W"
       }
     },
     {
@@ -512,7 +506,7 @@
       "props": {
         "wall_sprite": "res://assets/gfx/deco/common/button.png",
         "sequence": "seq_sun",
-        "text": "Die obere Rune glimmt auf."
+        "text": "Obere Rune: Licht."
       }
     },
     {
@@ -524,7 +518,7 @@
       "props": {
         "wall_sprite": "res://assets/gfx/deco/common/button.png",
         "sequence": "seq_sun",
-        "text": "Die mittlere Rune glimmt auf."
+        "text": "Mittlere Rune: Licht."
       }
     },
     {
@@ -536,7 +530,7 @@
       "props": {
         "wall_sprite": "res://assets/gfx/deco/common/button.png",
         "sequence": "seq_sun",
-        "text": "Die untere Rune glimmt auf."
+        "text": "Untere Rune: Licht."
       }
     },
     {
@@ -553,7 +547,7 @@
         "targets": [
           "gate_sun"
         ],
-        "text": "Alle drei Runen erstrahlen – das goldene Gitter gleitet zur Seite!"
+        "text": "Drei Runen leuchten. Das goldene Gitter gleitet zur Seite."
       }
     },
     {
@@ -564,7 +558,7 @@
       "facing": "N",
       "props": {
         "wall_sprite": "res://assets/gfx/deco/vault/tablet.png",
-        "text": "In den Stein gemeißelt: \"Die Sonne steht im Mittag, sinkt in die Tiefe und steigt zum Himmel.\""
+        "text": "„Die Sonne steht im Mittag, sinkt in die Tiefe und steigt zum Himmel.“"
       }
     },
     {
@@ -575,7 +569,7 @@
       "facing": "N",
       "props": {
         "wall_sprite": "res://assets/gfx/deco/vault/tablet.png",
-        "text": "Eine Inschrift: \"Wer den Mond sucht, folge ihm, wenn er tief steht.\""
+        "text": "„Wer den Mond sucht, folge ihm, wenn er tief steht.“"
       }
     },
     {
@@ -587,7 +581,7 @@
         "w": 5,
         "h": 5,
         "kind": "camp",
-        "text": "Ein Lagerfeuer im Torraum. Alles liegt offen vor euch, die Treppe im Rücken: Hier überrascht euch niemand. Hier könnt ihr sicher rasten."
+        "text": "Lagerfeuer im Torraum, Treppe im Rücken. Sicherer Rastplatz."
       }
     },
     {
@@ -620,7 +614,7 @@
       "x": 15,
       "y": 22,
       "props": {
-        "text": "Der Boden dieser Halle ist mit seltsamen Platten ausgelegt. Vorsicht!"
+        "text": "Bodenplatten, einzeln verlegt. Manche wackeln."
       }
     },
     {
@@ -632,7 +626,7 @@
         "w": 2,
         "h": 1,
         "kind": "camp",
-        "text": "Eine Feuerstelle in einer tiefen Nische. Drei Wände aus Stein, ein Zugang: Eine Wache genügt. Hier könnt ihr sicher rasten."
+        "text": "Feuerstelle in einer tiefen Nische: drei Wände, ein Zugang. Sicherer Rastplatz."
       }
     },
     {
@@ -654,7 +648,7 @@
         "w": 2,
         "h": 1,
         "kind": "camp",
-        "text": "Ein Winkel mit Feuerstelle neben der Sternenhalle. Wer zu euch will, muss erst über die knirschenden Platten. Hier könnt ihr sicher rasten."
+        "text": "Winkel mit Feuerstelle, davor knirschende Platten. Sicherer Rastplatz."
       }
     },
     {
@@ -676,7 +670,7 @@
         "w": 2,
         "h": 1,
         "kind": "camp",
-        "text": "Ein letztes Wachfeuer vor dem Ende des Gangs. Die Nische ist so schmal, dass euch niemand überrumpeln kann. Hier könnt ihr sicher rasten."
+        "text": "Wachfeuer in einer schmalen Nische, ein Zugang. Sicherer Rastplatz."
       }
     },
     {
@@ -707,7 +701,6 @@
       6,
       9
     ],
-    "enter_text": "Das Gewölbe der Siegel. Runen glimmen in der Dunkelheit, die Luft schmeckt nach Staub und Magie.",
     "music_boss": "res://assets/music/boss.ogg",
     "notes": "Level 3 (#53): Rastplatz am Eingang, Archivarin Selene in der Halle vor dem Siegeltor, drei Flügel mit je einem Siegel (Runen-Reihenfolge, Teleporter-Rätsel, Illusionswand+Fallen), Siegeltor, Endboss Magister Velmor (NPC, Dialog vault_boss startet Begegnung vault_boss), Altar.",
     "clear_on_flag": "velmor_defeated"

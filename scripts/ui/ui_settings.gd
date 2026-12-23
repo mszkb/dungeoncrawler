@@ -17,6 +17,7 @@ const DEFAULTS := {
 	"high_contrast": false,
 	"large_text": false,
 	"enemy_anim": true,
+	"open_traces": false,
 	"text_speed": 60.0,
 	"locale": "de",
 }

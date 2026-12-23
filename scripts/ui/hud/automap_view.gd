@@ -154,6 +154,10 @@ func _draw() -> void:
 		for c: Vector2i in notes:
 			var np := o + Vector2(c) * s
 			draw_rect(Rect2(np + Vector2(1, 1), Vector2(maxf(2, s / 3), maxf(2, s / 3))), COL_NOTE)
+	if bool(UiSettings.get_value("open_traces")):
+		for t in Research.open_traces(map):
+			if is_known(map, t):
+				draw_circle(o + (Vector2(t) + Vector2(0.5, 0.5)) * s, maxf(1.5, s / 5.0), COL_NOTE)
 	_draw_party(o, s)
 
 

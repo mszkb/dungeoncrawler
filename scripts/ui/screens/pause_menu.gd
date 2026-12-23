@@ -23,7 +23,7 @@ func build() -> void:
 		["Weiter", close],
 		["Speichern", func() -> void: _open_sub("save_slots", "save")],
 		["Laden", func() -> void: _open_sub("save_slots", "load")],
-		["Journal", _journal],
+		["Forscherbuch", _journal],
 		["Optionen", func() -> void: _open_sub("options", null)],
 		["Steuerung", func() -> void: _debug_popup("show_controls")],
 		["Bug melden", func() -> void: _debug_popup("show_bug_report")],

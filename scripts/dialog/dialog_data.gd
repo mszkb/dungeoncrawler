@@ -10,7 +10,9 @@ const DEFAULT_LANG := "de"
 ## Ziel-Knoten, der den Dialog beendet.
 const END := "end"
 
-const CONDITION_KEYS := ["flag", "not", "all", "any", "quest", "item", "gold", "class", "seen"]
+const CONDITION_KEYS := [
+	"flag", "not", "all", "any", "quest", "item", "gold", "class", "seen", "reading", "find"
+]
 const EFFECT_KEYS := [
 	"set_flag",
 	"clear_flag",
@@ -29,6 +31,7 @@ const EFFECT_KEYS := [
 	"encounter",
 	"start_dialog",
 	"remove_entity",
+	"find",
 	"end",
 ]
 const QUEST_STATES := ["inactive", "active", "done", "failed"]
@@ -213,6 +216,20 @@ static func _validate_condition(ctx: Dictionary, where: String, cond: Variant) -
 			var st := str(d.get("state", "active"))
 			if not st in QUEST_STATES:
 				errors.append("%s: unbekannter Quest-Zustand '%s'" % [where, st])
+		"reading":
+			_check_reading(ctx, where, d)
+
+
+static func _check_reading(ctx: Dictionary, where: String, cond: Dictionary) -> void:
+	var path := "res://data/questions/%s.json" % cond["reading"]
+	var ids: Array[String] = []
+	if FileAccess.file_exists(path):
+		for r: Dictionary in read_json(path).get("readings", []):
+			ids.append(str(r["id"]))
+	if ids.is_empty() or (cond.has("is") and not str(cond["is"]) in ids):
+		(ctx["errors"] as Array[String]).append(
+			"%s: Deutung %s existiert nicht" % [where, JSON.stringify(cond)]
+		)
 
 
 static func _validate_effects(ctx: Dictionary, where: String, effects: Variant) -> void:

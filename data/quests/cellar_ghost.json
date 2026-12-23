@@ -1,10 +1,10 @@
 {
   "id": "cellar_ghost",
   "title": "Ulfs Siegelring",
-  "description": "Der Geist des Braumeisters Ulf findet ohne seinen Ring keine Ruhe.",
+  "description": "Gold, Hopfenblatt, riecht nach Malz. Verloren im Keller.",
   "stages": [
-    "Der alte Ulf hat seinen goldenen Siegelring mit dem Hopfenblatt im Keller verloren. Er kennt das Losungswort des Gewölbesiegels."
+    "Zugesagt: Ulf den Ring bringen. Er nennt dafür das Losungswort des Siegels."
   ],
-  "done_text": "Ulf hat seinen Ring. Das Losungswort lautet „Hopfenseele“.",
+  "done_text": "Ulf hat den Ring. Losungswort: „Hopfenseele“.",
   "rewards": {"xp": 75, "flags": {"vault_seal_password": true}}
 }

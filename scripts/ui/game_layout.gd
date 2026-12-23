@@ -32,7 +32,7 @@ const ACTION_BUTTONS := [
 	["Zauber", "open_spellbook", &"open_spellbook", "Zauberbuch"],
 	["Karte", "toggle_automap", &"toggle_automap", "Automap"],
 	["Rasten", "rest", &"rest", "Rasten"],
-	["Journal", "open_journal", &"open_journal", "Journal & Quests"],
+	["Buch", "open_journal", &"open_journal", "Forscherbuch"],
 	["Basis", "open_idle", &"", "Basis & Idle-Fortschritt"],
 ]
 ## Rückfall-Kampfleiste (nur ohne Kampf-UI): Befehle für alle wartenden Charaktere
@@ -409,11 +409,8 @@ func _mount_overlays() -> void:
 	journal = UiData.instantiate_if_exists(JOURNAL)
 	if journal:
 		journal.name = "Journal"
-		# Journal als Vollbild-Ansicht in der Mitte (Panel 400×224 zentriert)
+		# Das aufgeschlagene Buch (400×250) füllt genau die Mitte
 		overlay_host.add_child(journal)
-		var page := journal.get_node("Panel") as Panel
-		page.theme_type_variation = &"FrameGround"
-		page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 
 ## Kampf-Feld einer Einheit im Party-Slot (für die Kampf-UI), sonst leer.

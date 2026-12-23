@@ -28,7 +28,11 @@
         {"text": "Wer ist Velmor?", "next": "who_velmor"},
         {"text": "Wie besiegen wir ihn?", "next": "weakness"},
         {"text": "Was ist das Namensbuch?", "next": "book"},
-        {"text": "Was geschah im Grauen Jahr?", "next": "grey"},
+        {"text": "Was geschah im Grauen Jahr?", "if": {"not": {"reading": "grey_year"}}, "next": "grey"},
+        {"text": "Das Fieber hat die Hundertzwölf geholt.", "if": {"reading": "grey_year", "is": "fever"}, "next": "grey_fever"},
+        {"text": "Der Fluss hat die Hundertzwölf geholt.", "if": {"reading": "grey_year", "is": "river"}, "next": "grey_river"},
+        {"text": "Man hat ihre Namen gestrichen. Gestorben ist keiner.", "if": {"reading": "grey_year", "is": "struck"}, "next": "grey"},
+        {"text": "Die Hundertzwölf sind über die Grenze gegangen.", "if": {"reading": "grey_year", "is": "left"}, "next": "grey_left"},
         {"text": "Wir gehen.", "next": "end"}
       ]
     },
@@ -39,7 +43,15 @@
       "next": "menu"
     },
     "book": {"text": "Das Namensbuch der Mark verzeichnet jeden Namen, der hier je geboren wurde. Velmor schreibt sie ab und tilgt sie aus dem Original. Wer gestrichen ist, wird zum Schemen. Holt das Buch zurück, dann kehren die Namen heim.", "next": "menu"},
-    "grey": {"text": "Das Fieber kam. Der Abt glaubte, der Tod lese aus unserem Buch vor. Also ließ er die Kranken streichen. Sie starben nicht. Sie hörten nur auf, jemand zu sein. Die ersten Schemen hat das Mitleid gemacht.", "next": "grey_guilt"},
+    "grey": {"branch": [
+      {"if": {"any": [{"reading": "grey_year", "is": "struck"}, {"seen": "grey_told"}, {"flag": "knows_grey_year"}]}, "node": "grey_told"},
+      {"node": "grey_voice"}
+    ]},
+    "grey_voice": {"text": "Hundertzwölf Zeilen an einem Abend. Ich habe eine klare Stimme, hieß es immer. Mehr sage ich dazu nicht. Es hängt alles an der Wand, ihr müsst nur lesen.", "next": "menu"},
+    "grey_fever": {"text": "Dann zeigt mir ein Grab. Ein einziges. Ich habe die Chronik geführt, ich hätte es eingetragen.", "next": "menu"},
+    "grey_river": {"text": "Der Fluss stand hoch, ja. Aber er nimmt nur, wen man ihm nennt. Fragt den mit dem Kahn.", "next": "menu"},
+    "grey_left": {"text": "Fort? Die meisten hat man am nächsten Morgen noch auf ihrem Platz gesehen. Man hat nur nicht mehr hingesehen.", "next": "menu"},
+    "grey_told": {"text": "Das Fieber kam. Der Abt glaubte, der Tod lese aus unserem Buch vor. Also ließ er die Kranken streichen. Sie starben nicht. Sie hörten nur auf, jemand zu sein. Die ersten Schemen hat das Mitleid gemacht.", "next": "grey_guilt"},
     "grey_guilt": {"text": "Velmor führte die Feder. Aber jemand musste ihm die Namen vorlesen, hundertzwölf an einem Abend. Ich habe eine klare Stimme, hieß es immer. Fragt nicht, wer es war.", "effects": [{"set_flag": "knows_grey_year"}], "next": "menu"},
     "novices": {"text": "Die Novizenliste lag im Westflügel, bei der Sonne. Einen fanden wir immer schlafend im Gras. Ich habe seinen Namen vorgelesen wie die anderen.", "next": "menu"},
     "oda": {"text": "Sie sang im Chor, zweite Reihe. Nach dem Streichen sang sie weiter, aber niemand drehte sich mehr um. Irgendwann ging sie hinunter in die Kanäle, wegen des Echos.", "next": "menu"},

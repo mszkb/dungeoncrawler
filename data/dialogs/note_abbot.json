@@ -1,11 +1,11 @@
 {
   "id": "note_abbot",
   "start": "read",
-  "speaker": "narrator",
-  "speakers": {"narrator": {"name": ""}},
+  "speaker": "sheet",
+  "speakers": {"sheet": {"name": "Brief des Abtes"}},
   "nodes": {
     "read": {
-      "text": "Ein Brief mit zerbrochenem Siegel: „Bruder Archivar! Der Tod liest aus unserem Buch. Also streicht, wen er holen will. Die Kranken. Die Kinder zuerst. Gott wird es verstehen. Und wenn nicht, streicht auch ihn. Korvin, Abt.“",
+      "text": "„Bruder Archivar! Der Tod liest aus unserem Buch. Also streicht, wen er holen will. Die Kranken. Die Kinder zuerst. Gott wird es verstehen. Und wenn nicht, streicht auch ihn. Korvin, Abt.“",
       "effects": [{"give_item": "note_abbot"}, {"remove_entity": "note_abbot"}],
       "choices": [{"text": "(Einstecken)", "next": "end"}]
     }

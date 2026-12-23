@@ -210,7 +210,7 @@ func finish() -> void:
 	_refresh_actors()
 	Game.pop_input_block(INPUT_BLOCK)
 	if result["result"] == "defeat":
-		Events.log_message("Eure Gruppe wurde besiegt.", "combat")
+		Events.log_message("Niederlage.", "combat")
 		Game.mode = Game.Mode.MENU
 	else:
 		Game.mode = Game.Mode.EXPLORE

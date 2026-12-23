@@ -58,7 +58,7 @@ func refresh() -> void:
 	var risk := str(info["risk"])
 	_set_value("Überfall", "Risiko %s" % risk, RISK_COLORS.get(risk, UiPalette.text()))
 	if float(info["chance"]) <= 0.0:
-		_set_value("Überfall", "Hier seid ihr sicher.", UiPalette.GREEN)
+		_set_value("Überfall", "sicher", UiPalette.GREEN)
 	_why.text = Survival.safety_text()
 	var enough: bool = info["have"] >= info["need"]
 	_set_value(

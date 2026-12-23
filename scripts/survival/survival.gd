@@ -126,14 +126,14 @@ func use_torch_item() -> Dictionary:
 	if torch_lit:
 		return {"ok": false, "text": "Es brennt schon eine Fackel."}
 	if in_safe_zone():
-		return {"ok": false, "text": "Hier brennt schon Licht, die Fackel könnt ihr sparen."}
+		return {"ok": false, "text": "Hier brennt schon Licht."}
 	if not torch_useful():
 		return {"ok": false, "text": "Hier ist es hell genug."}
 	var fresh := torch_left <= 0
 	if fresh:
 		torch_left = burn_steps()
 	_set_lit(true)
-	var text := "Ihr entzündet eine Fackel." if fresh else "Die angebrannte Fackel brennt wieder."
+	var text := "Fackel entzündet." if fresh else "Angebrannte Fackel entzündet."
 	return {"ok": true, "text": text, "consume": fresh}
 
 
@@ -148,10 +148,10 @@ func toggle_torch() -> void:
 		return
 	if torch_lit:
 		douse_torch()
-		Events.log_message("Ihr löscht die Fackel.", "info")
+		Events.log_message("Fackel gelöscht.", "info")
 		return
 	if torch_left <= 0 and torch_count() <= 0:
-		Events.log_message("Ihr habt keine Fackel mehr.", "warning")
+		Events.log_message("Keine Fackel mehr.", "warning")
 		return
 	_light_next()
 
@@ -200,7 +200,7 @@ func _burn(steps: int) -> void:
 		torch_lit = false
 		var last := torch_count() <= 0
 		Events.log_message(
-			"Eure letzte Fackel erlischt." if last else "Die Fackel ist abgebrannt.",
+			"Letzte Fackel abgebrannt." if last else "Fackel abgebrannt.",
 			"warning" if last else "info"
 		)
 	elif before > fade and torch_left <= fade:
@@ -403,13 +403,13 @@ func rest() -> Dictionary:
 	var report := Party.rest({"cost": info["have"], "cap": info["cap"], "hours": hours})
 	report["ambush"] = group != ""
 	if group != "" and report["ok"]:
-		Events.log_message("Überfall! Ihr schreckt nach %d Stunden hoch." % hours, "warning")
+		Events.log_message("Überfall nach %d Stunden Rast." % hours, "warning")
 		var enc := {"group": group, "source": "rest", "entity_id": ""}
 		if Game.map.meta.has("level"):
 			enc["level"] = int(Game.map.meta["level"])
 		Events.encounter_triggered.emit(enc)
 	elif float(info["cap"]) < 1.0:
-		Events.log_message("Mit leerem Magen erholt ihr euch schlecht.", "warning")
+		Events.log_message("Zu wenig Proviant: Die Rast bringt weniger.", "warning")
 	return report
 
 

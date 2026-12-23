@@ -138,6 +138,6 @@ static func _jump(map_id: String, pos: Vector2i, facing: int) -> Dictionary:
 	Events.map_change_requested.emit(map_id, pos, facing)
 	return {
 		"ok": true,
-		"text": "Die Welt verschwimmt – die Gruppe wird fortgetragen.",
+		"text": "Die Gruppe steht an einem anderen Ort.",
 		"teleport": {"map": map_id, "pos": pos, "facing": facing}
 	}

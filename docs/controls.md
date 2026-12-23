@@ -13,7 +13,7 @@
 | I | Inventar |
 | C | Charakterbogen |
 | B | Zauberbuch |
-| J | Journal |
+| J | Forscherbuch: ←/→ Register, ↑/↓ Zeile, Enter Fund auflegen, 1–4 Deutung wählen, Bild↑/Bild↓ blättern |
 | R | rasten: Fenster öffnen, nochmal R oder Enter bestätigt |
 | L | Fackel anzünden / löschen |
 | Esc | Pause / Menü |

@@ -62,8 +62,10 @@ func test_scenes_use_variations_not_own_styles() -> void:
 	assert_eq(box.get_node("Box/PortraitFrame").theme_type_variation, &"PortraitFrame")
 	var journal := (load("res://scenes/dialog/journal.tscn") as PackedScene).instantiate()
 	add_child_autofree(journal)
-	assert_eq(journal.get_node("Panel").theme_type_variation, &"DialogBox")
-	assert_false(journal.get_node("Panel").has_theme_stylebox_override("panel"))
+	UiPalette.high_contrast = false
+	journal.refresh()
+	var page := journal.get_node("Panel").get_theme_stylebox("panel") as StyleBoxTexture
+	assert_not_null(page, "Forscherbuch: Papierseite statt Fensterrahmen")
 
 
 func test_combat_panels_use_variations() -> void:

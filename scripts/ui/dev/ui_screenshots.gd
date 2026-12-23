@@ -75,8 +75,8 @@ func _run() -> void:
 	for a in [0, 0, 4, 0, 0, 0, 5, 0, 0, 5, 0, 0, 0]:
 		Game.mover.perform(a)
 	UiAutomapNotes.get_instance().set_note(Game.map.id, Vector2i(1, 5), "Fass mit Pfeilen")
-	Events.log_message("Willkommen im Keller unter der alten Mühle.", "system")
-	Events.log_message("Ihr findet 12 Gold.", "loot")
+	Events.log_message("Spielstand geladen.", "system")
+	Events.log_message("12 Gold", "loot")
 	Events.log_message("Eine Ratte greift an! Brann trifft für 4 Schaden.", "combat")
 	Events.log_message("Ilsa ist vergiftet.", "warning")
 	await _shot("layout")
@@ -130,9 +130,16 @@ func _run() -> void:
 		await _shot("flavor")
 		Dialog.end()
 	if _wanted("journal") and layout.journal:
-		layout.open_journal()
-		await _shot("journal")
-		layout.journal.call("close")
+		await _record_book()
+	if _wanted("start"):  # Spielanfang ohne Erzähler, danach der gelesene Aushang
+		main.start_game()
+		World.set_time_of_day(15.0)
+		await _shot("start")
+		Game.mover.perform(GridMover.Action.FORWARD)
+		Game.mover.perform(GridMover.Action.TURN_RIGHT)
+		Events.interact_requested.emit(Game.mover.front_cell(), Dir.E)
+		layout.dialog_box.call("_finish_typing")
+		await _shot("start_notice")
 	if _wanted("contrast"):
 		UiSettings.set_value("high_contrast", true, true)
 		await _shot("contrast")
@@ -161,6 +168,36 @@ func _run() -> void:
 
 
 ## Bildfolge: erst Ruhe, dann verteidigt sich die Gruppe jede Runde und die Gegner greifen an.
+## Forscherbuch mit Funden aus allen Gebieten, einer offenen und einer gestrichenen Deutung.
+func _record_book() -> void:
+	Research.reset()
+	for id: String in Research.finds:
+		if id != "st_grey":
+			Research.add_find(id, true)
+	for q in ["main_names", "forest_ferryman"]:
+		Quests.start(q)
+	layout.open_journal()
+	var book := layout.journal
+	book.call("select", 3)
+	await _shot("journal")
+	Research.toggle_laid("grey_year", "well_slab")
+	Research.toggle_laid("grey_year", "tablet_112")
+	Research.toggle_laid("grey_year", "brew_page")
+	Research.choose_reading("grey_year", "fever")
+	Research._strike("grey_year", "fever", "brew_page")
+	Research.choose_reading("grey_year", "struck")
+	book.call("show_tab", 1)
+	book.call("select", 5)
+	await _shot("journal_question")
+	book.call("show_tab", 2)
+	await _shot("journal_promises")
+	UiSettings.set_value("high_contrast", true, true)
+	book.call("show_tab", 1)
+	await _shot("journal_contrast")
+	UiSettings.set_value("high_contrast", false, true)
+	book.call("close")
+
+
 func _record_combat() -> void:
 	var ui := layout.combat_ui as CombatUI
 	for i in anim_frames:

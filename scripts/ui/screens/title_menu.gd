@@ -51,11 +51,6 @@ func build() -> void:
 	title.add_theme_color_override("font_outline_color", UiPalette.DARK_RED)
 	title.add_theme_constant_override("outline_size", 2)
 	add_child(title)
-	var sub := UiWidgets.label("Wald · Keller · Gewölbe", UiPalette.PAPER)
-	sub.position = Vector2(col_x, 84)
-	sub.size = Vector2(col_w, 16)
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(sub)
 	var vb := VBoxContainer.new()
 	vb.name = "Buttons"
 	vb.position = Vector2(col_x + (col_w - 140.0) / 2.0, 120)

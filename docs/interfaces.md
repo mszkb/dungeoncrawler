@@ -249,6 +249,14 @@ beide in `data/classes/<id>.json` und stimmen überein.
 - UI-Szenen: `scenes/dialog/dialog_box.tscn` (blendet sich selbst ein und aus),
   `scenes/dialog/journal.tscn` (Taste `open_journal` = J, oder `open()`/`close()`).
 - Formate: `data/dialogs/README.md`, `data/quests/README.md`.
+- **Forscherbuch** (Autoload `Research`, additiv): `has_find(id)`, `add_find(id)`,
+  `found_ids()`, `question_ids()`, `laid(frage)`, `toggle_laid(frage, fund)`,
+  `can_interpret(frage)`, `choose_reading(frage, deutung)`, `reading(frage)`,
+  `struck(frage)`, `open_traces(map)`, Signal `changed`. Speicherabschnitt `research`;
+  fehlt er (Stände vor dem Buch), entstehen die Funde aus den geführten Gesprächen.
+- `Events.entity_examined(entity_id)`: Schild gelesen oder Trigger ausgelöst (Levels).
+- Dialog-Bedingungen `{"reading": frage, "is": deutung}` und `{"find": id}`, Effekt
+  `{"find": id}`; `Dialog.has_seen("dialog:knoten")`.
 
 ## Kampf – Ergänzungen (additiv, Bereich Kampf)
 

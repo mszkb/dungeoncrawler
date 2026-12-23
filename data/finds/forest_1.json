@@ -1,0 +1,219 @@
+{
+  "comment": "Funde des Forscherbuchs auf dieser Karte. Format: README.md",
+  "order": 1,
+  "finds": [
+    {
+      "id": "notice",
+      "title": "Aushang",
+      "place": "Wegrand, beim Wegweiser",
+      "image": "res://assets/gfx/deco/common/sign.png",
+      "note": "Papier auf Holz, vier Nägel. Tinte frisch. Die 300 ist dicker nachgezogen als der Rest.",
+      "tags": [
+        "person:anselm"
+      ],
+      "entities": [
+        "sign_notice"
+      ],
+      "effects": [
+        {
+          "quest_start": "main_names"
+        }
+      ],
+      "text": "„Mutige gesucht. Belohnung: 300 Gold. Und ein Name, falls noch übrig. Anselm, Dorfvorsteher.“"
+    },
+    {
+      "id": "border_stone",
+      "title": "Grenzstein",
+      "place": "Westlicher Waldrand",
+      "image": "res://assets/gfx/deco/forest/border_stone.png",
+      "note": "Granit, hüfthoch. Das letzte Wort ist weggekratzt, fünf Buchstaben breit. Die Kratzer sind älter als das Moos darin.",
+      "tags": [
+        "sign:struck"
+      ],
+      "entities": [
+        "stone_border"
+      ],
+      "text": "„Hagenmark. Wer eintritt, nenne seinen“. Danach nur Kratzspuren."
+    },
+    {
+      "id": "flood_stone",
+      "title": "Hochwasserstein",
+      "place": "Flussufer, Osten",
+      "image": "res://assets/gfx/deco/forest/flood_stone.png",
+      "note": "Sandstein mit Pegelmarke in Brusthöhe. Der letzte Satz stammt von anderer Hand.",
+      "tags": [
+        "time:grey_year",
+        "sign:no_dead"
+      ],
+      "entities": [
+        "stone_flood"
+      ],
+      "text": "„Im Grauen Jahr stand der Fluss bis hier. Er hat keinen geholt. Er hätte sollen.“"
+    },
+    {
+      "id": "well_slab",
+      "title": "Brunnenplatte",
+      "place": "Alter Brunnen, Norden",
+      "image": "res://assets/gfx/deco/forest/well_slab.png",
+      "note": "Kalkstein, zersprungen. Hundertzwölf Kranke, null Gräber. Beide Zahlen von derselben Hand.",
+      "tags": [
+        "time:grey_year",
+        "number:112",
+        "place:abbey",
+        "sign:no_dead"
+      ],
+      "entities": [
+        "stone_well"
+      ],
+      "text": "„Brunnen der Abtei Sankt Ambrosius. Im Grauen Jahr hundertzwölf Kranke. Im Grauen Jahr kein Begräbnis.“"
+    },
+    {
+      "id": "letter_jorun",
+      "title": "Verkohlter Brief",
+      "place": "Lager der Wegelagerer",
+      "image": "res://assets/gfx/deco/common/note.png",
+      "note": "Handgroß, der Rand verbrannt. Ein Rußfleck in Form einer Kinderhand.",
+      "tags": [
+        "person:abbot",
+        "person:jorun",
+        "sign:no_dead"
+      ],
+      "nodes": [
+        "note_jorun:read"
+      ],
+      "text": "„Hochwürdiger Abt! Meine Tochter Jorun Aschenbrandt hustet seit drei Tagen. Man sagt, Ihr könnt machen, dass der Tod sie nicht findet. Tut es. Ich frage nicht, wie.“"
+    },
+    {
+      "id": "track",
+      "title": "Fußspur",
+      "place": "Vor der alten Ruine",
+      "image": "res://assets/gfx/biomes/forest/floor.png",
+      "note": "Zwei Ellen lang, tief im Lehm. Die Schrittweite passt zu keinem Menschen.",
+      "tags": [
+        "sign:giant"
+      ],
+      "entities": [
+        "trigger_ruin_tracks"
+      ],
+      "text": "Fußspur, zwei Ellen lang. Richtung: Ruine."
+    },
+    {
+      "id": "graves",
+      "title": "Zerkratzte Grabsteine",
+      "place": "Friedhof im Dickicht",
+      "image": "res://assets/gfx/deco/vault/tablet.png",
+      "note": "Sandstein. Kratzspuren, alle von links nach rechts, wie geschrieben.",
+      "tags": [
+        "sign:struck"
+      ],
+      "entities": [
+        "trigger_graveyard"
+      ],
+      "text": "Grabsteine, die Schriftfelder zerkratzt."
+    },
+    {
+      "id": "st_signpost",
+      "title": "Wegweiser: Graues Jahr",
+      "place": "Wegkreuzung",
+      "image": "res://assets/gfx/portraits/npc_signpost.png",
+      "note": "Aussage. Der Zeuge war damals ein Baum.",
+      "tags": [
+        "time:grey_year",
+        "sign:stayed"
+      ],
+      "nodes": [
+        "forest_signpost:grey"
+      ],
+      "text": "„Das Graue Jahr? Da war ich noch ein Baum. Unter mir haben sie Leute verabschiedet, die danach einfach stehen geblieben sind.“"
+    },
+    {
+      "id": "st_moos",
+      "title": "Moos: Mann mit Buch",
+      "place": "Hütte des Einsiedlers",
+      "image": "res://assets/gfx/portraits/npc_hermit.png",
+      "note": "Aussage. Bruder Moos hat den Mann selbst gesehen, vor wenigen Tagen.",
+      "tags": [
+        "person:bookman",
+        "person:archivist"
+      ],
+      "nodes": [
+        "forest_hermit:reward_talk"
+      ],
+      "text": "„Danke! Jetzt hört gut zu: Vor ein paar Tagen kam ein dürrer Mann ohne Licht durch den Wald. Er trug ein riesiges Buch und roch nach Tinte und Gruft. Er ging zum Krummen Krug, unter dem der Weg zur alten Abtei liegt. Ich fürchte, das war Magister Velmor. Nur ist der seit hundert Jahren tot.“"
+    },
+    {
+      "id": "st_velmor",
+      "title": "Moos: Velmor",
+      "place": "Hütte des Einsiedlers",
+      "image": "res://assets/gfx/portraits/npc_hermit.png",
+      "note": "Aussage. Er spricht von Velmor, als hätte er ihn gekannt.",
+      "tags": [
+        "person:archivist",
+        "place:abbey"
+      ],
+      "nodes": [
+        "forest_hermit:velmor"
+      ],
+      "text": "„Velmor war der Archivar der Abtei. Eitel wie ein Pfau, pedantisch wie ein Steuereintreiber. Er wollte das Namensbuch der Mark ‚vollenden‘. Nur die Chronistin der Abtei hatte den Mut, ihm zu widersprechen. Wenn ihr sie findet: Sie weiß mehr.“"
+    },
+    {
+      "id": "st_gerold",
+      "title": "Gerold: Mann ohne Kerze",
+      "place": "Käfig im Räuberlager",
+      "image": "res://assets/gfx/portraits/npc_prisoner.png",
+      "note": "Aussage. Der Zeuge ist beleidigt und deshalb genau.",
+      "tags": [
+        "person:bookman"
+      ],
+      "nodes": [
+        "forest_prisoner:saw"
+      ],
+      "text": "„Allerdings! Ein Mann ohne Kerze und ohne Schatten. Ging Richtung Krummer Krug, mit einem Buch unterm Arm, so groß wie ein Scheunentor. Er sah mich an und sagte: ‚Dich kennt hier niemand. Uninteressant.‘ Frechheit!“"
+    },
+    {
+      "id": "st_death",
+      "title": "Fährmann: der Tod",
+      "place": "Flussufer",
+      "image": "res://assets/gfx/portraits/npc_ferryman.png",
+      "note": "Aussage. Er spricht vom Tod wie von einem Kollegen.",
+      "tags": [
+        "person:death"
+      ],
+      "nodes": [
+        "forest_ferryman:death"
+      ],
+      "text": "„Der Tod? Nein. Der liest nur vor. Ich bin der, der danach nasse Füße bekommt.“"
+    },
+    {
+      "id": "st_list",
+      "title": "Fährmann: Fieberjahr",
+      "place": "Flussufer",
+      "image": "res://assets/gfx/portraits/npc_ferryman.png",
+      "note": "Aussage. Er hatte eine Liste und niemanden, der einstieg.",
+      "tags": [
+        "time:grey_year",
+        "sign:no_dead",
+        "sign:struck"
+      ],
+      "nodes": [
+        "forest_ferryman:grey"
+      ],
+      "text": "„Das Fieberjahr. Ich hatte die Liste, der Kahn lag bereit. Dann fehlte ein Name. Dann fehlten hundert. Jemand war mit der Feder schneller als das Fieber.“"
+    },
+    {
+      "id": "st_bank",
+      "title": "Fährmann: drei am Ufer",
+      "place": "Flussufer",
+      "image": "res://assets/gfx/portraits/npc_ferryman.png",
+      "note": "Aussage. Am Ufer war niemand zu sehen.",
+      "tags": [
+        "sign:struck",
+        "sign:stayed"
+      ],
+      "nodes": [
+        "forest_ferryman:offer"
+      ],
+      "text": "„Auf drei. Sie stehen hinter euch, seit hundert Jahren. Dreht euch nicht um, das macht sie traurig. Ich darf nur übersetzen, wen ich beim Namen rufe. Und ihre hat man gestrichen.“"
+    }
+  ]
+}

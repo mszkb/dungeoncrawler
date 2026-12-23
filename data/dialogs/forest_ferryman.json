@@ -3,8 +3,7 @@
   "start": "root",
   "speaker": "ferryman",
   "speakers": {
-    "ferryman": {"name": "Der Fährmann", "portrait": "res://assets/gfx/portraits/npc_ferryman.png"},
-    "narrator": {"name": ""}
+    "ferryman": {"name": "Der Fährmann", "portrait": "res://assets/gfx/portraits/npc_ferryman.png"}
   },
   "keywords": {
     "name|wer|fährmann": "who",
@@ -22,10 +21,9 @@
     "root": {"branch": [
       {"if": {"quest": "forest_ferryman", "state": "done"}, "node": "farewell"},
       {"if": {"quest": "forest_ferryman"}, "node": "waiting"},
-      {"if": {"seen": "look"}, "node": "menu"},
-      {"node": "look"}
+      {"if": {"seen": "hello"}, "node": "menu"},
+      {"node": "hello"}
     ]},
-    "look": {"speaker": "narrator", "text": "Am Ufer steht einer mit einer langen Stange, den Hut tief im Gesicht. Irgendwo im Schilf liegt sein Kahn. Das Wasser spiegelt den Kahn, aber nicht ihn.", "next": "hello"},
     "hello": {"text": "Ihr seid zu früh. Oder ihr habt euch verlaufen. Die meisten behaupten das Zweite.", "effects": [{"set_flag": "met_ferryman"}], "next": "menu"},
     "menu": {
       "text": "Der Fluss hat Zeit. Ich auch.",
@@ -34,12 +32,16 @@
         {"text": "Bring uns übers Wasser.", "next": "passage"},
         {"text": "Wer bist du?", "next": "who"},
         {"text": "Was war das Graue Jahr?", "next": "grey"},
+        {"text": "Man hat ihre Namen gestrichen. Gestorben ist keiner.", "if": {"reading": "grey_year", "is": "struck"}, "once": true, "effects": [{"give_xp": 60}], "next": "grey_struck"},
+        {"text": "Das Fieber hat die Hundertzwölf geholt.", "if": {"reading": "grey_year", "is": "fever"}, "next": "grey_fever"},
         {"text": "Wir gehen.", "next": "end"}
       ]
     },
     "who": {"text": "Ein Mann mit einem Kahn. Ich hatte einmal einen Namen. Es hat ihn lange niemand gerufen, da ist er von allein gegangen.", "next": "menu"},
     "death": {"text": "Der Tod? Nein. Der liest nur vor. Ich bin der, der danach nasse Füße bekommt.", "next": "menu"},
     "grey": {"text": "Das Fieberjahr. Ich hatte die Liste, der Kahn lag bereit. Dann fehlte ein Name. Dann fehlten hundert. Jemand war mit der Feder schneller als das Fieber.", "next": "menu"},
+    "grey_struck": {"text": "Ihr habt gelesen. Gut. Dann wisst ihr, warum mein Kahn seit hundert Jahren leer liegt. Die Erste stand im Brief ihrer Mutter, im Lager der Räuber. Der Zweite steht im Braubuch, unter dem Krummen Krug. Die Dritte hat selbst geschrieben, unten in den Kanälen, bis die Tinte alle war.", "next": "menu"},
+    "grey_fever": {"text": "Geholt? Wen das Fieber holt, den fahre ich. Ich habe niemanden gefahren.", "next": "menu"},
     "velmor": {"text": "Sein Platz im Kahn ist seit hundert Jahren bezahlt. Er kommt nicht. Er hat sich selbst gestrichen, ordentlich, mit Lineal.", "next": "menu"},
     "monk": {"branch": [
       {"if": {"flag": "hermit_told"}, "node": "monk_came"},
@@ -92,9 +94,9 @@
     ]},
     "call_early": {"text": "Leise! Ruft hier keine Namen, ohne zu wissen, wer sich umdreht. Fragt mich erst, worauf ich warte.", "next": "menu"},
     "call_again": {"text": "Sitzt schon. Einmal rufen genügt, wenn es der richtige ist.", "next": "waiting"},
-    "jorun_comes": {"speaker": "narrator", "text": "Hinter euch atmet jemand aus. Rußige Fußspuren laufen an euch vorbei ins Wasser, kleine Füße, eilig. Der Kahn sinkt eine Handbreit tiefer.", "effects": [{"set_flag": "ferry_jorun"}, {"quest_advance": "forest_ferryman"}], "next": "count"},
-    "hemmo_comes": {"speaker": "narrator", "text": "Es riecht nach frischem Bier. Jemand lacht, kurz und erschrocken, als hätte er vergessen, wie das geht. Der Kahn schaukelt.", "effects": [{"set_flag": "ferry_hemmo"}, {"quest_advance": "forest_ferryman"}], "next": "count"},
-    "oda_comes": {"speaker": "narrator", "text": "Eine Mädchenstimme singt drei Töne, sehr leise. Der vierte kommt schon aus dem Kahn.", "effects": [{"set_flag": "ferry_oda"}, {"quest_advance": "forest_ferryman"}], "next": "count"},
+    "jorun_comes": {"text": "Jorun Aschenbrandt! … Na also. Ruß an den Händen, barfuß. Lauf nicht so, Kind, der Kahn wartet. Er liegt schon eine Handbreit tiefer.", "effects": [{"set_flag": "ferry_jorun"}, {"quest_advance": "forest_ferryman"}], "next": "count"},
+    "hemmo_comes": {"text": "Hemmo Traut! … Du riechst nach frischem Bier, Junge. Lach ruhig. Aber sitz still, der Kahn schaukelt.", "effects": [{"set_flag": "ferry_hemmo"}, {"quest_advance": "forest_ferryman"}], "next": "count"},
+    "oda_comes": {"text": "Oda Sommerlicht! … Drei Töne, dann hört sie immer auf. Steig ein. Den vierten darfst du im Kahn singen.", "effects": [{"set_flag": "ferry_oda"}, {"quest_advance": "forest_ferryman"}], "next": "count"},
     "count": {"branch": [
       {"if": {"quest": "forest_ferryman", "state": "done"}, "node": "thanks"},
       {"node": "waiting"}

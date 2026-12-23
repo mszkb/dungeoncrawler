@@ -82,6 +82,10 @@ signal sight_limit_changed(tiles: float)
 ## Lagerfeuer benutzt: Die UI öffnet das Rast-Fenster.
 signal rest_requested
 
+# --- Forscherbuch ---------------------------------------------------------------------
+## Schild gelesen oder Orts-Trigger ausgelöst (Entity-ID auf der aktuellen Karte).
+signal entity_examined(entity_id: String)
+
 
 func log_message(text: String, category: String = "info") -> void:
 	message_logged.emit(text, category)

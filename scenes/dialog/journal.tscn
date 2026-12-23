@@ -28,83 +28,8 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -200.0
-offset_top = -112.0
+offset_top = -125.0
 offset_right = 200.0
-offset_bottom = 112.0
+offset_bottom = 125.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_type_variation = &"DialogBox"
-
-[node name="Title" type="Label" parent="Panel"]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 4.0
-offset_right = 300.0
-offset_bottom = 16.0
-theme_override_colors/font_color = Color(0.984314, 0.72549, 0.329412, 1)
-text = "Tagebuch"
-
-[node name="Hint" type="Label" parent="Panel"]
-layout_mode = 0
-offset_left = 250.0
-offset_top = 4.0
-offset_right = 392.0
-offset_bottom = 16.0
-theme_override_colors/font_color = Color(0.498039, 0.439216, 0.541176, 1)
-text = "J / Esc: schließen"
-horizontal_alignment = 2
-
-[node name="Separator" type="ColorRect" parent="Panel"]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 18.0
-offset_right = 392.0
-offset_bottom = 19.0
-color = Color(0.592157, 0.486275, 0.372549, 1)
-
-[node name="ListScroll" type="ScrollContainer" parent="Panel"]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 24.0
-offset_right = 148.0
-offset_bottom = 216.0
-horizontal_scroll_mode = 0
-
-[node name="QuestList" type="VBoxContainer" parent="Panel/ListScroll"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 0
-
-[node name="EmptyLabel" type="Label" parent="Panel"]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 8.0
-offset_top = 24.0
-offset_right = 148.0
-offset_bottom = 40.0
-theme_override_colors/font_color = Color(0.498039, 0.439216, 0.541176, 1)
-text = "Noch keine Aufgaben."
-
-[node name="VSeparator" type="ColorRect" parent="Panel"]
-layout_mode = 0
-offset_left = 154.0
-offset_top = 24.0
-offset_right = 155.0
-offset_bottom = 216.0
-color = Color(0.364706, 0.305882, 0.360784, 1)
-
-[node name="DetailScroll" type="ScrollContainer" parent="Panel"]
-layout_mode = 0
-offset_left = 162.0
-offset_top = 24.0
-offset_right = 392.0
-offset_bottom = 216.0
-horizontal_scroll_mode = 0
-
-[node name="Detail" type="Label" parent="Panel/DetailScroll"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(222, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.909804, 0.870588, 0.811765, 1)
-autowrap_mode = 3

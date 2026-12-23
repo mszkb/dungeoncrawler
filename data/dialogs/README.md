@@ -106,6 +106,8 @@ Eine Bedingung ist ein Objekt oder eine Liste (Liste = alle müssen gelten).
 | `{"gold": 50}` | Party hat mind. 50 Gold |
 | `{"class": "mage"}` | ein lebender Charakter dieser Klasse ist in der Party |
 | `{"seen": "knoten"}` / `{"seen": "dialog:knoten"}` | Knoten wurde schon einmal gezeigt (wird gespeichert) |
+| `{"reading": "frage", "is": "deutung"}` | gewählte Deutung im Forscherbuch (ohne `is`: irgendeine) |
+| `{"find": "fund"}` | Fund steht im Forscherbuch |
 
 ### Effekte
 
@@ -124,6 +126,7 @@ Eine Bedingung ist ein Objekt oder eine Liste (Liste = alle müssen gelten).
 | `{"log": "Text", "category": "dialog"}` | Nachricht ins Log |
 | `{"encounter": "group_id", "on_victory": [...], "on_defeat": [...]}` | beendet den Dialog und startet den Kampf (`Events.encounter_triggered`, `source: "dialog"`, `entity_id` = Sprecher-Entity). Nach `Events.combat_ended` laufen die Folge-Effekte |
 | `{"start_dialog": "id"}` | beendet den Dialog und startet einen anderen |
+| `{"find": "fund"}` | trägt einen Fund ins Forscherbuch ein |
 | `{"remove_entity": true}` / `{"remove_entity": "id"}` | entfernt die Sprecher-Entity bzw. eine Entity der aktuellen Karte |
 | `{"end": true}` | Dialog nach diesem Schritt beenden |
 

@@ -12,7 +12,6 @@ const REQUIRED_DIALOGS := [
 	"cellar_guard",
 	"vault_chronicler",
 	"vault_boss",
-	"intro",
 	"outro",
 	"demo",
 	"forest_ferryman",

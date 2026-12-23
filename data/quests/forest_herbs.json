@@ -1,10 +1,10 @@
 {
   "id": "forest_herbs",
-  "title": "Nebelkraut für Bruder Moos",
-  "description": "Der Einsiedler im Düsterforst braucht Nebelkraut gegen das Vergessen.",
+  "title": "Nebelkraut",
+  "description": "Für Bruder Moos. Graugrün, büschelig, riecht nach nassem Hund.",
   "stages": [
-    "Bruder Moos bittet um drei Büschel Nebelkraut. Es wächst an feuchten Stellen im Düsterforst und riecht nach nassem Hund."
+    "Zugesagt: drei Büschel Nebelkraut. Es wächst an feuchten Stellen im Wald."
   ],
-  "done_text": "Bruder Moos hat sein Kraut und erzählte von einem Mann ohne Kerze, der zum Krummen Krug ging.",
+  "done_text": "Drei Büschel übergeben.",
   "rewards": {"xp": 50, "items": [{"id": "healing_potion", "count": 2}], "flags": {"hermit_trusts": true}}
 }

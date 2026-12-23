@@ -146,8 +146,8 @@
       "props": {
         "locked": true,
         "key": "forest_key",
-        "locked_text": "Ein rostiges Schloss sichert das Tor der Ruine. Die Banditen haben sicher den Schlüssel.",
-        "unlock_text": "Der Waldschlüssel passt – knirschend dreht sich das Schloss."
+        "locked_text": "Verschlossen. Daneben eingeritzt: „Schlüssel im Lager.“",
+        "unlock_text": "Aufgeschlossen."
       }
     },
     {
@@ -195,7 +195,7 @@
       "y": 9,
       "facing": "W",
       "props": {
-        "text": "Ihr biegt die Zweige auseinander. Dahinter liegt ein vergessener Friedhof."
+        "text": "Hinter den Zweigen: ein Durchgang."
       }
     },
     {
@@ -204,7 +204,7 @@
       "x": 9,
       "y": 9,
       "props": {
-        "text": "Nordost: Alte Ruine. Südwest: Lager. Osten: Wiese.",
+        "text": "„Nordost: Alte Ruine. Südwest: Lager. Osten: Wiese.“",
         "sprite": "res://assets/gfx/deco/forest/signpost.png",
         "blocks": true
       }
@@ -239,7 +239,7 @@
       "y": 14,
       "facing": "N",
       "props": {
-        "text": "Ein Holzgatter, mit einer Kette verriegelt. Die Kette läuft zu einem Hebel an der Wiese."
+        "text": "Holzgatter mit Kette. Die Kette läuft zu einem Hebel an der Wiese."
       }
     },
     {
@@ -396,12 +396,23 @@
       }
     },
     {
+      "id": "sign_notice",
+      "type": "sign",
+      "x": 4,
+      "y": 19,
+      "props": {
+        "text": "„Mutige gesucht. Belohnung: 300 Gold. Und ein Name, falls noch übrig. Anselm, Dorfvorsteher.“",
+        "sprite": "res://assets/gfx/deco/common/sign.png",
+        "blocks": true
+      }
+    },
+    {
       "id": "stone_border",
       "type": "sign",
       "x": 5,
       "y": 18,
       "props": {
-        "text": "Ein Grenzstein, von Moos überwachsen: „Hagenmark. Wer eintritt, nenne seinen Namen.“ Jemand hat das letzte Wort weggekratzt.",
+        "text": "„Hagenmark. Wer eintritt, nenne seinen“. Danach nur Kratzspuren.",
         "sprite": "res://assets/gfx/deco/forest/border_stone.png",
         "blocks": true
       }
@@ -412,7 +423,7 @@
       "x": 22,
       "y": 15,
       "props": {
-        "text": "In den Stein geritzt: „Im Grauen Jahr stand der Fluss bis hier. Er hat keinen geholt. Er hätte sollen.“",
+        "text": "„Im Grauen Jahr stand der Fluss bis hier. Er hat keinen geholt. Er hätte sollen.“",
         "sprite": "res://assets/gfx/deco/forest/flood_stone.png",
         "blocks": true
       }
@@ -423,7 +434,7 @@
       "x": 17,
       "y": 1,
       "props": {
-        "text": "Eine umgestürzte Platte: „Brunnen der Abtei Sankt Ambrosius. Im Grauen Jahr hundertzwölf Kranke. Im Grauen Jahr kein Begräbnis.“",
+        "text": "„Brunnen der Abtei Sankt Ambrosius. Im Grauen Jahr hundertzwölf Kranke. Im Grauen Jahr kein Begräbnis.“",
         "sprite": "res://assets/gfx/deco/forest/well_slab.png",
         "blocks": true
       }
@@ -438,7 +449,6 @@
         "target_x": 2,
         "target_y": 2,
         "target_facing": "E",
-        "text": "Ihr klettert den alten Brunnenschacht hinab ...",
         "clears_area": true
       }
     },
@@ -454,7 +464,7 @@
         "targets": [
           "gate_meadow"
         ],
-        "text": "Ihr zieht am Hebel. Im Süden rasselt eine Kette.",
+        "text": "Im Süden rasselt eine Kette.",
         "once": true
       }
     },
@@ -467,7 +477,7 @@
         "w": 5,
         "h": 5,
         "kind": "camp",
-        "text": "Euer Lagerfeuer am Wegrand. Dichtes Dickicht im Rücken, freie Sicht nach vorn: Anschleichen kann sich hier niemand. Hier könnt ihr sicher rasten."
+        "text": "Lagerfeuer am Wegrand, Dickicht im Rücken. Sicherer Rastplatz."
       }
     },
     {
@@ -499,9 +509,7 @@
       "type": "trigger",
       "x": 9,
       "y": 12,
-      "props": {
-        "text": "Eine stille Lichtung. Wolfsgeheul hallt zwischen den Bäumen."
-      }
+      "props": {}
     },
     {
       "id": "trigger_ruin_tracks",
@@ -509,7 +517,7 @@
       "x": 15,
       "y": 4,
       "props": {
-        "text": "Riesige Fußspuren führen zur Ruine. Etwas Großes haust dort."
+        "text": "Fußspur, zwei Ellen lang. Richtung: Ruine."
       }
     },
     {
@@ -518,7 +526,6 @@
       "x": 17,
       "y": 4,
       "props": {
-        "text": "Ein Oger bewacht den alten Brunnen der Ruine!",
         "category": "warning"
       }
     },
@@ -532,8 +539,7 @@
         "target_x": 7,
         "target_y": 14,
         "target_facing": "N",
-        "sprite": "res://assets/gfx/deco/vault/sarcophagus.png",
-        "text": "Der Deckel ist zur Seite geschoben. Darunter führen Stufen in die Tiefe."
+        "sprite": "res://assets/gfx/deco/vault/sarcophagus.png"
       }
     },
     {
@@ -562,7 +568,7 @@
       "x": 1,
       "y": 9,
       "props": {
-        "text": "Kalter Moderhauch zieht durch das Dickicht im Osten. Dort ist etwas."
+        "text": "Kalte Luft aus dem Dickicht im Osten."
       }
     },
     {
@@ -571,7 +577,7 @@
       "x": 3,
       "y": 9,
       "props": {
-        "text": "Ein verwilderter Friedhof. Die Statue hat kein Gesicht mehr, und jemand hat alle Namen abgekratzt.",
+        "text": "Grabsteine, die Schriftfelder zerkratzt.",
         "set_flag": "forest_crypt_found"
       }
     },
@@ -584,7 +590,7 @@
         "w": 2,
         "h": 1,
         "kind": "camp",
-        "text": "Eine Feuerstelle zwischen dicken Stämmen. Nur ein schmaler Zugang, und den behält eure Wache im Blick. Hier könnt ihr sicher rasten."
+        "text": "Feuerstelle zwischen dicken Stämmen, ein Zugang. Sicherer Rastplatz."
       }
     },
     {
@@ -606,7 +612,7 @@
         "w": 2,
         "h": 1,
         "kind": "camp",
-        "text": "Ein Hirtenfeuer mitten in der Dornenhecke. Wer zu euch will, muss an eurer Wache vorbei. Hier könnt ihr sicher rasten."
+        "text": "Hirtenfeuer in der Dornenhecke, ein Zugang. Sicherer Rastplatz."
       }
     },
     {
@@ -627,7 +633,6 @@
       1,
       3
     ],
-    "enter_text": "Der Düsterwald. Irgendwo hier soll der Eingang zum alten Keller liegen.",
     "notes": "Level 1 (#51): Lager mit Wegweiser Pfahl (Weggabelung), Einsiedler Bruder Moos an der Lichtung, Banditenlager mit Gefangenem (Käfigschlüssel droppen die forest_bandits) und Waldschlüssel, Hebel-Gatter, 2 Geheimpfade, Mini-Boss Oger, Brunnen -> cellar_1. Wasser (#81): Fluss mit Furt auf der Spinnenwiese, Truhe auf der Insel (nur mit Boot/Schwimmen). Paket A: Friedhof hinter Geheimgang am Westpfad, Sarkophag -> crypt_1 (optional)."
   }
 }

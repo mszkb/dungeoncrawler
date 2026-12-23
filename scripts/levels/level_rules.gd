@@ -10,7 +10,7 @@ extends RefCounted
 ##   "edge:<x>,<y>,<Richtung>" beliebige Kante (z. B. "edge:4,7,E")
 ##   "flag:<name>"            Game-Flag setzen/umschalten
 
-const SAFE_HINT := "Hier könnt ihr sicher rasten."
+const SAFE_HINT := "Sicherer Rastplatz."
 const EDGE_TYPES := ["door", "gate", "secret", "illusion"]
 ## Typen, die Schalter-Ziele aktivieren können.
 const ACTIVATOR_TYPES := ["switch", "lever", "plate", "sequence"]
@@ -113,7 +113,7 @@ static func safe_text(m: DungeonMap, cell: Vector2i) -> String:
 	var e := safe_zone_at(m, cell)
 	if e.is_empty():
 		return ""
-	return str(e.get("props", {}).get("text", "Hier kann euch niemand überraschen. " + SAFE_HINT))
+	return str(e.get("props", {}).get("text", SAFE_HINT))
 
 
 static func safe_zone_at(m: DungeonMap, cell: Vector2i) -> Dictionary:

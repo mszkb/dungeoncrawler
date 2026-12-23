@@ -1,15 +1,15 @@
 {
   "id": "main_names",
-  "title": "Die gestohlenen Namen",
-  "description": "Die Menschen der Hagenmark vergessen ihre Namen. Der Dorfvorsteher zahlt 300 Gold für Antworten.",
+  "title": "Der Aushang",
+  "description": "Anselm, Dorfvorsteher, zahlt 300 Gold. Wofür genau, steht nicht da.",
   "main": true,
   "stages": [
-    "Der Aushang verspricht 300 Gold. Im Düsterforst soll es Antworten geben. Und Schemen.",
-    "Ein dürrer Mann ohne Kerze ist mit einem riesigen Buch in den Keller des Krummen Krugs gestiegen. Dorthin!",
-    "Unter dem Keller liegt das Gewölbe der Abtei Sankt Ambrosius. Das Siegel braucht einen Schlüssel und ein Losungswort.",
-    "Hauptmann Rigo rät: Erst mit der Chronistin im Gewölbe sprechen, dann Magister Velmor stellen.",
-    "Velmors wahrer Name ist Wendelin Krötenfuß. Damit können wir ihn schwächen. Auf in die Boss-Halle!"
+    "Aushang am Wegrand: 300 Gold. „Und ein Name, falls noch übrig.“",
+    "Zwei Zeugen, ein Mann: dürr, ohne Kerze, mit großem Buch. Ziel: Keller des Krummen Krugs.",
+    "Unter dem Keller liegt die Abtei Sankt Ambrosius. Das Siegel braucht Schlüssel und Losungswort.",
+    "Rigo: erst mit der Chronistin sprechen, dann mit dem Magister.",
+    "Selene: Der Magister hieß Wendelin Krötenfuß."
   ],
-  "done_text": "Velmor ist zu Staub und Tinte zerfallen. Die Namen sind zurück in der Mark.",
+  "done_text": "Anselm hat 300 Gold gezahlt.",
   "rewards": {"gold": 300, "xp": 500}
 }
