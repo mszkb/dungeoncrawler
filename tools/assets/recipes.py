@@ -307,6 +307,14 @@ for _id, (_s, _g, _i, _place) in SCENE_CELLS.items():
     r(f"res://assets/gfx/{_id}.png", painted=f"elevenlabs:{_s}.png", cell=_i, grid=_g,
       place=_place, pal="deco-dark")
 RECIPES["res://assets/gfx/deco/vault/memorial.png"]["gain"] = 0.6
+# Spielstart: Zimmer der Herberge und Türschwelle im Wald, Bogen 3×2
+INN = {"inn/bed": {"fill": 92}, "inn/table": {"fill": 92}, "inn/guestbook": {"fill": 92},
+       "inn/window": {"fill": 72, "top": 10}, "inn/chalk": {"fill": 52, "top": 22},
+       "forest/threshold": {"fill": 92}}
+for _i, (_n, _place) in enumerate(INN.items()):
+    r(f"res://assets/gfx/deco/{_n}.png", painted="elevenlabs:inn/inn_1.png", cell=_i, grid=3,
+      place=_place, pal="deco-dark", gain={"inn/window": 1.0, "inn/chalk": 0.8, "forest/threshold": 0.85}.get(_n, 0.66))
+RECIPES["res://assets/gfx/deco/inn/table.png"].update(dent=(22, 41, 66, 45), gain=0.85)
 RECIPES["res://assets/gfx/deco/forest/signpost.png"] = RECIPES["res://assets/gfx/npc/signpost.png"]
 r("res://assets/gfx/deco/common/lever_down.png", **RECIPES["res://assets/gfx/deco/common/lever_up.png"],
   flip=14)

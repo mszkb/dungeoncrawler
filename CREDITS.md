@@ -242,6 +242,17 @@ Palette `assets/palettes/tower-dark.hex`, aus diesen Bildern berechnet.
 | `assets/gfx/biomes/tower/{wall,wall_2,floor,ceiling}.png` | enormous smooth fitted stone blocks · same with crack and iron clamp · worn slabs in curved segments · black-brown timber beams |
 | `assets/gfx/biomes/tower/{arch,pillar,stairs_up}.png` | keine neue Generierung: Spitzbogen und Luke aus den Bögen von Gewölbe und Keller, Säule aus dem Mauerwerk |
 
+### KI-generierte Grafik: Spielstart (ElevenLabs)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, 3:2, transparent,
+**2026-12-23**, ein Bogen mit 3×2 Motiven, Prompt-Rahmen wie bei den Monstern, Palette `deco-dark`.
+
+| Datei | Motiv |
+|---|---|
+| `assets/gfx/deco/inn/{bed,table,guestbook}.png` | narrow oak bed, clean linen, blanket folded open · oak table with spread cloth and a small folded note, der leere Abdruck ist nachbearbeitet (`dent`) · standing desk with large open book, few illegible lines, scraped-off patches |
+| `assets/gfx/deco/inn/{window,chalk}.png` | small window covered by wool blankets, daylight only along the edges · five separate chalk strokes of different lengths |
+| `assets/gfx/deco/forest/threshold.png` | single worn stone doorstep, center polished by many feet, tufts of grass |
+
 ### KI-generierte Grafik: NPC-Figuren und Deko (ElevenLabs, #80)
 
 Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, 1:1, transparent,
