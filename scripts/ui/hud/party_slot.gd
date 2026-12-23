@@ -1,6 +1,7 @@
 class_name UiPartySlot
 extends Control
-## Ein Charakter in der Party-Leiste: Portrait, Name, HP/MP-Balken, Statusicons.
+## Ein Charakter in der Party-Leiste: Portrait, Name, Statusicons, Balken für TP (rot)
+## und MP (blau) mit Zahl statt Beschriftung.
 ## Klick wählt den Charakter (öffnet Charakterbogen), Tooltip zeigt Details.
 
 signal selected(index: int)
@@ -9,9 +10,6 @@ const PORTRAIT := 44
 const BAR_H := 11
 const PAD := 4.0
 const SIZE := Vector2(112, 80)
-
-## 64er-Porträts auf Slotgröße gemittelt (Nearest würde jedes zweite Pixel verwerfen).
-static var _small: Dictionary = {}
 
 var index := -1
 var character: Object = null
@@ -73,9 +71,7 @@ func _draw() -> void:
 		else character.get("portrait")
 	)
 	if tex:
-		draw_texture_rect(
-			_slot_texture(tex), pr, false, Color.WHITE if alive else Color(0.4, 0.4, 0.4)
-		)
+		draw_texture_rect(tex, pr, false, Color.WHITE if alive else Color(0.4, 0.4, 0.4))
 	else:
 		var col := UiWidgets.class_color(str(character.class_id))
 		draw_rect(pr, col if alive else UiPalette.DARK)
@@ -86,7 +82,7 @@ func _draw() -> void:
 			initial,
 			HORIZONTAL_ALIGNMENT_CENTER,
 			PORTRAIT,
-			16,
+			30,
 			UiPalette.TEXT
 		)
 	if not alive:
@@ -132,18 +128,6 @@ func _draw() -> void:
 	_bar(Vector2(PAD, 52), bw, int(character.hp), int(character.hp_max), UiPalette.RED)
 	if int(character.mp_max) > 0:
 		_bar(Vector2(PAD, 65), bw, int(character.mp), int(character.mp_max), UiPalette.BLUE)
-
-
-static func _slot_texture(tex: Texture2D) -> Texture2D:
-	if tex.get_width() != PORTRAIT * 2 or tex.get_height() != PORTRAIT * 2:
-		return tex
-	if not _small.has(tex):
-		var img := tex.get_image()
-		if img == null or img.is_compressed():
-			return tex
-		img.shrink_x2()
-		_small[tex] = ImageTexture.create_from_image(img)
-	return _small[tex]
 
 
 func _bar(pos: Vector2, w: float, v: int, vmax: int, col: Color) -> void:

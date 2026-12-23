@@ -53,11 +53,6 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--probe="):
-			var q := arg.substr(8).split(",")
-			UiThemeBuilder.probe(q[0], int(q[1]), int(q[2]), int(q[3]))
-			UiThemeBuilder.apply(ThemeDB.get_project_theme())
 	main = load("res://scenes/main/main.tscn").instantiate()
 	add_child(main)
 	await _settle()

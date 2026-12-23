@@ -5,65 +5,53 @@ extends RefCounted
 ## Zur Laufzeit für die Kontrast-Option: UiThemeBuilder.apply(theme, high_contrast).
 
 const THEME_PATH := "res://ui/theme.tres"
-## Pixel-Fonts (Grafik & Audio, CC0, docs/assets.md): Fließtext / Überschriften
-const FONT_PATH := "res://assets/fonts/Pixelzone.ttf"
-const HEADING_FONT_PATH := "res://assets/fonts/PublicPixel.ttf"
-## Pixelzone: font_size 16 = Versalhöhe 8 px, Zeilenhöhe 12 px
-const FONT_SIZE := 16
-## Godot-Standardfont, falls die Pixel-Fonts fehlen
+## Schrift (docs/style-guide.md „Schrift“): Alegreya, Fließtext / Überschriften.
+## Glatte Schrift, wird in voller Fensterauflösung gezeichnet (stretch mode canvas_items).
+const FONT_PATH := "res://assets/fonts/Alegreya-SemiBold.ttf"
+const HEADING_FONT_PATH := "res://assets/fonts/Alegreya-ExtraBold.ttf"
+## font_size 12 = Versalhöhe knapp 8 px, Zeilenhöhe 12 px
+const FONT_SIZE := 12
+## Godot-Standardfont, falls die Schriften fehlen
 const FALLBACK_SIZE := 8
-const HEADING_SIZE := 8
+const HEADING_SIZE := 15
 
-## Pixelzone hat bei 16 px eine Zeilenhöhe von 15 px; gewünscht sind 12 px (docs/assets.md).
-const LINE_TRIM := 3
+## Von der Zeilenhöhe der Schriftdatei abgezogen (oben, unten), damit 12 px bleiben.
+const LINE_TRIM := Vector2i(4, 2)
+## Gleich hohe und gleich breite Ziffern statt der Mediävalziffern von Alegreya
+const DIGITS := {"lnum": 1, "tnum": 1}
 
 static var _font: Font
-static var _probe_size := 0
 static var _heading_font: Font
 
 
-## Fließtext-Font (Pixelzone, Zeilenhöhe 12 px) oder null (Standardfont).
+## Fließtext-Font (Zeilenhöhe 12 px) oder null (Standardfont).
 static func font() -> Font:
-	if _font == null and ResourceLoader.exists(FONT_PATH):
-		var fv := FontVariation.new()
-		fv.base_font = load(FONT_PATH) as Font
-		fv.set_spacing(TextServer.SPACING_TOP, -LINE_TRIM)
-		_font = fv
+	if _font == null:
+		_font = _load_font(FONT_PATH)
 	return _font
 
 
-## Überschriften-Font (PublicPixel, 8×8-Raster) oder Fließtext-Font.
+## Überschriften-Font (fetter Schnitt) oder Fließtext-Font.
 static func heading_font() -> Font:
-	if _heading_font == null and ResourceLoader.exists(HEADING_FONT_PATH):
-		_heading_font = load(HEADING_FONT_PATH) as Font
+	if _heading_font == null:
+		_heading_font = _load_font(HEADING_FONT_PATH)
 	return _heading_font if _heading_font else font()
 
 
-## Basisgröße des Fließtexts (16 mit Pixelzone, 8 mit Standardfont).
-static func base_size() -> int:
-	if _probe_size > 0:
-		return _probe_size
-	return FONT_SIZE if font() != null else FALLBACK_SIZE
-
-
-static func probe(path: String, size: int, trim_top: int, trim_bottom: int) -> void:
-	var ff := (load(path) as FontFile).duplicate() as FontFile
-	ff.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
-	ff.hinting = TextServer.HINTING_LIGHT
-	ff.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_AUTO
+static func _load_font(path: String) -> Font:
+	if not ResourceLoader.exists(path):
+		return null
 	var fv := FontVariation.new()
-	fv.base_font = ff
-	fv.opentype_features = {"lnum": 1, "tnum": 1}
-	fv.set_spacing(TextServer.SPACING_TOP, -trim_top)
-	fv.set_spacing(TextServer.SPACING_BOTTOM, -trim_bottom)
-	_font = fv
-	_probe_size = size
-	print(
-		"Zeilenhöhe ",
-		fv.get_height(size),
-		" Breite ",
-		fv.get_string_size("Größe: Wölfe überraschen 199/300 Äxte", 0, -1, size).x
-	)
+	fv.base_font = load(path) as Font
+	fv.opentype_features = DIGITS
+	fv.set_spacing(TextServer.SPACING_TOP, -LINE_TRIM.x)
+	fv.set_spacing(TextServer.SPACING_BOTTOM, -LINE_TRIM.y)
+	return fv
+
+
+## Basisgröße des Fließtexts (12 mit Alegreya, 8 mit Standardfont).
+static func base_size() -> int:
+	return FONT_SIZE if font() != null else FALLBACK_SIZE
 
 
 static func build(high_contrast := false) -> Theme:

@@ -189,6 +189,7 @@ func _rebuild_upgrades() -> void:
 		buy.name = "Buy_%s" % u.get("id", "")
 		head.add_child(buy)
 		var desc := UiWidgets.label(str(u.get("description", "")), UiPalette.MUTED)
+		desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		vb.add_child(desc)
 		var bar := UiWidgets.bar(UiPalette.TEAL, 3)
 		vb.add_child(bar)

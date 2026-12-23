@@ -13,7 +13,7 @@ reduziert) – je Biom: Gang, Gitter, Gegner, Deko. Erzeugt mit
 
 | Element | Größe | Hinweis |
 |---|---|---|
-| Interne Auflösung | **640×360** | Stretch `viewport`, Integer-Skalierung (×2 = 1280×720, ×3 = 1920×1080); bis v0.2 480×270 |
+| Interne Auflösung | **640×360** | Stretch `canvas_items`, füllt das Fenster im Seitenverhältnis 16:9; ganzzahlig bei 1280×720 und 1920×1080; bis v0.2 480×270 |
 | Dungeon-Viewport | ca. **320×200** | Größe legt das UI-Layout fest (#17); 3D rendert exakt in dieser Auflösung |
 | Wand-/Boden-/Decken-Texturen | Wald **64×64**, Innenräume **128×128**, kachelbar | 32×32 erlaubt (wird 2× gezeichnet), nie größer als 128 |
 | Türen, Gitter, offene Türrahmen | wie die Wand des Bioms, mit Alpha | Alpha hart (0 oder 255), Schwellwert 0.5 |
@@ -75,12 +75,17 @@ Das Panorama zeigt kein einzelnes Motiv, das man erreichen könnte.
 
 ## Schrift
 
-Gewählt (#9): **Pixelzone** (GGBotNet, CC0) als UI-Schrift – `font_size` 16 ergibt
-8 px Versalhöhe bei 12 px Zeilenhöhe und schmale Zeichen (viel Text auf kleiner Fläche);
-**Public Pixel** (GGBotNet, CC0) mit `font_size` 8 für Überschriften/Zahlen. Beide
-mit Umlauten und ß, Import ohne Antialiasing/Hinting. Verworfen: Kenney Fonts (nur
-Großbuchstaben), m5x7/m6x11 (keine CC0/OFL-Lizenz), Pixel Operator (nicht über
-erlaubte Quellen verfügbar). Details: [`docs/assets.md`](assets.md#schrift-für-den-ui-bereich).
+Seit v0.12.0 (Wahl des Projektinhabers): **Alegreya** (Huerta Tipográfica, SIL OFL 1.1),
+eine Buchschrift mit Serifen. SemiBold in `font_size` 12 (12 px Zeilenhöhe) für alle
+Texte, ExtraBold in 15 für Überschriften, immer mit gleich hohen Ziffern
+(`UiThemeBuilder.DIGITS`). Der Text ist bewusst **nicht** im Pixelraster: Er wird in
+voller Fensterauflösung gezeichnet (Stretch `canvas_items`), die Ego-Ansicht bleibt
+Pixelgrafik. Alegreya ist rund 40 % breiter als die alte Pixelschrift;
+`tests/ui/test_text_fits.gd` prüft, dass nichts aus den Fenstern ragt. Leben und Mana
+zeigen roter und blauer Balken mit Zahl, ohne „TP“/„MP“ daneben.
+Verworfen: Pixelzone (bis v0.11.0, zu schmal und schlecht lesbar), Aileron (zu modern).
+**Public Pixel** (CC0) nutzt nur noch das Debug-Overlay.
+Details: [`docs/assets.md`](assets.md#schrift-für-den-ui-bereich).
 
 ## Asset-Pipeline (Issue #10)
 

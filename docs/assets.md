@@ -292,19 +292,15 @@ Projektinhabers (Ausnahme, siehe `CREDITS.md`).
 
 | Datei | Zweck | Größe | Lizenz |
 |---|---|---|---|
-| `res://assets/fonts/Pixelzone.ttf` | **UI-Standard** (Fließtext, Log, Dialog, Inventar) | `font_size = 16` → Versalhöhe 8 px, Zeilenhöhe 12 px, schmal (~5 px/Zeichen) | CC0 (GGBotNet) |
-| `res://assets/fonts/PublicPixel.ttf` | Überschriften, Zahlen, Titel | `font_size = 8` (8×8-Raster, breit) | CC0 (GGBotNet) |
+| `res://assets/fonts/Alegreya-SemiBold.ttf` | **UI-Standard** (alle Texte) | `font_size = 12`, Zeilenhöhe 12 px über `UiThemeBuilder` | SIL OFL 1.1 |
+| `res://assets/fonts/Alegreya-ExtraBold.ttf` | Überschriften, Titel | `font_size = 15` und größer | SIL OFL 1.1 |
+| `res://assets/fonts/PublicPixel.ttf` | nur Debug-Overlay | `font_size = 8` | CC0 (GGBotNet) |
 
-Beide enthalten ä ö ü Ä Ö Ü ß (Test: `tests/graphics/test_asset_manifest.gd`).
-Import ist auf pixelgenau gestellt (Antialiasing aus, Hinting aus, kein
-Subpixel, kein System-Fallback). Nur ganzzahlige Vielfache der genannten Größe
-verwenden (16/32 bzw. 8/16/24). Das UI-Theme (`ui/`) baut der UI-Bereich, z. B.:
-
-```gdscript
-var theme := Theme.new()
-theme.default_font = load("res://assets/fonts/Pixelzone.ttf")
-theme.default_font_size = 16
-```
+Alle enthalten ä ö ü Ä Ö Ü ß (Tests: `tests/graphics/test_asset_manifest.gd`,
+`tests/ui/test_text_fits.gd`). Alegreya wird mit Kantenglättung importiert und in
+Fensterauflösung gezeichnet. Nicht direkt laden, sondern über `UiThemeBuilder.font()`
+bzw. `heading_font()` (Zeilenhöhe, Ziffern) oder einfach das Projekt-Theme erben. Der
+Lizenztext `assets/third_party/alegreya/OFL.txt` ist in allen Exporten enthalten.
 
 ## Audio-API (Autoload `Audio`, `scripts/core/audio.gd`)
 

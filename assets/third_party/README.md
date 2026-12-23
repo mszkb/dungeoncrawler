@@ -11,7 +11,8 @@ Herkunftsangaben je Paket. Vollständige Liste: `CREDITS.md`.
 | `kyrise/` | Kyrise's Free 16x16 RPG Icon Pack v1.2 | Kyrise | https://opengameart.org/content/kyrises-free-16x16-rpg-icon-pack | CC-BY 4.0 |
 | `shade_icons/` | 16x16 Assorted RPG Icons, 16x16 Weapon RPG Icons | Shade | https://opengameart.org/content/16x16-assorted-rpg-icons, https://opengameart.org/content/16x16-weapon-rpg-icons | CC0 |
 | `owlish/` | RPG UI Icons | OwlishMedia | https://opengameart.org/content/rpg-ui-icons | CC0 |
-| `ggbotnet_fonts/` | GGBotNet Fonts CC0 (Pixelzone, Public Pixel) | GGBotNet | https://opengameart.org/content/ggbotnet-fonts-cc0-all-in-1 | CC0 |
+| `alegreya/` | Alegreya (Schrift) | Huerta Tipográfica | https://github.com/huertatipografica/Alegreya | SIL OFL 1.1 |
+| `ggbotnet_fonts/` | GGBotNet Fonts CC0 (Public Pixel) | GGBotNet | https://opengameart.org/content/ggbotnet-fonts-cc0-all-in-1 | CC0 |
 
 Audio-Pakete (alle CC0, Details und Zuordnung in `CREDITS.md`): Kenney „50 RPG sound
 effects“ und „Interface Sounds“, artisticdude „RPG Sound Pack“, rubberduck „80 CC0 RPG

@@ -1,6 +1,6 @@
 # Credits & Lizenzen
 
-Nur **CC0** oder **CC-BY** (3.0/4.0). Jede verwendete Datei hier eintragen:
+Nur **CC0** oder **CC-BY** (3.0/4.0), dazu die Schrift Alegreya (OFL 1.1). Jede verwendete Datei hier eintragen:
 Datei/Ordner · Autor · Quelle · Lizenz · Änderungen.
 
 ## Software & Bibliotheken
@@ -449,5 +449,5 @@ Loop wie die Wetter-Loops verarbeitet, aber −20 LUFS; Platscher auf −7 dBFS.
 
 | Datei | Autor | Quelle | Lizenz | Änderungen |
 |---|---|---|---|---|
-| `assets/fonts/Pixelzone.ttf` | GGBotNet | https://opengameart.org/content/ggbotnet-fonts-cc0-all-in-1 | CC0 (`assets/third_party/ggbotnet_fonts/LICENSE.txt`) | – |
+| `assets/fonts/Alegreya-SemiBold.ttf`, `assets/fonts/Alegreya-ExtraBold.ttf` | Juan Pablo del Peral, Huerta Tipográfica (Copyright 2011 The Alegreya Project Authors) | https://github.com/huertatipografica/Alegreya (variable Fassung aus https://github.com/google/fonts) | SIL Open Font License 1.1 (`assets/third_party/alegreya/OFL.txt`), Ausnahme vom Projektinhaber freigegeben | feste Schnitte 600 und 800 aus der variablen Schrift |
 | `assets/fonts/PublicPixel.ttf` | GGBotNet | https://opengameart.org/content/public-pixel-font | CC0 | – |

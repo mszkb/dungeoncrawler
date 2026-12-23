@@ -44,7 +44,7 @@ func build() -> void:
 	add_child(deco)
 	var col_x := COLUMN_X if has_bg else 0.0
 	var col_w := COLUMN_W if has_bg else 640.0
-	var title := UiWidgets.heading("DUNGEON CRAWLER", UiPalette.GOLD, 24)
+	var title := UiWidgets.heading("DUNGEON CRAWLER", UiPalette.GOLD, 32)
 	title.position = Vector2(col_x, 50)
 	title.size = Vector2(col_w, 30)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

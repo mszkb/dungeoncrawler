@@ -268,7 +268,7 @@ func _build_ui() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	custom_minimum_size = Vector2(640, 360)
 	# Schrift/Styles kommen aus dem Projekt-Theme (ui/theme.tres, UiThemeBuilder):
-	# Pixelzone 16 px. Kein eigenes Theme setzen – es würde das Projekt-Theme verdecken.
+	# Alegreya 12 px. Kein eigenes Theme setzen – es würde das Projekt-Theme verdecken.
 	# Steingrund und Außenrahmen wie im Spiel, Spalten ohne eigene Kästen
 	var bg := Panel.new()
 	bg.theme_type_variation = &"FrameGround"

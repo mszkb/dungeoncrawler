@@ -55,7 +55,7 @@ func test_large_text_applies_to_groups() -> void:
 	add_child_autofree(tw)
 	UiSettings.set_value("large_text", true)
 	var base := UiThemeBuilder.base_size()
-	assert_eq(tw.get_theme_font_size("normal_font_size"), base * 2)
+	assert_eq(tw.get_theme_font_size("normal_font_size"), base * 3 / 2)
 	UiSettings.set_value("large_text", false)
 	assert_eq(tw.get_theme_font_size("normal_font_size"), base)
 

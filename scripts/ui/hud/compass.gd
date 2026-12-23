@@ -78,7 +78,25 @@ func _draw() -> void:
 	_text(left, Vector2(x, 12), w, HORIZONTAL_ALIGNMENT_LEFT, UiPalette.MUTED)
 	_text(NAMES_DE[facing], Vector2(x, 12), w, HORIZONTAL_ALIGNMENT_CENTER, UiPalette.accent())
 	_text(right, Vector2(x, 12), w, HORIZONTAL_ALIGNMENT_RIGHT, UiPalette.MUTED)
-	_text(caption(), Vector2(x, 24), w, HORIZONTAL_ALIGNMENT_CENTER, UiPalette.text())
+	var fs := caption_size(w)
+	draw_string(
+		get_theme_default_font(),
+		Vector2(x, 24),
+		caption(),
+		HORIZONTAL_ALIGNMENT_CENTER,
+		w,
+		fs,
+		UiPalette.text()
+	)
+
+
+## Schriftgröße der zweiten Zeile: lange Ortsnamen etwas kleiner, damit sie ganz dastehen.
+func caption_size(w: float) -> int:
+	var font := get_theme_default_font()
+	var fs := UiThemeBuilder.base_size()
+	while fs > 9 and font.get_string_size(caption(), 0, -1, fs).x > w:
+		fs -= 1
+	return fs
 
 
 func _text(text: String, pos: Vector2, w: float, align: HorizontalAlignment, col: Color) -> void:

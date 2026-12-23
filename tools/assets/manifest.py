@@ -140,7 +140,7 @@ CLUTTER = {
 }
 MUSIC = ["forest", "cellar", "vault", "combat", "boss", "title", "town"]
 AMBIENT = BIOMES
-FONTS = ["Pixelzone", "PublicPixel"]
+FONTS = ["Alegreya-SemiBold", "Alegreya-ExtraBold", "PublicPixel"]
 
 
 def entries():

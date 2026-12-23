@@ -1,6 +1,6 @@
 # Übergabe: Integrations-Session (Engine/Renderer/UI/Welt)
 
-Stand: 2026-12-22. Veröffentlicht ist **v0.10.3**. Ab v0.3.0 kommen
+Stand: 2026-12-22. Veröffentlicht ist **v0.11.0**. Ab v0.3.0 kommen
 die Releases aus dieser Session.
 
 ## Releases (alle auf `main`, Tag automatisch per `release-tag.yml`)
@@ -28,7 +28,8 @@ die Releases aus dieser Session.
 | 0.10.1 | Dickicht seitlich am eigenen Feld (#87) |
 | 0.10.2 | Grafik-Nachlieferung zu Story und Wald (`claude/letzte-grafiken`) |
 | 0.10.3 | Zaubereffekte (`claude/kampfeffekte`), Effekte im Kampf nacheinander und auf dem Ziel |
-| 0.11.0 | Fernsicht im Wald, Seeufer, Wetter „Nebel“ (`claude/wald-fernsicht`), Wolken in einfacher Größe über den Baumkronen; wartet auf Freigabe |
+| 0.11.0 | Fernsicht im Wald, Seeufer, Wetter „Nebel“ (`claude/wald-fernsicht`), Wolken in einfacher Größe über den Baumkronen |
+| 0.12.0 | Schrift Alegreya, Bild füllt das Fenster, Party-Felder ohne „TP“/„MP“ (`claude/schrift-lesbarkeit`); wartet auf Freigabe |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 
@@ -93,7 +94,7 @@ Inhalt von `claude/ui-skin-assets` (#80, basiert auf `claude/assets-ui-wired` f3
 - Release: `config/version` in `project.godot` auf `main` hochsetzen, sonst nichts.
   - MINOR pro Feature-Meilenstein, PATCH für Fixes.
 - Grafik bei jeder Planung mitdenken (CLAUDE.md): Asset-Bedarf mit Maßen ins Issue, Assets-Session früh einbinden.
-- Assets nur CC0/CC-BY. Ausnahme: ElevenLabs im Auftrag des Users (CREDITS „KI-generiert“).
+- Assets nur CC0/CC-BY. Ausnahme: ElevenLabs im Auftrag des Users (CREDITS „KI-generiert“) und die Schrift Alegreya (OFL).
 - Downloads aus ElevenLabs brauchen eine Freigabe im Chat.
 - Keine Modell-IDs in Commits. Commit-Trailer `Co-Authored-By` plus `Claude-Session`.
 - Spieltexte, Doku und Kommentare Deutsch.

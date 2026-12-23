@@ -1,8 +1,8 @@
 # UI-Layout im Wizardry-7-Stil (Issue #72)
 
 Fester Bildschirmrahmen statt schwebender Fenster. Grundauflösung **640×360**
-(Stretch `viewport`, Integer-Skalierung: 1280×720 = ×2, 1920×1080 = ×3 – beides
-ganzzahlig, also scharf; die alte Basis 480×270 ließ sich nicht ganzzahlig auf 720p
+(Stretch `canvas_items`: füllt jedes Fenster, Text in voller Auflösung; 1280×720 = ×2 und
+1920×1080 = ×3 sind ganzzahlig, dort ist auch die Pixelgrafik ganz gleichmäßig; die alte Basis 480×270 ließ sich nicht ganzzahlig auf 720p
 skalieren).
 
 ```
@@ -40,8 +40,8 @@ sitzt im Balken über der Ansicht. Das Feld unten rechts bleibt vorerst leer.
 | Kompass | 216, 4, 208, 28 | Blickrichtung, Ort, Uhrzeit, Icons für Tageszeit und Wetter; in jedem Modus |
 
 Party-Aufteilung: **links = Vorderreihe, rechts = Hinterreihe** (Party max. 6,
-vorne max. 3). So ist die Formation direkt sichtbar. Slot: Portrait 32×32, Name,
-TP/MP-Balken, Status-Kürzel; Hervorhebung per `UiPartyBar.set_active_member(character)`
+vorne max. 3). So ist die Formation direkt sichtbar. Slot: Portrait 44×44, daneben
+Name, Klasse und Status, darunter roter Balken (Leben) und blauer (Mana) mit Zahl; Hervorhebung per `UiPartyBar.set_active_member(character)`
 (Goldschimmer), im Kampf über das Kampf-Feld (ebenso).
 
 ## Gemeinsamer Rahmen
@@ -110,7 +110,7 @@ Nach dem Kampf kehrt der Controls-Modus zurück.
 ## Vollbild außerhalb des Rahmens
 
 Hauptmenü und Charaktererstellung bleiben bildschirmfüllend (640×360), im
-selben Stil (Palette, Rahmen, Pixelzone/PublicPixel).
+selben Stil (Palette, Rahmen, Alegreya).
 
 ## Umsetzung
 

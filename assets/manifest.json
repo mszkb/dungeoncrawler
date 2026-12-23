@@ -1977,7 +1977,8 @@
   "res://assets/sfx/splash_2.ogg"
  ],
  "fonts": [
-  "res://assets/fonts/Pixelzone.ttf",
+  "res://assets/fonts/Alegreya-SemiBold.ttf",
+  "res://assets/fonts/Alegreya-ExtraBold.ttf",
   "res://assets/fonts/PublicPixel.ttf"
  ]
 }

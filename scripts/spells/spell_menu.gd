@@ -104,7 +104,7 @@ func refresh() -> void:
 		if Spells.known_spells(c).is_empty():
 			continue
 		_caster_ids.append(c)
-		var mp := "%d/%d MP" % [SpellEffects.prop(c, "mp", 0), SpellEffects.prop(c, "mp_max", 0)]
+		var mp := "%d/%d" % [SpellEffects.prop(c, "mp", 0), SpellEffects.prop(c, "mp_max", 0)]
 		_caster_list.add_item("%s %s" % [SpellEffects.display_name(c), mp])
 	if _caster_list.item_count > 0:
 		_caster_list.select(0)

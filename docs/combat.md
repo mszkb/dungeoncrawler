@@ -393,7 +393,7 @@ kämpft `Combat` automatisch (Rückfall, Log über `Events.log_message`), damit
 das Spiel nie hängen bleibt.
 
 Schrift: Die Kampf-UI setzt keine eigenen Fonts oder Schriftgrößen, sondern erbt
-das Projekt-Theme (`ui/theme.tres`, Pixelzone). Zeilenabstände, Menühöhe und
+das Projekt-Theme (`ui/theme.tres`, Alegreya). Zeilenabstände, Menühöhe und
 Log-Zeilen richten sich nach der gemessenen Zeilenhöhe der Theme-Schrift.
 Party-Felder und Log sind deckend, weil sie Party-Leiste und Log des Layouts
 überdecken.

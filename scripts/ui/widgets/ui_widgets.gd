@@ -13,8 +13,10 @@ static func label(text: String, color := Color(0, 0, 0, 0), size := 0) -> Label:
 	return l
 
 
-## Überschrift im 8×8-Pixel-Font (PublicPixel); size 8, 16, 24 …
-static func heading(text: String, color := Color(0, 0, 0, 0), size := 8) -> Label:
+## Überschrift im fetten Schnitt (UiThemeBuilder.heading_font)
+static func heading(
+	text: String, color := Color(0, 0, 0, 0), size := UiThemeBuilder.HEADING_SIZE
+) -> Label:
 	var l := label(text, color, size)
 	var f := UiThemeBuilder.heading_font()
 	if f:

@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.12.0 | 2026-12-23 | Neue, gut lesbare Schrift (Alegreya) im ganzen Spiel. Das Bild füllt jetzt jedes Fenster, vorher blieb es unter 1280×720 klein mit schwarzem Rand. Party-Felder: größere Porträts, rote und blaue Balken mit Zahl statt „TP“/„MP“, auch im Kampf |
 | v0.11.0 | 2026-12-22 | Fernsicht im Wald: Bäume wachsen beim Näherkommen, unregelmäßiges Seeufer, neues Wetter Nebel |
 | v0.10.3 | 2026-12-22 | Neue Zaubereffekte, die erst mit ihrer Meldung und auf dem Ziel erscheinen; neue Zeit- und Wettersymbole |
 | v0.10.2 | 2026-12-22 | Grafik: Steintor und Treppe im Wald, Kahn am Ufer, Grenzsteine, Tafeln und Zettel, Elfenporträts |

@@ -58,7 +58,7 @@ func test_music_and_ambient_loop() -> void:
 				assert_true(s.loop, "%s soll loopen" % path)
 
 
-func test_fonts_have_german_glyphs_and_no_antialiasing() -> void:
+func test_fonts_have_german_glyphs() -> void:
 	for path: String in _manifest["fonts"]:
 		var font := load(path) as FontFile
 		assert_not_null(font, path)
@@ -66,7 +66,9 @@ func test_fonts_have_german_glyphs_and_no_antialiasing() -> void:
 			continue
 		for ch in "äöüÄÖÜß":
 			assert_true(font.has_char(ch.unicode_at(0)), "%s: '%s'" % [path, ch])
-		assert_eq(font.antialiasing, TextServer.FONT_ANTIALIASING_NONE, path)
+		# Pixelschrift hart, Alegreya mit Kantenglättung
+		var smooth := font.antialiasing != TextServer.FONT_ANTIALIASING_NONE
+		assert_eq(smooth, path.contains("Alegreya"), path)
 
 
 func test_every_monster_has_own_sfx() -> void:

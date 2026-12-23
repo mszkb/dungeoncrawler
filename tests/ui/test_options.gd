@@ -51,7 +51,7 @@ func test_text_size_option() -> void:
 	var base := UiThemeBuilder.base_size()
 	assert_eq(UiSettings.text_size(), base)
 	UiSettings.set_value("large_text", true)
-	assert_eq(UiSettings.text_size(), base * 2)
+	assert_eq(UiSettings.text_size(), base * 3 / 2)
 
 
 func test_options_screen_rebind() -> void:

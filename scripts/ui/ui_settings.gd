@@ -185,7 +185,7 @@ static func _apply_keybind(action: String) -> void:
 		InputMap.action_add_event(action, ev)
 
 
-## Schriftgröße der Fließtexte (Log, Textboxen): Basisgröße bzw. doppelt (Integer-Skalierung).
+## Schriftgröße der Fließtexte (Log, Textboxen): Basisgröße bzw. anderthalbfach.
 static func text_size() -> int:
 	var s := UiThemeBuilder.base_size()
-	return s * 2 if bool(get_value("large_text")) else s
+	return s * 3 / 2 if bool(get_value("large_text")) else s

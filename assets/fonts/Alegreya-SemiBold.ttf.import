@@ -2,28 +2,28 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bwhco5ow03wf7"
-path="res://.godot/imported/Pixelzone.ttf-6e12216915b9f6782d30dae5fb4e22c2.fontdata"
+uid="uid://dgm1i1yqlcplm"
+path="res://.godot/imported/Alegreya-SemiBold.ttf-835b788ecf68eb840b764a4e4d87d167.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/Pixelzone.ttf"
-dest_files=["res://.godot/imported/Pixelzone.ttf-6e12216915b9f6782d30dae5fb4e22c2.fontdata"]
+source_file="res://assets/fonts/Alegreya-SemiBold.ttf"
+dest_files=["res://.godot/imported/Alegreya-SemiBold.ttf-835b788ecf68eb840b764a4e4d87d167.fontdata"]
 
 [params]
 
 Rendering=null
-antialiasing=0
+antialiasing=1
 generate_mipmaps=false
 disable_embedded_bitmaps=true
 multichannel_signed_distance_field=false
 msdf_pixel_range=8
 msdf_size=48
-allow_system_fallback=false
+allow_system_fallback=true
 force_autohinter=false
 modulate_color_glyphs=false
-hinting=0
-subpixel_positioning=0
+hinting=3
+subpixel_positioning=4
 keep_rounding_remainders=true
 oversampling=0.0
 Fallbacks=null

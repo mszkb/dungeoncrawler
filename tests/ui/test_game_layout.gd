@@ -95,7 +95,7 @@ func test_compass_caption_fits() -> void:
 		if file.ends_with(".json"):
 			c.map_name = MapLoader.load_map(file.get_basename()).display_name
 			var font := c.get_theme_default_font()
-			var w := font.get_string_size(c.caption(), 0, -1, UiThemeBuilder.base_size()).x
+			var w := font.get_string_size(c.caption(), 0, -1, c.caption_size(room)).x
 			assert_true(w <= room, "%s: %d > %d" % [c.caption(), w, room])
 	Game.mode = Game.Mode.COMBAT
 	assert_true(c.is_visible_in_tree(), "auch im Kampf sichtbar")

@@ -423,7 +423,7 @@ func combat_party_rect(unit: Object) -> Rect2:
 	if slot == null:
 		return Rect2()
 	# Unter Portrait/Name/Klasse des Slots (die bleiben sichtbar), über TP/MP
-	var top := UiPartySlot.PAD + UiPartySlot.PORTRAIT + 2
+	var top := UiPartySlot.PAD + UiPartySlot.PORTRAIT
 	var pos := slot.global_position - global_position + Vector2(0, top)
 	return Rect2(pos, Vector2(slot.size.x, slot.size.y - top))
 

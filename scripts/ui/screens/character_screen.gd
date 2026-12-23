@@ -56,7 +56,7 @@ func build() -> void:
 	_portrait_bg = ColorRect.new()
 	_portrait_bg.size = Vector2(48, 48)
 	pf.add_child(_portrait_bg)
-	_initial = UiWidgets.heading("", UiPalette.TEXT, 32)
+	_initial = UiWidgets.heading("", UiPalette.TEXT, 36)
 	_initial.size = Vector2(48, 48)
 	_initial.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_initial.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -106,9 +106,12 @@ func build() -> void:
 	# Auto-Kampf-Verhalten (#39): Combat.list_presets/set_auto_rules
 	_auto_box = HBoxContainer.new()
 	c3.add_child(_auto_box)
-	_auto_box.add_child(UiWidgets.label("Auto-Kampf:", UiPalette.accent()))
+	_auto_box.add_child(UiWidgets.label("Auto:", UiPalette.accent()))
 	_auto_pick = OptionButton.new()
 	_auto_pick.name = "AutoPreset"
+	_auto_pick.clip_text = true
+	_auto_pick.fit_to_longest_item = false
+	_auto_pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_auto_pick.item_selected.connect(_on_auto_selected)
 	_auto_box.add_child(_auto_pick)
 	Events.character_changed.connect(func(_c: Object) -> void: _refresh_if_open())

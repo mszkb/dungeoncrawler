@@ -359,26 +359,29 @@ func _build_party() -> void:
 		var p := _panel(rect, true)
 		h = int(rect.size.y) + 1
 		var w := rect.size.x
-		var bw := clampi(int(w) - 52, 30, 60)
+		var ins := CombatUiWidgets.inset_for(p)
+		var bw := int(w - 2 * ins.x) - 2
+		# Im Spielrahmen ist nur Platz für eine Textzeile und zwei flache Balken
+		var bar_y := _lh - 1.0 - ins.y if frameless else _lh + 1.0
+		var bar_step := 10 if frameless else _lh
 		p.mouse_filter = Control.MOUSE_FILTER_STOP
 		p.gui_input.connect(_on_party_input.bind(u.id))
-		var name_l := _label(p, Vector2(3, 0), C_TEXT)
+		var name_l := _label(p, Vector2(3, -ins.y - 1), C_TEXT)
 		name_l.size = Vector2(w - 40, _lh)
 		name_l.clip_text = true
-		var status_l := _label(p, Vector2(w - 40, 0), C_RED)
-		status_l.size = Vector2(37 - 2 * CombatUiWidgets.inset_for(p).x, _lh)
+		var status_l := _label(p, Vector2(w - 40, -ins.y - 1), C_RED)
+		status_l.size = Vector2(37 - 2 * ins.x, _lh)
 		status_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		var hp_bar := _bar(p, Rect2(3, _lh + 4, bw, 3), C_GREEN)
-		var hp_l := _label(p, Vector2(bw + 6, _lh), C_DIM)
-		var mp_bar := _bar(p, Rect2(3, _lh * 2 + 4, bw, 2), C_BLUE)
-		var mp_l := _label(p, Vector2(bw + 6, _lh * 2), C_DIM)
+		var hp_bar := _bar(p, Rect2(1, bar_y, bw, 9), UiPalette.RED.darkened(0.25))
+		var hp_l := CombatUiWidgets.bar_label(hp_bar[0])
+		var mp_bar := _bar(p, Rect2(1, bar_y + bar_step, bw, 9), UiPalette.BLUE.darkened(0.25))
+		var mp_l := CombatUiWidgets.bar_label(mp_bar[0])
 		# Befehlszeile: eigene Zeile, wenn Platz ist, sonst statt der MP-Zeile.
 		var cmd_shares := h < _lh * 4
 		var cmd_l := _label(p, Vector2(3, _lh * (2 if cmd_shares else 3)), C_GOLD)
 		cmd_l.size = Vector2(w - 6, _lh)
 		cmd_l.clip_text = true
 		mp_bar[0].visible = u.mp_max > 0
-		mp_l.visible = u.mp_max > 0
 		_party_nodes[u.id] = {
 			"panel": p,
 			"name": name_l,
@@ -418,10 +421,9 @@ func _update_party() -> void:
 		var ratio := clampf(float(hp) / maxf(1.0, u.hp_max), 0, 1)
 		var bw: int = n.get("bw", 60)
 		n["hp_bar"].size.x = roundi(bw * ratio)
-		n["hp_bar"].color = C_GREEN if ratio > 0.3 else C_RED
-		n["hp"].text = "%d/%d" % [hp, u.hp_max]
+		n["hp"].text = "%d / %d" % [hp, u.hp_max]
 		n["mp_bar"].size.x = roundi(bw * clampf(float(u.mp) / maxf(1.0, u.mp_max), 0, 1))
-		n["mp"].text = "%d/%d" % [u.mp, u.mp_max]
+		n["mp"].text = "%d / %d" % [u.mp, u.mp_max]
 		var icons := ""
 		for sid in u.status:
 			icons += CombatStatus.icon_char(str(sid))
@@ -430,7 +432,6 @@ func _update_party() -> void:
 		var show_cmd := phase in [Phase.INPUT, Phase.TARGET] and not cmd.is_empty()
 		n["cmd"].text = _command_text(cmd) if show_cmd else ""
 		var hide_mp: bool = show_cmd and n["cmd_shares"]
-		n["mp"].visible = u.mp_max > 0 and not hide_mp
 		n["mp_bar"].get_parent().visible = u.mp_max > 0 and not hide_mp
 		var active := u == _actor and phase in [Phase.INPUT, Phase.TARGET]
 		var targeted := phase == Phase.TARGET and _current_target() == u

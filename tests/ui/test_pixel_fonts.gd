@@ -1,7 +1,7 @@
 extends GutTest
-## Lesbarkeit: Jeder Text in den Haupt-Szenen nutzt die Projekt-Pixelfonts
-## (Pixelzone ≥ 16 px oder PublicPixel ≥ 8 px), nie den Godot-Standardfont oder
-## Pixelzone in halber Größe (Bug v0.2.1: Dialogfenster/Charaktererstellung).
+## Lesbarkeit: Jeder Text in den Haupt-Szenen nutzt die Projekt-Schrift (Alegreya),
+## nie den Godot-Standardfont oder eine zu kleine Größe
+## (Bug v0.2.1: Dialogfenster/Charaktererstellung).
 
 const SCENES := [
 	"res://scenes/dialog/dialog_box.tscn",
@@ -26,8 +26,8 @@ const SCENES := [
 	"res://scenes/ui/textbox.tscn",
 ]
 const MIN_SIZES := {
-	"res://assets/fonts/Pixelzone.ttf": 16,
-	"res://assets/fonts/PublicPixel.ttf": 8,
+	"res://assets/fonts/Alegreya-SemiBold.ttf": 11,
+	"res://assets/fonts/Alegreya-ExtraBold.ttf": 15,
 }
 
 
@@ -60,12 +60,12 @@ func _check_controls(root: Node, scene: String, problems: PackedStringArray) -> 
 			problems.append("%s %s: %s in %d px" % [scene, ctrl.get_path(), path.get_file(), size])
 
 
-func test_project_theme_uses_pixel_font() -> void:
+func test_project_theme_uses_project_font() -> void:
 	assert_true(ResourceLoader.exists(UiThemeBuilder.FONT_PATH))
-	assert_eq(UiThemeBuilder.base_size(), 16)
+	assert_eq(UiThemeBuilder.base_size(), 12)
 
 
-func test_main_scenes_use_readable_pixel_fonts() -> void:
+func test_main_scenes_use_readable_fonts() -> void:
 	var problems: PackedStringArray = []
 	for scene in SCENES:
 		if not ResourceLoader.exists(scene):

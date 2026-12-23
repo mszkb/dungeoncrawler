@@ -1,10 +1,10 @@
 # Oberfläche (Bereich UI, #17–#23)
 
-640×360 Pixel (seit #72, vorher 480×270), Integer-Skalierung, Theme `ui/theme.tres` (erzeugt von
+640×360 Pixel (seit #72, vorher 480×270), füllt das Fenster (Stretch `canvas_items`), Theme `ui/theme.tres` (erzeugt von
 `UiThemeBuilder`, neu bauen: `godot --headless -s res://scripts/ui/theme_builder_cli.gd`).
-Farben aus Resurrect 64 (`UiPalette`). Schrift: **Pixelzone** 16 px (Versalhöhe 8 px,
-Zeilenhöhe per `FontVariation` auf 12 px gekürzt) für Fließtext, **PublicPixel** 8 px
-für Fenstertitel (`UiWidgets.heading`); beide CC0 von Grafik & Audio. Fehlen sie,
+Farben aus Resurrect 64 (`UiPalette`). Schrift: **Alegreya** SemiBold 12 px
+(Zeilenhöhe per `FontVariation` auf 12 px gekürzt) für Fließtext, ExtraBold 15 px
+für Fenstertitel (`UiWidgets.heading`). Fehlen sie,
 fällt das Theme auf den Godot-Standardfont 8 px zurück (`UiThemeBuilder.base_size()`).
 UI-Sounds über `Audio.ui()` (Klick, Fenster auf/zu, Bestätigen, Fehler, Stufenaufstieg).
 

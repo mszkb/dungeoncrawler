@@ -59,6 +59,19 @@ static func bar(parent: Node, rect: Rect2, color: Color, dark: Color) -> Array[C
 	return out
 
 
+## Zahl mittig im Balken, mit Kontur (wie UiPartySlot außerhalb des Kampfs).
+static func bar_label(bg: ColorRect) -> Label:
+	var l := label(bg, Vector2.ZERO, UiPalette.WHITE)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	l.offset_top = -2
+	l.offset_bottom = 2
+	l.add_theme_color_override("font_outline_color", UiPalette.INK)
+	l.add_theme_constant_override("outline_size", 3)
+	return l
+
+
 ## Dunkle Kontur, damit Texte über hellem Himmel lesbar bleiben.
 static func outline(labels: Array[Label], color: Color) -> void:
 	for l in labels:

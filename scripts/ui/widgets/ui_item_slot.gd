@@ -93,14 +93,18 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2(0.5, 0.5), size - Vector2.ONE), frame, false, 1.0)
 	if item_id.is_empty():
 		if not placeholder.is_empty():
+			# Kleiner, bis der Name des Platzes ganz hineinpasst („Schmuck“)
+			var fs := UiThemeBuilder.base_size()
+			while fs > 6 and font.get_string_size(placeholder, 0, -1, fs).x > size.x - 3:
+				fs -= 1
 			draw_string(
 				font,
 				Vector2(1, size.y / 2 + 3),
-				placeholder.left(4),
+				placeholder,
 				HORIZONTAL_ALIGNMENT_CENTER,
 				size.x - 2,
-				UiThemeBuilder.base_size(),
-				UiPalette.MID
+				fs,
+				UiPalette.GREY
 			)
 		return
 	var item := UiData.item_data(item_id)

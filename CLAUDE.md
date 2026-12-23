@@ -14,8 +14,9 @@ Bezeichner Englisch.
 - Bewegung **ohne Animation/Tween** – Position/Blick wechseln in einem Frame.
 - Sichtweite **max. 5 Tiles** + Seitensicht (Ausnahme Wald: Baum-Umrisse 5–9 Tiles voraus,
   nur Bäume, siehe `docs/adr/0002-open-biome.md`); Renderer = Low-Res-3D + Billboards.
-- Assets nur **CC0/CC-BY**, jede Datei in `CREDITS.md`. Einzige Ausnahme: vom
-  Projektinhaber beauftragte ElevenLabs-Assets (Abschnitte „KI-generiert“ in `CREDITS.md`).
+- Assets nur **CC0/CC-BY**, jede Datei in `CREDITS.md`. Ausnahmen, vom Projektinhaber
+  freigegeben: beauftragte ElevenLabs-Assets (Abschnitte „KI-generiert“ in `CREDITS.md`)
+  und die Schrift Alegreya (SIL OFL 1.1, Lizenztext muss mit ausgeliefert werden).
 - Datengetrieben: Inhalte unter `data/` (JSON/.tres), nicht hart codiert.
 
 ## Grafik bei jeder Planung mitdenken

@@ -57,10 +57,18 @@ func build() -> void:
 	var title_bar := root.get_node("TitleBar")
 	title_bar.add_child(_gold)
 	title_bar.move_child(_gold, 1)
+	# Reiter links, Seitenwahl rechts: unter dem Raster reicht die Breite dafür nicht
+	var tab_row := HBoxContainer.new()
+	root.add_child(tab_row)
 	_tabs = HBoxContainer.new()
-	root.add_child(_tabs)
+	tab_row.add_child(_tabs)
+	tab_row.add_child(UiWidgets.spacer())
+	tab_row.add_child(UiWidgets.button("<", func() -> void: _turn_page(-1), "Vorherige Seite"))
+	_page_label = UiWidgets.label("1")
+	tab_row.add_child(_page_label)
+	tab_row.add_child(UiWidgets.button(">", func() -> void: _turn_page(1), "Nächste Seite"))
 	var body := HBoxContainer.new()
-	body.add_theme_constant_override("separation", 6)
+	body.add_theme_constant_override("separation", 3)
 	root.add_child(body)
 	# Links: Paperdoll + Werte
 	var left := VBoxContainer.new()
@@ -80,7 +88,7 @@ func build() -> void:
 	_grid = GridContainer.new()
 	_grid.columns = COLS
 	_grid.add_theme_constant_override("h_separation", 2)
-	_grid.add_theme_constant_override("v_separation", 2)
+	_grid.add_theme_constant_override("v_separation", 1)
 	right.add_child(_grid)
 	for i in COLS * ROWS:
 		var s := _make_slot("inventory", i)
@@ -88,7 +96,8 @@ func build() -> void:
 		_inv_slots.append(s)
 	_info = RichTextLabel.new()
 	_info.bbcode_enabled = true
-	_info.custom_minimum_size = Vector2(0, 36)
+	_info.custom_minimum_size = Vector2(0, 44)
+	_info.add_theme_font_size_override("normal_font_size", UiThemeBuilder.base_size() - 1)
 	_info.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_info.scroll_active = false
 	right.add_child(_info)
@@ -100,11 +109,6 @@ func build() -> void:
 	_btn_sell = UiWidgets.button("Verkaufen", sell_selected)
 	for b in [_btn_use, _btn_equip, _btn_drop, _btn_sell]:
 		buttons.add_child(b)
-	buttons.add_child(UiWidgets.spacer())
-	buttons.add_child(UiWidgets.button("<", func() -> void: _turn_page(-1), "Vorherige Seite"))
-	_page_label = UiWidgets.label("1")
-	buttons.add_child(_page_label)
-	buttons.add_child(UiWidgets.button(">", func() -> void: _turn_page(1), "Nächste Seite"))
 	Events.party_changed.connect(_refresh_if_open)
 	Events.character_changed.connect(func(_c: Object) -> void: _refresh_if_open())
 
