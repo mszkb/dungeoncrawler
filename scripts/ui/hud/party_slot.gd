@@ -5,8 +5,8 @@ extends Control
 
 signal selected(index: int)
 
-const PORTRAIT := 32
-const BAR_H := 4
+const PORTRAIT := 44
+const BAR_H := 11
 const PAD := 4.0
 const SIZE := Vector2(112, 80)
 
@@ -82,7 +82,7 @@ func _draw() -> void:
 		var initial := str(character.display_name).left(1).to_upper()
 		draw_string(
 			UiThemeBuilder.heading_font(),
-			Vector2(pr.position.x, pr.position.y + 24),
+			Vector2(pr.position.x, pr.position.y + 30),
 			initial,
 			HORIZONTAL_ALIGNMENT_CENTER,
 			PORTRAIT,
@@ -98,7 +98,7 @@ func _draw() -> void:
 	var name_col := UiPalette.text() if alive else UiPalette.GREY
 	draw_string(
 		font,
-		Vector2(x0, 12),
+		Vector2(x0, 14),
 		str(character.display_name),
 		HORIZONTAL_ALIGNMENT_LEFT,
 		tw,
@@ -106,19 +106,19 @@ func _draw() -> void:
 		name_col
 	)
 	var info := "%s %d" % [UiData.class_name_of(character), int(character.level)]
-	draw_string(font, Vector2(x0, 24), info, HORIZONTAL_ALIGNMENT_LEFT, tw, fs, UiPalette.MUTED)
+	draw_string(font, Vector2(x0, 27), info, HORIZONTAL_ALIGNMENT_LEFT, tw, fs, UiPalette.MUTED)
 	var sx := x0
 	var effects: Dictionary = character.get("status") if character.get("status") else {}
 	for effect_id: String in effects:
 		var st := UiPalette.status_info(effect_id)
-		draw_rect(Rect2(sx, 29, 6, 6), st[0])
+		draw_rect(Rect2(sx, 34, 6, 6), st[0])
 		sx += 8.0
 	if not alive:
-		draw_string(font, Vector2(sx, 36), "tot", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiPalette.RED)
+		draw_string(font, Vector2(sx, 42), "tot", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiPalette.RED)
 	if UiCharacterScreen.unspent_points(character) > 0:
 		draw_string(
 			font,
-			Vector2(size.x - PAD - 8, 36),
+			Vector2(size.x - PAD - 8, 42),
 			"+",
 			HORIZONTAL_ALIGNMENT_LEFT,
 			-1,
@@ -127,13 +127,11 @@ func _draw() -> void:
 		)
 	if not bars_visible:
 		return
-	# TP/MP: Zahl über dem Balken
+	# TP rot, MP blau: Farbe statt Beschriftung, Zahl im Balken
 	var bw := size.x - 2.0 * PAD
-	_value_line(48, "TP", int(character.hp), int(character.hp_max))
-	_bar(Vector2(PAD, 51), bw, int(character.hp), int(character.hp_max), UiPalette.RED)
+	_bar(Vector2(PAD, 52), bw, int(character.hp), int(character.hp_max), UiPalette.RED)
 	if int(character.mp_max) > 0:
-		_value_line(66, "MP", int(character.mp), int(character.mp_max))
-		_bar(Vector2(PAD, 69), bw, int(character.mp), int(character.mp_max), UiPalette.BLUE)
+		_bar(Vector2(PAD, 65), bw, int(character.mp), int(character.mp_max), UiPalette.BLUE)
 
 
 static func _slot_texture(tex: Texture2D) -> Texture2D:
@@ -148,21 +146,6 @@ static func _slot_texture(tex: Texture2D) -> Texture2D:
 	return _small[tex]
 
 
-func _value_line(y: float, label: String, v: int, vmax: int) -> void:
-	var font := get_theme_default_font()
-	var fs := UiThemeBuilder.base_size()
-	draw_string(font, Vector2(PAD, y), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiPalette.MUTED)
-	draw_string(
-		font,
-		Vector2(PAD, y),
-		"%d/%d" % [v, vmax],
-		HORIZONTAL_ALIGNMENT_RIGHT,
-		size.x - 2.0 * PAD,
-		fs,
-		UiPalette.text()
-	)
-
-
 func _bar(pos: Vector2, w: float, v: int, vmax: int, col: Color) -> void:
 	draw_rect(Rect2(pos, Vector2(w, BAR_H)), UiPalette.INK)
 	if vmax > 0 and v > 0:
@@ -170,7 +153,15 @@ func _bar(pos: Vector2, w: float, v: int, vmax: int, col: Color) -> void:
 		var c := col
 		if float(v) / vmax <= 0.25:
 			c = c.lightened(0.25) if Time.get_ticks_msec() % 1000 < 500 else c
-		draw_rect(Rect2(pos, Vector2(fw, BAR_H)), c)
+		draw_rect(Rect2(pos, Vector2(fw, BAR_H)), c.darkened(0.25))
+		draw_rect(Rect2(pos, Vector2(fw, 2)), c)
+	var font := get_theme_default_font()
+	var fs := UiThemeBuilder.base_size()
+	var y := pos.y + (BAR_H + font.get_ascent(fs) - font.get_descent(fs)) / 2.0
+	var at := Vector2(pos.x, roundf(y))
+	var text := "%d / %d" % [v, vmax]
+	draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_CENTER, w, fs, 3, UiPalette.INK)
+	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_CENTER, w, fs, UiPalette.WHITE)
 
 
 func _tooltip() -> String:

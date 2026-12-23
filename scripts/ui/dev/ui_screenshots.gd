@@ -53,6 +53,11 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--probe="):
+			var q := arg.substr(8).split(",")
+			UiThemeBuilder.probe(q[0], int(q[1]), int(q[2]), int(q[3]))
+			UiThemeBuilder.apply(ThemeDB.get_project_theme())
 	main = load("res://scenes/main/main.tscn").instantiate()
 	add_child(main)
 	await _settle()
@@ -206,7 +211,8 @@ func _shot(shot: String) -> void:
 		return
 	await _settle()
 	var img := get_viewport().get_texture().get_image()
-	img.resize(img.get_width() * SCALE, img.get_height() * SCALE, Image.INTERPOLATE_NEAREST)
+	if img.get_width() == 640:
+		img.resize(img.get_width() * SCALE, img.get_height() * SCALE, Image.INTERPOLATE_NEAREST)
 	var path := out_dir.path_join("ui_%s.png" % shot)
 	img.save_png(path)
 	print("saved ", path)

@@ -18,6 +18,7 @@ const HEADING_SIZE := 8
 const LINE_TRIM := 3
 
 static var _font: Font
+static var _probe_size := 0
 static var _heading_font: Font
 
 
@@ -40,7 +41,29 @@ static func heading_font() -> Font:
 
 ## Basisgröße des Fließtexts (16 mit Pixelzone, 8 mit Standardfont).
 static func base_size() -> int:
+	if _probe_size > 0:
+		return _probe_size
 	return FONT_SIZE if font() != null else FALLBACK_SIZE
+
+
+static func probe(path: String, size: int, trim_top: int, trim_bottom: int) -> void:
+	var ff := (load(path) as FontFile).duplicate() as FontFile
+	ff.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
+	ff.hinting = TextServer.HINTING_LIGHT
+	ff.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_AUTO
+	var fv := FontVariation.new()
+	fv.base_font = ff
+	fv.opentype_features = {"lnum": 1, "tnum": 1}
+	fv.set_spacing(TextServer.SPACING_TOP, -trim_top)
+	fv.set_spacing(TextServer.SPACING_BOTTOM, -trim_bottom)
+	_font = fv
+	_probe_size = size
+	print(
+		"Zeilenhöhe ",
+		fv.get_height(size),
+		" Breite ",
+		fv.get_string_size("Größe: Wölfe überraschen 199/300 Äxte", 0, -1, size).x
+	)
 
 
 static func build(high_contrast := false) -> Theme:
