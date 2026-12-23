@@ -67,13 +67,13 @@ func text_owners() -> Array[StringName]:
 
 ## Zeigt einen Text im Text-Modus (über Dialog.show_text, damit Weiter/Schließen,
 ## Eingabesperre und Schreibmaschine einheitlich sind). Nur beim Erkunden; sonst
-## bleibt er nur im Log. true = angezeigt.
+## bleibt er nur im Log. Leerzeilen trennen Seiten, die man weiterklickt. true = angezeigt.
 func show_flavor(text: String, speaker: String = "") -> bool:
 	if text.strip_edges().is_empty() or not is_visible_in_tree():
 		return false
 	if Game.mode != Game.Mode.EXPLORE or Dialog.is_active():
 		return false
-	return Dialog.show_text(text, speaker)
+	return Dialog.show_text(Array(text.split("\n\n", false)), speaker)
 
 
 func _apply() -> void:

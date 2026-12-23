@@ -770,7 +770,7 @@ func _fire_trigger(e: Dictionary, forced: bool) -> void:
 	e["props"] = p
 	if p.has("text"):
 		_say(str(p["text"]), str(p.get("category", "info")))
-		flavor.show_place(str(e.get("id", "")), str(p["text"]))
+	flavor.show_place(str(e.get("id", "")), str(p.get("text", "")))
 	Events.entity_examined.emit(str(e.get("id", "")))
 	if p.has("set_flag"):
 		Game.set_flag(str(p["set_flag"]), p.get("flag_value", true))

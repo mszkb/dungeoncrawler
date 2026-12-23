@@ -56,26 +56,31 @@ Namen der Party. Ende mit Augenzwinkern.
 
 ## Wer spricht? (Textregeln)
 
-Es gibt **keinen Erzähler**. Die Geschichte liegt in der Welt, die Gruppe findet sie.
+Die Geschichte liegt in der Welt, die Gruppe findet sie. Niemand erzählt oder deutet sie.
 
 | Text | Wer spricht | Regel |
 |---|---|---|
 | Dialog | eine Figur mit Namen | nur, was sie weiß und sagen würde; kein Knoten ohne Sprecher |
 | Schild, Brief, Inschrift | wer es geschrieben hat | Zitat in „…“, dazu höchstens, was man sieht |
 | Fund im Buch | die Gruppe | Notiz: Material, Maß, Zustand. Keine Deutung |
+| Szenentext (Gegner, Orte, unterwegs) | niemand, direkt an die Gruppe | „ihr/euch“, es passiert etwas; siehe unten |
 | Log, Türen, Hebel | niemand | nüchtern: „Verschlossen.“, „Kein Licht.“ Nie „ihr/euch/eure“ |
 
-**Fotoprobe:** Beschrieben wird nur, was auf einem Foto zu sehen wäre. „Kratzspuren, alle von
+**Fotoprobe** (alles außer Szenentexten)**:** Beschrieben wird nur, was auf einem Foto zu sehen wäre. „Kratzspuren, alle von
 links nach rechts“ geht, „ein unheimlicher Ort“ nicht.
 
-**Beobachtungen** erscheinen unten wie ein Schild oder Dialog: Die Steuerung verschwindet, der Text
-steht da, weiter mit Taste oder Klick. Es gibt sie bei Gegnern (sobald man sie erkennt), an
-besonderen Orten und Rastplätzen und selten am Weg. Nicht jedes Mal: ein Ort einmal je Spielstand,
-eine Gegnerart erst nach 150 Schritten wieder. Der Text steht zusätzlich im Log; nüchterne
-Meldungen stehen nur dort, ebenso der Satz zu einem Zufallskampf. Texte: `data/flavor/<biom>.json`
-(bisher nur Wald), Orte in den Karten. Die Regeln gelten genauso: nur Sichtbares, keine Deutung,
-keine Anrede. Nie eine Zahl der Gegner nennen (sie steht erst im Kampf fest) und keine Spuren
-vortäuschen, denen man folgen müsste.
+**Szenentexte** (`data/flavor/<biom>.json`, bisher nur Wald) erscheinen unten wie ein Schild oder
+Dialog: Die Steuerung verschwindet, man klickt sich durch zwei bis vier kurze Zeilen.
+
+- **Es passiert etwas**, statt dass etwas beschrieben wird: Geräusch, Bewegung, Beben.
+- **Erst hören oder riechen, dann sehen.** Die erste Zeile endet meist mit „...“.
+- **Die Gruppe wird angesprochen** („ihr“, „euch“), trockener Humor ist erlaubt. Sie erleidet
+  dabei nichts, was die Regeln nicht kennen (kein Schaden, kein Verlust).
+- **Geheimnisse bleiben zu:** Türme, Velmor, Namen und der ewige Tag werden nie erklärt oder gedeutet.
+- **Nie eine Zahl der Gegner** nennen, sie steht erst im Kampf fest.
+
+Nicht jedes Mal: ein Ort einmal je Spielstand, eine Gegnerart erst nach 150 Schritten wieder. Im
+Log steht der Text am Stück, bei Orten der nüchterne Text der Karte, bei Zufallskämpfen nur dort.
 
 ![Lagerfeuer](images/ui_scene_camp.png) ![Gegner erblickt](images/ui_scene_ogre.png)
 ![Unterwegs](images/ui_scene_walk.png) ![Nachts](images/ui_scene_night.png)

@@ -279,7 +279,14 @@ func _shot_scene(shot: String) -> void:
 	_flavor().flush()
 	layout.dialog_box.call("_finish_typing")
 	await _shot(shot)
-	layout.dialog_box.call("confirm")
+	var page := 1
+	while Dialog.is_active():
+		layout.dialog_box.call("confirm")
+		if Dialog.is_active():
+			page += 1
+			layout.dialog_box.call("_finish_typing")
+			if _wanted("scene_pages"):
+				await _shot("%s_%d" % [shot, page])
 
 
 func _put(cell: Vector2i, facing: int) -> void:

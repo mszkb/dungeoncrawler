@@ -48,10 +48,11 @@ func _put(cell: Vector2i, facing: int) -> void:
 	flavor.flush()
 
 
-func _all(group: String) -> Array:
+func _all(group: String, sep := SceneFlavor.PAGE) -> Array:
 	var out: Array = []
 	for list: Array in flavor.data["sight"][group].values():
-		out.append_array(list)
+		for lines: Array in list:
+			out.append(sep.join(PackedStringArray(lines)))
 	return out
 
 
@@ -83,7 +84,7 @@ func test_random_fight_text_stays_in_the_log() -> void:
 	var logged := false
 	for i in get_signal_emit_count(Events, "message_logged"):
 		var line: String = get_signal_parameters(Events, "message_logged", i)[0]
-		logged = logged or _all("forest_boars").has(line)
+		logged = logged or _all("forest_boars", " ").has(line)
 	assert_true(logged)
 
 
@@ -93,7 +94,7 @@ func test_camp_and_places_open_once_per_save() -> void:
 	objects._on_cell_entered(Vector2i(3, 18))
 	flavor.flush()
 	assert_eq(texts.size(), 1)
-	assert_string_contains(texts[0], "Lagerfeuer")
+	assert_string_contains(texts[0], "knistert ein Feuer")
 	objects._on_cell_entered(Vector2i(3, 17))
 	objects._on_cell_entered(Vector2i(3, 18))
 	flavor.flush()
@@ -113,7 +114,7 @@ func test_one_step_gives_one_text_and_waits_for_dialogs() -> void:
 	assert_eq(texts.size(), 0)
 	Game.mode = Game.Mode.EXPLORE
 	flavor.flush()
-	assert_eq(Array(texts), ["Eins\nZwei"])
+	assert_eq(Array(texts), ["Eins\n\nZwei"])
 
 
 func test_auto_run_is_not_stopped() -> void:
@@ -141,7 +142,7 @@ func test_no_walk_text_at_the_camp() -> void:
 
 
 func test_day_and_night_differ() -> void:
-	var lists := {"any": [], "time:day": ["Tag"], "time:night": ["Nacht"]}
+	var lists := {"any": [], "time:day": [["Tag"]], "time:night": [["Nacht"]]}
 	assert_eq(flavor.pick("t", lists), "Tag")
 	World.release_night()
 	assert_eq(World.phase(), "night")
@@ -149,7 +150,7 @@ func test_day_and_night_differ() -> void:
 
 
 func test_every_text_once_before_repeating() -> void:
-	var lists := {"any": ["a", "b", "c"]}
+	var lists := {"any": [["a"], ["b"], ["c"]]}
 	var got := {}
 	for i in 3:
 		got[flavor.pick("x", lists)] = true
@@ -175,10 +176,21 @@ func test_all_forest_groups_have_texts() -> void:
 		assert_gte(lists.get("time:night", []).size(), 2, id)
 
 
-func test_texts_are_short() -> void:
+func test_place_texts_belong_to_map_entities() -> void:
+	for id: String in flavor.data["places"]:
+		assert_false(Game.map.get_entity(id).is_empty(), id)
+
+
+## Kurze Zeilen zum Weiterklicken, und keine Glocke (die wäre ein Zeichen).
+func test_lines_are_short() -> void:
+	var texts_all: Array = flavor.data["places"].values()
 	var lists: Array = flavor.data["sight"].values()
 	lists.append(flavor.data["walk"])
 	for l: Dictionary in lists:
 		for t: Array in l.values():
-			for s: String in t:
-				assert_lte(s.length(), 125, s)
+			texts_all.append_array(t)
+	for lines: Array in texts_all:
+		assert_between(lines.size(), 2, 4, str(lines))
+		for s: String in lines:
+			assert_lte(s.length(), 95, s)
+			assert_false("glocke" in s.to_lower(), s)

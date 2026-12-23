@@ -6,6 +6,8 @@ extends Node
 ## (Events.flavor_text: Steuerung weg, Text da, weiter mit Taste/Klick) und schreibt ins Log.
 
 const DIR := "res://data/flavor/%s.json"
+## Trennt die Zeilen, die man nacheinander weiterklickt (UiBottomBar.show_flavor)
+const PAGE := "\n\n"
 
 var rng := RandomNumberGenerator.new()
 var data: Dictionary = {}
@@ -135,13 +137,15 @@ func _say(text: String) -> void:
 	if text.is_empty():
 		return
 	_last_text_step = _steps
-	Events.log_message(text)
+	Events.log_message(text.replace(PAGE, " "))
 	_queue(text)
 
 
 ## Besonderer Ort (Rastplatz, Orts-Trigger): Anzeige nur beim ersten Mal je Spielstand,
-## das Log schreibt der Aufrufer jedes Mal.
-func show_place(entity_id: String, text: String) -> void:
+## das Log schreibt der Aufrufer jedes Mal. Szenentext aus `places`, sonst `log_text`.
+func show_place(entity_id: String, log_text: String) -> void:
+	var own: Array = data.get("places", {}).get(entity_id, [])
+	var text := log_text if own.is_empty() else PAGE.join(PackedStringArray(own))
 	if Game.map == null or text.is_empty():
 		return
 	var flag := "scene_seen/%s/%s" % [Game.map.id, entity_id]
@@ -167,17 +171,21 @@ func flush() -> void:
 		return
 	if Game.mode != Game.Mode.EXPLORE or Game.is_input_blocked() or Game.map == null:
 		return
+	var places: PackedStringArray = []
 	var texts: PackedStringArray = []
 	for p in _pending:
 		if p["map"] != Game.map.id:
 			continue
-		texts.append(p["text"])
-		if p["flag"] != "":
+		if p["flag"] == "":
+			texts.append(p["text"])
+		else:  # erst der Ort, dann, was darin steht
+			places.append(p["text"])
 			Game.set_flag(p["flag"])
+	places.append_array(texts)
 	_pending.clear()
-	if not texts.is_empty():
+	if not places.is_empty():
 		_last_text_step = _steps
-		Events.flavor_text.emit("\n".join(texts), "")
+		Events.flavor_text.emit(PAGE.join(places), "")
 
 
 ## Zufälliger Text aus `any` und allen Listen, deren Tag gerade gilt.
@@ -187,6 +195,7 @@ func pick(key: String, lists: Dictionary) -> String:
 		pool.append_array(lists.get(tag, []))
 	if pool.is_empty():
 		return ""
+	pool = pool.map(func(lines: Array) -> String: return PAGE.join(PackedStringArray(lines)))
 	var used: Array = _bags.get_or_add(key, [])
 	var open := pool.filter(func(t: String) -> bool: return not used.has(t))
 	if open.is_empty():

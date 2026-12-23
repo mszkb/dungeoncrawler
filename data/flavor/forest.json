@@ -1,5 +1,5 @@
 {
-  "comment": "Stimmungstexte im Wald (docs/story.md, Abschnitt Beobachtungen). any gilt immer, die anderen Schlüssel sind World-Tags (time:day, time:night, weather:rain …). Nur Sichtbares, keine Zahl der Gegner: Wie viele es sind, zeigt erst der Kampf.",
+  "comment": "Szenentexte im Wald (docs/story.md, Abschnitt Szenentexte). Jeder Text ist eine Liste kurzer Zeilen, die man nacheinander weiterklickt. any gilt immer, die anderen Schlüssel sind World-Tags. places: Entity-ID auf der Karte; ins Log geht dort weiter der nüchterne Text der Karte.",
   "sight_depth": 3,
   "sight_depth_night": 2,
   "sight_again": 150,
@@ -8,164 +8,487 @@
   "sight": {
     "forest_wolves": {
       "any": [
-        "Graues Fell, an Hals und Schultern verklebt. Der Kopf ist gesenkt, die Zähne liegen frei.",
-        "Ein Wolf. Die Rippen stehen vor wie Fassreifen.",
-        "Ein Wolf. Neben ihm liegt ein Stiefel, noch geschnürt.",
-        "Ein Wolf. Um den Hals trägt er den Rest eines Stricks."
+        [
+          "Etwas läuft neben euch her...",
+          "Bleibt ihr stehen, bleibt es auch stehen.",
+          "Dann tritt der Wolf auf den Weg."
+        ],
+        [
+          "Ein Knurren, so tief, dass ihr es im Magen spürt...",
+          "Er hat euch längst gerochen.",
+          "Ihr riecht ihn erst jetzt. Nasses Fell und altes Blut."
+        ],
+        [
+          "Knochen knacken...",
+          "Der Wolf hebt den Kopf von dem, was er gerade frisst.",
+          "Ihr seht frischer aus."
+        ],
+        [
+          "Ein Heulen, weit weg...",
+          "Die Antwort kommt von hier."
+        ]
       ],
       "time:day": [
-        "Ein Wolf mitten auf dem Weg, am hellen Tag. Er weicht nicht.",
-        "Ein Wolf. In seinem Fell hängen Kletten und ein Stück blaues Tuch."
+        [
+          "Die Vögel hören auf. Alle auf einmal...",
+          "Mitten auf dem Weg steht ein Wolf.",
+          "Er macht nicht Platz. Warum sollte er."
+        ]
       ],
       "time:night": [
-        "Zwei helle Punkte, kniehoch. Sie blinzeln nicht.",
-        "Zwischen den Stämmen ein gesenkter Kopf. Atem steigt auf wie Rauch.",
-        "Fell, schwarz vor Schwarz. Nur die Zähne sind hell."
+        [
+          "Zwei Lichter, kniehoch...",
+          "Laternen blinzeln nicht.",
+          "Diese hier schon."
+        ],
+        [
+          "Pfoten im Laub. Langsam. Geduldig...",
+          "Ihr seht ihn nicht.",
+          "Er sieht euch sehr gut."
+        ]
       ]
     },
     "forest_boars": {
       "any": [
-        "Ein Keiler. In der Schwarte steckt ein abgebrochener Pfeil, die Haut ist darüber gewachsen.",
-        "Der Boden ist aufgerissen, die Wurzeln liegen bloß. Darüber ein breiter Rücken voller Borsten.",
-        "Ein Keiler. An einem Hauer hängt ein Fetzen Leinen.",
-        "Ein Keiler, bis zum Bauch voll Schlamm. An den Hauern ist der Schlamm rot."
+        [
+          "Es grunzt im Gebüsch...",
+          "Es klingt schlecht gelaunt.",
+          "Das Gebüsch kommt auf euch zu."
+        ],
+        [
+          "Der Boden bebt. Nur ein wenig...",
+          "Dann bricht ein Stamm, und dahinter steht der Keiler.",
+          "Der Stamm war im Weg. Jetzt seid ihr es."
+        ],
+        [
+          "Ein Gestank nach Schlamm und Eber schlägt euch entgegen...",
+          "Hauer, so lang wie Dolche.",
+          "Er scharrt schon."
+        ]
       ],
       "time:day": [
-        "Ein Keiler reibt sich an einem Stamm. Die Rinde ist dort blank wie ein Tisch."
+        [
+          "Etwas wühlt vor euch in der Erde...",
+          "Der Keiler sieht auf, Dreck am Rüssel.",
+          "Ihr habt ihn beim Essen gestört."
+        ]
       ],
       "time:night": [
-        "Ein dunkler Buckel am Weg. Dann hebt er den Kopf, und zwei Hauer werden hell.",
-        "Borsten, nass und schwarz. Vom Rüssel steigt Dampf auf."
+        [
+          "Ein Schnauben im Dunkeln. Ganz nah...",
+          "Warmer Atem streift eure Knie.",
+          "Und ihr habt gedacht, das wäre ein Felsen."
+        ],
+        [
+          "Holz splittert. Etwas Schweres hat es eilig...",
+          "Der Keiler läuft vor nichts davon.",
+          "Er läuft auf euch zu."
+        ]
       ]
     },
     "forest_spiders": {
       "any": [
-        "Acht Beine, jedes so lang wie ein Arm. Keines bewegt sich.",
-        "Eine Spinne, groß wie ein Hund. Daneben hängt ein eingesponnenes Bündel mit Schuhen.",
-        "Fäden von Stamm zu Stamm. In der Mitte sitzt, was sie gezogen hat.",
-        "Eine Spinne. Auf ihrem Rücken sitzen kleinere, dicht an dicht."
+        [
+          "Etwas streift eure Gesichter. Ein Faden...",
+          "Er zittert.",
+          "Am anderen Ende hat man euch bemerkt."
+        ],
+        [
+          "Es klickt über euch...",
+          "Dann klickt es vor euch.",
+          "Acht Beine setzen auf dem Weg auf. Leiser, als ihnen zusteht."
+        ],
+        [
+          "Ein Bündel hängt am Ast und dreht sich langsam...",
+          "Es trägt Stiefel.",
+          "Die Köchin sitzt gleich daneben."
+        ]
       ],
       "time:day": [
-        "In den Netzen glänzt das Licht. Die Spinne darunter glänzt nicht."
+        [
+          "Ein Netz glitzert zwischen den Stämmen. Fast hübsch...",
+          "Dann steht es auf.",
+          "Nein. Etwas darauf steht auf."
+        ]
       ],
       "time:night": [
-        "Acht helle Punkte, in zwei Reihen. Alle auf gleicher Höhe.",
-        "Ein Faden quer über den Weg, straff gespannt. An seinem Ende bewegt sich ein Bein."
+        [
+          "Es raschelt links. Es raschelt rechts...",
+          "Es sind dieselben Beine."
+        ],
+        [
+          "Ihr tretet auf etwas Klebriges...",
+          "Im Dunkeln vor euch gehen Augen auf.",
+          "Acht davon gehören zusammen."
+        ]
       ]
     },
     "forest_bandits": {
       "any": [
-        "Eine Gestalt mit Kapuze, die Klinge schon gezogen. Am Gürtel hängen Ringe an einer Schnur.",
-        "Leder, Stahl, ein Tuch vor dem Mund. Die Stiefel passen nicht zueinander.",
-        "Eine Gestalt neben dem Weg. Mitten auf dem Weg liegt eine Münze, gut sichtbar.",
-        "Eine Gestalt mit Kapuze. An ihrem Mantel sitzen Knöpfe von fünf verschiedenen Mänteln."
+        [
+          "Ein Pfiff...",
+          "Kein Vogel pfeift so falsch.",
+          "Eine Kapuze tritt auf den Weg, und Stahl fährt aus der Scheide."
+        ],
+        [
+          "„Schöne Stiefel“, sagt jemand...",
+          "Er meint eure.",
+          "Er hat das Messer schon in der Hand."
+        ],
+        [
+          "Kalter Rauch, billiger Schnaps...",
+          "Dann lacht jemand.",
+          "Es ist kein nettes Lachen."
+        ]
       ],
       "time:day": [
-        "Eine Klinge blitzt auf. Die Hand, die sie hält, steckt in einem Handschuh mit fremdem Wappen."
+        [
+          "Vor euch lehnt einer am Baum und putzt sich die Nägel...",
+          "Mit einem Dolch.",
+          "Er hat auf euch gewartet."
+        ]
       ],
       "time:night": [
-        "Eine Kapuze, darunter kein Gesicht. Die Klinge ist gut zu erkennen.",
-        "Kein Feuer, keine Laterne. Nur ein Umriss, der sich vom Stamm löst."
+        [
+          "Ein Husten im Dunkeln. Dann ein Zischen: „Still!“...",
+          "Zu spät."
+        ],
+        [
+          "Metall klirrt. Jemand flucht leise...",
+          "Ein Schatten löst sich vom Stamm.",
+          "Unauffällig war das nicht."
+        ]
       ]
     },
     "forest_highwaymen": {
       "any": [
-        "Ein Seil liegt quer über dem Weg. Das andere Ende hält eine Hand.",
-        "Kapuzen am Wegrand. Eine Klinge zeigt auf den Boden, dann nicht mehr.",
-        "Ein Karren ohne Räder versperrt den Weg. Dahinter richtet sich jemand auf."
+        [
+          "Ein Seil springt vor euch aus dem Laub und strafft sich...",
+          "„Wegzoll!“",
+          "Auf dem Schild steht kein Preis. Es gibt auch kein Schild."
+        ],
+        [
+          "Ein Ast kracht quer über den Weg...",
+          "Den hat kein Wind geworfen.",
+          "Der Wind trägt keine Tücher vor dem Mund."
+        ],
+        [
+          "Schritte hinter euch. Schritte vor euch...",
+          "„Alles auf den Boden. Langsam.“",
+          "Damit ist nicht das Gepäck allein gemeint."
+        ]
       ],
       "time:day": [
-        "Gestalten auf dem Weg, die Tücher bis unter die Augen gezogen."
+        [
+          "Jemand winkt euch freundlich heran...",
+          "Zu freundlich.",
+          "Die andere Hand hält er hinter dem Rücken."
+        ]
       ],
       "time:night": [
-        "Eine Laterne geht aus. Dort, wo sie war, steht jemand.",
-        "Umrisse auf dem Weg. Sie stehen genau so weit auseinander, wie der Weg breit ist."
+        [
+          "Eine Laterne vor euch geht aus...",
+          "Dann hört ihr nur noch Stiefel."
+        ],
+        [
+          "„Wer da?“, ruft einer...",
+          "Auf die Antwort wartet er nicht.",
+          "Eine Klinge schon."
+        ]
       ]
     },
     "forest_ogre": {
       "any": [
-        "Ein Rücken, breit wie ein Scheunentor. Die Keule war einmal ein Türpfosten, das Scharnier ist noch dran.",
-        "Ein Oger. Um den Hals trägt er eine Kette aus Hufeisen.",
-        "Ein Oger. Zu seinen Füßen liegen Knochen, der Größe nach sortiert."
+        [
+          "Es stinkt. Erst nach Schweiß, dann nach Schlimmerem...",
+          "Ein Schatten fällt über den Weg.",
+          "Ein Oger. Und er leckt sich die Lippen."
+        ],
+        [
+          "Bumm...",
+          "Bumm. Von den Ästen rieselt es euch in den Kragen.",
+          "Dann dreht der Oger sich um. Mittagessen kommt sonst nicht zu Fuß."
+        ],
+        [
+          "Etwas gähnt. Ihr könntet darin stehen...",
+          "Der Oger kratzt sich mit der Keule am Rücken.",
+          "Es ist ein halber Baum."
+        ]
       ],
       "time:day": [
-        "Ein Oger steht im Licht. Sein Schatten reicht bis an den Weg."
+        [
+          "Ihr hört ihn, lange bevor ihr ihn seht. Er summt...",
+          "Der Oger summt und reißt dabei einen Baum aus.",
+          "Dann bemerkt er euch. Er hört auf zu summen."
+        ]
       ],
       "time:night": [
-        "Ein Baumstumpf, mannshoch. Dann dreht er den Kopf.",
-        "Zwischen den Stämmen eine Lücke ohne Himmel. Sie hat Schultern."
+        [
+          "Der Hügel vor euch schnarcht...",
+          "Dann schnarcht er nicht mehr.",
+          "Der Hügel steht auf."
+        ],
+        [
+          "Die Sterne vor euch verschwinden. Einer nach dem anderen...",
+          "Etwas Großes steht davor.",
+          "Es knurrt. Oder das ist sein Magen."
+        ]
       ]
     },
     "forest_druids": {
       "any": [
-        "Ein Mantel aus Rinde und Federn. Die Hände darunter sind bis zum Gelenk grün.",
-        "Steine im Kreis, in der Mitte eine Gestalt. Das Gras im Kreis ist braun.",
-        "Eine Gestalt mit Geweih. Die Riemen, die es halten, sind in die Haut gewachsen."
+        [
+          "Ein Murmeln, in keiner Sprache, die ihr kennt...",
+          "Die Wurzeln unter euren Füßen hören zu.",
+          "Dann hebt der Druide die Sichel."
+        ],
+        [
+          "Das Laub wirbelt auf. Es geht kein Wind...",
+          "Mittendrin steht jemand mit Geweih.",
+          "Er sieht nicht aus, als hätte er Besuch gern."
+        ],
+        [
+          "Es riecht nach Harz und Verbranntem...",
+          "„Der Wald hat Hunger“, sagt eine Stimme.",
+          "Sie klingt, als wäre das eure Schuld."
+        ]
       ],
       "time:day": [
-        "Eine Gestalt im Laub. Sie hat Moos in den Augenbrauen und eine Sichel in der Hand."
+        [
+          "Ranken kriechen über den Weg. Gegen das Licht...",
+          "Am anderen Ende steht ein Mann und schnalzt mit der Zunge.",
+          "Sie gehorchen ihm."
+        ]
       ],
       "time:night": [
-        "Ein Geweih gegen den Himmel. Darunter ein Mensch.",
-        "Eine Sichel, hell wie der Mond. Die Hand daran ist schwarz von Erde."
+        [
+          "Ein Gesang im Dunkeln. Fast schön...",
+          "Er bricht ab, sobald ihr näher kommt.",
+          "Jetzt singt er etwas anderes. Es geht um euch."
+        ],
+        [
+          "Grünes Licht flackert zwischen den Stämmen...",
+          "Darunter bewegen sich Lippen.",
+          "Ihr versteht nur ein Wort. „Dünger.“"
+        ]
       ]
     },
     "forest_treant": {
       "any": [
-        "Ein Baum steht auf dem Weg. Hinter ihm ist die Erde aufgerissen, in einer langen Spur.",
-        "Rinde, Äste, Moos. In zwei Astlöchern sitzt etwas Feuchtes und dreht sich mit.",
-        "Ein Baum mit einer Axt im Stamm. Den Stiel hält noch eine Hand."
+        [
+          "Holz ächzt...",
+          "Ein Baum macht einen Schritt.",
+          "Bäume machen keine Schritte."
+        ],
+        [
+          "Der Weg war hier eben noch breiter...",
+          "Etwas knarrt. Es klingt wie ein sehr langsames Wort.",
+          "Dann holt der Baum aus."
+        ],
+        [
+          "Rinde platzt, und es öffnet sich ein Auge...",
+          "Es findet zuerst eure Fackeln.",
+          "Es mag keine Fackeln."
+        ]
       ],
       "time:day": [
-        "Alle Zweige hängen still. An einem Baum schließen sie sich."
+        [
+          "Endlich ein wenig Schatten...",
+          "Der Schatten bewegt sich.",
+          "Er beugt sich zu euch herunter."
+        ]
       ],
       "time:night": [
-        "Ein Stamm mehr als eben. Er steht näher.",
-        "Äste vor dem Himmel. Einer davon hat Finger."
+        [
+          "Es knarrt hinter euch. Es knarrt vor euch...",
+          "Den Baum da habt ihr schon einmal gesehen.",
+          "Weiter hinten."
+        ],
+        [
+          "Ein Ast legt sich auf eine Schulter. Fast freundlich...",
+          "Dann drückt er zu."
+        ]
       ]
     }
   },
+  "places": {
+    "safe_camp": [
+      "Rauch steigt euch in die Nase. Dann Wärme...",
+      "Vor euch knistert ein Feuer. Niemand sitzt daran.",
+      "Umso besser. Hier könnt ihr rasten."
+    ],
+    "camp_ruin": [
+      "Zwischen den Stämmen flackert es...",
+      "Ihr schleicht näher, die Hand am Griff.",
+      "Nur ein Feuer. Hier kommt nichts in euren Rücken. Rastet."
+    ],
+    "camp_meadow": [
+      "Dornen zerren an euren Mänteln. Dann seid ihr durch...",
+      "In der Hecke brennt ein Hirtenfeuer.",
+      "Vom Hirten keine Spur. Von seinem Feuer habt ihr mehr. Rastet."
+    ],
+    "trigger_clearing": [
+      "Der Wald tritt zurück, und auf einmal ist da Himmel...",
+      "Ihr atmet auf.",
+      "Zu früh. Im hohen Gras raschelt es."
+    ],
+    "trigger_ruin_tracks": [
+      "Einer von euch tritt in ein Loch und flucht...",
+      "Es ist kein Loch.",
+      "Es hat Zehen. Und es führt zur Ruine."
+    ],
+    "trigger_ruin_inside": [
+      "Der Gestank trifft euch wie eine Faust...",
+      "Unter euren Stiefeln knirscht es. Das ist kein Kies.",
+      "Hier wohnt jemand. Und er isst zu Hause."
+    ],
+    "trigger_graveyard_hint": [
+      "Kalte Luft streicht euch über die Hände...",
+      "Sie kommt aus dem Dickicht im Osten.",
+      "Dahinter muss etwas sein."
+    ],
+    "trigger_graveyard": [
+      "Das Dickicht gibt nach, und ihr stolpert zwischen Steine...",
+      "Grabsteine.",
+      "Ihr wollt die Namen lesen. Jemand hat sie zerkratzt."
+    ]
+  },
   "walk": {
     "any": [
-      "Pilze, schnurgerade in einer Reihe quer über den Weg.",
-      "Ein Kinderschuh hängt an einem Ast, sauber zur Schleife gebunden.",
-      "Fußspuren im Laub. Sie führen hierher, keine führt weiter.",
-      "Ein Zaunpfahl mitten im Wald. Kein Zaun.",
-      "Sieben gestapelte Steine. Der kleinste liegt unten.",
-      "Eine Axt steckt in einem Stamm. Die Rinde ist über das Blatt gewachsen.",
-      "Ein Nest liegt auf dem Weg. Die Eier darin sind heil.",
-      "Kratzer in der Rinde, alle auf Augenhöhe.",
-      "Ein umgestürzter Baum. An den Wurzeln hängt ein Eimer.",
-      "Spinnfäden zwischen den Stämmen. Hier ist lange niemand gegangen, der größer ist als ein Hund.",
-      "Ein Ast mit drei Kerben. Der nächste hat vier.",
-      "Ein Tuch, an einen Zweig geknotet. Einmal war es rot."
+      [
+        "Ein Ast knackt...",
+        "Ihr bleibt stehen. Ihr lauscht.",
+        "Nichts. Das ist fast schlimmer."
+      ],
+      [
+        "Etwas kichert im Gebüsch...",
+        "Ihr beschließt, dass es ein Vogel war."
+      ],
+      [
+        "Der Boden unter euch gibt nach. Nur eine Handbreit...",
+        "Dann hält er wieder.",
+        "Ihr geht jetzt etwas schneller."
+      ],
+      [
+        "Es riecht nach frischem Brot...",
+        "Weit und breit steht kein Ofen.",
+        "Euren Mägen ist das egal."
+      ],
+      [
+        "Etwas plumpst euch vor die Füße. Ein Tannenzapfen...",
+        "Noch einer. Der trifft.",
+        "Oben keckert es zufrieden."
+      ],
+      [
+        "Ein Flüstern, dicht am Ohr...",
+        "Ihr fahrt herum. Alle zugleich.",
+        "Keiner von euch hat etwas gesagt."
+      ],
+      [
+        "Die Schritte hinter euch klingen wie eure...",
+        "Es sind nur zu viele."
+      ],
+      [
+        "Eine Krähe landet vor euch und legt den Kopf schief...",
+        "Sie sieht euch der Reihe nach an.",
+        "Als würde sie sich etwas aussuchen."
+      ],
+      [
+        "Euch juckt der Nacken...",
+        "Etwas sieht euch zu. Schon eine Weile."
+      ],
+      [
+        "Tief im Wald fällt ein Baum. Es dauert lange, bis er liegt...",
+        "Niemand ruft „Achtung“."
+      ],
+      [
+        "Etwas Kleines huscht über eure Stiefel...",
+        "Etwas Größeres huscht hinterher.",
+        "Ihr wartet lieber nicht auf das Nächste."
+      ],
+      [
+        "Das Moos schmatzt unter euren Stiefeln...",
+        "Ihr hebt den Fuß. Es schmatzt weiter."
+      ]
     ],
     "time:day": [
-      "Eine Eule auf einem Ast, am hellen Tag. Ihre Augen sind offen.",
-      "Ein Hase sitzt am Weg, die Ohren angelegt. Er läuft nicht weg.",
-      "Blüten am Wegrand, alle weit offen. Keine Biene.",
-      "Eine Fledermaus hängt unter einem Ast, die Flügel fest über den Augen."
+      [
+        "Die Sonne wärmt euch das Gesicht. Einen Augenblick lang ist es schön...",
+        "Dann beißt euch etwas in den Hals."
+      ],
+      [
+        "Eine Fliege summt um euch herum. Dann hundert...",
+        "Was sie hergelockt hat, wollt ihr nicht wissen.",
+        "Ihr riecht es trotzdem."
+      ],
+      [
+        "Ein Hase sitzt am Weg und starrt euch an...",
+        "Er läuft nicht weg.",
+        "Ihr geht zuerst."
+      ]
     ],
     "time:night": [
-      "Vögel sitzen auf dem Boden, dicht an dicht, die Köpfe unter den Flügeln.",
-      "Die Blüten am Wegrand sind geschlossen, zum ersten Mal.",
-      "Am Fuß der Stämme leuchten Pilze, schwach und grün.",
-      "Ein Hase steht auf den Hinterbeinen und sieht zum Himmel.",
-      "Glühwürmchen über dem Weg, alle auf gleicher Höhe."
+      [
+        "Ihr hört euren eigenen Atem. Und noch einen...",
+        "Dann haltet ihr alle die Luft an.",
+        "Einer atmet weiter."
+      ],
+      [
+        "Etwas fliegt lautlos über eure Köpfe...",
+        "Ihr spürt nur den Wind davon.",
+        "Es war nicht klein."
+      ],
+      [
+        "Ihr stolpert. Über eine Wurzel, sagt ihr euch...",
+        "Die Wurzel zieht sich zurück."
+      ],
+      [
+        "Lichter tanzen zwischen den Stämmen. Sie locken...",
+        "Ihr seid klug genug, nicht hinzugehen.",
+        "Heute."
+      ],
+      [
+        "Ein Schrei im Dunkeln...",
+        "Eine Eule. Bestimmt eine Eule."
+      ]
     ],
     "weather:rain": [
-      "Regen läuft an den Stämmen herab. An einem läuft er rot.",
-      "Pfützen auf dem Weg, im Abstand von Schritten."
+      [
+        "Der Regen läuft euch in den Kragen und unten wieder hinaus...",
+        "Eure Stiefel quaken.",
+        "Einer der Frösche ist echt."
+      ],
+      [
+        "Es donnert...",
+        "Am Himmel ist nichts zu sehen.",
+        "Das kam von unten."
+      ]
     ],
     "weather:fog": [
-      "Nebel bis an die Knie. Etwas Niedriges zieht eine Furche hindurch.",
-      "Ein Mensch im Nebel, ganz still. Beim Näherkommen ein Baumstumpf."
+      [
+        "Der Nebel schluckt eure Füße, dann eure Knie...",
+        "Etwas stößt euch sacht ans Schienbein.",
+        "Und schwimmt weiter."
+      ],
+      [
+        "Jemand steht im Nebel und wartet...",
+        "Ihr zieht blank und schleicht heran.",
+        "Ihr habt soeben einen Baumstumpf gestellt."
+      ]
     ],
     "weather:snow": [
-      "Schnee auf den Ästen. An einem einzigen Baum liegt keiner."
+      [
+        "Der Schnee knirscht unter euren Stiefeln...",
+        "Ihr bleibt stehen.",
+        "Es knirscht noch zweimal."
+      ]
     ],
     "weather:wind": [
-      "Die Wipfel biegen sich. Ein Baum bleibt gerade."
+      [
+        "Der Wind heult in den Wipfeln...",
+        "Dann hört der Wind auf.",
+        "Das Heulen nicht."
+      ]
     ]
   }
 }

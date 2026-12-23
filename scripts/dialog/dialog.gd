@@ -119,13 +119,21 @@ func start(dialog_id: String, speaker_id: String = "") -> bool:
 
 
 ## Mini-Dialog mit einem Text (Schilder, Inschriften, Schriftrollen, einfache NPCs).
+## Ein Array zeigt seine Einträge nacheinander („Weiter“).
 func show_text(text: Variant, speaker_name: String = "", portrait: String = "") -> bool:
+	var pages: Array = text if text is Array else [text]
+	var nodes := {}
+	for i in pages.size():
+		var node := {"speaker": "s", "text": pages[i]}
+		if i + 1 < pages.size():
+			node["next"] = "text%d" % (i + 1)
+		nodes["text%d" % i if i > 0 else "text"] = node
 	register_dialog(
 		{
 			"id": TEXT_DIALOG_ID,
 			"start": "text",
 			"speakers": {"s": {"name": speaker_name, "portrait": portrait}},
-			"nodes": {"text": {"speaker": "s", "text": text}},
+			"nodes": nodes,
 		}
 	)
 	return start(TEXT_DIALOG_ID)

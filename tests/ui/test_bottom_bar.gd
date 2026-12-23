@@ -152,6 +152,17 @@ func test_flavor_text_uses_text_mode() -> void:
 	assert_eq(Game.mode, Game.Mode.EXPLORE)
 
 
+func test_flavor_pages_are_clicked_through() -> void:
+	bar.show_flavor("Ein Ast knackt...\n\nDann noch einer.")
+	assert_eq(Dialog.current_node()["text"], "Ein Ast knackt...")
+	Dialog.choose(0)
+	assert_eq(Dialog.current_node()["text"], "Dann noch einer.")
+	assert_true(bar.is_text_mode())
+	Dialog.choose(0)
+	assert_false(Dialog.is_active())
+	assert_false(bar.is_text_mode())
+
+
 func test_flavor_ignored_outside_explore() -> void:
 	Game.mode = Game.Mode.COMBAT
 	assert_false(bar.show_flavor("Text"))

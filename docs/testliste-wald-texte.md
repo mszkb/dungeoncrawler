@@ -1,10 +1,10 @@
-# Testliste: Beobachtungen im Wald
+# Testliste: Szenentexte im Wald
 
-- [ ] Neues Spiel, Lagerfeuer im Wald: Unten verschwindet die Steuerung, der Text steht da wie bei einem Schild.
-- [ ] Weiter mit Leertaste, F, Enter oder Klick: Die Steuerung ist wieder da.
-- [ ] Auf einen Gegner zugehen: Ab etwa drei Feldern kommt der Text, der Gegner bleibt sichtbar.
-- [ ] Danach kämpfen oder ihn länger ansehen: Es kommt kein zweiter Text zur selben Art.
-- [ ] Lager verlassen und zurückkehren: Der Text steht nur noch im Log.
-- [ ] Eine Weile durch den Wald gehen: Kommen die Texte selten genug, oder dürften es mehr sein?
-- [ ] Nach dem Öffnen des Turms, nachts: andere Sätze, Gegner erkennt man erst aus der Nähe.
-- [ ] Ton: düster genug? Welche Sätze gefallen nicht?
+Am besten ein neues Spiel, damit alle Orte noch einmal kommen.
+
+- [ ] Lagerfeuer am Anfang, Lichtung, Ruine, Gräber: Passt der Ton?
+- [ ] Auf Gegner zugehen: Macht der Text Lust auf den Kampf?
+- [ ] Zeile für Zeile weiterklicken: zu viele Klicks, zu wenige, gerade richtig?
+- [ ] Kommen die Texte unterwegs selten genug?
+- [ ] Nach dem Öffnen des Turms, nachts: andere Texte.
+- [ ] Welche Texte gefallen, welche nicht?
