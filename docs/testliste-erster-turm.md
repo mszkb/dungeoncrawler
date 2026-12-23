@@ -22,8 +22,7 @@ Neues Spiel und ein alter Spielstand. Zahlen in Klammern sind Kartenfelder.
 
 ## Alter Spielstand
 
-- [ ] Tag und Nacht laufen weiter wie bisher. **Noch zu bestätigen:** Soll das so sein, oder soll
-      auch dort bis zum Turm immer Tag sein?
+- [ ] Auch ein nachts gespeicherter Stand ist nach dem Laden hell und bleibt es, bis der Turm offen ist.
 - [ ] Der Eisenstab ist im Gepäck. War Velmor schon besiegt, auch das Lineal.
 
 ## Noch offen

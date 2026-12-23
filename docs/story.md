@@ -99,8 +99,7 @@ Der Name ist noch offen. Bis dahin heißt er „Der Turm“ (`name` in `tower_1.
 | Rückweg | Wald, Keller | nachts; Wegweiser, Moos, Fährmann, Ulf und Griselda sprechen darüber |
 
 Die Frage `four_pins` („Wofür stehen die vier anderen Stifte?“) bleibt absichtlich ohne Deutung.
-Alte Spielstände behalten Tag und Nacht. Dort ist es nicht die erste Nacht (`first_night` fehlt),
-und niemand wundert sich darüber.
+Das gilt auch für alte Spielstände: Beim Laden wird es wieder Tag, bis der Turm offen ist.
 
 ![Turm am Tag](images/ui_tower_day.png) ![Erste Nacht](images/ui_tower_night.png)
 ![Tor](images/ui_tower_gate.png) ![Innen](images/ui_tower_inside.png)

@@ -61,12 +61,16 @@ func test_state_is_saved() -> void:
 	assert_true(World.night_free)
 
 
-func test_old_saves_keep_day_and_night() -> void:
-	var old := World.save_data()
-	old.erase("night_free")
+func test_old_saves_get_the_eternal_day_too() -> void:
+	var text := FileAccess.get_file_as_string("res://tests/fixtures/save_v0.10.1.json")
+	var old: Dictionary = JSON.parse_string(text)["sections"]["world"]
+	assert_false(old.has("night_free"))
 	old["minutes"] = 23 * 60
+	World.release_night()
 	World.load_data(old)
-	assert_true(World.night_free)
-	assert_eq(World.phase(), "night")
+	assert_false(World.night_free)
+	assert_eq(World.phase(), "day")
+	assert_eq(World.minutes, 23 * 60, "die Uhr bleibt stehen, wo sie war")
 	Game.set_flag("tower_open")
-	assert_false(bool(Game.get_flag("first_night")), "für sie ist es nicht die erste Nacht")
+	assert_eq(World.phase(), "night")
+	assert_true(Game.get_flag("first_night"))

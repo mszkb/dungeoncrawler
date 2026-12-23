@@ -1,6 +1,6 @@
 {
   "id": "outro",
-  "start": "root",
+  "start": "p1",
   "speaker": "berta",
   "speakers": {
     "berta": {
@@ -13,19 +13,6 @@
     }
   },
   "nodes": {
-    "root": {
-      "branch": [
-        {
-          "if": {
-            "flag": "first_night"
-          },
-          "node": "p1"
-        },
-        {
-          "node": "p2_old"
-        }
-      ]
-    },
     "p1": {
       "text": "Draußen ist alles schwarz. Ich war dreimal an der Tür, ob jemand etwas davorgestellt hat.",
       "next": "p2"
@@ -41,7 +28,7 @@
             "quest": "cellar_empty_bed",
             "state": "inactive"
           },
-          "node": "pay"
+          "node": "p3"
         },
         {
           "node": "p_line"
@@ -50,46 +37,11 @@
     },
     "p_line": {
       "text": "Und Line sitzt oben am Fenster. Sie hat gar keine Angst. Sie zählt die kleinen Lichter über den Bäumen.",
-      "next": "pay"
+      "next": "p3"
     },
     "p3": {
       "speaker": "anselm",
       "text": "Das wart ihr? Das war nicht vereinbart! … Nun gut. 300 Gold, wie versprochen. Habt Dank, Gunther, Hilde, und … ihr anderen beiden. Und wann geht es wieder an?",
-      "effects": [
-        {
-          "quest_complete": "main_names"
-        },
-        {
-          "set_flag": "game_won"
-        }
-      ],
-      "choices": [
-        {
-          "text": "Ende",
-          "next": "end"
-        }
-      ]
-    },
-    "p2_old": {
-      "text": "Knurrhahn! So heißt er. Liegt quer vor der Tür und knurrt hinaus, seit es im Wald geläutet hat.",
-      "next": "p2b"
-    },
-    "pay": {
-      "branch": [
-        {
-          "if": {
-            "flag": "first_night"
-          },
-          "node": "p3"
-        },
-        {
-          "node": "p3_old"
-        }
-      ]
-    },
-    "p3_old": {
-      "speaker": "anselm",
-      "text": "Der Turm ist offen? Das war nicht vereinbart! … Nun gut. 300 Gold, wie versprochen. Habt Dank, Gunther, Hilde, und … ihr anderen beiden.",
       "effects": [
         {
           "quest_complete": "main_names"

@@ -186,10 +186,9 @@ func test_empty_bed_resolved_after_victory() -> void:
 
 func test_outro_variants_reach_the_end() -> void:
 	Quests.start("cellar_empty_bed")
-	assert_eq(_play_outro(), ["p2_old", "p_line", "p3_old"], "alter Spielstand: Nacht ist bekannt")
+	assert_eq(_play_outro(), ["p1", "p2", "p_line", "p3"])
 	Game.reset()
 	Quests.reset()
-	Game.set_flag("first_night")
 	assert_eq(_play_outro(), ["p1", "p2", "p3"])
 	assert_true(Game.get_flag("game_won"))
 

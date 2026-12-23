@@ -315,7 +315,8 @@ func save_data() -> Dictionary:
 
 
 func load_data(data: Dictionary) -> void:
-	night_free = bool(data.get("night_free", true))
+	# Ältere Spielstände kennen das Feld nicht: auch dort ist Tag, bis der Turm offen ist
+	night_free = bool(data.get("night_free", false))
 	weather_seed = int(data.get("weather_seed", weather_seed))
 	weather_id = str(data.get("weather", "clear"))
 	weather_until = int(data.get("weather_until", 0))
