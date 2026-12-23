@@ -1,4 +1,4 @@
-# Story-Konzept: Der letzte Turm
+# Story-Konzept: Der erste Turm (bisher: Der letzte Turm)
 
 Status: **Konzept zur Entscheidung**, noch nichts davon ist im Spiel. Nach Freigabe ersetzt es die
 Rahmenhandlung in [`story.md`](story.md); Figuren und Texte aus
@@ -13,6 +13,29 @@ sehr mysteriöser Anfang · Gruppe frei zusammenstellbar.
 
 **Zeichen im Text:** **[V1]** bis **[V6]** hängen vom Vorgängerspiel ab, das hier nicht bekannt ist
 (Liste in Abschnitt 7). Was dort steht, ist Platzhalter, kein Fakt. Ortsnamen sind Arbeitstitel.
+
+## Neue Richtung (2026-12-23), geht allem Folgenden vor
+
+Entscheidung des Projektinhabers: Der Crawler endet am **ersten** Turm. Die Gruppe öffnet ihn.
+Der Stephansdom und die übrigen Türme bleiben für spätere Geschichten offen. Der Rest dieses
+Dokuments stammt aus der Zeit davor und wird nach den offenen Antworten umgeschrieben.
+
+| Abschnitt | Folge |
+|---|---|
+| 1 Welt | „Der letzte Turm hält das Ende zurück“ entfällt als Lösung. Was die Türme tun, bleibt im Spiel eine offene Frage |
+| 1 Gegenstand | Der Stab bleibt Fundstück, Maß und Schlüssel. Stufe 4 (Klöppel) gehört zum Dom und entfällt vorerst |
+| 1 Wer die Expedition ist | „Sie war schon einmal im Turm“ passt nicht mehr zu einem Turm, der zum ersten Mal aufgeht; entfällt |
+| 2 Archäologie, Forscherbuch | bleibt unverändert |
+| 3 Spielstart | bleibt, ohne die verklebte Seite mit den eigenen Namen |
+| 4 Reise | Stadt → Wald → Keller → Kanäle → Gewölbe → **erster Turm**. `plain_1`, `city_1`, `dom_1` bis `dom_3` entfallen |
+| 6 Etappen | 5 und 6 werden zu einer: Turm und Rückweg. Das Spiel wird deutlich kleiner |
+
+**Vorschlag für den Schluss.** Der Turm ist keine weitere lange Karte, sondern ein kurzer, stiller Ort nach
+Velmor. Der Spieler setzt den Stab selbst ein, ohne Rückfrage und ohne Text. Danach geht er zu Fuß durch
+bekannte Karten zurück, die sich verändert haben. Was sich ändert, liest er an Orten und Figuren ab. Im
+Forscherbuch bleibt eine letzte Frage ohne Deutung stehen: der Anschluss an die übrigen Türme.
+
+**Offen:** Name und Ort des ersten Turms. Hier wird bewusst nichts dazu erfunden.
 
 ## Kurzfassung
 
