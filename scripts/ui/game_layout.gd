@@ -49,6 +49,8 @@ var dialog_box: Node = null
 var journal: Node = null
 ## Wetter-Partikel über der Ego-Ansicht (#77)
 var weather_overlay: WeatherOverlay = null
+## Beobachtungen mittig in der Ansicht (Events.scene_text)
+var scene_caption: UiSceneCaption = null
 ## Charaktere mit Stufenaufstieg, deren Dialog noch aussteht (z. B. nach dem Kampf).
 var pending_level_ups: Array = []
 
@@ -411,6 +413,13 @@ func _mount_overlays() -> void:
 		journal.name = "Journal"
 		# Das aufgeschlagene Buch (400×250) füllt genau die Mitte
 		overlay_host.add_child(journal)
+		journal.connect("opened", func() -> void: scene_caption.clear())
+	scene_caption = UiSceneCaption.new()
+	scene_caption.name = "SceneCaption"
+	scene_caption.position = dungeon_view.position
+	scene_caption.size = dungeon_view.size
+	full_overlay.add_child(scene_caption)  # über der Kampf-UI
+	screens.screen_opened.connect(func(_n: String) -> void: scene_caption.clear())
 
 
 ## Kampf-Feld einer Einheit im Party-Slot (für die Kampf-UI), sonst leer.

@@ -68,6 +68,14 @@ Es gibt **keinen Erzähler**. Die Geschichte liegt in der Welt, die Gruppe finde
 **Fotoprobe:** Beschrieben wird nur, was auf einem Foto zu sehen wäre. „Kratzspuren, alle von
 links nach rechts“ geht, „ein unheimlicher Ort“ nicht.
 
+**Beobachtungen** (`data/flavor/<biom>.json`, bisher nur Wald): ein kurzer Satz mittig in der Ansicht,
+wenn man einen Gegner erkennt, bei Zufallskämpfen mit dem Kampfbeginn, und selten beim Gehen. Er hält
+das Spiel nicht an, verschwindet nach der Lesezeit und steht auch im Log. Die Regeln gelten genauso:
+nur Sichtbares, keine Deutung, keine Anrede. Nie eine Zahl der Gegner nennen (sie steht erst im Kampf
+fest) und keine echten Spuren vortäuschen, denen man folgen müsste.
+
+![Gegner erblickt](images/ui_scene_ogre.png) ![Unterwegs](images/ui_scene_walk.png)
+
 **Klangregel:** Glocken läuten nie zufällig. Hört man eine, bedeutet sie etwas.
 
 `tests/dialog/test_no_narrator.gd` prüft das.

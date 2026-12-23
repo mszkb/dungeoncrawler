@@ -3,7 +3,7 @@ extends GutTest
 ## alles andere ist Fund, Notiz oder nüchterne Meldung – ohne „ihr/euch/eure“.
 
 const MAPS := ["forest_1", "cellar_1", "cellar_2", "crypt_1", "vault_1", "tower_1", "inn_1"]
-const DATA_DIRS := ["finds", "questions", "quests", "items", "survival", "idle", "spells"]
+const DATA_DIRS := ["flavor", "finds", "questions", "quests", "items", "survival", "idle", "spells"]
 ## Werkzeuge und Platzhalter, die im Spiel niemand liest
 const SKIP := ["/dev/", "/debug/", "mock"]
 

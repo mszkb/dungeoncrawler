@@ -418,3 +418,13 @@ Siehe ADR 0003 (Wasser). Zellen `DungeonMap.Cell.WATER_DEEP` (`~`) und `WATER_SH
   Heimatort (Zauber, Werkzeuge) und der Start ohne Menü.
 - `{gruppe}` in Schild- und Fundtexten wird durch die Namen der Gruppe ersetzt (`Party.fill_names`).
 - Ein Fund darf mehrere `entities` haben, wenn sie denselben Text tragen (Betten).
+
+## Beobachtungen (Besitz: Story/Levels) – Nachtrag
+
+- `Events.scene_text(text)`: kurzer Satz unterwegs, gesendet von `SceneFlavor` (Kind von
+  `DungeonObjects`), gezeigt von `UiSceneCaption` (`GameLayout.scene_caption`). Ohne Eingabesperre;
+  derselbe Text geht als `info` ins Log.
+- `data/flavor/<biom>.json`: `sight` je Gruppen-ID aus `data/encounters`, `walk` für unterwegs.
+  Listen heißen `any` oder wie ein Tag aus `World.tags()` (`time:night`, `weather:rain` …).
+  Ohne Datei für ein Biom bleibt es still. Regler: `sight_depth`, `sight_depth_night` (Felder),
+  `sight_gap`, `sight_again`, `walk_min_steps` (Schritte), `walk_chance` (0..1 je Schritt).

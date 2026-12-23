@@ -145,6 +145,8 @@ func _run() -> void:
 		await _record_inn()
 	if _wanted("tower"):
 		await _record_tower()
+	if _wanted("scene"):
+		await _record_scene()
 	if _wanted("contrast"):
 		UiSettings.set_value("high_contrast", true, true)
 		await _shot("contrast")
@@ -246,6 +248,32 @@ func _record_tower() -> void:
 	layout.journal.call("show_tab", 1)
 	await _shot("tower_book")
 	layout.journal.call("close")
+
+
+## Beobachtungen im Wald: Gegner am Tag und in der Nacht, etwas am Weg, Zufallskampf.
+func _record_scene() -> void:
+	main.start_game()
+	var objects := main.find_child("SceneFlavor", true, false) as SceneFlavor
+	objects.rng.seed = 7
+	_put(Vector2i(11, 19), Dir.N)
+	await _shot("scene_wolf")
+	objects._on_map_loaded(Game.map)
+	_put(Vector2i(19, 6), Dir.N)
+	await _shot("scene_ogre")
+	objects.data["walk_min_steps"] = 0
+	objects.data["walk_chance"] = 1.0
+	_put(Vector2i(3, 14), Dir.N)
+	await _shot("scene_walk")
+	World.release_night()
+	World.set_weather("clear", 10000)
+	objects._on_map_loaded(Game.map)
+	_put(Vector2i(21, 20), Dir.N)
+	await _shot("scene_night")
+	Events.encounter_triggered.emit({"group": "forest_boars", "source": "random"})
+	await _shot("scene_combat")
+	Combat.win_now()
+	Combat.finish()
+	Game.mode = Game.Mode.EXPLORE
 
 
 func _put(cell: Vector2i, facing: int) -> void:

@@ -34,6 +34,7 @@ var party := PartyAccess.new()
 ## Spiel-Log-Zeilen dieses Objekts (für Tests/Debug, letzte 20).
 var last_messages: PackedStringArray = PackedStringArray()
 var ambience: LevelAmbience
+var flavor: SceneFlavor
 
 ## Sammelt beim Benutzen die gesagten Texte (null = nicht sammeln).
 var _collect: Variant = null
@@ -52,6 +53,9 @@ func _ready() -> void:
 	ambience = LevelAmbience.new()
 	ambience.name = "LevelAmbience"
 	add_child(ambience)
+	flavor = SceneFlavor.new()
+	flavor.name = "SceneFlavor"
+	add_child(flavor)
 
 
 func _exit_tree() -> void:

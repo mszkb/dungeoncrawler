@@ -90,6 +90,10 @@ signal entity_examined(entity_id: String)
 ## Der erste Turm ist offen, der Dauertag vorbei: Es ist zum ersten Mal Nacht.
 signal first_night_began
 
+# --- Beobachtungen ----------------------------------------------------------------------
+## Kurzer Satz unterwegs (SceneFlavor): Gegner erblickt oder etwas am Weg. Steht auch im Log.
+signal scene_text(text: String)
+
 
 func log_message(text: String, category: String = "info") -> void:
 	message_logged.emit(text, category)

@@ -1,0 +1,172 @@
+{
+  "comment": "Stimmungstexte im Wald (docs/story.md, Abschnitt Beobachtungen). any gilt immer, die anderen Schlüssel sind World-Tags (time:day, time:night, weather:rain …). Nur Sichtbares, keine Zahl der Gegner: Wie viele es sind, zeigt erst der Kampf.",
+  "sight_depth": 3,
+  "sight_depth_night": 2,
+  "sight_gap": 3,
+  "sight_again": 80,
+  "walk_min_steps": 16,
+  "walk_chance": 0.12,
+  "sight": {
+    "forest_wolves": {
+      "any": [
+        "Graues Fell, an Hals und Schultern verklebt. Der Kopf ist gesenkt, die Zähne liegen frei.",
+        "Ein Wolf. Die Rippen stehen vor wie Fassreifen.",
+        "Ein Wolf. Neben ihm liegt ein Stiefel, noch geschnürt.",
+        "Ein Wolf. Um den Hals trägt er den Rest eines Stricks."
+      ],
+      "time:day": [
+        "Ein Wolf mitten auf dem Weg, am hellen Tag. Er weicht nicht.",
+        "Ein Wolf. In seinem Fell hängen Kletten und ein Stück blaues Tuch."
+      ],
+      "time:night": [
+        "Zwei helle Punkte, kniehoch. Sie blinzeln nicht.",
+        "Zwischen den Stämmen ein gesenkter Kopf. Atem steigt auf wie Rauch.",
+        "Fell, schwarz vor Schwarz. Nur die Zähne sind hell."
+      ]
+    },
+    "forest_boars": {
+      "any": [
+        "Ein Keiler. In der Schwarte steckt ein abgebrochener Pfeil, die Haut ist darüber gewachsen.",
+        "Der Boden ist aufgerissen, die Wurzeln liegen bloß. Darüber ein breiter Rücken voller Borsten.",
+        "Ein Keiler. An einem Hauer hängt ein Fetzen Leinen.",
+        "Ein Keiler, bis zum Bauch voll Schlamm. An den Hauern ist der Schlamm rot."
+      ],
+      "time:day": [
+        "Ein Keiler reibt sich an einem Stamm. Die Rinde ist dort blank wie ein Tisch."
+      ],
+      "time:night": [
+        "Ein dunkler Buckel am Weg. Dann hebt er den Kopf, und zwei Hauer werden hell.",
+        "Borsten, nass und schwarz. Vom Rüssel steigt Dampf auf."
+      ]
+    },
+    "forest_spiders": {
+      "any": [
+        "Acht Beine, jedes so lang wie ein Arm. Keines bewegt sich.",
+        "Eine Spinne, groß wie ein Hund. Daneben hängt ein eingesponnenes Bündel mit Schuhen.",
+        "Fäden von Stamm zu Stamm. In der Mitte sitzt, was sie gezogen hat.",
+        "Eine Spinne. Auf ihrem Rücken sitzen kleinere, dicht an dicht."
+      ],
+      "time:day": [
+        "In den Netzen glänzt das Licht. Die Spinne darunter glänzt nicht."
+      ],
+      "time:night": [
+        "Acht helle Punkte, in zwei Reihen. Alle auf gleicher Höhe.",
+        "Ein Faden quer über den Weg, straff gespannt. An seinem Ende bewegt sich ein Bein."
+      ]
+    },
+    "forest_bandits": {
+      "any": [
+        "Eine Gestalt mit Kapuze, die Klinge schon gezogen. Am Gürtel hängen Ringe an einer Schnur.",
+        "Leder, Stahl, ein Tuch vor dem Mund. Die Stiefel passen nicht zueinander.",
+        "Eine Gestalt neben dem Weg. Mitten auf dem Weg liegt eine Münze, gut sichtbar.",
+        "Eine Gestalt mit Kapuze. An ihrem Mantel sitzen Knöpfe von fünf verschiedenen Mänteln."
+      ],
+      "time:day": [
+        "Eine Klinge blitzt auf. Die Hand, die sie hält, steckt in einem Handschuh mit fremdem Wappen."
+      ],
+      "time:night": [
+        "Eine Kapuze, darunter kein Gesicht. Die Klinge ist gut zu erkennen.",
+        "Kein Feuer, keine Laterne. Nur ein Umriss, der sich vom Stamm löst."
+      ]
+    },
+    "forest_highwaymen": {
+      "any": [
+        "Ein Seil liegt quer über dem Weg. Das andere Ende hält eine Hand.",
+        "Kapuzen am Wegrand. Eine Klinge zeigt auf den Boden, dann nicht mehr.",
+        "Ein Karren ohne Räder versperrt den Weg. Dahinter richtet sich jemand auf."
+      ],
+      "time:day": [
+        "Gestalten auf dem Weg, die Tücher bis unter die Augen gezogen."
+      ],
+      "time:night": [
+        "Eine Laterne geht aus. Dort, wo sie war, steht jemand.",
+        "Umrisse auf dem Weg. Sie stehen genau so weit auseinander, wie der Weg breit ist."
+      ]
+    },
+    "forest_ogre": {
+      "any": [
+        "Ein Rücken, breit wie ein Scheunentor. Die Keule war einmal ein Türpfosten, das Scharnier ist noch dran.",
+        "Ein Oger. Um den Hals trägt er eine Kette aus Hufeisen.",
+        "Ein Oger. Zu seinen Füßen liegen Knochen, der Größe nach sortiert."
+      ],
+      "time:day": [
+        "Ein Oger steht im Licht. Sein Schatten reicht bis an den Weg."
+      ],
+      "time:night": [
+        "Ein Baumstumpf, mannshoch. Dann dreht er den Kopf.",
+        "Zwischen den Stämmen eine Lücke ohne Himmel. Sie hat Schultern."
+      ]
+    },
+    "forest_druids": {
+      "any": [
+        "Ein Mantel aus Rinde und Federn. Die Hände darunter sind bis zum Gelenk grün.",
+        "Steine im Kreis, in der Mitte eine Gestalt. Das Gras im Kreis ist braun.",
+        "Eine Gestalt mit Geweih. Die Riemen, die es halten, sind in die Haut gewachsen."
+      ],
+      "time:day": [
+        "Eine Gestalt im Laub. Sie hat Moos in den Augenbrauen und eine Sichel in der Hand."
+      ],
+      "time:night": [
+        "Ein Geweih gegen den Himmel. Darunter ein Mensch.",
+        "Eine Sichel, hell wie der Mond. Die Hand daran ist schwarz von Erde."
+      ]
+    },
+    "forest_treant": {
+      "any": [
+        "Ein Baum steht auf dem Weg. Hinter ihm ist die Erde aufgerissen, in einer langen Spur.",
+        "Rinde, Äste, Moos. In zwei Astlöchern sitzt etwas Feuchtes und dreht sich mit.",
+        "Ein Baum mit einer Axt im Stamm. Den Stiel hält noch eine Hand."
+      ],
+      "time:day": [
+        "Alle Zweige hängen still. An einem Baum schließen sie sich."
+      ],
+      "time:night": [
+        "Ein Stamm mehr als eben. Er steht näher.",
+        "Äste vor dem Himmel. Einer davon hat Finger."
+      ]
+    }
+  },
+  "walk": {
+    "any": [
+      "Pilze, schnurgerade in einer Reihe quer über den Weg.",
+      "Ein Kinderschuh hängt an einem Ast, sauber zur Schleife gebunden.",
+      "Fußspuren im Laub. Sie führen hierher, keine führt weiter.",
+      "Ein Zaunpfahl mitten im Wald. Kein Zaun.",
+      "Sieben gestapelte Steine. Der kleinste liegt unten.",
+      "Eine Axt steckt in einem Stamm. Die Rinde ist über das Blatt gewachsen.",
+      "Ein Nest liegt auf dem Weg. Die Eier darin sind heil.",
+      "Kratzer in der Rinde, alle auf Augenhöhe.",
+      "Ein umgestürzter Baum. An den Wurzeln hängt ein Eimer.",
+      "Spinnfäden zwischen den Stämmen. Hier ist lange niemand gegangen, der größer ist als ein Hund.",
+      "Ein Ast mit drei Kerben. Der nächste hat vier.",
+      "Ein Tuch, an einen Zweig geknotet. Einmal war es rot."
+    ],
+    "time:day": [
+      "Eine Eule auf einem Ast, am hellen Tag. Ihre Augen sind offen.",
+      "Ein Hase sitzt am Weg, die Ohren angelegt. Er läuft nicht weg.",
+      "Blüten am Wegrand, alle weit offen. Keine Biene.",
+      "Eine Fledermaus hängt unter einem Ast, die Flügel fest über den Augen."
+    ],
+    "time:night": [
+      "Vögel sitzen auf dem Boden, dicht an dicht, die Köpfe unter den Flügeln.",
+      "Die Blüten am Wegrand sind geschlossen, zum ersten Mal.",
+      "Am Fuß der Stämme leuchten Pilze, schwach und grün.",
+      "Ein Hase steht auf den Hinterbeinen und sieht zum Himmel.",
+      "Glühwürmchen über dem Weg, alle auf gleicher Höhe."
+    ],
+    "weather:rain": [
+      "Regen läuft an den Stämmen herab. An einem läuft er rot.",
+      "Pfützen auf dem Weg, im Abstand von Schritten."
+    ],
+    "weather:fog": [
+      "Nebel bis an die Knie. Etwas Niedriges zieht eine Furche hindurch.",
+      "Ein Mensch im Nebel, ganz still. Beim Näherkommen ein Baumstumpf."
+    ],
+    "weather:snow": [
+      "Schnee auf den Ästen. An einem einzigen Baum liegt keiner."
+    ],
+    "weather:wind": [
+      "Die Wipfel biegen sich. Ein Baum bleibt gerade."
+    ]
+  }
+}
