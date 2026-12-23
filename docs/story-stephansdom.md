@@ -46,8 +46,22 @@ Forscherbuch bleibt eine letzte Frage ohne Deutung stehen: der Anschluss an die 
 - Grafik: Turmfuß mit Tor als großes Bild im Wald, dazu Innenwände. Von Weitem ist er nach der geltenden
   Sichtregel nicht zu sehen; eine Ausnahme bräuchte eine eigene Entscheidung.
 
+**Tageszeit (entschieden): Bis der erste Turm offen ist, ist immer Tag.** Erst danach wird es Nacht, zum
+ersten Mal. Vorschläge, was daraus folgt (noch nicht gebaut):
+
+- Die Uhr läuft weiter, das Licht draußen bleibt hell. Niemand kommentiert es. Dass es nie dunkel wird, ist
+  ein Rätsel, das der Spieler selbst bemerkt.
+- Nach dem Öffnen gelten die Phasen aus `data/world/time.json` wie heute.
+- Innenräume und Karten unter der Erde bleiben dunkel, Fackeln behalten dort ihren Zweck. Draußen braucht man
+  sie erst nach dem Öffnen.
+- Dialogzeilen mit „nachts“, „jede Nacht“ oder „seit Neumond“ passen vorher nicht und werden umgeschrieben.
+  Alles, was an der Tageszeit hängt (Musik, Klänge, Begegnungen), wird vor dem Bau durchgesehen.
+- **Alte Spielstände behalten Tag und Nacht**, nur neue Spiele beginnen im Dauertag. Dafür merkt sich der
+  Spielstand, ob die Nacht schon freigegeben ist; fehlt die Angabe, gilt sie als freigegeben.
+- Grafik: für den Dauertag nichts Neues. Der Übergang wechselt ohne Animation.
+
 **Schluss (entschieden): mit Rückweg.** Das Spiel endet nicht im Turm. Die Gruppe geht danach zu Fuß durch
-bekannte Karten zurück.
+bekannte Karten zurück, die jetzt zum ersten Mal dunkel sind.
 
 **Offen:** Name des ersten Turms. Hier wird bewusst keiner erfunden.
 
