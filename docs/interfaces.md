@@ -428,7 +428,9 @@ Siehe ADR 0003 (Wasser). Zellen `DungeonMap.Cell.WATER_DEEP` (`~`) und `WATER_SH
 - `show_place(entity_id, text)` zeigt einen Ort einmal je Spielstand (Flag
   `scene_seen/<karte>/<id>`). Rastplätze und Trigger nutzen das; steht die ID unter `places` in
   `data/flavor/<biom>.json`, ersetzt dieser Szenentext in der Anzeige den Text der Karte.
-- Ein Szenentext ist eine Liste von Zeilen, die man weiterklickt. Allgemein: `Events.flavor_text`
+- `arrive` je Karten-ID: Absätze (je eine Liste von Sätzen) beim ersten Betreten, Flag
+  `scene_seen/<karte>/arrive`. Sie kommen vor allem anderen, jeder Absatz ist eine Seite.
+- Alle anderen Szenentexte sind Listen von Zeilen, die zusammen auf einer Seite stehen. Allgemein: `Events.flavor_text`
   trennt Seiten durch Leerzeilen, `Dialog.show_text` nimmt dafür ein Array.
 - `data/flavor/<biom>.json`: `sight` je Gruppen-ID aus `data/encounters`, `walk` für unterwegs.
   Listen heißen `any` oder wie ein Tag aus `World.tags()` (`time:night`, `weather:rain` …).

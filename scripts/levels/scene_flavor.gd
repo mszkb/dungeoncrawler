@@ -1,13 +1,16 @@
 class_name SceneFlavor
 extends Node
-## Beobachtungen unterwegs (docs/story.md): ein Satz beim Erblicken von Gegnern, an
-## besonderen Orten und, selten, beim Gehen. Texte je Biom in data/flavor/<biom>.json; ohne
-## Datei gibt es nur die Orte. Zeigt den Text wie ein Schild im Text-Modus des unteren Rands
-## (Events.flavor_text: Steuerung weg, Text da, weiter mit Taste/Klick) und schreibt ins Log.
+## Szenentexte (docs/story.md): beim ersten Betreten einer Karte, beim Erblicken von
+## Gegnern, an besonderen Orten und, selten, beim Gehen. Texte je Biom in
+## data/flavor/<biom>.json; ohne Datei gibt es nur die Orte. Zeigt den Text wie ein Schild
+## im Text-Modus des unteren Rands (Events.flavor_text) und schreibt ihn ins Log, außer
+## der langen Ankunft.
 
 const DIR := "res://data/flavor/%s.json"
-## Trennt die Zeilen, die man nacheinander weiterklickt (UiBottomBar.show_flavor)
+## Trennt die Seiten, die man nacheinander weiterklickt (UiBottomBar.show_flavor)
 const PAGE := "\n\n"
+## Trennt die Zeilen einer Seite; sie stehen zusammen da
+const LINE := "\n"
 
 var rng := RandomNumberGenerator.new()
 var data: Dictionary = {}
@@ -46,6 +49,20 @@ func _on_map_loaded(map: DungeonMap) -> void:
 	_steps = 0
 	_last_text_step = 0
 	_use_biome(map)
+	_arrive(map)
+
+
+## Erstes Betreten einer Karte: längere Szene in Absätzen, vor allem anderen. Ältere
+## Spielstände, die hier schon unterwegs waren, bekommen sie nicht mitten auf dem Weg.
+func _arrive(map: DungeonMap) -> void:
+	var paragraphs: Array = data.get("arrive", {}).get(map.id, [])
+	var flag := "scene_seen/%s/arrive" % map.id
+	if paragraphs.is_empty() or Game.get_flag(flag, false) or map.explored.count(2) > 1:
+		return
+	var pages := PackedStringArray()
+	for sentences: Array in paragraphs:
+		pages.append(" ".join(PackedStringArray(sentences)))
+	_pending.push_front({"text": PAGE.join(pages), "flag": flag, "map": map.id})
 
 
 func _use_biome(map: DungeonMap) -> void:
@@ -141,7 +158,7 @@ func _say(text: String) -> void:
 	if text.is_empty():
 		return
 	_last_text_step = _steps
-	Events.log_message(text.replace(PAGE, " "))
+	Events.log_message(text.replace(LINE, " "))
 	_queue(text)
 
 
@@ -152,7 +169,7 @@ func show_place(entity_id: String, log_text: String) -> void:
 		return
 	_use_biome(Game.map)  # beim Kartenwechsel kommt der Rastplatz vor _on_map_loaded
 	var own: Array = data.get("places", {}).get(entity_id, [])
-	var text := log_text if own.is_empty() else PAGE.join(PackedStringArray(own))
+	var text := log_text if own.is_empty() else LINE.join(PackedStringArray(own))
 	if text.is_empty():
 		return
 	var flag := "scene_seen/%s/%s" % [Game.map.id, entity_id]
@@ -202,7 +219,7 @@ func pick(key: String, lists: Dictionary) -> String:
 		pool.append_array(lists.get(tag, []))
 	if pool.is_empty():
 		return ""
-	pool = pool.map(func(lines: Array) -> String: return PAGE.join(PackedStringArray(lines)))
+	pool = pool.map(func(lines: Array) -> String: return LINE.join(PackedStringArray(lines)))
 	var used: Array = _bags.get_or_add(key, [])
 	var open := pool.filter(func(t: String) -> bool: return not used.has(t))
 	if open.is_empty():

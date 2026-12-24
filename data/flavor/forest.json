@@ -1,10 +1,30 @@
 {
-  "comment": "Szenentexte im Wald (docs/story.md, Abschnitt Szenentexte). Jeder Text ist eine Liste kurzer Zeilen, die man nacheinander weiterklickt. any gilt immer, die anderen Schlüssel sind World-Tags. places: Entity-ID auf der Karte; ins Log geht dort weiter der nüchterne Text der Karte.",
+  "comment": "Szenentexte im Wald (docs/story.md, Abschnitt Szenentexte). Jeder Text ist eine Liste kurzer Zeilen, die zusammen dastehen. any gilt immer, die anderen Schlüssel sind World-Tags. arrive: Karten-ID, erstes Betreten, je Absatz eine Liste von Sätzen; die Absätze klickt man weiter. places: Entity-ID auf der Karte; ins Log geht dort weiter der nüchterne Text der Karte.",
   "sight_depth": 3,
   "sight_depth_night": 2,
   "sight_again": 150,
   "walk_min_steps": 40,
   "walk_chance": 0.06,
+  "arrive": {
+    "forest_1": [
+      [
+        "Ein Schritt über die Schwelle, und unter euren Stiefeln ist Gras...",
+        "Kühle Luft schlägt euch entgegen. Sie riecht nach Harz, nach nassem Laub und nach etwas, das vor nicht allzu langer Zeit gestorben ist.",
+        "Irgendwo hämmert ein Specht. Als er euch hört, hört er auf."
+      ],
+      [
+        "Dann steht der Wald vor euch.",
+        "Stämme, so dick, dass ein Karren dahinter verschwände. Dazwischen ein Weg, der nach ein paar Schritten schon keiner mehr sein will.",
+        "Hoch oben schiebt der Wind die Wipfel hin und her. Es klingt, als würde sich etwas Großes im Schlaf umdrehen."
+      ],
+      [
+        "Im Unterholz raschelt es.",
+        "Ein Fuchs tritt heraus, mustert euch von den Stiefeln bis zum Scheitel und gähnt.",
+        "Beim Gehen dreht er sich noch einmal um.",
+        "Er sieht aus wie jemand, der gerade eine Wette abschließt."
+      ]
+    ]
+  },
   "sight": {
     "forest_wolves": {
       "any": [
@@ -25,6 +45,7 @@
         ],
         [
           "Ein Heulen, weit weg...",
+          "Es verliert sich zwischen den Stämmen.",
           "Die Antwort kommt von hier."
         ]
       ],
@@ -114,6 +135,7 @@
       "time:night": [
         [
           "Es raschelt links. Es raschelt rechts...",
+          "Dazwischen sind gut zehn Schritte.",
           "Es sind dieselben Beine."
         ],
         [
@@ -151,6 +173,7 @@
       "time:night": [
         [
           "Ein Husten im Dunkeln. Dann ein Zischen: „Still!“...",
+          "Jemand tritt auf einen Ast. Jemand anderes stöhnt.",
           "Zu spät."
         ],
         [
@@ -188,6 +211,7 @@
       "time:night": [
         [
           "Eine Laterne vor euch geht aus...",
+          "Kalter Docht, heißes Öl, ein leises Lachen.",
           "Dann hört ihr nur noch Stiefel."
         ],
         [
@@ -306,6 +330,7 @@
         ],
         [
           "Ein Ast legt sich auf eine Schulter. Fast freundlich...",
+          "Es knarrt, wie wenn jemand Luft holt.",
           "Dann drückt er zu."
         ]
       ]
@@ -315,42 +340,50 @@
     "safe_camp": [
       "Rauch steigt euch in die Nase. Dann Wärme...",
       "Vor euch knistert ein Feuer. Niemand sitzt daran.",
-      "Das Holz ist frisch nachgelegt."
+      "Das Holz ist frisch nachgelegt, der Baumstumpf daneben blank gesessen.",
+      "Ein Funke springt heraus, landet auf einem Stiefel und erlischt."
     ],
     "camp_ruin": [
       "Zwischen den Stämmen flackert es...",
       "Schatten springen über die Rinde, größer als ihr.",
-      "Ein Feuer, sonst nichts. Die Stämme stehen so dicht wie eine Mauer."
+      "Ein Feuer, sonst nichts. Die Stämme stehen so dicht wie eine Mauer.",
+      "In der Glut liegt ein abgenagter Knochen. Er war einmal sehr lang."
     ],
     "camp_meadow": [
       "Dornen zerren an euren Mänteln. Dann seid ihr durch...",
       "In der Hecke brennt ein Hirtenfeuer.",
-      "Vom Hirten ist nur der Hut geblieben."
+      "Vom Hirten ist nur der Hut geblieben. Er hängt an einem Zweig und nickt im Wind.",
+      "Weit draußen blökt etwas. Es klingt beleidigt."
     ],
     "trigger_clearing": [
       "Der Wald tritt zurück, und auf einmal ist da Himmel...",
-      "Wind fährt durch das hohe Gras.",
-      "An einer Stelle bewegt es sich gegen den Wind."
+      "Wind fährt durch das hohe Gras, und es rauscht wie Wasser.",
+      "Schmetterlinge steigen auf, eine ganze Wolke, und setzen sich wieder.",
+      "An einer Stelle bewegt sich das Gras gegen den Wind."
     ],
     "trigger_ruin_tracks": [
       "Der Boden sackt weg, bis zum Knie...",
       "Es ist kein Loch.",
-      "Es hat Zehen."
+      "Es hat Zehen.",
+      "Regenwasser steht darin, und ein Frosch. Er sieht euch an, als wärt ihr zu laut."
     ],
     "trigger_ruin_inside": [
       "Der Gestank trifft euch wie eine Faust...",
       "Unter euren Stiefeln knirscht es. Das ist kein Kies.",
+      "An der Wand lehnt ein Kochlöffel, so lang wie ein Ruder.",
       "Hier wohnt jemand. Und er isst zu Hause."
     ],
     "trigger_graveyard_hint": [
       "Kalte Luft streicht euch über die Hände...",
       "Sie riecht nach nassem Stein.",
-      "Das Dickicht atmet sie aus."
+      "Das Dickicht atmet sie aus. Langsam, in Zügen, wie ein Schläfer.",
+      "Kein Vogel sitzt darin."
     ],
     "trigger_graveyard": [
       "Das Dickicht gibt nach, und ihr stolpert zwischen Steine...",
-      "Grabsteine.",
-      "Wo die Namen standen, sind nur Kratzer."
+      "Grabsteine, krumm wie alte Zähne.",
+      "Wo die Namen standen, sind nur Kratzer.",
+      "Eine Krähe hockt auf dem höchsten und wetzt den Schnabel. Das Geräusch passt ein wenig zu gut."
     ]
   },
   "walk": {
@@ -362,6 +395,7 @@
       ],
       [
         "Etwas kichert im Gebüsch...",
+        "Die Blätter zittern, dann halten sie still.",
         "Vögel kichern nicht."
       ],
       [
@@ -386,6 +420,7 @@
       ],
       [
         "Die Schritte hinter euch klingen wie eure...",
+        "Derselbe Takt, dasselbe Knirschen.",
         "Es sind nur zu viele."
       ],
       [
@@ -395,10 +430,12 @@
       ],
       [
         "Zwischen den Blättern glänzt etwas Feuchtes...",
+        "Ein Tautropfen, groß wie ein Apfel.",
         "Es blinzelt."
       ],
       [
         "Tief im Wald fällt ein Baum. Es dauert lange, bis er liegt...",
+        "Der Boden zuckt einmal unter euren Stiefeln.",
         "Niemand ruft „Achtung“."
       ],
       [
@@ -408,12 +445,14 @@
       ],
       [
         "Das Moos schmatzt unter euren Stiefeln...",
+        "Links, rechts, links.",
         "Eure Stiefel stehen still. Es schmatzt weiter."
       ]
     ],
     "time:day": [
       [
         "Die Sonne wärmt euch das Gesicht...",
+        "Bienen summen, ein Zweig wippt, der Weg ist weich.",
         "Dann beißt euch etwas in den Hals."
       ],
       [
@@ -440,6 +479,7 @@
       ],
       [
         "Eine Wurzel schlingt sich um einen Stiefel...",
+        "Sie tastet, sie drückt, sie prüft das Leder.",
         "Dann lässt sie los und kriecht zurück ins Laub."
       ],
       [
@@ -449,6 +489,7 @@
       ],
       [
         "Ein Schrei im Dunkeln...",
+        "Er wird höher und höher.",
         "Er endet mitten im Atemzug."
       ]
     ],

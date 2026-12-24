@@ -5,6 +5,45 @@
   "sight_again": 150,
   "walk_min_steps": 40,
   "walk_chance": 0.06,
+  "arrive": {
+    "crypt_1": [
+      [
+        "Die Luft, die euch entgegenkommt, hat lange gewartet...",
+        "Sie riecht nach Erde, nach kaltem Eisen und nach Blumen, die niemand mehr gegossen hat.",
+        "Auf den Stufen liegt Staub, so dick, dass eure Stiefel darin kein Geräusch machen. Das macht es nicht besser."
+      ],
+      [
+        "Unten ist die Decke niedrig und der Stein glatt von vielen Händen.",
+        "Farbe ist von den Wänden geblättert und liegt darunter, in kleinen bunten Häufchen.",
+        "Weiter hinten schimmert etwas Helles.",
+        "Es hat Zähne."
+      ],
+      [
+        "Ein Stück Putz löst sich und fällt.",
+        "In der Stille klingt es wie ein Donnerschlag. Staub rieselt nach, erst hier, dann dort.",
+        "Dann klappt in der Ferne ein Kiefer zu. Ganz vorsichtig, wie von jemandem, der beim Gähnen ertappt wurde."
+      ]
+    ],
+    "vault_1": [
+      [
+        "Kälte steigt euch entgegen, und mit ihr ein Geruch nach Tinte, Kerzenruß und altem Papier...",
+        "Die Stufen sind in der Mitte ausgetreten, von sehr vielen Füßen.",
+        "Ihr hört sie noch, gleich hinter euch.",
+        "Nein. Das sind eure."
+      ],
+      [
+        "Unten wölbt sich blauer Stein, Rippe an Rippe, wie in einem Tier, das sehr groß war und sehr fromm.",
+        "Euer Flüstern läuft an den Bögen hinauf und kommt auf der anderen Seite wieder herunter.",
+        "Unterwegs hat es ein paar Silben verloren."
+      ],
+      [
+        "Tief im Gewölbe setzt sich etwas Schweres in Bewegung.",
+        "Ein Schritt. Eine lange Pause. Noch ein Schritt.",
+        "Staub tanzt von der Decke, jedes Mal ein wenig mehr.",
+        "Eilig hat es dort niemand."
+      ]
+    ]
+  },
   "sight": {
     "vault_crypt_bones": {
       "any": [
@@ -39,6 +78,7 @@
         ],
         [
           "Jemand stöhnt, als hätte man ihn geweckt...",
+          "Erde bröckelt. Ein Fuß tastet nach dem Boden.",
           "Man hat ihn geweckt."
         ]
       ]
@@ -142,6 +182,7 @@
       "any": [
         [
           "Stein mahlt auf Stein...",
+          "Staub rieselt aus der Decke, in einer geraden Linie.",
           "Eine Säule hebt den Fuß."
         ],
         [
@@ -199,52 +240,68 @@
     "camp_entry": [
       "Funken steigen auf und verlöschen an der Decke...",
       "Ein Wachfeuer brennt. Im Staub ringsum ist kein einziger Tritt.",
+      "Drei Becher stehen am Rand, sauber in einer Reihe.",
       "Ein Scheit rutscht nach."
     ],
     "camp_burial": [
       "Rötliches Licht leckt an den Wänden...",
       "In einer Nische brennt ein Wachfeuer.",
-      "Es knistert. Sonst knistert hier nichts mehr."
+      "Es knistert. Sonst knistert hier nichts mehr.",
+      "Ein Helm liegt daneben, umgedreht, voll Asche."
     ],
     "trigger_hall": [
       "Die Decke verschwindet nach oben...",
       "Ein Kiesel löst sich unter eurem Tritt und springt davon.",
-      "Hinten im Saal springt er zurück."
+      "Ihr hört ihn hüpfen, klick, klick, klick, bis ans Ende des Saals.",
+      "Dann springt er zurück."
     ],
     "trigger_treasure": [
       "Goldenes Licht fällt auf eure Gesichter...",
-      "Staub wirbelt auf, dick wie Mehl.",
+      "Staub wirbelt auf, dick wie Mehl, und funkelt.",
+      "Eine Münze rollt vom Haufen, dreht eine Runde und legt sich hin.",
       "Jemand niest. Der Hall sagt nicht Gesundheit."
     ],
     "safe_entry": [
       "Kalte Luft drückt von unten gegen eure Brust...",
       "Im Torraum hält ein Feuer dagegen.",
-      "Die Flammen neigen sich nach innen, tiefer ins Gewölbe."
+      "Die Flammen neigen sich nach innen, tiefer ins Gewölbe.",
+      "Eure Schatten neigen sich in die andere Richtung."
     ],
     "camp_hub": [
       "Ein Knistern, gedämpft, wie hinter Wolle...",
       "Tief in der Nische brennt ein Feuer.",
-      "Draußen schleift etwas vorbei. Es wird nicht langsamer."
+      "Draußen schleift etwas vorbei. Es wird nicht langsamer.",
+      "Die Flammen ducken sich trotzdem."
     ],
     "camp_star": [
       "Eine Platte knirscht unter euch. Dann noch eine...",
       "Im Winkel dahinter flackert ein Feuer.",
+      "Asche liegt darum, in einem Kreis, wie mit dem Zirkel gezogen.",
       "Die Platten knirschen nach. Von allein."
     ],
     "camp_seals": [
       "Warmes Licht zittert auf kaltem Stein...",
       "Ein Wachfeuer, in eine Nische gezwängt.",
-      "An der Wand darüber sitzt Ruß in der Form einer Hand."
+      "An der Wand darüber sitzt Ruß in der Form einer Hand.",
+      "Die Hand hat ziemlich lange Finger."
     ],
     "trigger_star_room": [
       "Der Boden kippt. Nur einen Fingerbreit...",
       "Unter der Platte rasselt etwas.",
-      "Es rasselt noch, als die Platte wieder still liegt."
+      "Es rasselt noch, als die Platte wieder still liegt.",
+      "Die Platte daneben hebt sich ein wenig, wie zum Gruß."
     ],
     "trigger_lich": [
       "Eine Feder kratzt über Papier...",
-      "Sie hört nicht auf, als ihr eintretet.",
-      "Sie wird nur langsamer."
+      "Sie hört nicht auf, als ihr eintretet. Sie wird nur langsamer.",
+      "Tinte tropft. Jemand schnalzt mit der Zunge.",
+      "Dann ein Strich, lang und gerade, und danach nichts mehr."
+    ],
+    "trigger_warden": [
+      "Ein Atemzug geht durch die Kammer. Er ist von keinem von euch...",
+      "Eisen klirrt, ganz leise, wie Zähne in der Kälte.",
+      "„Wer ... war ich?“",
+      "Der Satz bleibt in der Luft stehen. Der Hall gibt ihn nicht zurück."
     ]
   },
   "walk": {
@@ -276,6 +333,7 @@
       ],
       [
         "Ihr atmet aus, und es klingt nach Kirche...",
+        "Der Laut steigt hoch, dreht eine Runde und bleibt oben.",
         "Der Hall atmet ein."
       ],
       [

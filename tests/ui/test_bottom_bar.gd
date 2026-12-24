@@ -121,6 +121,40 @@ func test_all_dialog_texts_fit() -> void:
 	bar.pop_text(&"t")
 
 
+## Auch der erste Text nach dem Start (Feld war noch nie sichtbar) steht ganz da.
+func test_first_long_text_is_not_cut() -> void:
+	var arrive: Array = SceneFlavor.load_data("forest")["arrive"]["forest_1"][0]
+	Dialog.show_text(" ".join(PackedStringArray(arrive)))
+	await wait_process_frames(2)
+	var label: Label = layout.dialog_box.get_node("%TextLabel")
+	assert_gt(label.get_line_count(), 4)
+	assert_eq(label.get_visible_line_count(), label.get_line_count())
+
+
+## Szenentexte passen ganz auf eine Seite, „Weiter“ bleibt sichtbar.
+func test_all_scene_texts_fit() -> void:
+	var box: Control = layout.dialog_box
+	bar.push_text(&"t")
+	var label: Label = box.get_node("%TextLabel")
+	for biome: String in ["forest", "cellar", "vault", "inn", "tower"]:
+		var data := SceneFlavor.load_data(biome)
+		var pages: PackedStringArray = []
+		for paragraphs: Array in data["arrive"].values():
+			for p: Array in paragraphs:
+				pages.append(" ".join(PackedStringArray(p)))
+		for p: Array in data["places"].values():
+			pages.append("\n".join(PackedStringArray(p)))
+		for lists: Dictionary in data["sight"].values() + [data["walk"]]:
+			for list: Array in lists.values():
+				for p: Array in list:
+					pages.append("\n".join(PackedStringArray(p)))
+		for text in pages:
+			box.call("show_node", {"speaker": "", "text": text, "choices": []})
+			assert_true(label.get_visible_line_count() >= label.get_line_count(), text)
+	box.call("close")
+	bar.pop_text(&"t")
+
+
 func _texts(v: Variant) -> Array[String]:
 	var out: Array[String] = []
 	if v is Dictionary:

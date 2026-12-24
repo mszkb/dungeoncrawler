@@ -50,7 +50,7 @@ func _put(cell: Vector2i, facing: int) -> void:
 	flavor.flush()
 
 
-func _all(group: String, sep := SceneFlavor.PAGE) -> Array:
+func _all(group: String, sep := SceneFlavor.LINE) -> Array:
 	var out: Array = []
 	for list: Array in flavor.data["sight"][group].values():
 		for lines: Array in list:
@@ -212,6 +212,41 @@ func test_place_texts_belong_to_map_entities() -> void:
 			assert_true(ids.has(id), "%s: %s" % [biome, id])
 
 
+## Erstes Betreten: längere Szene in Absätzen vor dem Rastplatz, nur einmal je Spielstand.
+func test_arrival_comes_first_and_only_once() -> void:
+	texts.clear()
+	Game.load_map("cellar_1")
+	flavor.flush()
+	assert_eq(texts.size(), 1)
+	var pages := texts[0].split(SceneFlavor.PAGE)
+	assert_eq(pages.size(), 4, "drei Absätze, dann das Gasthaus")
+	assert_string_starts_with(pages[0], "Die Stufen sind nass")
+	assert_string_contains(pages[3], "Pfanne")
+	texts.clear()
+	Game.load_map("forest_1")
+	Game.load_map("cellar_1")
+	flavor.flush()
+	assert_eq(texts.size(), 0)
+
+
+## Alte Spielstände, die auf der Karte schon unterwegs waren, bekommen keine Ankunft.
+func test_no_arrival_on_a_map_already_walked() -> void:
+	var m := MapLoader.load_map("cellar_2")
+	m.mark_explored(Vector2i(3, 3), 2)
+	Game.map_states["cellar_2"] = m
+	Game.load_map("cellar_2")
+	flavor.flush()
+	assert_false(Game.get_flag("scene_seen/cellar_2/arrive", false))
+
+
+func test_every_playable_map_has_an_arrival() -> void:
+	for map_id: String in [
+		"forest_1", "cellar_1", "cellar_2", "crypt_1", "vault_1", "inn_1", "tower_1"
+	]:
+		var file := SceneFlavor.load_data(MapLoader.load_map(map_id).biome)
+		assert_true(file["arrive"].has(map_id), map_id)
+
+
 ## DungeonObjects meldet den Rastplatz, bevor SceneFlavor den Kartenwechsel mitbekommt.
 func test_place_text_after_coming_from_another_biome() -> void:
 	Game.load_map("inn_1")
@@ -224,7 +259,7 @@ func test_place_text_after_coming_from_another_biome() -> void:
 	assert_string_contains("".join(texts), "knistert ein Feuer")
 
 
-## Kurze Zeilen zum Weiterklicken, und keine Glocke (die wäre ein Zeichen).
+## Kurze Zeilen, die zusammen dastehen, nie nur ein Satz; und keine Glocke (die wäre ein Zeichen).
 func test_lines_are_short() -> void:
 	# Die Stimme lenkt nicht und entscheidet nicht für die Gruppe (docs/story.md)
 	var steering := RegEx.create_from_string(
@@ -238,14 +273,20 @@ func test_lines_are_short() -> void:
 	for biome: String in BIOMES:
 		var file := SceneFlavor.load_data(biome)
 		texts_all.append_array(file["places"].values())
+		for paragraphs: Array in file["arrive"].values():
+			assert_eq(paragraphs.size(), 3, biome)
+			for sentences: Array in paragraphs:
+				for s: String in sentences:
+					assert_false("glocke" in s.to_lower(), s)
+					assert_null(steering.search(s), "lenkt die Gruppe: " + s)
 		var lists: Array = file["sight"].values()
 		lists.append(file["walk"])
 		for l: Dictionary in lists:
 			for t: Array in l.values():
 				texts_all.append_array(t)
 	for lines: Array in texts_all:
-		assert_between(lines.size(), 2, 4, str(lines))
+		assert_between(lines.size(), 3, 4, str(lines))
 		for s: String in lines:
-			assert_lte(s.length(), 95, s)
+			assert_lte(s.length(), 110, s)
 			assert_false("glocke" in s.to_lower(), s)
 			assert_null(steering.search(s), "lenkt die Gruppe: " + s)

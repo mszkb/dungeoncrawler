@@ -5,6 +5,43 @@
   "sight_again": 150,
   "walk_min_steps": 40,
   "walk_chance": 0.06,
+  "arrive": {
+    "cellar_1": [
+      [
+        "Die Stufen sind nass, und jede ist ein wenig tiefer, als der Fuß erwartet...",
+        "Mit jedem Schritt wird der Himmel über euch kleiner.",
+        "Unten riecht es nach saurem Bier, nach Rüben und nach Ratte. Vor allem nach Ratte."
+      ],
+      [
+        "Dann öffnen sich Gewölbe, aus Steinen, die älter sind als jedes Fass darin.",
+        "Wasser läuft an den Wänden herab und sammelt sich in Rinnen, die schon lange niemand mehr sauber macht.",
+        "Eine Spinne lässt sich vor euch herunter, betrachtet den Besuch und zieht sich wieder hoch."
+      ],
+      [
+        "Über euch knarren Dielen. Dort geht jemand auf und ab.",
+        "Unter euch kratzt etwas. Dort geht auch jemand auf und ab.",
+        "Dazwischen steht ihr, und von der Decke tropft Bier.",
+        "Es ist nicht das gute."
+      ]
+    ],
+    "cellar_2": [
+      [
+        "Der Gestank kommt euch auf der Treppe entgegen und geht dann höflich neben euch her...",
+        "Irgendwo weiter vorn zieht Wasser vorbei, schwer und träge.",
+        "Einer von euch hustet. Das Husten wandert davon, um Ecken herum, und kommt sehr viel später wieder."
+      ],
+      [
+        "Der Boden schmatzt. Moos, Schleim, irgendetwas mit Haaren.",
+        "Die Decke hängt tief, und aus ihren Fugen wachsen Wurzeln, bleich wie Finger.",
+        "Eine davon zuckt zurück, als euer Atem sie trifft."
+      ],
+      [
+        "In einer Rinne treibt ein Stiefel vorbei.",
+        "Dann noch einer. Ein Paar also, immerhin.",
+        "Weit hinten platscht es. Es dauert einen Moment, dann läuft eine kleine Welle durch die Rinne und verebbt vor euch."
+      ]
+    ]
+  },
   "sight": {
     "cellar_rats": {
       "any": [
@@ -144,46 +181,55 @@
     "safe_inn": [
       "Fett zischt in einer Pfanne. Jemand singt, laut und falsch...",
       "Als ihr eintretet, bricht das Lied ab.",
-      "Dann geht es weiter. Noch falscher."
+      "Eine Bank wird gerückt, ein Krug abgestellt, ein Riegel vorgeschoben.",
+      "Dann geht das Lied weiter. Noch falscher."
     ],
     "safe_merchant": [
       "Es riecht nach Rauch und Räucherschinken...",
       "Im Vorratsraum knackt ein Feuer.",
+      "Würste hängen von der Decke und drehen sich langsam, obwohl kein Wind geht.",
       "Die Tür fällt hinter euch zu, dick wie ein Fass."
     ],
     "camp_corridor": [
       "Ein warmer Hauch zieht durch den Gang...",
       "In einer Nische glimmt eine Feuerstelle.",
-      "Die Glut hebt und senkt sich, als würde sie schlafen."
+      "Die Glut hebt und senkt sich, als würde sie schlafen.",
+      "Auf dem Stein daneben trocknet eine einzelne Socke."
     ],
     "camp_levers": [
       "Ein Holzscheit fällt um, Funken stieben...",
       "Ein altes Wachfeuer. Daneben liegt ein Würfelspiel, mitten im Wurf.",
+      "Einer der Würfel steht auf der Kante und fällt nicht.",
       "Die Wache fehlt."
     ],
     "trigger_lair": [
       "Unter euren Stiefeln knackt es. Bei jedem Schritt...",
       "Kleine Knochen. Sehr viele kleine Knochen.",
-      "Weiter hinten atmet etwas Großes."
+      "Die Luft ist warm und riecht nach nassem Fell.",
+      "Weiter hinten atmet etwas Großes. Es pfeift dabei ein wenig durch die Nase."
     ],
     "trigger_dark": [
-      "Die Dunkelheit schluckt erst die Wände, dann eure Hände...",
+      "Die Luft wird nass und schwer. Eure Schritte klingen auf einmal fern...",
+      "Es wird dunkler, als es sein dürfte.",
       "Irgendwo tropft es.",
       "Etwas trinkt mit."
     ],
     "camp_north": [
       "Wasser gluckst von allen Seiten...",
       "Nur dieser Winkel ist trocken. Darin brennt ein Feuer.",
-      "Sein Licht reicht bis zum Wasser. Dort taucht etwas unter."
+      "Sein Licht reicht bis zum Wasser. Dort taucht etwas unter.",
+      "Blasen steigen auf. Die letzte platzt mit einem kleinen Rülpser."
     ],
     "camp_gate": [
       "Schatten zucken über nasse Steine...",
       "In der Mauernische brennt ein Wachfeuer.",
-      "Der Topf darüber kocht. Es ist nur Wasser darin."
+      "Der Topf darüber kocht. Es ist nur Wasser darin.",
+      "Ein Löffel steckt im Topf und klappert, als hätte er es eilig."
     ],
     "trigger_cultists": [
       "Wein tropft auf Stein. Langsam...",
       "Dann hört ihr Stimmen, alle im selben Takt.",
+      "Kerzenlicht kriecht über den Boden, bis kurz vor eure Stiefel.",
       "Der Takt wird schneller."
     ]
   },
@@ -191,6 +237,7 @@
     "any": [
       [
         "Ein Tropfen fällt euch in den Nacken...",
+        "Er läuft langsam den Rücken hinunter.",
         "Er ist warm."
       ],
       [
@@ -205,6 +252,7 @@
       ],
       [
         "Eure Schritte hallen...",
+        "Ihr steht still. Der Hall läuft aus.",
         "Ein Schritt hallt mehr."
       ],
       [
@@ -229,10 +277,12 @@
       ],
       [
         "Etwas rülpst in der Tiefe. Lang und hohl...",
+        "Ein Gitter klappert nach.",
         "Der Gang riecht danach."
       ],
       [
         "Eine Kellerassel läuft über eure Stiefelspitze...",
+        "Sie nimmt sich Zeit, Beinpaar um Beinpaar.",
         "Sie ist so lang wie der Stiefel."
       ]
     ]

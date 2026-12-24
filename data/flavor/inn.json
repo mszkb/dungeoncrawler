@@ -1,10 +1,31 @@
 {
   "comment": "Szenentexte (docs/story.md, Abschnitt Szenentexte), Aufbau wie data/flavor/forest.json.",
+  "arrive": {
+    "inn_1": [
+      [
+        "Hinter euch fällt eine Tür ins Schloss. Leise, wie man es bei Schlafenden macht...",
+        "Es riecht nach kaltem Wachs, nach frischem Leinen und nach Staub, der hier schon lange wohnt.",
+        "Die Dielen ächzen unter euren Stiefeln, eine nach der anderen."
+      ],
+      [
+        "Vor dem Fenster hängen Decken, festgenagelt.",
+        "An den Rändern brennt Licht herein, dünn wie Messer.",
+        "Es schneidet quer durch das Zimmer und bleibt auf den Betten liegen.",
+        "Sie sind gemacht. Jemand hat sogar die Kissen aufgeschüttelt."
+      ],
+      [
+        "Sonst ist im Haus nichts zu hören.",
+        "Kein Geschirr, keine Stimme, kein Wirt, der nach dem Geld fragt.",
+        "Für ein Gasthaus ist das ungewöhnlich höflich."
+      ]
+    ]
+  },
   "sight": {},
   "places": {
     "inn_rest": [
       "Ein Bett knarrt...",
-      "Es liegt niemand darin."
+      "Es liegt niemand darin.",
+      "Im Kissen ist eine Delle. Sie füllt sich langsam."
     ]
   },
   "walk": {}

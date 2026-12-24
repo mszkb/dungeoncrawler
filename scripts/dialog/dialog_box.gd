@@ -47,6 +47,8 @@ var _portrait_cache: Dictionary = {}
 func _ready() -> void:
 	visible = false
 	_text_height = _text_label.size.y
+	# Umbruch und Zeilenzahl gelten für den ganzen Text, nicht nur für den getippten Teil
+	_text_label.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	_ask_edit.text_submitted.connect(_on_ask_submitted)
 	_box.gui_input.connect(_on_box_gui_input)
 	if auto_bind:
@@ -75,6 +77,8 @@ func show_node(node: Dictionary) -> void:
 	_portrait.get_parent().visible = _portrait.texture != null and _name_label.visible
 	_text_label.text = str(node.get("text", ""))
 	_fit_text()
+	# Beim ersten Einblenden steht die Breite erst nach dem Layout fest
+	_fit_text.call_deferred()
 	_ask_edit.visible = false
 	_ask_edit.text = ""
 	_clear_choices()
@@ -199,6 +203,7 @@ static func _digit(key: InputEventKey) -> int:
 func _finish_typing() -> void:
 	_typing = false
 	_text_label.visible_characters = -1
+	_fit_text()
 	_build_choices()
 	_ask_edit.visible = bool(_node.get("can_ask", false))
 

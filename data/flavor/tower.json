@@ -1,11 +1,32 @@
 {
   "comment": "Szenentexte (docs/story.md, Abschnitt Szenentexte), Aufbau wie data/flavor/forest.json.",
+  "arrive": {
+    "tower_1": [
+      [
+        "Kein Knarren, kein Quietschen. So viel Tor, und es macht kein Geräusch...",
+        "Erst danach kommt die Luft. Sie ist kalt und trocken und riecht nach Ruß, nach Stein und nach nichts Lebendigem.",
+        "Hinter euch bleibt der Wald zurück, und mit ihm jedes Rauschen."
+      ],
+      [
+        "Pfeiler stehen im Dunkeln, schwarz und breit, jeder ein kleines Haus für sich.",
+        "Darüber liegen Balken, so mächtig, dass man für einen davon einen halben Wald braucht.",
+        "Sie knacken. Einer fängt an, die anderen antworten."
+      ],
+      [
+        "Auf dem Boden liegt Ruß, fein wie Mehl.",
+        "Keine Spur darin, nicht einmal von Mäusen.",
+        "Ein Rußflöckchen löst sich von der Decke, schaukelt an euren Gesichtern vorbei und legt sich zu den anderen.",
+        "Dann ist es wieder so still, dass ihr eure Herzen zählen könntet."
+      ]
+    ]
+  },
   "sight": {},
   "places": {
     "tower_rest": [
       "Euer erster Schritt hallt nach oben...",
       "Es dauert, bis er ankommt.",
-      "Dann kommt er wieder herunter. Leiser."
+      "Dann kommt er wieder herunter. Leiser.",
+      "Beim dritten Mal klingt er müde."
     ]
   },
   "walk": {}

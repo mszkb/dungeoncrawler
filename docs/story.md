@@ -70,7 +70,11 @@ Die Geschichte liegt in der Welt, die Gruppe findet sie. Niemand erzählt oder d
 links nach rechts“ geht, „ein unheimlicher Ort“ nicht.
 
 **Szenentexte** (`data/flavor/<biom>.json`) erscheinen unten wie ein Schild oder
-Dialog: Die Steuerung verschwindet, man klickt sich durch zwei bis vier kurze Zeilen.
+Dialog: Die Steuerung verschwindet, drei bis vier kurze Zeilen stehen zusammen da.
+
+**Ankunft:** Beim ersten Betreten jeder Karte kommt eine längere Szene in drei Absätzen (`arrive`),
+die man weiterklickt: erst Geräusch und Geruch, dann das Bild, dann eine Bewegung. Danach folgt
+der Text des Ortes, an dem die Gruppe steht. Nur einmal je Spielstand.
 
 - **Es passiert etwas**, statt dass etwas beschrieben wird: Geräusch, Bewegung, Beben.
 - **Erst hören oder riechen, dann sehen.** Die erste Zeile endet meist mit „...“.
