@@ -53,9 +53,9 @@ func test_bottom_columns_align_with_top() -> void:
 	assert_eq(top.get_global_rect().end.y, view.position.y, "Balken schließt an die Ansicht an")
 	assert_eq(comp.get_center().x, view.get_center().x, "Kompass mittig")
 	var free := Rect2(right.position.x, layout.bottom.global_position.y, right.size.x, 98)
-	assert_true(free.encloses(layout.shortcuts.get_global_rect()), "Gegenstände unten rechts")
+	assert_true(free.encloses(layout.book_shelf.get_global_rect()), "Bücherregal unten rechts")
 	for c: Node in layout.bottom.find_children("*", "Control", true, false):
-		if (c as Control).get_child_count() == 0 and not layout.shortcuts.is_ancestor_of(c):
+		if (c as Control).get_child_count() == 0 and not layout.book_shelf.is_ancestor_of(c):
 			assert_false((c as Control).get_global_rect().intersects(free), "frei: %s" % c.name)
 	# Bedienung in der Mitte (#84): Aktionen links und rechts vom Pfeilkreuz, symmetrisch
 	var act := layout.action_bar.get_global_rect()

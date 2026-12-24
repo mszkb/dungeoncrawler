@@ -11,7 +11,7 @@ Eine Datei pro Quest: `data/quests/<quest_id>.json`. Laufzeit: Autoload `Quests`
   "main": false,
   "stages": [
     "Bruder Moos bittet um drei Büschel Nebelkraut. Es wächst an feuchten Stellen im Düsterforst.",
-    {"text": "Ich habe genug Nebelkraut. Zurück zu Bruder Moos!"}
+    {"text": "Ich habe genug Nebelkraut.", "todo": "Zurück zu Bruder Moos."}
   ],
   "done_text": "Bruder Moos hat das Kraut. Er sprach von der Abtei unter dem Wirtshaus.",
   "fail_text": "…",
@@ -23,6 +23,7 @@ Eine Datei pro Quest: `data/quests/<quest_id>.json`. Laufzeit: Autoload `Quests`
 |---|---|---|
 | `id`, `title` | ja | |
 | `stages` | ja | Notiz im Forscherbuch je Stufe, sachlich (String oder `{"text": …}`, lokalisierbar wie Dialogtexte) |
+| `todo` (in einer Stufe) | nein | Ein Satz, was gerade offen ist (Register „Aufgaben“). String oder Liste `[{"if": Bedingung, "text": …}, …, {"text": …}]`, der erste passende gilt; Bedingungen wie in Dialogen. Nur nennen, was die Gruppe schon weiß |
 | `description` | nein | Kurzbeschreibung im Forscherbuch |
 | `main` | nein | Hauptquest (im Forscherbuch oben) |
 | `done_text` / `fail_text` | nein | Notiz beim Abschluss/Scheitern |

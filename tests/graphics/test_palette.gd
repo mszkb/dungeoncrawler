@@ -10,6 +10,7 @@ const DECO_PALETTE := "res://assets/palettes/deco-dark.hex"
 const UI_PALETTE := "res://assets/palettes/ui-dark.hex"
 const VFX_PALETTE := "res://assets/palettes/vfx-dark.hex"
 const PAPER_PALETTE := "res://assets/palettes/paper.hex"
+const BOOKS_PALETTE := "res://assets/palettes/books-dark.hex"
 const BOOK_PAGE := "res://assets/gfx/ui/book_page.png"
 const INTERIOR_PALETTE := "res://assets/palettes/interior-dark.hex"
 const TOWER_PALETTE := "res://assets/palettes/tower-dark.hex"
@@ -31,7 +32,7 @@ const DARK := {
 	"res://assets/gfx/monsters/": MONSTER_PALETTE,
 	"res://assets/gfx/portraits/": UI_PALETTE,
 	"res://assets/gfx/icons/": UI_PALETTE,
-	"res://assets/gfx/ui/shortcuts/": UI_PALETTE,
+	"res://assets/gfx/ui/book_niche.png": BOOKS_PALETTE,
 	"res://assets/gfx/vfx/": VFX_PALETTE,
 	"res://assets/gfx/npc/": DECO_PALETTE,
 	"res://assets/gfx/deco/": DECO_PALETTE,
@@ -61,6 +62,7 @@ func before_all() -> void:
 		VFX_PALETTE,
 		TOWER_PALETTE,
 		TOWN_PALETTE,
+		BOOKS_PALETTE
 	]:
 		_dark[path] = _read(path)
 

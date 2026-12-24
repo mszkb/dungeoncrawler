@@ -282,6 +282,17 @@ static func validate_quest(data: Dictionary) -> Array[String]:
 	var stages: Variant = data.get("stages")
 	if not stages is Array or (stages as Array).is_empty():
 		errors.append("Feld 'stages' fehlt oder ist leer")
+		return errors
+	for n in (stages as Array).size():
+		var todo: Variant = stages[n].get("todo") if stages[n] is Dictionary else null
+		if not todo is Array:
+			continue
+		var ctx := {"errors": errors, "quests": [], "dialogs": []}
+		for option: Dictionary in todo:
+			if option.has("if"):
+				_validate_condition(ctx, "Stufe %d todo" % n, option["if"])
+		if (todo as Array).is_empty() or (todo as Array)[-1].has("if"):
+			errors.append("Stufe %d: 'todo' braucht am Ende einen Satz ohne 'if'" % n)
 	var rewards: Variant = data.get("rewards", {})
 	if not rewards is Dictionary:
 		errors.append("'rewards' muss ein Objekt sein")

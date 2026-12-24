@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4ovggybuxkrb"
-path="res://.godot/imported/map.png-86c0a21cd53a4e30018553615713eb55.ctex"
+uid="uid://qsoxeyuanmlu"
+path="res://.godot/imported/camp.png-2a9145218c03bcb8a958a99fdf1f44f3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/gfx/ui/shortcuts/map.png"
-dest_files=["res://.godot/imported/map.png-86c0a21cd53a4e30018553615713eb55.ctex"]
+source_file="res://assets/gfx/icons/ui/camp.png"
+dest_files=["res://.godot/imported/camp.png-2a9145218c03bcb8a958a99fdf1f44f3.ctex"]
 
 [params]
 

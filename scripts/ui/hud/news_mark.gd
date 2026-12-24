@@ -1,6 +1,6 @@
 class_name UiNewsMark
 extends Control
-## Siegel am Buch (UiShortcutButton): Zahl der Einträge, die ins Forscherbuch kamen, seit
+## Siegel am Buch (UiBookButton): Zahl der Einträge, die ins Forscherbuch kamen, seit
 ## es zuletzt offen war (Research.news_count). Ein neuer Eintrag lässt das Buch kurz glimmen, sobald
 ## es zu sehen ist, dazu ein leiser Ton. Verschwindet beim Aufschlagen des Buchs.
 
@@ -45,7 +45,7 @@ func _process(delta: float) -> void:
 
 
 func _set_book_glow(strength: float) -> void:
-	var book := get_parent() as UiShortcutButton
+	var book := get_parent() as UiBookButton
 	if book:
 		book.glow = strength
 

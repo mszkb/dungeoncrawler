@@ -31,14 +31,6 @@ const ACTION_BUTTONS := [
 	["Charakter", "open_character", &"open_character", "Charakterbogen"],
 	["Zauber", "open_spellbook", &"open_spellbook", "Zauberbuch"],
 ]
-## Gegenstände im Feld unten rechts (zwei je Reihe): Bild in SHORTCUT_DIR statt Textknopf
-const SHORTCUTS := [
-	["Karte", "toggle_automap", &"toggle_automap", "Karte", "map"],
-	["Rasten", "rest", &"rest", "Rasten", "camp"],
-	["Buch", "open_journal", &"open_journal", "Forscherbuch", "book"],
-	["Basis", "open_idle", &"", "Basis", "home"],
-]
-const SHORTCUT_DIR := "res://assets/gfx/ui/shortcuts/"
 ## Rückfall-Kampfleiste (nur ohne Kampf-UI): Befehle für alle wartenden Charaktere
 ## über Combat.submit_command, Rest per Auto-Regeln, dann resolve_round().
 const COMBAT_BUTTONS := [
@@ -65,7 +57,7 @@ var pending_level_ups: Array = []
 @onready var combat_bar: GridContainer = %CombatBar
 @onready var action_bar: GridContainer = %ActionBar
 @onready var action_bar_right: GridContainer = %ActionBarRight
-@onready var shortcuts: HFlowContainer = %Shortcuts
+@onready var book_shelf: UiBookShelf = %BookShelf
 @onready var overlay_host: Control = %OverlayHost
 @onready var full_overlay: Control = %FullOverlay
 @onready var screens: UiScreenHost = %Screens
@@ -127,18 +119,7 @@ func _build_buttons() -> void:
 		b.focus_mode = Control.FOCUS_NONE
 		b.name = str(spec[1]).to_pascal_case()
 		(action_bar if i < 2 else action_bar_right).add_child(b)
-	for spec: Array in SHORTCUTS:
-		if spec[1] == "open_idle" and not Idle.enabled:
-			continue
-		var b := UiShortcutButton.new(SHORTCUT_DIR + str(spec[4]) + ".png", spec[0])
-		b.pressed.connect(UiWidgets.sound.bind("ui_click"))
-		b.pressed.connect(Callable(self, spec[1]))
-		b.tooltip_text = UiInputHints.tip(spec[2], spec[3])
-		b.custom_minimum_size = Vector2(54, 47)
-		b.name = str(spec[1]).to_pascal_case()
-		shortcuts.add_child(b)
-		if spec[1] == "open_journal":
-			b.add_child(UiNewsMark.new())
+	book_shelf.action_requested.connect(func(method: String) -> void: call(method))
 	for spec: Array in COMBAT_BUTTONS:
 		var b := UiWidgets.button(spec[0], combat_action.bind(spec[1]))
 		b.icon = UiIcons.asset_icon(spec[1])
@@ -160,10 +141,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var handled := true
 	if event.is_action_pressed(&"pause"):
-		if screens.any_open():
-			screens.close_all()
-		else:
-			open_pause()
+		toggle_menu()
 	elif event.is_action_pressed(&"toggle_automap"):
 		toggle_automap()
 	elif event.is_action_pressed(&"open_inventory"):
@@ -246,6 +224,14 @@ func toggle_automap() -> void:
 func open_idle() -> void:
 	if can_open_screens() and Idle.enabled:
 		screens.open("idle")
+
+
+## Steinknopf „Menü“: wie die Esc-Taste.
+func toggle_menu() -> void:
+	if screens.any_open():
+		screens.close_all()
+	else:
+		open_pause()
 
 
 func open_pause() -> void:
@@ -383,10 +369,10 @@ func _on_mode_changed(_old: int, new_mode: int) -> void:
 	var combat_overlay := in_combat and combat_ui != null
 	bottom.set_combat(combat_overlay)
 	party_bar.set_bars_visible(not combat_overlay)
-	for b in action_bar.get_children() + action_bar_right.get_children() + shortcuts.get_children():
-		(b as BaseButton).disabled = not (
-			new_mode == Game.Mode.EXPLORE or new_mode == Game.Mode.IDLE
-		)
+	var locked := new_mode != Game.Mode.EXPLORE and new_mode != Game.Mode.IDLE
+	for b in action_bar.get_children() + action_bar_right.get_children():
+		(b as BaseButton).disabled = locked
+	book_shelf.disabled = locked
 	if new_mode == Game.Mode.EXPLORE:
 		_show_pending_level_up.call_deferred()
 

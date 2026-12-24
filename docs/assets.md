@@ -225,8 +225,8 @@ Seit v1.11 (#80) gemalt, 96×96, Stil und Palette wie die NPC-Figuren (`docs/sty
 ## Icons
 
 Seit Paket E düster, Palette `ui-dark.hex` (wie die Porträts), Größen unverändert.
-Gegenstände zum Anklicken im Spielrahmen: `ui/shortcuts/{map,camp,book,home}.png`, 48×48,
-transparent, gleiche Palette.
+Steinknöpfe unten rechts: `icons/ui/{camp,home}.png`, 16×16, gleiche Palette. Bücherregal
+darüber: `ui/book_niche.png`, 112×71, deckend, eigene Palette `books-dark.hex` (64 Farben).
 
 Seit v1.9 (#80) KI-Icons aus 4×4-Bögen: Items, Zauber und Schulen 24×24, Status und UI 16×16.
 Allgemeine IDs (`sword`, `key` …) zeigen dasselbe Motiv wie die passende Item-ID

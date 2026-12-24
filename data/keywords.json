@@ -1,0 +1,11 @@
+{
+  "comment": "Stichwörter im Forscherbuch: Unterstrichen wird, was eine Figur versteht (keywords in data/dialogs). `plain`: nie unterstreichen, weil Alltagswort. `other_meaning`: in diesem Eintrag ist etwas anderes gemeint (Fund-ID oder quest:<id>).",
+  "plain": ["name", "wer", "drei", "alt", "alter", "bitte", "danke", "weg", "wort", "krug", "gang", "preis", "tor", "tore", "stadt", "wald", "zimmer", "gold", "arm"],
+  "other_meaning": {
+    "tower_gate": ["moos"],
+    "border_stone": ["moos"],
+    "letter_abbot": ["siegel"],
+    "letter_jorun": ["tochter"],
+    "quest:forest_herbs": ["hund"]
+  }
+}

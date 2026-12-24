@@ -295,12 +295,31 @@ func test_book_pages_fit() -> void:
 	add_child_autofree(book)
 	for id: String in Research.finds:
 		Research.add_find(id, true)
+	for q in DialogData.list_ids(DialogData.QUEST_DIR):
+		Quests.start(q)
+		for n in Quests.stage_count(q):
+			Quests.set_stage(q, n)
+	assert_gt(Quests.active_quests().size(), 0)
 	book.open()
-	for i in book._rows.size():
-		book.select(i)
-		await wait_process_frames(1)
-		var page: Control = book._page
-		assert_lte(page.size.y, book.RIGHT.size.y, book._rows[i]["button"].text)
+	for tab: int in [book.Tab.TASKS, book.Tab.FINDS]:
+		book.show_tab(tab)
+		assert_false(book._rows.is_empty())
+		for i in book._rows.size():
+			book.select(i)
+			await wait_process_frames(2)
+			var key: String = book._key(book._rows[i])
+			var used: Control = book._page
+			if tab == book.Tab.TASKS:  # lange Verläufe scrollen, das Offene steht oben
+				used = book._page.get_node_or_null("Todo")
+				if used == null:
+					continue
+				assert_lte(used.get_rect().end.y, book.RIGHT.size.y, key)
+			assert_lte(used.size.y, book.RIGHT.size.y, key)
+	for b: Button in book._tabs:
+		var font := b.get_theme_font("font")
+		var text := "• " + b.text.trim_prefix("• ")
+		var width := font.get_string_size(text, 0, -1, b.get_theme_font_size("font_size")).x
+		assert_lte(width + 4.0, b.size.x, text)
 	for qid in Research.question_ids():
 		for id: String in Research.get_question(qid)["appears"]["finds"].slice(0, 3):
 			Research.toggle_laid(qid, id)
@@ -351,10 +370,10 @@ func test_news_mark_until_book_is_opened() -> void:
 	assert_false(mark.visible, "aufgeschlagen: Siegel weg")
 	assert_eq(book._selected_row().get("id", ""), ids[2], "neuester Eintrag aufgeschlagen")
 	assert_true(Research.is_unread(ids[1]), "nicht angesehen: im Buch weiter markiert")
-	assert_true(str(book._tabs[book.Tab.PROMISES].text).begins_with("•"))
-	book.show_tab(book.Tab.PROMISES)
+	assert_true(str(book._tabs[book.Tab.TASKS].text).begins_with("•"))
+	book.show_tab(book.Tab.TASKS)
 	book.show_tab(book.Tab.FINDS)
-	assert_false(str(book._tabs[book.Tab.PROMISES].text).begins_with("•"), "gelesen")
+	assert_false(str(book._tabs[book.Tab.TASKS].text).begins_with("•"), "gelesen")
 	book.close()
 
 
@@ -386,5 +405,5 @@ func test_book_keys_work_next_to_player_controller() -> void:
 	ev.physical_keycode = KEY_RIGHT
 	ev.pressed = true
 	get_viewport().push_input(ev)
-	assert_eq(book.current_tab(), book.Tab.QUESTIONS)
+	assert_eq(book.current_tab(), book.Tab.FINDS)
 	book.close()

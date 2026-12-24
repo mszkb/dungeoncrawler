@@ -3,8 +3,16 @@
   "title": "Wer Moos war",
   "description": "Moos war Novize der Abtei, als sie geschlossen wurde.",
   "stages": [
-    "Zugesagt: die Novizenliste suchen. Sie muss im Gewölbe der Abtei liegen."
+    {
+      "text": "Zugesagt: die Novizenliste suchen. Sie muss im Gewölbe der Abtei liegen.",
+      "todo": [
+        {"if": {"item": "note_novices"}, "text": "Mit der Novizenliste zurück zu Moos."},
+        {"text": "Im Gewölbe der Abtei die Novizenliste suchen."}
+      ]
+    }
   ],
   "done_text": "Moos hat eine Antwort bekommen.",
-  "rewards": {"xp": 120}
+  "rewards": {
+    "xp": 120
+  }
 }

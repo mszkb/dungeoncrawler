@@ -3,8 +3,19 @@
   "title": "Der Käfig",
   "description": "Gerold Krämer, Händler, eingesperrt von Wegelagerern.",
   "stages": [
-    "Zugesagt: den Käfig öffnen. Den Schlüssel trägt der Anführer der Wegelagerer am Gürtel."
+    {
+      "text": "Zugesagt: den Käfig öffnen. Den Schlüssel trägt der Anführer der Wegelagerer am Gürtel.",
+      "todo": [
+        {"if": {"item": "cage_key"}, "text": "Mit dem Schlüssel zurück zu Gerold."},
+        {"text": "Dem Anführer der Wegelagerer den Schlüssel abnehmen."}
+      ]
+    }
   ],
   "done_text": "Gerold ist frei. Er handelt jetzt im Keller des Krummen Krugs, mit Rabatt.",
-  "rewards": {"xp": 60, "flags": {"prisoner_freed": true}}
+  "rewards": {
+    "xp": 60,
+    "flags": {
+      "prisoner_freed": true
+    }
+  }
 }

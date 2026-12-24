@@ -965,6 +965,20 @@ def run_recipe(path, r, size):
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)
         return img
+    if "scene" in r:  # Bildausschnitt `box`, auf Wunsch entlang `cut` (Polygon) freigestellt
+        pack, rel = r["scene"].split(":", 1)
+        img = Image.open(os.path.join(SRC, pack, "files", rel)).convert("RGB")
+        img = img.point(lambda v: min(255, round(v * r.get("gain", 1.0)))).convert("RGBA")
+        if "cut" in r:
+            mask = Image.new("L", img.size)
+            ImageDraw.Draw(mask).polygon(r["cut"], fill=255)
+            img.putalpha(mask)
+        img = img.resize(tuple(size), Image.LANCZOS, box=r["box"])
+        img = quantize(img, dark_palette(r["pal"]))
+        out = res_to_fs(path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        img.save(out)
+        return img
     if "painted" in r:  # gemalte Figur oder Deko, dunkle Palette
         pack, rel = r["painted"].split(":", 1)
         img = painted_cell(os.path.join(SRC, pack, "files", rel), r["cell"], size[0], r["grid"],

@@ -10,7 +10,7 @@
     "schlüssel|gewölbe": "key_kw",
     "velmor|magister": "velmor",
     "chronistin|selene": "advice_kw",
-    "graues jahr|das graue jahr|hunger": "hundred"
+    "graues jahr|das graue jahr|graue jahr|grauen jahr|hunger": "hundred"
   },
   "nodes": {
     "root": {"branch": [

@@ -141,8 +141,9 @@ for _n in ("gate_guard", "gate_warden", "carter", "peat_cutter"):
     WATER_GFX.update({f"npc/{_n}": [96, 96], f"portraits/npc_{_n}": [64, 64]})
 WATER_SFX = ["ambient/water_lake", "splash_1", "splash_2"]
 # v1.8 (additiv): UI-Skin (#80), 9-Slice-Texturen für data/ui/skin.tres und Titelbild
-# Gegenstände zum Anklicken im Feld unten rechts
-UI_SHORTCUTS = ["map", "camp", "book", "home"]
+# Bücherregal im Feld unten rechts und Symbole der Steinknöpfe darunter
+BOOK_NICHE = [112, 71]
+STONE_ICONS = ["camp", "home"]
 UI_SKIN = {"panel": [32, 32], "window": [32, 32], "dialog_box": [32, 32],
            "slot_frame": [32, 32], "portrait_frame": [32, 32], "combat_panel": [32, 32],
            "combat_panel_active": [32, 32],
@@ -202,8 +203,9 @@ def entries():
     gfx.update(SKY)
     for name, sz in UI_SKIN.items():
         gfx[f"res://assets/gfx/ui/{name}.png"] = sz
-    for name in UI_SHORTCUTS:
-        gfx[f"res://assets/gfx/ui/shortcuts/{name}.png"] = [48, 48]
+    gfx["res://assets/gfx/ui/book_niche.png"] = BOOK_NICHE
+    for name in STONE_ICONS:
+        gfx[f"res://assets/gfx/icons/ui/{name}.png"] = [16, 16]
     for name, sz in WATER_GFX.items():
         gfx[f"res://assets/gfx/{name}.png"] = sz
     for name, sz in WEATHER_GFX:

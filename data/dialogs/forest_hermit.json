@@ -14,7 +14,7 @@
     "schemen": "shades",
     "alter|alt|novize|novizenliste": "age_kw",
     "aurel|aurel lindgrund|lindgrund": "aurel_kw",
-    "graues jahr|das graue jahr": "grey",
+    "graues jahr|das graue jahr|graue jahr|grauen jahr": "grey",
     "fährmann|fluss|kahn": "ferryman"
   },
   "nodes": {

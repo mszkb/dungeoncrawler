@@ -174,12 +174,22 @@ static func apply(t: Theme, high_contrast := false) -> void:
 	t.set_font_size("font_size", "TabContainer", fs)
 
 	_apply_variations(t, high_contrast)
+	_apply_stone_button(t)
 
 	# Separatoren
 	t.set_constant("separation", "VBoxContainer", 2)
 	t.set_constant("separation", "HBoxContainer", 2)
 	t.set_constant("h_separation", "GridContainer", 2)
 	t.set_constant("v_separation", "GridContainer", 2)
+
+
+## Flacher Button mit Symbol (Steinknöpfe unter dem Bücherregal): wie Button, schmaler Innenrand.
+static func _apply_stone_button(t: Theme) -> void:
+	t.set_type_variation("StoneButton", "Button")
+	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var sb: StyleBox = t.get_stylebox(state, "Button").duplicate()
+		sb.set_content_margin_all(2)
+		t.set_stylebox(state, "StoneButton", sb)
 
 
 ## Theme-Typvarianten für Elemente mit eigenem Aussehen (#80). Ohne Skin-Textur sehen
