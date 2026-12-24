@@ -384,6 +384,14 @@ zu sehen ist. Die HP-Balken liegen in einer eigenen Ebene über allen Gegnern. B
 
 ![Gegnergruppen: links vorher, rechts nachher](images/combat_lineup.png)
 
+Zielwahl (`CombatTargetView`): Das gewählte Ziel hat einen goldenen Umriss, Name und Pfeil stehen am
+Kopf. Bei Gruppen- und Reihenzaubern haben alle Getroffenen einen Umriss. Gegner, die der Befehl nicht
+erreicht (Nahkampf gegen die hintere Reihe), sind abgedunkelt. Darüberfahren mit der Maus wählt aus,
+ein Klick bestätigt; ein Klick auf einen unerreichbaren Gegner nennt den Grund im Log. Das Menü zeigt
+währenddessen die Ziele von links nach rechts, ebenfalls anklickbar.
+
+![Zielwahl: gewähltes Ziel mit Umriss, hintere Reihe abgedunkelt](images/combat_target.png)
+
 `scenes/combat/combat_ui.tscn` (bildschirmfüllend, transparent) – wird vom UI-Bereich bei
 `Events.combat_started` eingeblendet, kann aber auch eigenständig gestartet
 werden (startet dann eine Demo-Begegnung mit Mock-Party). Bestandteile:

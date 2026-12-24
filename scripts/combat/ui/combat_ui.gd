@@ -78,11 +78,11 @@ var _menu_index := 0
 var _menu_mode := "main"
 var _actor: CombatUnit = null
 var _pending_cmd: Dictionary = {}
+var _pending_type := ""
 var _targets: Array[CombatUnit] = []
 var _target_index := 0
 var _round_label: Label
 var _auto_label: Label
-var _target_label: Label
 var _log_label: Label
 var _result_label: Label
 var _log_lines: PackedStringArray = []
@@ -91,10 +91,9 @@ var _event_timer := 0.0
 var _fast := false
 var _numbers: Array[Dictionary] = []
 var _flashes: Dictionary = {}
-var _blink := 0
 var _standalone := false
 var _last_round := -1
-var _marker: Polygon2D
+var _target_view: CombatTargetView
 ## Zeilenhöhe der Theme-Schrift (Projekt-Theme ui/theme.tres); Layout richtet sich danach.
 var _lh := 12
 var _max_log := 4
@@ -156,10 +155,7 @@ func _build() -> void:
 	_auto_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_auto_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	CombatWinCheat.attach(_auto_label, _win_now)
-	_target_label = _label(self, view_rect.position + Vector2(0, 2 + _lh), C_GOLD)
-	_target_label.size = Vector2(view_rect.size.x, _lh)
-	_target_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	CombatUiWidgets.outline([_round_label, _auto_label, _target_label], C_DARK)
+	CombatUiWidgets.outline([_round_label, _auto_label], C_DARK)
 
 	var mh := _menu_height()
 	var mr := Rect2(view_rect.position.x, view_rect.end.y - mh, view_rect.size.x, mh)
@@ -197,11 +193,8 @@ func _build() -> void:
 	_fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fx_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_fx_layer)
-	_marker = Polygon2D.new()
-	_marker.polygon = PackedVector2Array([Vector2(-4, -6), Vector2(5, -6), Vector2(0, -1)])
-	_marker.color = C_GOLD
-	_marker.visible = false
-	_fx_layer.add_child(_marker)
+	_target_view = CombatTargetView.new(view_rect, _lh)
+	_fx_layer.add_child(_target_view)
 
 
 func _label(parent: Node, pos: Vector2, color: Color) -> Label:
@@ -315,12 +308,13 @@ func _add_enemy_node(e: CombatUnit, spot: CombatStage.Spot) -> void:
 	root.gui_input.connect(_on_enemy_input.bind(e.id))
 	_enemy_layer.add_child(root)
 	# Farbton: für Platzhalter und für Monster, die ein ähnliches Sprite leihen.
-	var base_col := (
-		Color(str(e.data.get("tint", "white"))) * Color(spot.shade, spot.shade, spot.shade)
-	)
+	var tint := Color(str(e.data.get("tint", "white")))
+	var base_col := tint * Color(spot.shade, spot.shade, spot.shade)
 	root.sprite.modulate = base_col
 	_anim.add(e, root.sprite)
-	_enemy_nodes[e.id] = {"root": root, "sprite": root.sprite, "bar": bar[1], "color": base_col}
+	_enemy_nodes[e.id] = {
+		"root": root, "sprite": root.sprite, "bar": bar[1], "color": base_col, "tint": tint
+	}
 	_update_enemy(e.id)
 
 
@@ -531,7 +525,6 @@ func _open_menu(mode: String) -> void:
 	while _menu_index < _menu_items.size() - 1 and not _menu_items[_menu_index]["enabled"]:
 		_menu_index += 1
 	_menu_panel.visible = true
-	_target_label.text = ""
 	_refresh_menu()
 	_update_party()
 
@@ -546,6 +539,8 @@ func _refresh_menu() -> void:
 			continue
 		var it := _menu_items[i]
 		var sel := i == _menu_index and phase == Phase.INPUT
+		if phase == Phase.TARGET:
+			sel = str(it["id"]) == _current_target().id
 		l.text = ("> " if sel else "  ") + str(it["text"])
 		var col := C_GOLD if sel else C_TEXT
 		if not it["enabled"]:
@@ -563,13 +558,18 @@ func _center_menu() -> void:
 
 
 func _choose(index: int) -> void:
-	if index < 0 or index >= _menu_items.size() or not _menu_items[index]["enabled"]:
+	if index < 0 or index >= _menu_items.size():
+		return
+	if not _menu_items[index]["enabled"]:
+		if str(_menu_items[index]["action"]) == "attack":
+			_add_log("%s steht hinten und hat keine Fernwaffe." % _actor.display_name)
 		return
 	var it := _menu_items[index]
 	var action := str(it["action"])
 	match action:
 		"attack":
 			_pending_cmd = {"action": "attack"}
+			_pending_type = "melee"
 			_begin_targeting(engine.melee_targets(_actor), "Ziel für Angriff")
 		"defend", "flee":
 			_commit({"action": action})
@@ -580,6 +580,7 @@ func _choose(index: int) -> void:
 			_pending_cmd = {"action": action}
 			_pending_cmd[action] = it["id"]
 			var ttype := str(it["target"])
+			_pending_type = ttype
 			var pool := engine.selectable_targets(_actor, ttype)
 			if action == "skill":
 				var info := engine.skill_info(str(it["id"]))
@@ -605,8 +606,7 @@ func _begin_targeting(pool: Array[CombatUnit], hint: String) -> void:
 	_targets.sort_custom(func(a: CombatUnit, b: CombatUnit) -> bool: return _slot(a) < _slot(b))
 	_target_index = _targets.find(pool[0])
 	phase = Phase.TARGET
-	_menu_title.text = "%s: %s – Pfeile, Enter, Esc" % [_actor.display_name, hint]
-	_refresh_menu()
+	_menu_title.text = "%s: %s – Klick oder Pfeile + Enter" % [_actor.display_name, hint]
 	_refresh_target()
 
 
@@ -625,9 +625,39 @@ func _current_target() -> CombatUnit:
 
 func _refresh_target() -> void:
 	var t := _current_target()
-	_target_label.text = t.display_name if t else ""
+	var units := engine.party.duplicate() if t in engine.party else engine.alive(engine.enemies)
+	units.sort_custom(func(a: CombatUnit, b: CombatUnit) -> bool: return _slot(a) < _slot(b))
+	_menu_items.assign(
+		CombatTargetView.menu_items(units, _targets, t, _menu_labels.size(), _too_far)
+	)
+	_refresh_menu()
+	var ids := func(list: Array) -> Array:
+		return list.map(func(u: CombatUnit) -> String: return u.id)
+	var hit := engine.resolve_targets(_actor, _pending_type, t.id)
+	_target_view.show_target(t, _enemy_nodes, ids.call(_targets), ids.call(hit))
 	_update_party()
-	_update_marker()
+
+
+## Ziel per Maus: Darüberfahren wählt aus, Klick bestätigt.
+func _point_at(event: InputEvent, unit_id: String) -> void:
+	for i in _targets.size():
+		if _targets[i].id == unit_id:
+			if _is_click(event):
+				_target_index = i
+				_commit(_pending_cmd.duplicate())
+			elif event is InputEventMouseMotion and i != _target_index:
+				_target_index = i
+				_refresh_target()
+			return
+	if _is_click(event) and _enemy_nodes.has(unit_id):
+		var u := engine.get_unit(unit_id)
+		var why := "%s steht zu weit hinten: nur Fernwaffe oder Zauber."
+		_add_log((why if _too_far(u) else "Das wirkt bei %s nicht.") % u.display_name)
+
+
+## Hintere Reihe: mit Nahkampf nicht erreichbar, solange vorn noch jemand steht.
+func _too_far(u: CombatUnit) -> bool:
+	return _pending_type == "melee" and u not in engine.melee_targets(_actor)
 
 
 func _commit(cmd: Dictionary) -> void:
@@ -635,7 +665,7 @@ func _commit(cmd: Dictionary) -> void:
 	if t != null:
 		cmd["target"] = t.id
 	_targets.clear()
-	_target_label.text = ""
+	_target_view.clear(_enemy_nodes)
 	if not Combat.submit_command(_actor.id, cmd):
 		_add_log("Befehl nicht möglich.")
 		phase = Phase.INPUT
@@ -650,8 +680,8 @@ func _back() -> void:
 	if phase == Phase.TARGET:
 		phase = Phase.INPUT
 		_targets.clear()
+		_target_view.clear(_enemy_nodes)
 		_open_menu(_menu_mode)
-		_update_marker()
 		return
 	if _menu_mode != "main":
 		_open_menu("main")
@@ -680,7 +710,7 @@ func _win_now() -> void:
 	if not events.is_empty():
 		phase = Phase.PLAYBACK
 		_menu_panel.visible = false
-		_target_label.text = ""
+		_target_view.clear(_enemy_nodes)
 		_actor = null
 		_events = events
 		_event_timer = 0.0
@@ -692,10 +722,8 @@ func _win_now() -> void:
 func _process(delta: float) -> void:
 	if phase == Phase.HIDDEN:
 		return
-	_blink = (_blink + 1) % 40
 	_animate_fx()
 	_anim.step(delta)
-	_update_marker()
 	if phase != Phase.PLAYBACK:
 		return
 	_event_timer -= delta
@@ -862,22 +890,8 @@ func toggle_auto() -> void:
 	_refresh_auto_label()
 	if Combat.auto_mode and phase in [Phase.INPUT, Phase.TARGET]:
 		_targets.clear()
-		_target_label.text = ""
-		_update_marker()
+		_target_view.clear(_enemy_nodes)
 		_resolve()
-
-
-# --- Zielmarker --------------------------------------------------------------------------------
-
-
-func _update_marker() -> void:
-	var t := _current_target() if phase == Phase.TARGET else null
-	if t == null or not _enemy_nodes.has(t.id):
-		_marker.visible = false
-		return
-	var root: CombatEnemy = _enemy_nodes[t.id]["root"]
-	_marker.position = (view_rect.position + root.head()).floor()
-	_marker.visible = _blink < 26
 
 
 # --- Eingaben ------------------------------------------------------------------------------------
@@ -950,31 +964,23 @@ func _move_menu(step: int) -> void:
 
 
 func _on_menu_label_input(event: InputEvent, index: int) -> void:
-	if _is_click(event) and phase == Phase.INPUT:
+	if phase == Phase.TARGET and index < _menu_items.size():
+		_point_at(event, str(_menu_items[index]["id"]))
+	elif _is_click(event) and phase == Phase.INPUT:
 		_menu_index = index
 		_choose(index)
 
 
 func _on_enemy_input(event: InputEvent, unit_id: String) -> void:
-	if not _is_click(event):
-		return
 	if phase == Phase.TARGET:
-		for i in _targets.size():
-			if _targets[i].id == unit_id:
-				_target_index = i
-				_commit(_pending_cmd.duplicate())
-				return
-	elif phase == Phase.DONE:
+		_point_at(event, unit_id)
+	elif phase == Phase.DONE and _is_click(event):
 		_finish()
 
 
 func _on_party_input(event: InputEvent, unit_id: String) -> void:
-	if _is_click(event) and phase == Phase.TARGET:
-		for i in _targets.size():
-			if _targets[i].id == unit_id:
-				_target_index = i
-				_commit(_pending_cmd.duplicate())
-				return
+	if phase == Phase.TARGET:
+		_point_at(event, unit_id)
 
 
 func _on_auto_label_input(event: InputEvent) -> void:

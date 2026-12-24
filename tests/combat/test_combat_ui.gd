@@ -139,3 +139,77 @@ func test_vfx_rects_big_for_one_enemy_small_for_party() -> void:
 func _vfx_count() -> int:
 	var layer := Spells.get_node_or_null("SpellVfxLayer")
 	return layer.get_child_count() if layer else 0
+
+
+## Zielwahl (v0.27.1): zeigt, wen der Angriff erreicht, und wählt per Maus.
+func _start_with_back_row() -> Array:
+	Combat.start_encounter({"group": "vault_skeletons"})
+	var front: Array = []
+	var back: Array = []
+	for e: CombatUnit in Combat.engine.enemies:
+		(front if e.row == 0 else back).append(e)
+	return [front, back]
+
+
+func _mouse(event: InputEvent, unit: CombatUnit) -> void:
+	ui._enemy_nodes[unit.id]["root"].gui_input.emit(event)
+
+
+func _click() -> InputEventMouseButton:
+	var ev := InputEventMouseButton.new()
+	ev.button_index = MOUSE_BUTTON_LEFT
+	ev.pressed = true
+	return ev
+
+
+func test_targeting_marks_reachable_and_selected() -> void:
+	var rows := _start_with_back_row()
+	assert_false(rows[1].is_empty(), "Gruppe hat eine hintere Reihe")
+	ui._choose(0)
+	assert_eq(ui.phase, CombatUI.Phase.TARGET)
+	var picked := ui._current_target()
+	assert_true(ui._target_view.visible)
+	assert_eq(ui._target_view._name.text, picked.display_name)
+	for e: CombatUnit in Combat.engine.enemies:
+		var n: Dictionary = ui._enemy_nodes[e.id]
+		assert_eq(n["sprite"].material != null, e == picked, e.display_name)
+		var dark: bool = n["sprite"].modulate.v < n["color"].v * 0.6
+		assert_eq(dark, e.row > 0, "%s abgedunkelt" % e.display_name)
+	var open := ui._menu_items.filter(func(i: Dictionary) -> bool: return i["enabled"])
+	assert_eq(open.size(), rows[0].size())
+	assert_eq(ui._menu_items.size(), mini(8, Combat.engine.enemies.size()))
+	ui._back()
+	assert_false(ui._target_view.visible)
+	for n: Dictionary in ui._enemy_nodes.values():
+		assert_null(n["sprite"].material)
+		assert_eq(n["sprite"].modulate, n["color"])
+	assert_eq(ui._menu_items[0]["action"], "attack")
+
+
+func test_hover_selects_and_click_attacks_that_enemy() -> void:
+	var rows := _start_with_back_row()
+	var actor := ui._actor
+	ui._choose(0)
+	_mouse(InputEventMouseMotion.new(), rows[1][0])
+	assert_true(ui._current_target() in rows[0], "hinten nicht wählbar")
+	_mouse(_click(), rows[1][0])
+	assert_eq(ui.phase, CombatUI.Phase.TARGET, "Klick nach hinten greift niemanden an")
+	assert_string_contains(ui._log_label.text, "zu weit hinten")
+	for e: CombatUnit in rows[0]:
+		_mouse(InputEventMouseMotion.new(), e)
+		assert_eq(ui._current_target(), e)
+	_mouse(_click(), rows[0][0])
+	assert_eq(str(Combat.engine.get_command(actor.id).get("target", "")), rows[0][0].id)
+
+
+func test_target_list_can_be_clicked() -> void:
+	_start_with_back_row()
+	var actor := ui._actor
+	ui._choose(0)
+	for i in ui._menu_items.size():
+		if ui._menu_items[i]["enabled"] and ui._menu_items[i]["id"] != ui._current_target().id:
+			var id := str(ui._menu_items[i]["id"])
+			ui._on_menu_label_input(_click(), i)
+			assert_eq(str(Combat.engine.get_command(actor.id).get("target", "")), id)
+			return
+	fail_test("kein zweites Ziel in der Liste")
