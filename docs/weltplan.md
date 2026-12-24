@@ -1,7 +1,8 @@
 # Weltplan: Stadt, Wege, Sperren
 
-Status: **Etappe 1 freigegeben und gebaut** (Branch `claude/groessere-welt`, noch nicht live).
-Etappe 2 und 3 warten auf ein eigenes Ja. Prüfen: [`testliste-stadt.md`](testliste-stadt.md).
+Status: **Etappe 1 live** (v0.25.0), **Etappe 2 freigegeben und gebaut** (Branch `claude/groessere-welt`, noch
+nicht live). Etappe 3 wartet auf ein eigenes Ja. Prüfen: [`testliste-stadt.md`](testliste-stadt.md),
+[`testliste-pass-moor.md`](testliste-pass-moor.md).
 Namen von Stadt und neuen Figuren sind Arbeitstitel.
 
 ![Weltplan](images/weltplan.png)
@@ -29,6 +30,7 @@ Namen von Stadt und neuen Figuren sind Arbeitstitel.
 
 - **Starke Gegner:** Sie sind langsam, die Flucht gelingt also meistens. Sie stehen fest und verfolgen niemanden.
   Wer sie nach Velmor doch besiegt, findet eine Truhe; danach endet der Weg an einem Bergrutsch oder am offenen Moor.
+- **Die Tore** im Norden und zum Moor öffnen, sobald Hanne bzw. Matthes gewarnt hat.
 - **Vier Wege und der Wald** ergeben fünf, so viele wie die Kreidestriche im Zimmer. Niemand spricht das aus.
   Hier kann die Welt später weiterwachsen.
 - Bestehende Kämpfe ändern sich nicht. Nur Figuren warnen, Szenentexte beschreiben.

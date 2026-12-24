@@ -1,0 +1,63 @@
+{
+  "comment": "Szenentexte (docs/story.md, Abschnitt Szenentexte), Aufbau wie data/flavor/forest.json.",
+  "sight_depth": 5,
+  "sight_again": 40,
+  "arrive": {
+    "moor_1": [
+      [
+        "Das Tor fällt zu, und es klingt, als fiele es ins Wasser...",
+        "Es riecht nach Torf, nach Eisen und nach etwas Süßem, das schon länger hier liegt.",
+        "Unter euren Stiefeln gluckst der Boden. Er lässt sich Zeit damit."
+      ],
+      [
+        "Tote Bäume stehen bis zum Bauch im Schwarzen, das Moos hängt ihnen von den Ästen.",
+        "Dazwischen liegt ein Steg, Brett an Brett.",
+        "Daneben liegt nichts. Nur Wasser, glatt wie eine Tischplatte."
+      ],
+      [
+        "Eine Blase steigt auf und platzt...",
+        "Weiter hinten steigt noch eine auf. Dann eine dahinter.",
+        "Es ist eine gerade Linie."
+      ]
+    ]
+  },
+  "sight": {
+    "moor_choker": {
+      "any": [
+        [
+          "Eine Wurzel ragt aus dem Steg, dick wie ein Fass...",
+          "Sie ist bleich. Sie ist nass. Sie hebt sich.",
+          "Oben geht ein rundes Maul auf, voller Zähne bis weit hinunter."
+        ],
+        [
+          "Zwei lange Fäden tasten über die Bretter...",
+          "Sie zählen die Bohlen, eine nach der anderen, bis kurz vor eure Füße.",
+          "Der Moorwürger dreht sein Maul in eure Richtung. Augen hat er keine."
+        ],
+        [
+          "Der Steg hebt sich, nur ein wenig, und senkt sich wieder...",
+          "Schlamm läuft von etwas Hellem herunter, das immer länger wird.",
+          "Oben schmatzt es. Der Moorwürger hat euch gehört."
+        ]
+      ]
+    }
+  },
+  "places": {
+    "place_moor_steg": [
+      "Die Bretter geben nach, eine Handbreit...",
+      "Schwarzes Wasser quillt durch die Ritzen, läuft euch um die Stiefel und zieht sich zurück.",
+      "An einem Nagel hängt ein Ärmel."
+    ],
+    "moor_spades": [
+      "Sechs Spaten lehnen am Torf, sauber aufgereiht...",
+      "Der siebte Platz ist leer.",
+      "Vor jedem steht ein Napf. In einem schwimmt noch ein Löffel."
+    ],
+    "place_moor_end": [
+      "Das letzte Brett ragt ins Leere...",
+      "Vor euch liegt das Moor, schwarz bis dorthin, wo der Nebel anfängt.",
+      "Weit draußen leuchtet etwas. Dann nicht mehr."
+    ]
+  },
+  "walk": {}
+}

@@ -333,6 +333,20 @@ Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst** (1:1, 1K
 Ohne neue Generierung (`tools/assets/town.py`): `biomes/town/skyline.png` (selbst gezeichnete Dächer, CC0)
 und `biomes/town/gate_view.png` (aus den Flächen oben zusammengesetzt).
 
+### KI-generierte Grafik: Nordpass und Moor (ElevenLabs)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst** (1:1, 1K, Qualität „medium“),
+**2026-12-24**, zwei Bilder und eine Bearbeitung. Palette `wilds-dark`, Gegner `monster-dark`.
+
+| Bild | Prompt (Kern) | Dateien |
+|---|---|---|
+| Gegner und Teile, 2×2, transparent | creature sheet for a very dark early 1990s first-person dungeon crawler, hand-painted VGA fantasy art: mountain troll, bog choker, rockslide, dead swamp tree | `monsters/pass/mountain_troll`, `monsters/moor/bog_choker`, `deco/pass/rockslide`, `biomes/moor/`: `tree_1`, `tree_2`, `tree_3` |
+| Flächen, 2×2 | surface texture sheet, same style: cliff face, cliff with trickle of water, pass gravel, moor ground | `biomes/pass/`: `wall`, `wall_2`, `floor`; `biomes/moor/floor` |
+| Kampfposen, 2×2, Bearbeitung des ersten Bilds | animation frames for the two creatures, only the pose changes | `mountain_troll_idle`, `_attack`, `bog_choker_idle`, `_attack` |
+
+Ohne neue Generierung (`tools/assets/wilds.py`): `biomes/moor/water_1`, `water_2` (aus dem Seewasser
+`assets/gfx/water/`) und `biomes/moor/planks` (aus dem Holz des Stadttors).
+
 ### KI-generierte Grafik: Porträts (ElevenLabs, #80)
 
 Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, 1:1, **2026-12-21**,
@@ -427,6 +441,9 @@ entfernt, Spitze auf −3 dBFS, mono, Ogg Vorbis. Die MP3-Master liegen nicht im
 | `assets/sfx/monster/wolf.ogg` | Wolf aggressive snarl and short bark growl, close, outdoors forest | 1.3 |
 | `assets/sfx/monster/wraith.ogg` | Wraith chilling high shriek with cold wind rush, ghostly, short, reverberant crypt | 1.6 |
 | `assets/sfx/monster/zombie.ogg` | Zombie slow low guttural moan and groan, rotten wet breath, close, crypt | 1.6 |
+
+Aus vorhandenen Lauten abgeleitet, tiefer und langsamer: `mountain_troll.ogg` (aus `ogre.ogg`),
+`bog_choker.ogg` (aus `slime.ogg`).
 
 **Zufällige Umgebungsgeräusche (#75, Testsatz und Serie)** – gleiche Ausnahme, gleiches Modell
 (`eleven_text_to_sound_v3`, `prompt_influence` 0.5, eine Variante), **2026-12-21**.

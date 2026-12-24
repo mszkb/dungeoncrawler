@@ -925,17 +925,21 @@ func _rebuild_entities() -> void:
 				node = _make_flat(tex, cell, int(e.get("facing", Dir.N)), false)
 				_wall_deco.add_child(node)
 			"floor":
-				node = _make_flat(tex, cell, Dir.N, true)
+				node = _make_flat(
+					tex, cell, Dir.N, true, float(props.get("floor_size", FLOOR_SPRITE_SIZE))
+				)
 				_wall_deco.add_child(node)
 		node.name = "E_" + eid.validate_node_name()
 		entity_nodes[eid] = node
 
 
-func _make_flat(tex: Texture2D, cell: Vector2i, dir: int, on_floor: bool) -> MeshInstance3D:
+func _make_flat(
+	tex: Texture2D, cell: Vector2i, dir: int, on_floor: bool, size := FLOOR_SPRITE_SIZE
+) -> MeshInstance3D:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	if on_floor:
-		var h := FLOOR_SPRITE_SIZE * 0.5
+		var h := size * 0.5
 		var cx := (cell.x + 0.5) * CELL
 		var cz := (cell.y + 0.5) * CELL
 		var y := 0.01

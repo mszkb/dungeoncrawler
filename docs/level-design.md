@@ -144,9 +144,23 @@ Optional, Entwurf und Annahmen: [`docs/gruft-entwurf.md`](gruft-entwurf.md).
   geht es nicht, die Herbergstür ist von außen vernagelt.
 - **Waldtor** (Osten): `requires` = Quest `main_names` begonnen. Dahinter `exit_forest` nach
   `forest_1` (2, 20). Zurück führt dort `exit_town` (1, 20).
-- **Nord-, West-, Moor- und Südtor:** `mechanism` ohne Schalter, also zu
-  ([`weltplan.md`](weltplan.md)). Vor jedem warnt oder brummt jemand, nur das Südtor hat ein Schild.
+- **Nord- und Moortor:** `requires` = Warnung von Hanne (`town_carter:trolls`) bzw. Matthes
+  (`town_peat:choker`) gehört. Dahinter `pass_1` und `moor_1`.
+- **West- und Südtor:** `mechanism` ohne Schalter, also zu ([`weltplan.md`](weltplan.md)).
 - Zauber „nach Hause“: Projekteinstellung `game/home_map` (`town_1`).
+
+### Nordpass (`pass_1`) und Moor (`moor_1`)
+
+![Nordpass](images/pass_trolls.png) ![Moor](images/moor_choker.png)
+
+- Kleine Sackgassen mit je einem festen Wächter (`move: static`) auf dem einzigen Weg: zwei Bergtrolle
+  bei (4, 6), ein Moorwürger bei (5, 9). Keine Zufallskämpfe. Am Wächter vorbei führt auch über das
+  Wasser kein Weg.
+- **Stärke:** mit Stufe 7 (Velmor) nicht zu gewinnen, ab etwa Stufe 10 bis 12 machbar. `speed` 1, daher
+  gelingt ein Fluchtversuch auf Stufe 1 zu rund 74 %, und jede Figur darf es je Runde versuchen
+  (`tests/levels/test_wilds.gd`).
+- Dahinter je eine Truhe und das Wegende: Bergrutsch bzw. abgebrochener Steg im offenen Moor.
+- Der Steg besteht aus `deco` mit `floor_sprite` und `floor_size: 1.0`.
 
 ### Kölner Dom, der erste Turm (`tower_1`)
 

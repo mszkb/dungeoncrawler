@@ -1,0 +1,63 @@
+{
+  "comment": "Szenentexte (docs/story.md, Abschnitt Szenentexte), Aufbau wie data/flavor/forest.json.",
+  "sight_depth": 5,
+  "sight_again": 40,
+  "arrive": {
+    "pass_1": [
+      [
+        "Hinter euch fallen drei Balken zurück in ihre Halter...",
+        "Der Wind kommt von vorn und riecht nach kaltem Stein und nach nassem Fell.",
+        "Irgendwo rollt ein Kiesel. Er rollt lange."
+      ],
+      [
+        "Der Fels steht zu beiden Seiten so hoch, dass der Himmel nur noch ein Riss ist.",
+        "Wagenspuren führen den Weg hinauf, zwei tiefe Rinnen nebeneinander.",
+        "Zurück führt keine."
+      ],
+      [
+        "Etwas atmet...",
+        "Es atmet ein, und der Staub auf dem Weg rutscht bergauf.",
+        "Dann atmet es aus. Der Staub kommt zurück."
+      ]
+    ]
+  },
+  "sight": {
+    "pass_trolls": {
+      "any": [
+        [
+          "Der Fels vor euch kratzt sich...",
+          "Es bröselt. Zwei kleine helle Augen gehen darin auf.",
+          "Ein Bergtroll. Dahinter schiebt sich ein zweiter Fels in die Lücke."
+        ],
+        [
+          "Knochen knacken, langsam und gründlich...",
+          "Der Bergtroll kaut und schaut euch dabei an.",
+          "Der andere bekommt nichts ab. Er grollt, dass die Steine hüpfen."
+        ],
+        [
+          "Ein Schnarchen rollt den Weg herunter, dann noch eins, tiefer...",
+          "Das erste hört auf.",
+          "Der Bergtroll hebt den Kopf und stützt sich auf eine Wagenachse, als wäre sie ein Stock."
+        ]
+      ]
+    }
+  },
+  "places": {
+    "place_pass_bend": [
+      "Der Weg wird schmal...",
+      "In Kopfhöhe ziehen sich vier Kratzer durch den Fels, jeder so breit wie eine Hand.",
+      "Es ist nicht eure Kopfhöhe."
+    ],
+    "pass_wreck": [
+      "Ein Rad dreht sich noch...",
+      "Der Wagen dazu liegt auf der Seite, in der Mitte durchgebissen.",
+      "Ein Hafersack ist übrig. Unberührt."
+    ],
+    "pass_rockslide": [
+      "Steine liegen auf Steinen, bis hinauf in den Nebel...",
+      "Ganz oben löst sich einer, hüpft herunter und legt sich zu den anderen.",
+      "Danach ist es still."
+    ]
+  },
+  "walk": {}
+}

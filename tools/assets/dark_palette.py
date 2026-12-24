@@ -1,6 +1,6 @@
 """Erzeugt die dunklen Paletten aus den gemalten Bildern (#80), je 128 Farben mit einem fast
 schwarzen Grundton: assets/palettes/monster-dark.hex, deco-dark.hex (NPC-Figuren, Deko)
-interior-dark.hex (Keller, Gewölbe), town-dark.hex (Stadt),
+interior-dark.hex (Keller, Gewölbe), town-dark.hex (Stadt), wilds-dark.hex (Pass, Moor),
 ui-dark.hex (Porträts, Icons) und vfx-dark.hex (Effekte).
 Nur nach neuen Bögen nötig, danach `pipeline.py build <Filter>`.
 Aufruf: python3 tools/assets/dark_palette.py monster-dark|deco-dark|interior-dark|ui-dark|vfx-dark"""
@@ -18,7 +18,8 @@ BLACK = [4, 3, 5]
 
 
 def cells(name):
-    if name in ("interior-dark", "ui-dark", "vfx-dark", "tower-dark", "town-dark"):
+    if name in ("interior-dark", "ui-dark", "vfx-dark", "tower-dark", "town-dark",
+                "wilds-dark"):
         return
     if name == "monster-dark":
         for path, (sheet, grid, cell) in recipes.MONSTER_CELLS.items():
@@ -53,6 +54,14 @@ def main(name):
         parts = os.path.join(pipeline.SRC, "elevenlabs", "files", "town", "parts.png")
         imgs = [pipeline.painted_cell(parts, c, 96, 3, **p) for c, p in recipes.TOWN_PARTS.values()]
         imgs += [pipeline.interior(spec, 128) for spec in recipes.TOWN_SURFACES.values()]
+        for a in map(np.array, imgs):
+            seen.append(np.unique(a[a[..., 3] > 0][:, :3] // 6 * 6, axis=0))
+    if name == "wilds-dark":
+        import wilds  # noqa: PLC0415
+        sheet = os.path.join(pipeline.SRC, "elevenlabs", "files", "wilds", "creatures.png")
+        imgs = [pipeline.painted_cell(sheet, c, n, 2) for c, n in set(recipes.WILD_PARTS.values())]
+        imgs += [pipeline.interior(spec, 128) for spec in recipes.WILD_SURFACES.values()]
+        imgs += [wilds.bog_water("water_1", 128), wilds.planks(128)]
         for a in map(np.array, imgs):
             seen.append(np.unique(a[a[..., 3] > 0][:, :3] // 6 * 6, axis=0))
     if name == "ui-dark":

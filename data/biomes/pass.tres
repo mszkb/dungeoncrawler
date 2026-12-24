@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="BiomeTheme" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/render/biome_theme.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/door.png" id="door"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/door_open.png" id="door_open"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/grate.png" id="grate"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/pit.png" id="pit"]
+[ext_resource type="Texture2D" path="res://assets/gfx/sky/clouds.png" id="clouds"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/pass/wall.png" id="cliff"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/pass/wall_2.png" id="cliff_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/pass/floor.png" id="gravel"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/w7/far_silhouette.png" id="far"]
+
+[resource]
+script = ExtResource("1_script")
+id = "pass"
+display_name = "Nordpass"
+door = ExtResource("door")
+door_open = ExtResource("door_open")
+grate = ExtResource("grate")
+pit = ExtResource("pit")
+has_ceiling = false
+sky_color = Color(0.1020, 0.1686, 0.1490, 1)
+fog_color = Color(0.1020, 0.1686, 0.1490, 1)
+light_radius = 5.0
+ambient = 0.3
+light_steps = 5
+light_curve = 1.2
+flicker = 0.0
+day_night = true
+backdrop_offset = 20
+backdrop_scale = 1
+far_silhouette = true
+clouds = ExtResource("clouds")
+clouds_scale = 1
+wall = ExtResource("cliff")
+wall_variants = Array[Texture2D]([ExtResource("cliff"), ExtResource("cliff_2")])
+floor_tex = ExtResource("gravel")
+backdrop = ExtResource("far")
+light_full = 1.6
+music = "res://assets/music/forest.ogg"
+ambient_sound = "res://assets/sfx/ambient/weather/wind.ogg"
+step_sfx = "res://assets/sfx/step_cellar.ogg"
+upper_walls = Array[Texture2D]([ExtResource("cliff")])

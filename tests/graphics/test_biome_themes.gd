@@ -1,7 +1,7 @@
 extends GutTest
 ## Biome nutzen echte Assets (keine Platzhalter) und verweisen auf vorhandenes Audio.
 
-const BIOMES := ["forest", "cellar", "vault", "tower", "town"]
+const BIOMES := ["forest", "cellar", "vault", "tower", "town", "pass", "moor"]
 ## Im Turm spielt keine Musik (docs/story.md)
 const SILENT := ["tower"]
 ## Kantenlänge der gemalten Flächen (#80); wall und floor im Wald sind noch 64 px

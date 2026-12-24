@@ -950,6 +950,12 @@ def run_recipe(path, r, size):
         img = quantize(town.gate_view(size[0]), dark_palette("town-dark"))
         img.save(_mk(path))
         return img
+    if "wilds" in r:  # Moorwasser und Bohlensteg (wilds.py)
+        import wilds  # noqa: PLC0415
+        make = wilds.planks(size[0]) if r["wilds"] == "planks" else wilds.bog_water(r["wilds"], size[0])
+        img = quantize(make, dark_palette("wilds-dark"))
+        img.save(_mk(path))
+        return img
     if "interior" in r or "pose" in r:
         if "interior" in r:  # Keller und Gewölbe
             img = quantize(interior(r, size[1]), dark_palette(r.get("pal", "interior-dark")))
@@ -986,6 +992,13 @@ def run_recipe(path, r, size):
         if r.get("flip"):  # Hebel unten = Hebel oben gespiegelt
             img = img.transpose(Image.FLIP_TOP_BOTTOM)
             img = ImageChops.offset(img, 0, r["flip"])
+        if r.get("mirror"):  # zweite Variante, seitenverkehrt
+            img = img.transpose(Image.FLIP_LEFT_RIGHT)
+        if r.get("slim", 1.0) < 1.0:  # schmalere Variante, gleiche Höhe
+            w = round(size[0] * r["slim"])
+            slim = Image.new("RGBA", img.size)
+            slim.paste(img.resize((w, size[1]), Image.NEAREST), ((size[0] - w) // 2, 0))
+            img = slim
         if "dent" in r:
             img = dent(img, *r["dent"])
         if "gain" in r:  # helle Motive (Marmor) dämpfen

@@ -25,7 +25,16 @@ const SHOTS := [
 	["vault_seal_door", "vault_1", 15, 13, Dir.N],
 ]
 const MAPS := [
-	"forest_1", "crypt_1", "cellar_1", "cellar_2", "vault_1", "tower_1", "inn_1", "town_1"
+	"forest_1",
+	"crypt_1",
+	"cellar_1",
+	"cellar_2",
+	"vault_1",
+	"tower_1",
+	"inn_1",
+	"town_1",
+	"pass_1",
+	"moor_1"
 ]
 
 var out_dir := "user://screenshots/levels"

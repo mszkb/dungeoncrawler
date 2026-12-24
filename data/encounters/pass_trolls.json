@@ -1,0 +1,13 @@
+{
+  "id": "pass_trolls",
+  "name": "Bergtrolle",
+  "biome": "pass",
+  "level": 10,
+  "monsters": [
+    {
+      "id": "mountain_troll",
+      "count": 2
+    }
+  ],
+  "no_flee": false
+}

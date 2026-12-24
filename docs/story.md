@@ -25,7 +25,7 @@ erinnert. Er ist eitel, pedantisch, korrigiert gern die Grammatik der Party und
 hält sich für den Helden der Geschichte.
 
 **Die Party.** Eine Gruppe glückloser Abenteurer, angelockt von einem Aushang
-des Dorfvorstehers (*„Belohnung: 300 Gold. Und ein Name, falls noch übrig.“*).
+des Vorstehers (*„Belohnung: 300 Gold. Und ein Name, falls noch übrig.“*).
 Sie ist noch nicht betroffen, weil sie fremd ist. Niemand in der Mark kennt ihre
 Namen, also kann Velmor sie auch nicht stehlen. Das macht sie zu den Einzigen,
 die ins Gewölbe gehen können.
@@ -41,7 +41,7 @@ zurück. Entwurf und Entscheidungen: [`story-paket-b.md`](story-paket-b.md).
 
 | Biom | Karte | Ziel | Wendepunkt |
 |---|---|---|---|
-| **Stadt** (Hagenbrück) | `town_1` | Den Auftrag annehmen, durch das Waldtor hinaus | Anselm schickt die Gruppe zum Turm im Wald. Die vier anderen Tore bleiben zu. |
+| **Stadt** (Hagenbrück) | `town_1` | Den Auftrag annehmen, durch das Waldtor hinaus | Anselm schickt die Gruppe zum Turm im Wald. Zum Pass und ins Moor geht es erst nach einer Warnung, und dort steht etwas viel zu Starkes. West- und Südtor bleiben zu. |
 | **Wald** (Düsterforst) | `forest_1` | Den Weg zum Krummen Krug finden, erste Schemen, Hinweise sammeln | Der Einsiedler erkennt, dass die Schemen Menschen ohne Namen sind. Der befreite Händler hat gesehen, wie ein „Mann ohne Kerze“ in den Keller des Wirtshauses stieg. |
 | **Keller** (Krummer Krug) | `cellar_1` | Durch den verfallenen Keller zur Abtei-Treppe | Der Geist des Braumeisters und die verschüttete Wache verraten, wie man das Siegel des Gewölbes öffnet: mit dem **Gewölbeschlüssel** der Wache und dem **Losungswort**, das der Geist kennt. |
 | **Gewölbe** (Abtei) | `vault_1` | Velmor stellen, das Namensbuch zurückgewinnen | Die Chronistin verrät Velmors Schwäche: Er kann nicht ertragen, wenn man ihn bei seinem eigenen, längst vergessenen Namen nennt (**„Wendelin“**). Mit ihm geschwächt, kommt es zum Endkampf. |
@@ -52,7 +52,7 @@ niemand. Das ändert sich, sobald die Gruppe den ersten Turm öffnet.
 **Finale/Outro.** Velmor zerfällt zu Staub und Tintenflecken. Sein eisernes Lineal ist die zweite
 Hälfte dessen, was den Turm im Wald öffnet. Es wird Nacht, und die Gruppe geht zurück nach Hagenbrück. Die Namen
 fließen ins Namensbuch zurück, und oben im Wirtshaus erinnert sich die Wirtin an
-den Namen ihres Hundes (Knurrhahn). Der Dorfvorsteher zahlt, verwechselt aber die
+den Namen ihres Hundes (Knurrhahn). Der Vorsteher zahlt, verwechselt aber die
 Namen der Party. Ende mit Augenzwinkern.
 
 ## Wer spricht? (Textregeln)
@@ -195,7 +195,7 @@ Der Hauptweg hängt an keiner Frage. Formate: `data/finds/README.md`,
 | **Magister Velmor, der Kerzenlose** | Endboss im Gewölbe | eitel, pedantisch, korrigiert Grammatik; hält sich für den Helden |
 | **Der Fährmann** | setzt am Fluss im Wald die Toten über, wenn er ihren Namen kennt | müde, höflich, trocken; weder böse noch der Tod |
 | **Line** | Bertas vergessene Tochter (nur Texte) | hat Angst im Dunkeln |
-| **Dorfvorsteher Anselm** | Auftraggeber auf dem Markt, zahlt am Ende | wohlmeinend, vergesslich |
+| **Vorsteher Anselm** | Auftraggeber auf dem Markt, zahlt am Ende | wohlmeinend, vergesslich |
 | **Torwache Ott** | steht am Waldtor | wortkarg, schläft im Stehen |
 | **Wenzel** | steht am Westtor. Warum es zu ist? „Weil es zu ist.“ | zufrieden mit dieser Antwort |
 | **Fuhrfrau Hanne** | am Nordtor, ihr Wagen ist zerbeult; warnt vor den Trollen, verkauft Fackeln und Proviant | trocken, handfest |

@@ -2,7 +2,16 @@ extends GutTest
 ## Inhaltliche Kartenprüfung (#4, #50) – für alle ausgelieferten Karten und Negativfälle.
 
 const LEVEL_MAPS := [
-	"forest_1", "cellar_1", "cellar_2", "vault_1", "crypt_1", "tower_1", "inn_1", "town_1"
+	"forest_1",
+	"cellar_1",
+	"cellar_2",
+	"vault_1",
+	"crypt_1",
+	"tower_1",
+	"inn_1",
+	"town_1",
+	"pass_1",
+	"moor_1"
 ]
 const BIOMES := {
 	"forest_1": "forest",
@@ -13,6 +22,8 @@ const BIOMES := {
 	"tower_1": "tower",
 	"inn_1": "inn",
 	"town_1": "town",
+	"pass_1": "pass",
+	"moor_1": "moor",
 }
 
 ## Kleine Karte: Start links, Ausgang rechts hinter verschlossener Tür.
@@ -38,6 +49,8 @@ const LOCKED := {
 }
 ## Sichtbare Gegner, die einen Weg versperren (#83): [Feld des Gegners, Feld dahinter].
 const BLOCKERS := {
+	"pass_1": [[Vector2i(4, 6), Vector2i(3, 2)]],
+	"moor_1": [[Vector2i(5, 9), Vector2i(5, 15)]],
 	"forest_1":
 	[
 		[Vector2i(1, 6), Vector2i(1, 2)],

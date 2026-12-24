@@ -184,7 +184,7 @@ func test_all_scene_texts_fit() -> void:
 	var box: Control = layout.dialog_box
 	bar.push_text(&"t")
 	var label: Label = box.get_node("%TextLabel")
-	for biome: String in ["forest", "cellar", "vault", "inn", "tower", "town"]:
+	for biome: String in ["forest", "cellar", "vault", "inn", "tower", "town", "pass", "moor"]:
 		var data := SceneFlavor.load_data(biome)
 		var pages: PackedStringArray = []
 		for paragraphs: Array in data["arrive"].values():

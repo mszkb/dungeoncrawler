@@ -1,0 +1,13 @@
+{
+  "id": "moor_choker",
+  "name": "Moorwürger",
+  "biome": "moor",
+  "level": 10,
+  "monsters": [
+    {
+      "id": "bog_choker",
+      "count": 1
+    }
+  ],
+  "no_flee": false
+}

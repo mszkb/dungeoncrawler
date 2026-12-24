@@ -1,0 +1,58 @@
+{
+  "id": "mountain_troll",
+  "name": "Bergtroll",
+  "biome": "pass",
+  "level": 10,
+  "sprite": "res://assets/gfx/monsters/pass/mountain_troll.png",
+  "hp": 240,
+  "attack": 40,
+  "defense": 9,
+  "speed": 1,
+  "magic": 0,
+  "row": 0,
+  "ai": "aggressive",
+  "attack_type": "physical",
+  "xp": 260,
+  "gold": [
+    20,
+    45
+  ],
+  "resist": {
+    "physical": 0.8,
+    "ice": 0.5,
+    "fire": 1.2
+  },
+  "immune": [
+    "fear"
+  ],
+  "tags": [
+    "giant",
+    "miniboss"
+  ],
+  "loot": [
+    {
+      "material": "bone",
+      "chance": 0.9,
+      "count": [
+        2,
+        4
+      ]
+    },
+    {
+      "item": "potion_heal",
+      "chance": 0.5,
+      "count": 1,
+      "rarity": "uncommon"
+    }
+  ],
+  "abilities": [
+    {
+      "id": "trunk_swing",
+      "name": "Baumstammhieb",
+      "chance": 0.3,
+      "kind": "attack",
+      "range": "melee",
+      "damage_mult": 1.6
+    }
+  ]
+}

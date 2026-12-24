@@ -430,6 +430,30 @@
    96,
    96
   ],
+  "res://assets/gfx/monsters/pass/mountain_troll.png": [
+   184,
+   184
+  ],
+  "res://assets/gfx/monsters/pass/mountain_troll_idle.png": [
+   184,
+   184
+  ],
+  "res://assets/gfx/monsters/pass/mountain_troll_attack.png": [
+   220,
+   220
+  ],
+  "res://assets/gfx/monsters/moor/bog_choker.png": [
+   176,
+   176
+  ],
+  "res://assets/gfx/monsters/moor/bog_choker_idle.png": [
+   176,
+   176
+  ],
+  "res://assets/gfx/monsters/moor/bog_choker_attack.png": [
+   212,
+   212
+  ],
   "res://assets/gfx/npc/merchant.png": [
    96,
    96
@@ -1870,6 +1894,50 @@
    64,
    64
   ],
+  "res://assets/gfx/biomes/pass/wall.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/pass/wall_2.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/pass/floor.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/moor/floor.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/moor/water_1.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/moor/water_2.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/moor/planks.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/moor/tree_1.png": [
+   160,
+   160
+  ],
+  "res://assets/gfx/biomes/moor/tree_2.png": [
+   160,
+   160
+  ],
+  "res://assets/gfx/biomes/moor/tree_3.png": [
+   160,
+   160
+  ],
+  "res://assets/gfx/deco/pass/rockslide.png": [
+   128,
+   128
+  ],
   "res://assets/gfx/weather/rain_1.png": [
    2,
    8
@@ -2132,6 +2200,8 @@
   "res://assets/sfx/monster/wolf.ogg",
   "res://assets/sfx/monster/wraith.ogg",
   "res://assets/sfx/monster/zombie.ogg",
+  "res://assets/sfx/monster/mountain_troll.ogg",
+  "res://assets/sfx/monster/bog_choker.ogg",
   "res://assets/sfx/random/forest_owl.ogg",
   "res://assets/sfx/random/forest_wolf.ogg",
   "res://assets/sfx/random/forest_branch.ogg",

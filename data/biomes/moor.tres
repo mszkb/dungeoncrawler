@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="BiomeTheme" load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/render/biome_theme.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/door.png" id="door"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/door_open.png" id="door_open"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/grate.png" id="grate"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/pit.png" id="pit"]
+[ext_resource type="Texture2D" path="res://assets/gfx/sky/clouds.png" id="clouds"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/stone.png" id="old_wall"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/moor/floor.png" id="peat"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/w7/far_silhouette.png" id="far"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/moor/tree_1.png" id="tree_1"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/moor/tree_2.png" id="tree_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/moor/tree_3.png" id="tree_3"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/moor/water_1.png" id="bog_1"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/moor/water_2.png" id="bog_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/twigs_1.png" id="tu1"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/twigs_2.png" id="tu2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/twigs_3.png" id="tu3"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/reeds_1.png" id="re1"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/reeds_2.png" id="re2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/reeds_3.png" id="re3"]
+
+[resource]
+script = ExtResource("1_script")
+id = "moor"
+display_name = "Moor"
+door = ExtResource("door")
+door_open = ExtResource("door_open")
+grate = ExtResource("grate")
+pit = ExtResource("pit")
+has_ceiling = false
+sky_color = Color(0.1020, 0.1686, 0.1490, 1)
+fog_color = Color(0.1020, 0.1686, 0.1490, 1)
+light_radius = 5.0
+ambient = 0.3
+light_steps = 5
+light_curve = 1.2
+flicker = 0.0
+day_night = true
+backdrop_offset = 20
+backdrop_scale = 1
+far_silhouette = true
+clouds = ExtResource("clouds")
+clouds_scale = 1
+wall = ExtResource("old_wall")
+wall_variants = Array[Texture2D]([ExtResource("old_wall")])
+floor_tex = ExtResource("peat")
+floor_variants = Array[Texture2D]([ExtResource("peat")])
+floor_blend = false
+backdrop = ExtResource("far")
+light_full = 1.4
+music = "res://assets/music/forest.ogg"
+ambient_sound = "res://assets/sfx/ambient/forest.ogg"
+step_sfx = "res://assets/sfx/step_forest.ogg"
+wall_sprites = Array[Texture2D]([ExtResource("tree_1"), ExtResource("tree_2"), ExtResource("tree_3"), ExtResource("tree_1"), ExtResource("tree_2")])
+wall_sprite_width = 1.6
+wall_sprite_jitter = 0.35
+clutter_sprites = Array[Texture2D]([ExtResource("tu1"), ExtResource("tu2"), ExtResource("tu3")])
+clutter_size = 0.35
+clutter_per_cell = 2
+water_tex = ExtResource("bog_1")
+water_tex_2 = ExtResource("bog_2")
+shore_wobble = 0.35
+water_clutter_per_cell = 2
+water_clutter = Array[Texture2D]([ExtResource("re1"), ExtResource("re2"), ExtResource("re3")])
+water_reflect = 0.1

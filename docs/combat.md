@@ -254,6 +254,7 @@ Flag gesetzt, werden HP/Angriff/Verteidigung/XP skaliert (`encounter.weakened`).
 | Wald | `forest_wolves`, `forest_spiders`, `forest_boars`, `forest_highwaymen`, `forest_bandits` (Käfig, Loot `cage_key`), `forest_treant`, `forest_druids`, `forest_ogre` (Mini-Boss) | `forest_paths`, `forest_random` |
 | Keller | `cellar_rats`, `cellar_bats`, `cellar_slimes`, `cellar_skeletons`, `cellar_ghouls`, `cellar_cultists`, `cellar_rat_king` (Mini-Boss) | `cellar_halls`, `cellar_sewers`, `cellar_random` |
 | Gewölbe | `vault_skeletons`, `vault_zombies`, `vault_ghosts`, `vault_golem`, `vault_golems`, `vault_guard`, `vault_guardians`, **`vault_boss`** (Endboss Magister Velmor + 2 Tintenschemen, keine Flucht, Flag `velmor_weakened`) | `vault_crypt`, `vault_random` |
+| Nordpass, Moor | `pass_trolls` (2 Bergtrolle), `moor_choker`: viel zu starke Wächter mit `speed` 1, Flucht erlaubt | keine |
 | Aliase | `vault_lich`, `vault_boss_lich` → `vault_boss`; `skeletons_weak` → `cellar_skeletons` | |
 
 ### Sichtbare Gegner (`monster_spawn`)

@@ -15,6 +15,7 @@ const BOOK_PAGE := "res://assets/gfx/ui/book_page.png"
 const INTERIOR_PALETTE := "res://assets/palettes/interior-dark.hex"
 const TOWER_PALETTE := "res://assets/palettes/tower-dark.hex"
 const TOWN_PALETTE := "res://assets/palettes/town-dark.hex"
+const WILDS_PALETTE := "res://assets/palettes/wilds-dark.hex"
 ## Der erste passende Pfad gilt; Boden-Clutter bleibt bei Resurrect 64.
 const DARK := {
 	"res://assets/gfx/biomes/cellar/clutter/": PALETTE,
@@ -24,6 +25,9 @@ const DARK := {
 	"res://assets/gfx/biomes/tower/": TOWER_PALETTE,
 	"res://assets/gfx/biomes/town/": TOWN_PALETTE,
 	"res://assets/gfx/deco/town/": TOWN_PALETTE,
+	"res://assets/gfx/biomes/pass/": WILDS_PALETTE,
+	"res://assets/gfx/biomes/moor/": WILDS_PALETTE,
+	"res://assets/gfx/deco/pass/": WILDS_PALETTE,
 	"res://assets/gfx/deco/vault/niche.png": INTERIOR_PALETTE,
 	"res://assets/gfx/deco/forest/tower": TOWER_PALETTE,
 	"res://assets/gfx/deco/vault/pin_table.png": TOWER_PALETTE,
@@ -62,6 +66,7 @@ func before_all() -> void:
 		VFX_PALETTE,
 		TOWER_PALETTE,
 		TOWN_PALETTE,
+		WILDS_PALETTE,
 		BOOKS_PALETTE
 	]:
 		_dark[path] = _read(path)

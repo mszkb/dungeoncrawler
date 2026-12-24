@@ -88,9 +88,7 @@ func test_commission_can_be_declined_and_asked_again() -> void:
 func test_other_gates_stay_closed() -> void:
 	_accept()
 	for spot: Array in [
-		[Vector2i(9, 1), Dir.N],
 		[Vector2i(1, 9), Dir.W],
-		[Vector2i(5, 17), Dir.S],
 		[Vector2i(13, 17), Dir.S],
 	]:
 		_use(spot[0], spot[1])

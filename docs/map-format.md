@@ -33,7 +33,7 @@ Prüfen: `MapLoader.last_errors` bzw. Test `test_all_shipped_maps_valid`.
 |---|---|---|
 | `format` | nein (1) | Formatversion |
 | `id` | ja | eindeutige Karten-ID = Dateiname |
-| `biome` | ja | ID eines `BiomeTheme` in `data/biomes/` (`forest`, `cellar`, `vault`, `tower`, `town`) |
+| `biome` | ja | ID eines `BiomeTheme` in `data/biomes/` (`forest`, `cellar`, `vault`, `tower`, `town`, `pass`, `moor`) |
 | `width`/`height` | empfohlen | sonst aus `layout` abgeleitet |
 | `start` | ja | Startposition + Blickrichtung |
 | `layout` | ja | Zeichenraster, s. u. |
@@ -84,6 +84,7 @@ Konventionen für `props`, die die Engine bereits versteht:
 |---|---|
 | `blocks: true` | Feld nicht betretbar (Truhe, Fass, Statue, sichtbarer Gegner) |
 | `sprite: "res://…png"` | Billboard auf dem Boden, `sprite_size` (Standard 0.8 Tiles; Monster nach Bildhöhe: 96 px = 0.8, unter Decken höchstens 0.96) |
+| `floor_sprite: "res://…png"` | flach auf dem Boden, `floor_size` = Kantenlänge in Tiles (Standard 0.6; Bohlensteg 1.0) |
 | `wall_sprite: "res://…png"` | flaches Bild vor der Wand an Seite `facing` der Zelle (Hebel, Schild, Fackel) |
 
 Reservierte Typen (Semantik liefert der jeweilige Bereich):

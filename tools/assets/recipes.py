@@ -180,6 +180,7 @@ MONSTER_SHEETS = {
     "dark_3": (2, ["forest/treant", "cellar/cultist", "vault/ghost", "vault/wraith"]),
     "dark_4": (2, ["vault/ink_shade", "vault/rune_golem", "vault/skeleton_archer",
                    "vault/lich"]),
+    "../wilds/creatures": (2, ["pass/mountain_troll", "moor/bog_choker", None, None]),
 }
 # Nur in Karten verwendet, gleiches Motiv
 MONSTER_SAME = {"cellar/skeleton": "vault/skeleton", "vault/golem": "vault/rune_golem",
@@ -203,6 +204,8 @@ POSE_SHEETS = {
     "dark_3": (3, [_m + _p for _m in MONSTER_SHEETS["dark_3"][1] for _p in ("_idle", "_attack")]),
     "dark_4": (3, [_m + _p for _m in MONSTER_SHEETS["dark_4"][1] for _p in ("_idle", "_attack")]),
     "rat_king": (2, ["cellar/rat_king_idle", "cellar/rat_king_attack"]),
+    "wilds": (2, [_m + _p for _m in MONSTER_SHEETS["../wilds/creatures"][1] if _m
+                  for _p in ("_idle", "_attack")]),
 }
 MONSTER_POSES = [_id for _g, _ids in POSE_SHEETS.values() for _id in _ids]
 for _s, (_g, _ids) in POSE_SHEETS.items():
@@ -306,6 +309,26 @@ for _c, _n in enumerate(TOWN_FOLK):
     r(f"res://assets/gfx/npc/{_n}.png", painted=TN + "figures.png", cell=_c, grid=2,
       pal="deco-dark")
     r(f"res://assets/gfx/portraits/npc_{_n}.png", cell=_c, dark_portrait=TN + "portraits.png")
+
+# ------------------------------------------------------------------ Nordpass und Moor (KI)
+# Flächen als 2×2-Bogen ohne Lücken; Felssturz und Moorbaum aus dem Bogen der beiden Gegner.
+# Palette wilds-dark.hex (Gegner monster-dark). Wasser und Steg: wilds.py.
+WI = "elevenlabs:wilds/"
+_wild = dict(interior=WI + "surfaces.png", surfaces=2, pal="wilds-dark")
+WILD_SURFACES = {
+    "pass/wall": {**_wild, "cell": 0, "bright": 0.2}, "pass/wall_2": {**_wild, "cell": 1, "bright": 0.19},
+    "pass/floor": {**_wild, "cell": 2, "bright": 0.17}, "moor/floor": {**_wild, "cell": 3, "bright": 0.13},
+}
+for _n, _spec in WILD_SURFACES.items():
+    r(B + _n + ".png", **_spec)
+WILD_PARTS = {"biomes/moor/tree_1": (3, 160), "biomes/moor/tree_2": (3, 160),
+              "biomes/moor/tree_3": (3, 160),
+              "deco/pass/rockslide": (2, 128)}
+for _n, (_c, _size) in WILD_PARTS.items():
+    r(f"res://assets/gfx/{_n}.png", painted=WI + "creatures.png", cell=_c, grid=2,
+      pal="wilds-dark", gain=0.8, mirror=_n.endswith("_2"), slim=0.6 if _n.endswith("_3") else 1.0)
+for _n in ("water_1", "water_2", "planks"):
+    r(B + f"moor/{_n}.png", wilds=_n)
 
 # ------------------------------------------------------------------ NPCs & Portraits
 # Gemalte NPC-Figuren und Deko (#80, KI) im Stil der Monster: 3×3-Bögen

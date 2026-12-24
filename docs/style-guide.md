@@ -55,6 +55,8 @@ Regeln:
 | **Gewölbe** (`vault`) | blauschwarzer Quader, matte Runen, Bronze (`interior-dark`) | Blauschwarz `#0a0a1a` | kalt, kurzer Vollicht-Bereich (0.6), leichtes Flackern |
 | **Turm** (`tower`) | große glatte Quader, Rost, schwarze Balkendecke (`tower-dark`) | fast schwarz `#06080c` (Karte) | wie Gewölbe, keine Musik |
 | **Stadt** (`town`) | rußiges Fachwerk, grauer Quader, nasses Pflaster (`town-dark`) | Nebelgrün `#1a2b26`, Himmel | wie Wald, Tag und Nacht |
+| **Nordpass** (`pass`) | grauer Granit, zwei Stockwerke hoch, Schotter (`wilds-dark`) | Nebelgrün `#1a2b26`, schmaler Himmel | wie Stadt |
+| **Moor** (`moor`) | tote Bäume, Torf, schwarzes Wasser (`wilds-dark`) | Nebelgrün `#1a2b26`, Himmel | wie Wald |
 
 **Stadt:** `TownWalls` setzt auf jede Hauswand ein Obergeschoss und ein geneigtes Dach, am Kartenrand
 steht die Stadtmauer. In der Ferne nur einfarbige Dächer (`skyline.png`).

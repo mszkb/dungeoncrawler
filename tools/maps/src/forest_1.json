@@ -284,7 +284,7 @@
       "x": 4,
       "y": 19,
       "props": {
-        "text": "„Mutige gesucht. Belohnung: 300 Gold. Und ein Name, falls noch übrig. Anselm, Dorfvorsteher.“",
+        "text": "„Mutige gesucht. Belohnung: 300 Gold. Und ein Name, falls noch übrig. Anselm, Vorsteher.“",
         "sprite": "res://assets/gfx/deco/common/sign.png",
         "blocks": true
       }

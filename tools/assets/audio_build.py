@@ -81,6 +81,9 @@ MONSTER = {m: (EL + m + ".mp3", {"gain": -2}) for m in [
     "ghoul", "giant_rat", "giant_spider", "ink_shade", "ogre", "rat", "rat_king",
     "rune_golem", "skeleton", "skeleton_archer", "slime", "treant", "velmor", "wolf",
     "wraith", "zombie"]}
+# Ohne neue Generierung: Laute verwandter Gegner, tiefer und langsamer
+MONSTER["mountain_troll"] = ("repo:ogre.ogg", {"speed": 0.72, "gain": -1})
+MONSTER["bog_choker"] = ("repo:slime.ogg", {"speed": 0.55, "gain": -1})
 # Zufällige Umgebungsgeräusche je Biom (#75, KI-generiert mit ElevenLabs Sound Effects v3,
 # Prompts in CREDITS.md). Lautheitsnormalisiert auf -24 LUFS (leiser als Spiel-SFX, wirkt
 # entfernt), Master nur lokal unter build/asset_src/elevenlabs/files/ambient/.
@@ -119,6 +122,8 @@ MUSIC = {
 
 def _src(spec):
     pack, rel = spec.split(":", 1)
+    if pack == "repo":  # fertiger Laut aus dem Repo
+        return os.path.join(ROOT, "assets", "sfx", "monster", rel)
     return os.path.join(SRC, pack, "files", rel)
 
 

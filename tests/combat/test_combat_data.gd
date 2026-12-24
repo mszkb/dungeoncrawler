@@ -5,6 +5,8 @@ const REQUIRED := [
 	"id", "name", "sprite", "hp", "attack", "defense", "speed", "xp", "loot", "abilities", "biome"
 ]
 const BIOMES := ["forest", "cellar", "vault"]
+## Einzelne starke Wächter ohne Zufallskämpfe (docs/weltplan.md)
+const GUARDED := ["pass", "moor"]
 
 
 func before_all() -> void:
@@ -17,7 +19,7 @@ func test_monsters_follow_contract() -> void:
 		var m := CombatData.monster(mid)
 		for key in REQUIRED:
 			assert_true(m.has(key), "%s: Feld %s fehlt" % [mid, key])
-		assert_true(str(m["biome"]) in BIOMES, "%s: Biom" % mid)
+		assert_true(str(m["biome"]) in BIOMES + GUARDED, "%s: Biom" % mid)
 		assert_true(str(m["sprite"]).begins_with("res://"), "%s: Sprite-Pfad" % mid)
 		assert_true(ResourceLoader.exists(CombatData.sprite_path(str(m["sprite"]))))
 		assert_gt(int(m["hp"]), 0)

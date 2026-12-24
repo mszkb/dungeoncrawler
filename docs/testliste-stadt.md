@@ -7,7 +7,7 @@ Neues Spiel und ein alter Spielstand. Zahlen in Klammern sind Kartenfelder.
 - [ ] Die Tür im Zimmer führt auf den Markt. Wirkt der Ort wie eine Stadt, dunkel genug und nicht verspielt?
 - [ ] Anselm (9, 11) steht im Blick. Ist nach dem Gespräch klar, was zu tun ist?
 - [ ] Waldtor (17, 9) vor dem Auftrag: zu, Ott schickt zum Vorsteher. Danach geht es auf.
-- [ ] Nordtor, Westtor, Moortor, Südtor bleiben zu. Machen Hanne und Matthes Angst vor dem, was draußen ist?
+- [ ] Westtor und Südtor bleiben zu. Nord- und Moortor: siehe [`testliste-pass-moor.md`](testliste-pass-moor.md). Machen Hanne und Matthes Angst vor dem, was draußen ist?
 - [ ] Wenzel am Westtor fragen, warum es zu ist.
 - [ ] Hanne verkauft Fackeln und Proviant. Rasten geht überall in der Stadt.
 - [ ] Vom Startlager im Wald führt das Tor im Westen zurück in die Stadt.

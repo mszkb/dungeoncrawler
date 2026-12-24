@@ -1,0 +1,159 @@
+{
+  "format": 1,
+  "id": "pass_1",
+  "name": "Nordpass",
+  "biome": "pass",
+  "width": 9,
+  "height": 16,
+  "start": {
+    "x": 4,
+    "y": 13,
+    "facing": "N"
+  },
+  "layout": [
+    "+ + + + + + + + + +",
+    " # # # # # # # # # ",
+    "+ + + + + + + + + +",
+    " # # # . # # # # # ",
+    "+ + + + + + + + + +",
+    " # # # . . # # # # ",
+    "+ + + + + + + + + +",
+    " # # # . . . # # # ",
+    "+ + + + + + + + + +",
+    " # # . . . . # # # ",
+    "+ + + + + + + + + +",
+    " # # # # . # # # # ",
+    "+ + + + + + + + + +",
+    " # # # # . # # # # ",
+    "+ + + + + + + + + +",
+    " # # # # . # # # # ",
+    "+ + + + + + + + + +",
+    " # # # # . # # # # ",
+    "+ + + + + + + + + +",
+    " # # # # . # # # # ",
+    "+ + + + + + + + + +",
+    " # # . . . . . # # ",
+    "+ + + + + + + + + +",
+    " # # . . . . . # # ",
+    "+ + + + + + + + + +",
+    " # # # # . # # # # ",
+    "+ + + + + + + + + +",
+    " # # # # . # # # # ",
+    "+ + + + + + + + + +",
+    " # # # # . # # # # ",
+    "+ + + + + + + + + +",
+    " # # # # # # # # # ",
+    "+ + + + + + + + + +"
+  ],
+  "entities": [
+    {
+      "id": "exit_town",
+      "type": "stairs",
+      "x": 4,
+      "y": 14,
+      "facing": "S",
+      "props": {
+        "target_map": "town_1",
+        "target_x": 9,
+        "target_y": 1,
+        "target_facing": "S",
+        "wall_sprite": "res://assets/gfx/biomes/town/gate_view.png"
+      }
+    },
+    {
+      "id": "trolls_pass",
+      "type": "monster_spawn",
+      "x": 4,
+      "y": 6,
+      "props": {
+        "group": "pass_trolls",
+        "sprite": "res://assets/gfx/monsters/pass/mountain_troll.png",
+        "move": "static",
+        "blocks": true,
+        "boss": true
+      }
+    },
+    {
+      "id": "pass_wreck",
+      "type": "sign",
+      "x": 2,
+      "y": 10,
+      "props": {
+        "sprite": "res://assets/gfx/deco/town/cart.png",
+        "sprite_size": 0.95,
+        "blocks": true,
+        "text": "Ein halber Fuhrwagen. Die andere Hälfte liegt oben auf dem Felsen."
+      }
+    },
+    {
+      "id": "pass_armor",
+      "type": "sign",
+      "x": 6,
+      "y": 11,
+      "props": {
+        "sprite": "res://assets/gfx/deco/cellar/bones.png",
+        "blocks": true,
+        "text": "Knochen, obenauf ein Brustpanzer, flach wie ein Teller."
+      }
+    },
+    {
+      "id": "pass_rock_1",
+      "type": "deco",
+      "x": 6,
+      "y": 10,
+      "props": {
+        "sprite": "res://assets/gfx/deco/pass/rockslide.png",
+        "blocks": true,
+        "sprite_size": 0.6
+      }
+    },
+    {
+      "id": "pass_rockslide",
+      "type": "sign",
+      "x": 3,
+      "y": 1,
+      "props": {
+        "sprite": "res://assets/gfx/deco/pass/rockslide.png",
+        "sprite_size": 1,
+        "blocks": true,
+        "text": "Ein Bergrutsch. Zwischen den Steinen steckt ein Wegweiser: „Zwei Tage.“ Der Pfeil zeigt in den Fels."
+      }
+    },
+    {
+      "id": "chest_pass",
+      "type": "chest",
+      "x": 2,
+      "y": 4,
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "plate_armor",
+          "gold:180",
+          "gem:2"
+        ]
+      }
+    },
+    {
+      "id": "place_pass_bend",
+      "type": "trigger",
+      "x": 4,
+      "y": 11,
+      "props": {
+        "text": "Eine Engstelle. Fels auf beiden Seiten, tiefe Kratzer darin.",
+        "once": true
+      }
+    }
+  ],
+  "meta": {
+    "author": "levels",
+    "level": 10,
+    "dark": false,
+    "recommended_party_level": [
+      10,
+      12
+    ],
+    "notes": "Nordpass (docs/weltplan.md, Etappe 2). Zwei Bergtrolle (pass_trolls) stehen in der Engstelle (4,6), vom Kessel aus zu sehen. Viel zu stark vor Velmor, aber langsam: Flucht gelingt meistens. Dahinter Truhe und Bergrutsch, hier kann die Welt weitergehen."
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "format": 1,
+  "id": "moor_1",
+  "name": "Moor",
+  "biome": "moor",
+  "width": 11,
+  "height": 19,
+  "start": {
+    "x": 5,
+    "y": 1,
+    "facing": "S"
+  },
+  "layout": [
+    "+ + + + + + + + + + + +",
+    " # # # # # . # # # # # ",
+    "+ + + + + + + + + + + +",
+    " # # # # # . # # # # # ",
+    "+ + + + + + + + + + + +",
+    " # # # # . . . # # # # ",
+    "+ + + + + + + + + + + +",
+    " # # # ~ ~ . ~ ~ # # # ",
+    "+ + + + + + + + + + + +",
+    " # # ~ ~ ~ . ~ ~ ~ # # ",
+    "+ + + + + + + + + + + +",
+    " # ~ ~ ~ ~ . ~ ~ ~ ~ # ",
+    "+ + + + + + + + + + + +",
+    " # ~ ~ ~ ~ . ~ ~ ~ ~ # ",
+    "+ + + + + + + + + + + +",
+    " # # ~ ~ ~ . ~ ~ ~ # # ",
+    "+ + + + + + + + + + + +",
+    " # # # # # . # # # # # ",
+    "+ + + + + + + + + + + +",
+    " # # # # # . # # # # # ",
+    "+ + + + + + + + + + + +",
+    " # # # # # . # # # # # ",
+    "+ + + + + + + + + + + +",
+    " # # ~ ~ . . ~ ~ ~ # # ",
+    "+ + + + + + + + + + + +",
+    " # ~ ~ ~ . ~ ~ ~ ~ ~ # ",
+    "+ + + + + + + + + + + +",
+    " # ~ ~ . . . ~ ~ ~ ~ # ",
+    "+ + + + + + + + + + + +",
+    " # ~ ~ ~ . . ~ ~ ~ ~ # ",
+    "+ + + + + + + + + + + +",
+    " # # ~ ~ ~ . ~ ~ ~ # # ",
+    "+ + + + + + + + + + + +",
+    " # # ~ ~ ~ ~ ~ ~ ~ # # ",
+    "+ + + + + + + + + + + +",
+    " # # # ~ ~ ~ ~ ~ # # # ",
+    "+ + + + + + + + + + + +",
+    " # # # # # # # # # # # ",
+    "+ + + + + + + + + + + +"
+  ],
+  "entities": [
+    {
+      "id": "exit_town",
+      "type": "stairs",
+      "x": 5,
+      "y": 0,
+      "facing": "N",
+      "props": {
+        "target_map": "town_1",
+        "target_x": 5,
+        "target_y": 17,
+        "target_facing": "N",
+        "wall_sprite": "res://assets/gfx/biomes/town/gate_view.png"
+      }
+    },
+    {
+      "id": "choker_moor",
+      "type": "monster_spawn",
+      "x": 5,
+      "y": 9,
+      "props": {
+        "group": "moor_choker",
+        "sprite": "res://assets/gfx/monsters/moor/bog_choker.png",
+        "move": "static",
+        "blocks": true,
+        "boss": true
+      }
+    },
+    {
+      "id": "moor_spades",
+      "type": "sign",
+      "x": 4,
+      "y": 2,
+      "props": {
+        "sprite": "res://assets/gfx/deco/town/peat.png",
+        "sprite_size": 0.7,
+        "blocks": true,
+        "text": "Ein Stapel Torf. Sechs Spaten lehnen daran, alle mit demselben Namen: Matthes."
+      }
+    },
+    {
+      "id": "moor_stump",
+      "type": "deco",
+      "x": 6,
+      "y": 2,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/stump.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "chest_moor",
+      "type": "chest",
+      "x": 3,
+      "y": 13,
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "ring_vigor",
+          "gold:160",
+          "potion_heal:2"
+        ]
+      }
+    },
+    {
+      "id": "moor_end",
+      "type": "sign",
+      "x": 4,
+      "y": 14,
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/sign.png",
+        "blocks": true,
+        "text": "„Steg geht weiter, sobald Holz da ist.“ Das Schild steht auf dem letzten Brett."
+      }
+    },
+    {
+      "id": "place_moor_steg",
+      "type": "trigger",
+      "x": 5,
+      "y": 4,
+      "props": {
+        "text": "Ein Steg aus Bohlen. Rechts und links schwarzes Wasser.",
+        "once": true
+      }
+    },
+    {
+      "id": "place_moor_end",
+      "type": "trigger",
+      "x": 5,
+      "y": 14,
+      "props": {
+        "text": "Offenes Moor. Kein Ufer in Sicht.",
+        "once": true
+      }
+    },
+    {
+      "id": "moor_planks_3",
+      "type": "deco",
+      "x": 5,
+      "y": 3,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/moor/planks.png",
+        "floor_size": 1
+      }
+    },
+    {
+      "id": "moor_planks_4",
+      "type": "deco",
+      "x": 5,
+      "y": 4,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/moor/planks.png",
+        "floor_size": 1
+      }
+    },
+    {
+      "id": "moor_planks_5",
+      "type": "deco",
+      "x": 5,
+      "y": 5,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/moor/planks.png",
+        "floor_size": 1
+      }
+    },
+    {
+      "id": "moor_planks_6",
+      "type": "deco",
+      "x": 5,
+      "y": 6,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/moor/planks.png",
+        "floor_size": 1
+      }
+    },
+    {
+      "id": "moor_planks_7",
+      "type": "deco",
+      "x": 5,
+      "y": 7,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/moor/planks.png",
+        "floor_size": 1
+      }
+    },
+    {
+      "id": "moor_planks_8",
+      "type": "deco",
+      "x": 5,
+      "y": 8,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/moor/planks.png",
+        "floor_size": 1
+      }
+    },
+    {
+      "id": "moor_planks_10",
+      "type": "deco",
+      "x": 5,
+      "y": 10,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/moor/planks.png",
+        "floor_size": 1
+      }
+    },
+    {
+      "id": "moor_planks_14",
+      "type": "deco",
+      "x": 5,
+      "y": 14,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/moor/planks.png",
+        "floor_size": 1
+      }
+    },
+    {
+      "id": "moor_planks_15",
+      "type": "deco",
+      "x": 5,
+      "y": 15,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/moor/planks.png",
+        "floor_size": 1
+      }
+    }
+  ],
+  "meta": {
+    "author": "levels",
+    "level": 10,
+    "dark": false,
+    "recommended_party_level": [
+      10,
+      12
+    ],
+    "notes": "Moor (docs/weltplan.md, Etappe 2). Ein Steg, darauf der Moorwürger (moor_choker) bei (5,9) zwischen toten Bäumen; auch mit dem Boot führt kein Weg vorbei. Viel zu stark vor Velmor, aber langsam. Dahinter Truhe und offenes Moor."
+  }
+}

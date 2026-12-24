@@ -27,16 +27,20 @@ MONSTERS["vault"] += ["skeleton", "skeleton_archer", "rune_golem", "wraith"]
 # v1.10 (#80): eigene Sprites statt eingefärbter Leihgaben; Größe = Körpergröße im Kampf
 MONSTERS["forest"] += ["bandit_leader"]
 MONSTERS["vault"] += ["ink_shade"]
+# v1.15 (additiv): Nordpass und Moor (docs/weltplan.md)
+MONSTERS.update({"pass": ["mountain_troll"], "moor": ["bog_choker"]})
 MONSTER_SIZE = {"rat": 48, "bat": 64, "giant_rat": 64, "slime": 72, "wolf": 80,
                 "giant_spider": 88, "boar": 88, "ghoul": 88, "bandit_leader": 104,
                 "wraith": 104, "skeleton_archer": 104, "rat_king": 128, "lich": 128, "rune_golem": 144, "golem": 144,
-                "treant": 152, "ogre": 160}  # alle übrigen (Menschengröße): 96
+                "treant": 152, "ogre": 160,
+                "mountain_troll": 184, "bog_choker": 176}  # alle übrigen (Menschengröße): 96
 # v1.12 (#80): Ruhe- und Angriffsbild je Gegner -> Kantenlänge des Angriffsbilds
 POSES = {"bandit": 100, "bandit_archer": 100, "bandit_leader": 108, "bat": 64, "boar": 96,
          "cultist": 100, "druid": 100, "ghost": 96, "ghoul": 118, "giant_rat": 68,
          "giant_spider": 88, "ogre": 180, "rat": 58, "rat_king": 128, "skeleton": 108,
          "slime": 72, "treant": 156, "wolf": 80, "wraith": 106, "zombie": 96,
-         "ink_shade": 96, "rune_golem": 152, "skeleton_archer": 110, "lich": 150}
+         "ink_shade": 96, "rune_golem": 152, "skeleton_archer": 110, "lich": 150,
+         "mountain_troll": 220, "bog_choker": 212}
 NPCS = ["merchant", "innkeeper", "hermit", "guard", "priest",
         "signpost", "ghost", "chronicler", "velmor", "prisoner", "mayor"]
 NPC_FIGURES = NPCS + ["ferryman"]  # v1.11 (#80): 96×96, gemalt; Fährmann neu (#81)
@@ -88,7 +92,7 @@ SFX = ["step_forest", "step_cellar", "step_vault", "bump", "stairs", "fall",
 MONSTER_SFX = ["bandit", "bandit_archer", "bandit_leader", "bat", "boar", "cultist", "druid",
                "ghost", "ghoul", "giant_rat", "giant_spider", "ink_shade", "ogre", "rat",
                "rat_king", "rune_golem", "skeleton", "skeleton_archer", "slime", "treant",
-               "velmor", "wolf", "wraith", "zombie"]
+               "velmor", "wolf", "wraith", "zombie", "mountain_troll", "bog_choker"]
 # v1.3 (additiv): Wald im W7-Stil – freistehende Sprites/Boden/Panorama (KI, ElevenLabs)
 FOREST_W7 = ([(f"tree_{i}", [128, 192]) for i in range(1, 9)]
              + [(f"ground_{i}", [128, 128]) for i in range(1, 5)]
@@ -139,6 +143,12 @@ WATER_GFX.update({f"deco/town/{n}": [96, 96] for n in (
     "house_door", "well", "cart", "stall", "jug_sign", "peat", "trough")})
 for _n in ("gate_guard", "gate_warden", "carter", "peat_cutter"):
     WATER_GFX.update({f"npc/{_n}": [96, 96], f"portraits/npc_{_n}": [64, 64]})
+WATER_GFX.update({f"biomes/{n}": [128, 128] for n in (
+    "pass/wall", "pass/wall_2", "pass/floor", "moor/floor", "moor/water_1", "moor/water_2",
+    "moor/planks")})
+WATER_GFX.update({"biomes/moor/tree_1": [160, 160], "biomes/moor/tree_2": [160, 160],
+                  "biomes/moor/tree_3": [160, 160],
+                  "deco/pass/rockslide": [128, 128]})
 WATER_SFX = ["ambient/water_lake", "splash_1", "splash_2"]
 # v1.8 (additiv): UI-Skin (#80), 9-Slice-Texturen für data/ui/skin.tres und Titelbild
 # Bücherregal im Feld unten rechts und Symbole der Steinknöpfe darunter

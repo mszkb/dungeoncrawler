@@ -3,7 +3,16 @@ extends GutTest
 ## alles andere ist Fund, Notiz oder nüchterne Meldung – ohne „ihr/euch/eure“.
 
 const MAPS := [
-	"forest_1", "cellar_1", "cellar_2", "crypt_1", "vault_1", "tower_1", "inn_1", "town_1"
+	"forest_1",
+	"cellar_1",
+	"cellar_2",
+	"crypt_1",
+	"vault_1",
+	"tower_1",
+	"inn_1",
+	"town_1",
+	"pass_1",
+	"moor_1"
 ]
 const DATA_DIRS := ["finds", "questions", "quests", "items", "survival", "idle", "spells"]
 ## data/flavor (Szenentexte) darf die Gruppe ansprechen und fehlt deshalb hier.
