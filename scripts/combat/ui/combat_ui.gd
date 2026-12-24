@@ -185,9 +185,7 @@ func _build() -> void:
 	_log_label.clip_text = true
 
 	_result_label = _label(self, Vector2.ZERO, C_GOLD)
-	_result_label.size = Vector2(view_rect.size.x, _lh + 2)
-	_result_label.position = Vector2(view_rect.position.x, view_rect.position.y + 60)
-	_result_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ResultBand.style(_result_label, view_rect, _lh)
 
 	_fx_layer = Control.new()
 	_fx_layer.name = "Fx"
@@ -249,6 +247,7 @@ func _on_combat_started(_encounter: Dictionary) -> void:
 	_last_round = -1
 	_log_lines.clear()
 	_result_label.text = ""
+	_result_label.hide()
 	_shown_hp.clear()
 	for u in engine.all_units():
 		_shown_hp[u.id] = u.hp
@@ -764,6 +763,7 @@ func _after_playback() -> void:
 				_result_label.text = "NIEDERLAGE – Enter"
 			_:
 				_result_label.text = "Entkommen – Enter"
+		_result_label.show()
 		if Combat.auto_mode:
 			_event_timer = 1.2
 		return

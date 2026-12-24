@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.27.0 | 2026-12-24 | Südbrücke hinter dem Südtor und vier neue Leute in Hagenbrück: Brückenmeister Falk, Händler Lambert, Witwe Agathe und nach dem Turm Nele (Weltplan, Etappe 3); Ergebnis nach dem Kampf gut lesbar |
 | v0.26.1 | 2026-12-24 | Boden je Gegend verschieden (Gras, Erde, Morast, Fels, Schutt) ohne sichtbares Raster; Fernsicht je Himmelsrichtung, der Dom steht nur im Osten der Stadt |
 | v0.26.0 | 2026-12-24 | Nordpass und Moor hinter dem Nord- und dem Moortor von Hagenbrück, mit Bergtrollen und Moorwürger; die Tore öffnen, wenn Hanne oder Matthes gewarnt hat (Weltplan, Etappe 2) |
 | v0.25.0 | 2026-12-24 | Hagenbrück: Die Tür des Zimmers führt in eine Stadt mit Markt und Toren. Vorsteher Anselm gibt den Auftrag, danach öffnet das Waldtor; am Ende zahlt er dort. Der Wald hat einen Weg zurück in die Stadt (Weltplan, Etappe 1) |

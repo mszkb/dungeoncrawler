@@ -1,6 +1,6 @@
 # Übergabe: Integrations-Session (Engine/Renderer/UI/Welt)
 
-Stand: 2026-12-24. Veröffentlicht ist **v0.26.0**. Ab v0.3.0 kommen
+Stand: 2026-12-24. Veröffentlicht ist **v0.26.1**. Ab v0.3.0 kommen
 die Releases aus dieser Session.
 
 ## Releases (alle auf `main`, Tag automatisch per `release-tag.yml`)
@@ -49,6 +49,7 @@ die Releases aus dieser Session.
 | 0.25.0 | Stadt Hagenbrück aus `claude/groessere-welt` (Weltplan Etappe 1, `docs/weltplan.md`, Prüfen: `docs/testliste-stadt.md`) |
 | 0.26.0 | Nordpass und Moor aus `claude/groessere-welt` (Weltplan Etappe 2, Prüfen: `docs/testliste-pass-moor.md`) |
 | 0.26.1 | Untergründe in Zonen (`meta.ground`, `FloorZones`, `open_floor.gdshader`), Fernsicht je Himmelsrichtung (`tools/assets/horizon.py`) |
+| 0.27.0 | Südbrücke und Stadtleute aus `claude/groessere-welt` (Weltplan Etappe 3, Prüfen: `docs/testliste-bruecke.md`), dunkle Leiste hinter dem Kampfergebnis |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 

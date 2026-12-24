@@ -1,6 +1,6 @@
 # Weltplan: Stadt, Wege, Sperren
 
-Status: **Etappe 1** (v0.25.0) und **Etappe 2** (v0.26.0) gebaut. **Etappe 3** ist gebaut, aber noch nicht live. Prüfen: [`testliste-stadt.md`](testliste-stadt.md),
+Status: **Etappe 1** (v0.25.0), **Etappe 2** (v0.26.0) und **Etappe 3** (v0.27.0) gebaut. Prüfen: [`testliste-stadt.md`](testliste-stadt.md),
 [`testliste-pass-moor.md`](testliste-pass-moor.md), [`testliste-bruecke.md`](testliste-bruecke.md).
 Namen von Stadt und neuen Figuren sind Arbeitstitel.
 
