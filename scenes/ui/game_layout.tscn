@@ -153,7 +153,7 @@ offset_top = 48.0
 offset_right = 465.0
 offset_bottom = 95.0
 
-[node name="Shortcuts" type="GridContainer" parent="Bottom"]
+[node name="Shortcuts" type="HFlowContainer" parent="Bottom"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 522.0
@@ -162,7 +162,7 @@ offset_right = 630.0
 offset_bottom = 96.0
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
-columns = 2
+alignment = 1
 
 [node name="TextHost" type="Control" parent="Bottom"]
 unique_name_in_owner = true

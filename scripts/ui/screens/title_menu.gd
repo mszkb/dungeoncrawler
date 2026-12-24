@@ -60,7 +60,8 @@ func build() -> void:
 	_continue = _add(vb, "Fortsetzen", continue_requested)
 	_add(vb, "Neues Spiel", new_game_requested)
 	_add(vb, "Laden", load_requested)
-	_add(vb, "Basis", idle_requested)
+	if Idle.enabled:
+		_add(vb, "Basis", idle_requested)
 	_add(vb, "Optionen", options_requested)
 	_add(vb, "Credits", credits_requested)
 	_add(vb, "Beenden", quit_requested)

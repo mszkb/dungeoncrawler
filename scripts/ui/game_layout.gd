@@ -31,7 +31,7 @@ const ACTION_BUTTONS := [
 	["Charakter", "open_character", &"open_character", "Charakterbogen"],
 	["Zauber", "open_spellbook", &"open_spellbook", "Zauberbuch"],
 ]
-## Gegenstände im Feld unten rechts (2×2): Bild in SHORTCUT_DIR statt Textknopf
+## Gegenstände im Feld unten rechts (zwei je Reihe): Bild in SHORTCUT_DIR statt Textknopf
 const SHORTCUTS := [
 	["Karte", "toggle_automap", &"toggle_automap", "Karte", "map"],
 	["Rasten", "rest", &"rest", "Rasten", "camp"],
@@ -65,7 +65,7 @@ var pending_level_ups: Array = []
 @onready var combat_bar: GridContainer = %CombatBar
 @onready var action_bar: GridContainer = %ActionBar
 @onready var action_bar_right: GridContainer = %ActionBarRight
-@onready var shortcuts: GridContainer = %Shortcuts
+@onready var shortcuts: HFlowContainer = %Shortcuts
 @onready var overlay_host: Control = %OverlayHost
 @onready var full_overlay: Control = %FullOverlay
 @onready var screens: UiScreenHost = %Screens
@@ -128,6 +128,8 @@ func _build_buttons() -> void:
 		b.name = str(spec[1]).to_pascal_case()
 		(action_bar if i < 2 else action_bar_right).add_child(b)
 	for spec: Array in SHORTCUTS:
+		if spec[1] == "open_idle" and not Idle.enabled:
+			continue
 		var b := UiShortcutButton.new(SHORTCUT_DIR + str(spec[4]) + ".png", spec[0])
 		b.pressed.connect(UiWidgets.sound.bind("ui_click"))
 		b.pressed.connect(Callable(self, spec[1]))
@@ -242,7 +244,7 @@ func toggle_automap() -> void:
 
 
 func open_idle() -> void:
-	if can_open_screens():
+	if can_open_screens() and Idle.enabled:
 		screens.open("idle")
 
 

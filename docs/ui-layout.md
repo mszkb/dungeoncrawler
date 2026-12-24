@@ -22,8 +22,9 @@ skalieren).
 
 **Alles, was man liest oder bedient, liegt in der Mitte** unter bzw. in der Ansicht (#84):
 Dialog, Steuerung und Kampfmenü. Außen stehen Anzeigen (Party, Karte); der Kompass
-sitzt im Balken über der Ansicht. Unten rechts liegen vier Gegenstände zum Anklicken wie in
-Might and Magic 6/7: Karte, Lager (Rasten), Buch, Haus (Basis).
+sitzt im Balken über der Ansicht. Unten rechts liegen Gegenstände zum Anklicken wie in
+Might and Magic 6/7: Karte, Lager (Rasten), Buch. Das Haus (Basis) ist ausgeblendet, solange
+`Idle.enabled` aus ist.
 
 ## Bereiche (Basis-Pixel)
 
@@ -37,7 +38,7 @@ Might and Magic 6/7: Karte, Lager (Rasten), Buch, Haus (Basis).
 | Unterer Rand | 4, 258, 632, 98 | drei Spalten wie oben |
 | – links | 4, 258, 112, 98 | Mini-Map, in jedem Modus |
 | – Mitte | 120, 258, 400, 98 | Controls oder Kampf; Text ragt bis y 206 in die Ansicht (400×150) |
-| – rechts | 524, 258, 112, 98 | `%Shortcuts`: 2×2 Gegenstände (`UiShortcutButton`, Bilder 48×48 in `assets/gfx/ui/shortcuts/`), in jedem Modus zu sehen, nur beim Erkunden anklickbar |
+| – rechts | 524, 258, 112, 98 | `%Shortcuts`: Gegenstände, zwei je Reihe (`UiShortcutButton`, Bilder 48×48 in `assets/gfx/ui/shortcuts/`), in jedem Modus zu sehen, nur beim Erkunden anklickbar |
 | Kompass | 216, 4, 208, 28 | Blickrichtung, Ort, Uhrzeit, Icons für Tageszeit und Wetter; in jedem Modus |
 
 Party-Aufteilung: **links = Vorderreihe, rechts = Hinterreihe** (Party max. 6,

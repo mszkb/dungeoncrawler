@@ -1,5 +1,9 @@
 # Idle-System – Design (Issue #56)
 
+**Zurzeit ausgeblendet** (Wunsch des Projektinhabers, v0.21.0): `"enabled": false` in
+`data/idle/config.json`. Kein Zugang, kein Ertrag, kein Bericht nach der Rückkehr; Code, Daten und
+Spielstände bleiben. Mit `true` ist alles wieder da.
+
 Status: verbindlich für #57–#59. Zahlen sind Startwerte für das Balancing und
 liegen vollständig in `data/idle/*.json` – dieses Dokument beschreibt Modell
 und Begründung, nicht die finalen Werte.

@@ -3,11 +3,13 @@ extends GutTest
 
 
 func before_each() -> void:
+	Idle.enabled = true  # im Spiel zurzeit ausgeblendet
 	Game.reset()
 	Idle.reset()
 
 
 func after_each() -> void:
+	Idle.enabled = bool(Idle.engine.cfg("enabled", true))
 	Game.reset()
 	Idle.reset()
 

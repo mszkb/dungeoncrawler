@@ -15,6 +15,10 @@ const SAVE_KEY := "idle"
 
 ## Logik + Zustand. Direkter Zugriff für UI erlaubt (Definitionen, Kosten …).
 var engine: IdleEngine
+## Gibt es die Basis im Spiel? (data/idle/config.json, "enabled".) Aus: kein Ertrag, kein
+## Bericht nach der Rückkehr, keine Meldungen und in der UI kein Zugang. Der Stand im
+## Spielstand und bereits gekaufte Boni bleiben erhalten.
+var enabled: bool = true
 ## Läuft der Online-Tick? (Zusätzlich pausiert bei Menü/Baum-Pause.)
 var running: bool = true
 
@@ -39,6 +43,7 @@ var _loaded_saved_at: int = 0
 
 func _init() -> void:
 	engine = IdleEngine.load_from_dir()
+	enabled = bool(engine.cfg("enabled", true))
 
 
 func _ready() -> void:
@@ -69,7 +74,7 @@ func _process(delta: float) -> void:
 
 ## Läuft der Ertrag gerade? Nicht im Menü und nicht bei pausiertem Baum.
 func is_ticking() -> bool:
-	return running and not get_tree().paused and Game.mode != Game.Mode.MENU
+	return enabled and running and not get_tree().paused and Game.mode != Game.Mode.MENU
 
 
 # --- Vertrag ---------------------------------------------------------------------------
@@ -106,6 +111,8 @@ static func offline_seconds(save_timestamp: int, last_seen: int, now: int) -> in
 ## Offline-Fortschritt für einen geladenen Slot (wird bei Events.game_loaded aufgerufen).
 ## Gibt den Bericht zurück ({} wenn kein Zeitstempel vorhanden).
 func process_offline_for_slot(slot: int, now: int = -1) -> Dictionary:
+	if not enabled:
+		return {}
 	if now < 0:
 		now = int(Time.get_unix_time_from_system())
 	var ts := SaveSystem.get_save_timestamp(slot)
@@ -168,6 +175,8 @@ func check_unlocks() -> Array[String]:
 
 func _announce_unlock(source_id: String) -> void:
 	source_unlocked.emit(source_id)
+	if not enabled:
+		return
 	var s_name: String = engine.source_defs[source_id].get("name", source_id)
 	Events.log_message("Neue Idle-Quelle: %s" % s_name, "system")
 

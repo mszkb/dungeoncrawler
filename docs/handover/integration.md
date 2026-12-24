@@ -42,7 +42,7 @@ die Releases aus dieser Session.
 | 0.19.0 | Ankunftsszenen je Karte, Szenentexte auf einer Seite (`claude/story-flavor-szenen`) |
 | 0.19.1 | Gespräch: Antworten nicht mehr angeschnitten, Pausemenü ganz zu sehen (mit 0.20.0 veröffentlicht) |
 | 0.20.0 | Siegel am Buch-Knopf und Markierungen für neue Einträge (enthält 0.19.1) |
-| 0.21.0 | Karte, Rasten, Buch, Basis als gemalte Gegenstände unten rechts; wartet auf Freigabe |
+| 0.21.0 | Karte, Rasten, Buch als gemalte Gegenstände unten rechts, Basis ausgeblendet (`Idle.enabled`); wartet auf Freigabe |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 

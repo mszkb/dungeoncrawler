@@ -22,6 +22,7 @@ class FakeParty:
 
 
 func before_each() -> void:
+	Idle.enabled = true  # im Spiel zurzeit ausgeblendet
 	Game.reset()
 	Idle.reset()
 	_fights.clear()
@@ -38,6 +39,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	Idle.enabled = bool(Idle.engine.cfg("enabled", true))
 	Idle.stop_auto_explore("test")
 	Idle.auto_run.combat_simulate = Callable()
 	Idle.auto_run.party = null

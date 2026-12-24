@@ -266,7 +266,7 @@ func apply_rewards(result: Dictionary, members: Array) -> void:
 	for mid in mats:
 		if Idle.has_method("add_resource"):
 			Idle.add_resource(str(mid), float(mats[mid]))
-	if not mats.is_empty():
+	if not mats.is_empty() and Idle.enabled:
 		var parts: PackedStringArray = []
 		for mid in mats:
 			parts.append("%s ×%d" % [mid, int(mats[mid])])

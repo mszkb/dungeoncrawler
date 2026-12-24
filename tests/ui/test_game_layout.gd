@@ -34,7 +34,7 @@ func test_layout_structure() -> void:
 	assert_eq(layout.move_pad.get_child_count(), 6)
 	var buttons := layout.action_bar.get_child_count() + layout.action_bar_right.get_child_count()
 	assert_eq(buttons, GameLayout.ACTION_BUTTONS.size())
-	assert_eq(layout.shortcuts.get_child_count(), GameLayout.SHORTCUTS.size())
+	assert_eq(layout.shortcuts.get_child_count(), 3, "Karte, Lager, Buch; Basis ausgeblendet")
 	assert_true(layout.dungeon_view.get_rect().end.x <= 640)
 	assert_eq(layout.bottom.get_rect(), Rect2(4, 258, 632, 98), "unterer Rand")
 
@@ -130,6 +130,19 @@ func test_shortcuts_open_their_screens() -> void:
 		assert_true(b.disabled, "im Gespräch gesperrt")
 	Dialog.end()
 	assert_false((layout.shortcuts.get_child(0) as Button).disabled)
+
+
+func test_base_is_hidden() -> void:
+	assert_false(Idle.enabled)
+	assert_null(layout.shortcuts.get_node_or_null("OpenIdle"))
+	layout.open_idle()
+	assert_false(layout.screens.any_open())
+	var title := UiTitleMenu.new()
+	add_child_autofree(title)
+	for b: Button in title.find_children("*", "Button", true, false):
+		assert_ne(b.text, "Basis")
+	assert_eq(Idle.process_offline_for_slot(1), {}, "kein Bericht nach der Rückkehr")
+	assert_false(Idle.is_ticking())
 
 
 func test_new_entry_lets_the_book_glow() -> void:

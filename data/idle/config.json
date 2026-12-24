@@ -1,4 +1,5 @@
 {
+  "enabled": false,
   "offline_cap_seconds": 28800,
   "offline_efficiency": 0.5,
   "offline_max_efficiency": 0.95,

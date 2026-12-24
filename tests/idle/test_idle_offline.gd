@@ -7,6 +7,7 @@ var _old_dir: String
 
 
 func before_each() -> void:
+	Idle.enabled = true  # im Spiel zurzeit ausgeblendet
 	_old_dir = SaveSystem.save_dir
 	SaveSystem.save_dir = "user://test_saves/"
 	Game.reset()
@@ -14,6 +15,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	Idle.enabled = bool(Idle.engine.cfg("enabled", true))
 	SaveSystem.delete_save(SLOT)
 	SaveSystem.save_dir = _old_dir
 	Game.reset()
