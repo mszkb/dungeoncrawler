@@ -122,6 +122,8 @@ func _build_buttons() -> void:
 		b.focus_mode = Control.FOCUS_NONE
 		b.name = str(spec[1]).to_pascal_case()
 		(action_bar if i < 4 else action_bar_right).add_child(b)
+		if spec[1] == "open_journal":
+			b.add_child(UiNewsMark.new())
 	for spec: Array in COMBAT_BUTTONS:
 		var b := UiWidgets.button(spec[0], combat_action.bind(spec[1]))
 		b.icon = UiIcons.asset_icon(spec[1])

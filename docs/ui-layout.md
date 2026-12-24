@@ -70,7 +70,8 @@ Die Gruppenerstellung nutzt denselben Grund mit reinem Außenrahmen (`UiGameFram
 
 - **Controls** (Standard): oben das Kurz-Log (3 Zeilen), darunter das Pfeilkreuz genau
   in der Mitte, links davon Benutzen, Inventar, Charakter, Zauber (`action_bar`), rechts
-  Karte, Rasten, Forscherbuch, Basis (`action_bar_right`).
+  Karte, Rasten, Forscherbuch, Basis (`action_bar_right`). Am Buch-Knopf sitzt das Siegel
+  für neue Einträge (`UiNewsMark`), bis das Buch aufgeschlagen wird.
 - **Text**: Portrait links, daneben untereinander Name, Text (Schreibmaschine), Antworten
   und Stichwort-Feld. Lange Texte bekommen mehr Höhe, die Antworten scrollen dann.
   Quellen: Dialoge (`Dialog`), Flavor-Text/Schilder (`Dialog.show_text`),

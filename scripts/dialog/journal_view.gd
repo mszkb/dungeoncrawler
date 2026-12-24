@@ -40,6 +40,8 @@ var _question := ""
 var _rows: Array[Dictionary] = []  # {"kind": "find"|"question"|"quest", "id"/"entry", "button"}
 var _sel: Array[int] = [0, 0, 0]
 var _tabs: Array[Button] = []
+## Gerade aufgeschlagener neuer Eintrag: bleibt markiert, bis man weitergeht
+var _just_read := ""
 var _list_scroll: ScrollContainer
 var _list: VBoxContainer
 var _preview: Label
@@ -69,7 +71,10 @@ func open() -> void:
 		return
 	visible = true
 	Game.push_input_block(INPUT_BLOCK)
+	_just_read = ""
 	refresh()
+	_open_latest(Research.latest_news())
+	Research.see_news()
 	opened.emit()
 
 
@@ -78,7 +83,49 @@ func close() -> void:
 		return
 	visible = false
 	Game.pop_input_block(INPUT_BLOCK)
+	Research.see_news()
 	closed.emit()
+
+
+## Schlägt den neuesten Eintrag auf.
+func _open_latest(key: String) -> void:
+	if key.is_empty():
+		return
+	if key.begins_with("question:"):
+		_tab = Tab.QUESTIONS
+		_question = key.trim_prefix("question:")
+	else:
+		_tab = Tab.PROMISES if key.begins_with("quest:") else Tab.FINDS
+	refresh()
+	for i in _rows.size():
+		if _key(_rows[i]) == key:
+			select(i)
+			return
+
+
+## Schlüssel einer Zeile für Research.is_unread().
+func _key(row: Dictionary) -> String:
+	match str(row.get("kind", "")):
+		"find":
+			return str(row["id"])
+		"question":
+			return "question:" + str(row["id"])
+		"quest":
+			return "quest:" + str(row["entry"].id)
+	return ""
+
+
+func _tab_has_new(tab: int) -> bool:
+	match tab:
+		Tab.FINDS:
+			return Research.found_ids().any(Research.is_unread)
+		Tab.QUESTIONS:
+			return Research.question_ids().any(
+				func(id: String) -> bool: return Research.is_unread("question:" + id)
+			)
+	return Quests.quest_ids().any(
+		func(id: String) -> bool: return Research.is_unread("quest:" + id)
+	)
 
 
 func toggle() -> void:
@@ -219,8 +266,6 @@ func refresh() -> void:
 	if not is_node_ready():
 		return
 	_apply_page_style()
-	for i in _tabs.size():
-		_style(_tabs[i], _ink(), i == _tab)
 	_style(_close, _soft(), false)
 	_hint.text = HINTS[_tab]
 	_hint.add_theme_color_override("font_color", _soft())
@@ -348,8 +393,7 @@ func _update() -> void:
 	var laid: Array[String] = []
 	if _tab == Tab.QUESTIONS:
 		laid = Research.laid(_question)
-	if _tab == Tab.FINDS and not _rows.is_empty():
-		Research.mark_read(_selected_row()["id"])
+	_read_selected()
 	for i in _rows.size():
 		var row := _rows[i]
 		var b: Button = row["button"]
@@ -359,14 +403,15 @@ func _update() -> void:
 			"find":
 				if row["id"] in laid:
 					text = "» " + text
-				elif _tab == Tab.FINDS and Research.is_unread(row["id"]):
-					text = "• " + text
 			"question":
 				if row["id"] == _question:
 					text = "» " + text
 			"quest":
 				if str(row["entry"].state) != Quests.ACTIVE:
 					color = Color(_soft(), 0.8)
+		if (_tab != Tab.QUESTIONS or row["kind"] == "question") and _is_new(_key(row)):
+			text = "• " + text
+			color = _red()
 		b.text = text
 		b.tooltip_text = text
 		_style(b, color, i == _sel[_tab])
@@ -382,6 +427,24 @@ func _update() -> void:
 				_page_question()
 		Tab.PROMISES:
 			_page_quest(selected_entry())
+
+
+func _is_new(key: String) -> bool:
+	return Research.is_unread(key) or key == _just_read
+
+
+## Was rechts aufgeschlagen ist, gilt als gelesen.
+func _read_selected() -> void:
+	var key := _key(_selected_row())
+	if _tab == Tab.QUESTIONS:
+		key = "" if _question.is_empty() else "question:" + _question
+	if key != _just_read:
+		_just_read = key if Research.is_unread(key) else ""
+	Research.mark_read(key)
+	for i in _tabs.size():
+		var fresh := _tab_has_new(i)
+		_tabs[i].text = ("• " if fresh else "") + str(TAB_NAMES[i])
+		_style(_tabs[i], _red() if fresh else _ink(), i == _tab)
 
 
 func _preview_text() -> String:

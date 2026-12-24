@@ -140,6 +140,7 @@ func test_journal_lists_quests_and_blocks_input() -> void:
 	Quests.start("t_j1")
 	Quests.start("t_j2")
 	Quests.advance("t_j1")
+	Research.see_news()  # sonst schlägt das Buch den neuesten Eintrag auf
 	journal.show_tab(journal.Tab.PROMISES)
 	journal.open()
 	assert_true(journal.is_open())

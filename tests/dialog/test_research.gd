@@ -327,3 +327,64 @@ func test_book_keys_lay_and_choose() -> void:
 	assert_eq(Research.reading("grey_year"), "struck")
 	book.close()
 	assert_false(Game.is_input_blocked())
+
+
+# --- Neuigkeiten --------------------------------------------------------------------
+
+
+func test_news_mark_until_book_is_opened() -> void:
+	var mark := UiNewsMark.new()
+	add_child_autofree(mark)
+	assert_false(mark.visible)
+	var ids: Array = Research.finds.keys()
+	Research.add_find(ids[0], true)
+	assert_eq(Research.news_count(), 0, "still nachgetragen ist keine Neuigkeit")
+	Research.add_find(ids[1])
+	Quests.start("main_names")
+	Research.add_find(ids[2])
+	assert_eq(mark.count, Research.news_count())
+	assert_gte(mark.count, 3)
+	assert_true(mark.visible)
+	var book: Control = BookScene.instantiate()
+	add_child_autofree(book)
+	book.open()
+	assert_false(mark.visible, "aufgeschlagen: Siegel weg")
+	assert_eq(book._selected_row().get("id", ""), ids[2], "neuester Eintrag aufgeschlagen")
+	assert_true(Research.is_unread(ids[1]), "nicht angesehen: im Buch weiter markiert")
+	assert_true(str(book._tabs[book.Tab.PROMISES].text).begins_with("•"))
+	book.show_tab(book.Tab.PROMISES)
+	book.show_tab(book.Tab.FINDS)
+	assert_false(str(book._tabs[book.Tab.PROMISES].text).begins_with("•"), "gelesen")
+	book.close()
+
+
+func test_news_survive_saving() -> void:
+	var ids: Array = Research.finds.keys()
+	Research.add_find(ids[0])
+	Quests.start("main_names")
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(Research.save_data()))
+	var n := Research.news_count()
+	Research.reset()
+	assert_eq(Research.news_count(), 0)
+	Research.load_data(saved)
+	assert_eq(Research.news_count(), n)
+	assert_eq(Research.latest_news(), "quest:main_names")
+	assert_true(Research.is_unread("quest:main_names"))
+	saved.erase("news")
+	Research.load_data(saved)
+	assert_eq(Research.news_count(), 0, "ältere Stände: kein Siegel")
+
+
+## Im Spiel sitzt die Laufsteuerung hinter dem Buch im Baum und bekommt Tasten zuerst.
+func test_book_keys_work_next_to_player_controller() -> void:
+	var book: Control = BookScene.instantiate()
+	add_child_autofree(book)
+	add_child_autofree(PlayerController.new())
+	book.open()
+	var ev := InputEventKey.new()
+	ev.keycode = KEY_RIGHT
+	ev.physical_keycode = KEY_RIGHT
+	ev.pressed = true
+	get_viewport().push_input(ev)
+	assert_eq(book.current_tab(), book.Tab.QUESTIONS)
+	book.close()

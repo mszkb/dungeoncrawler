@@ -254,6 +254,9 @@ beide in `data/classes/<id>.json` und stimmen überein.
   `can_interpret(frage)`, `choose_reading(frage, deutung)`, `reading(frage)`,
   `struck(frage)`, `open_traces(map)`, Signal `changed`. Speicherabschnitt `research`;
   fehlt er (Stände vor dem Buch), entstehen die Funde aus den geführten Gesprächen.
+- **Neuigkeiten** (`Research`, additiv): `news_count()`, `latest_news()`, `see_news()`, Signal
+  `news_changed(added)`; `is_unread(key)`/`mark_read(key)` mit Fund-ID, `question:<id>` oder
+  `quest:<id>`. Speicherfeld `news`; fehlt es, gibt es kein Siegel.
 - `Events.entity_examined(entity_id)`: Schild gelesen oder Trigger ausgelöst (Levels).
 - Dialog-Bedingungen `{"reading": frage, "is": deutung}` und `{"find": id}`, Effekt
   `{"find": id}`; `Dialog.has_seen("dialog:knoten")`.

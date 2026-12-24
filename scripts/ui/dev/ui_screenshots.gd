@@ -135,6 +135,8 @@ func _run() -> void:
 		layout.dialog_box.call("_finish_typing")
 		await _shot("flavor")
 		Dialog.end()
+	if _wanted("news"):
+		await _record_news()
 	if _wanted("journal") and layout.journal:
 		await _record_book()
 	if _wanted("start"):  # Spielanfang ohne Erzähler, danach der gelesene Aushang
@@ -307,6 +309,23 @@ func _shot_scene(shot: String) -> void:
 func _put(cell: Vector2i, facing: int) -> void:
 	Game.mover.place(cell, facing)
 	Events.player_moved.emit(cell, facing)
+
+
+## Siegel am Buch-Knopf und die markierten Einträge im Buch
+func _record_news() -> void:
+	Research.reset()
+	for id: String in Research.finds.keys().slice(0, 6):
+		Research.add_find(id, true)
+		Research.mark_read(id)
+	for id: String in Research.finds.keys().slice(6, 8):
+		Research.add_find(id)
+	Quests.start("main_names")
+	Research.add_find(Research.finds.keys()[8])
+	await get_tree().create_timer(0.3).timeout
+	await _shot("news")
+	layout.open_journal()
+	await _shot("news_book")
+	layout.journal.call("close")
 
 
 func _record_book() -> void:

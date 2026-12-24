@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.20.0 | 2026-12-24 | Neue Einträge im Forscherbuch: Siegel mit Zahl am Knopf „Buch“, kurzes Glimmen und leiser Ton. Das Buch geht beim neuesten Eintrag auf, Neues ist rot markiert, bis man es angesehen hat. Pfeiltasten blättern im Buch wieder durch Register und Zeilen |
 | v0.19.1 | 2026-12-24 | Fehler im Gespräch behoben: Antworten sind nicht mehr angeschnitten, ein Pfeil zeigt weitere an. Esc öffnet das Pausemenü in voller Größe, danach geht das Gespräch weiter |
 | v0.19.0 | 2026-12-24 | Beim ersten Betreten jeder Karte eine längere Szene in drei Absätzen. Alle anderen Szenentexte stehen ganz auf einer Seite. Lange Dialogtexte sind auch während des Tippens vollständig zu sehen |
 | v0.18.0 | 2026-12-24 | Szenentexte auch in Keller, Kanälen, Gruft, Gewölbe, im Zimmer am Spielstart und im Kölner Dom: eigene Texte für Orte, Gegner und unterwegs |

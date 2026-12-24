@@ -12,6 +12,8 @@ extends Node
 ##   bei einem schon bekannten erst nach `rethink_minutes` Spielzeit.
 
 signal changed
+## Zahl der Neuigkeiten hat sich geändert; `added`: Es ist gerade etwas dazugekommen.
+signal news_changed(added: bool)
 
 const SAVE_KEY := "research"
 const FIND_DIR := "res://data/finds/"
@@ -27,8 +29,10 @@ var questions: Dictionary = {}
 
 ## Fund-ID -> laufende Nummer
 var _found: Dictionary = {}
-## Fund-IDs, die im Buch noch nicht angesehen wurden
+## Im Buch noch nicht angesehen: Fund-ID, "question:<id>" oder "quest:<id>"
 var _unread: Dictionary = {}
+## Dazugekommen, seit das Buch zuletzt offen war (gleiche Schlüssel, neueste zuletzt)
+var _news: Dictionary = {}
 ## Frage-ID -> {"order", "laid": [Fund-ID], "reading", "since", "struck": {Deutung: Fund-ID}}
 var _open: Dictionary = {}
 var _by_entity: Dictionary = {}
@@ -46,6 +50,7 @@ func _ready() -> void:
 	Events.map_loaded.connect(func(_m: DungeonMap) -> void: _check_items())
 	Party.inventory.changed.connect(func(_i: String, _n: int) -> void: _check_items())
 	Dialog.node_changed.connect(_on_dialog_node)
+	Events.quest_updated.connect(func(id: String) -> void: _add_news("quest:" + id))
 
 
 # --- Definitionen -----------------------------------------------------------------
@@ -119,6 +124,7 @@ func add_find(find_id: String, silent := false) -> bool:
 	_found[find_id] = _found.size() + 1
 	_unread[find_id] = true
 	if not silent:
+		_add_news(find_id)
 		Events.log_message("Fund: %s" % DialogData.localize(f["title"]), "dialog")
 	_open_questions(silent)
 	for qid: String in _open:
@@ -131,12 +137,40 @@ func add_find(find_id: String, silent := false) -> bool:
 	return true
 
 
-func is_unread(find_id: String) -> bool:
-	return _unread.has(find_id)
+## Schlüssel wie in `_unread`.
+func is_unread(key: String) -> bool:
+	return _unread.has(key)
 
 
-func mark_read(find_id: String) -> void:
-	_unread.erase(find_id)
+func mark_read(key: String) -> void:
+	_unread.erase(key)
+
+
+# --- Neuigkeiten ------------------------------------------------------------------
+
+
+## Einträge, die dazukamen, seit das Buch zuletzt offen war (Marke am Buch-Knopf).
+func news_count() -> int:
+	return _news.size()
+
+
+## Schlüssel des neuesten Eintrags, "" wenn es nichts Neues gibt.
+func latest_news() -> String:
+	return "" if _news.is_empty() else str(_news.keys()[-1])
+
+
+## Das Buch wurde aufgeschlagen: Die Marke verschwindet, ungelesene Zeilen bleiben markiert.
+func see_news() -> void:
+	if not _news.is_empty():
+		_news.clear()
+		news_changed.emit(false)
+
+
+func _add_news(key: String) -> void:
+	_unread[key] = true
+	_news.erase(key)  # erneut geändert: wieder der neueste
+	_news[key] = true
+	news_changed.emit(true)
 
 
 ## Felder der aktuellen Karte mit noch nicht eingetragenen Funden (Option „Offene Spuren“).
@@ -250,6 +284,7 @@ func _open_questions(silent: bool) -> void:
 		if not silent:
 			var title := DialogData.localize(questions[qid]["title"])
 			Events.log_message("Neue Frage: %s" % title, "dialog")
+			_add_news("question:" + qid)
 
 
 func _strike(question_id: String, reading_id: String, find_id: String) -> void:
@@ -257,6 +292,7 @@ func _strike(question_id: String, reading_id: String, find_id: String) -> void:
 	_open[question_id]["reading"] = ""
 	var text := DialogData.localize(_reading_def(question_id, reading_id)["text"])
 	Events.log_message("Im Buch durchgestrichen: %s" % text, "dialog")
+	_add_news("question:" + question_id)
 
 
 ## Bekannte Widersprüche fallen erst nach einiger Zeit auf.
@@ -322,13 +358,18 @@ func reset() -> void:
 	_from_save = false
 	_found.clear()
 	_unread.clear()
+	_news.clear()
 	_open.clear()
 	changed.emit()
+	news_changed.emit(false)
 
 
 func save_data() -> Dictionary:
 	return {
-		"found": _found.duplicate(), "unread": _unread.duplicate(), "open": _open.duplicate(true)
+		"found": _found.duplicate(),
+		"unread": _unread.duplicate(),
+		"news": _news.keys(),
+		"open": _open.duplicate(true)
 	}
 
 
@@ -336,14 +377,18 @@ func load_data(data: Dictionary) -> void:
 	_from_save = true
 	_found = {}
 	_unread = {}
+	_news = {}
 	_open = {}
 	# Unbekannte IDs (z. B. aus neueren Ständen) still weglassen
 	for id: String in data.get("found", {}):
 		if finds.has(id):
 			_found[id] = int(data["found"][id])
 	for id: String in data.get("unread", {}):
-		if _found.has(id):
+		if _knows(id):
 			_unread[id] = true
+	for id: String in data.get("news", []):
+		if _knows(id):
+			_news[id] = true
 	for qid: String in data.get("open", {}):
 		if not questions.has(qid):
 			continue
@@ -360,3 +405,10 @@ func load_data(data: Dictionary) -> void:
 			_open[qid]["reading"] = str(s["reading"])
 	_open_questions(true)
 	changed.emit()
+	news_changed.emit(false)
+
+
+func _knows(key: String) -> bool:
+	if key.begins_with("question:"):
+		return questions.has(key.trim_prefix("question:"))
+	return _found.has(key) or key.begins_with("quest:")

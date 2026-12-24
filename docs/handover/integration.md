@@ -41,6 +41,7 @@ die Releases aus dieser Session.
 | 0.18.0 | Szenentexte für Keller, Kanäle, Gruft, Gewölbe, Zimmer und Kölner Dom (`claude/story-flavor-karten`), enthält 0.17.0 |
 | 0.19.0 | Ankunftsszenen je Karte, Szenentexte auf einer Seite (`claude/story-flavor-szenen`) |
 | 0.19.1 | Gespräch: Antworten nicht mehr angeschnitten, Pausemenü ganz zu sehen; wartet auf Freigabe |
+| 0.20.0 | Siegel am Buch-Knopf und Markierungen für neue Einträge (enthält 0.19.1); wartet auf Freigabe |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 

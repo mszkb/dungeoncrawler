@@ -27,7 +27,8 @@ var _cooldown := 0.0
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_echo():
+	# Gesperrt (z. B. Forscherbuch offen): Tasten gehören dem Fenster davor
+	if event.is_echo() or Game.is_input_blocked():
 		return
 	for action: StringName in ACTIONS:
 		if event.is_action_pressed(action):
