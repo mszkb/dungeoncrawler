@@ -369,10 +369,18 @@ Signale (lokal am Autoload): `round_ready(round)` (Befehlseingabe erwartet),
 
 ![Sichtbarer Gegner (verfolgt die Party, Billboard über set_actor)](images/combat_roamer.png)
 
-Aufstellung (`CombatStage`, #80): Jedes Sprite erscheint in seiner Bildgröße (= Körpergröße),
-die Füße einer Reihe stehen auf einer Linie. Die hintere Reihe ist auf 75 % verkleinert und
-steht höher, ihr HP-Balken liegt über dem Kopf. Bei Platzmangel rücken die Gegner zusammen,
-dann schrumpft die ganze Reihe gemeinsam.
+Aufstellung (`CombatStage`, #80): Die Gegner stehen als geschlossene Gruppe mitten vor der Party.
+Gerechnet wird mit dem sichtbaren Körper im Bild, nicht mit dem leeren Rand. Nachbarn überlappen
+sich um gut ein Fünftel, jeder zweite steht einen halben Schritt zurück und ist etwas dunkler, der
+größte steht in der Mitte. Vorn bleibt der Maßstab 1:1 (Bildgröße = Körpergröße). Die hintere Reihe
+ist auf 85 % verkleinert und schaut durch die Lücken, ihr HP-Balken liegt über dem Kopf. Bei
+Platzmangel rücken alle enger, erst dann schrumpft die ganze Gruppe.
+
+`CombatEnemy` zeichnet Schatten und Sprite. Ein Klick trifft den Gegner, dessen Körper an der Stelle
+zu sehen ist. Die HP-Balken liegen in einer eigenen Ebene über allen Gegnern. Bilder aller Gruppen:
+`tools/combat_groups_shots.tscn`.
+
+![Gegnergruppen: links vorher, rechts nachher](images/combat_lineup.png)
 
 `scenes/combat/combat_ui.tscn` (bildschirmfüllend, transparent) – wird vom UI-Bereich bei
 `Events.combat_started` eingeblendet, kann aber auch eigenständig gestartet

@@ -64,6 +64,7 @@ var phase: int = Phase.HIDDEN
 var engine: CombatEngine = null
 
 var _enemy_layer: Control
+var _bar_layer: Control
 var _fx_layer: Control
 var _enemy_nodes: Dictionary = {}
 var _anim := CombatAnim.new()
@@ -144,17 +145,20 @@ func _build() -> void:
 	_enemy_layer.position = view_rect.position
 	_enemy_layer.size = view_rect.size
 	add_child(_enemy_layer)
+	_bar_layer = _enemy_layer.duplicate()
+	_bar_layer.name = "EnemyBars"
+	add_child(_bar_layer)
 
 	_round_label = _label(self, view_rect.position + Vector2(4, 2), C_GOLD)
 	_auto_label = _label(self, view_rect.position + Vector2(view_rect.size.x - 124, 2), C_DIM)
 	_auto_label.size = Vector2(120, _lh)
 	_auto_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_auto_label.mouse_filter = Control.MOUSE_FILTER_STOP
-	CombatUiWidgets.outline([_round_label, _auto_label], C_DARK)
 	CombatWinCheat.attach(_auto_label, _win_now)
 	_target_label = _label(self, view_rect.position + Vector2(0, 2 + _lh), C_GOLD)
 	_target_label.size = Vector2(view_rect.size.x, _lh)
 	_target_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	CombatUiWidgets.outline([_round_label, _auto_label, _target_label], C_DARK)
 
 	var mh := _menu_height()
 	var mr := Rect2(view_rect.position.x, view_rect.end.y - mh, view_rect.size.x, mh)
@@ -298,47 +302,24 @@ func _build_enemies() -> void:
 		n.queue_free()
 	_enemy_nodes.clear()
 	_anim.clear()
-	var units: Array = [[], []]
-	var sizes: Array = [[], []]
-	for e in engine.enemies:
-		var r := mini(e.row, 1)
-		units[r].append(e)
-		sizes[r].append(_enemy_texture(e).get_size())
 	var menu_h := 0 if menu_rect.has_area() else _menu_height()
-	var bottom := int(view_rect.size.y) - menu_h - 6
-	var rects := CombatStage.layout(sizes[0], sizes[1], view_rect.size.x, bottom)
-	# Hintere Reihe zuerst (liegt optisch dahinter), ihr HP-Balken über dem Kopf.
-	for r: int in [1, 0]:
-		for i in units[r].size():
-			_add_enemy_node(units[r][i], rects[r][i], r == 1)
+	var bottom := view_rect.size.y - menu_h - 6
+	for p: Array in CombatEnemy.line_up(engine.enemies, view_rect.size, bottom):
+		_add_enemy_node(p[0], p[1])
 
 
-func _enemy_texture(e: CombatUnit) -> Texture2D:
-	return load(str(e.data.get("sprite", CombatData.PLACEHOLDER_SPRITE))) as Texture2D
-
-
-func _add_enemy_node(e: CombatUnit, rect: Rect2, bar_on_top := false) -> void:
-	var root := Control.new()
-	root.position = rect.position
-	root.size = rect.size + Vector2(0, 4)
-	root.mouse_filter = Control.MOUSE_FILTER_STOP
+func _add_enemy_node(e: CombatUnit, spot: CombatStage.Spot) -> void:
+	var bar := _bar(_bar_layer, spot.bar, C_RED)
+	var root := CombatEnemy.new(CombatEnemy.texture_of(e), spot, bar[0], bar[1])
 	root.gui_input.connect(_on_enemy_input.bind(e.id))
 	_enemy_layer.add_child(root)
-	var spr := TextureRect.new()
-	spr.size = rect.size
-	spr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	spr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	spr.texture = _enemy_texture(e)
-	spr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# Farbton: für Platzhalter und für Monster, die ein ähnliches Sprite leihen.
-	var tint := str(e.data.get("tint", ""))
-	var base_col := Color(tint) if not tint.is_empty() else Color.WHITE
-	spr.modulate = base_col
-	root.add_child(spr)
-	_anim.add(e, spr)
-	var bar_y := -4.0 if bar_on_top else rect.size.y + 1
-	var bar := _bar(root, Rect2(4, bar_y, rect.size.x - 8, 2), C_RED)
-	_enemy_nodes[e.id] = {"root": root, "sprite": spr, "bar": bar[1], "color": base_col}
+	var base_col := (
+		Color(str(e.data.get("tint", "white"))) * Color(spot.shade, spot.shade, spot.shade)
+	)
+	root.sprite.modulate = base_col
+	_anim.add(e, root.sprite)
+	_enemy_nodes[e.id] = {"root": root, "sprite": root.sprite, "bar": bar[1], "color": base_col}
 	_update_enemy(e.id)
 
 
@@ -618,12 +599,21 @@ func _choose(index: int) -> void:
 func _begin_targeting(pool: Array[CombatUnit], hint: String) -> void:
 	if pool.is_empty():
 		return
-	_targets = pool
-	_target_index = 0
+	# Pfeiltasten laufen von links nach rechts, das erste Ziel bleibt dasselbe
+	_targets = pool.duplicate()
+	_targets.sort_custom(func(a: CombatUnit, b: CombatUnit) -> bool: return _slot(a) < _slot(b))
+	_target_index = _targets.find(pool[0])
 	phase = Phase.TARGET
 	_menu_title.text = "%s: %s – Pfeile, Enter, Esc" % [_actor.display_name, hint]
 	_refresh_menu()
 	_refresh_target()
+
+
+## Platz von links nach rechts; Party-Mitglieder behalten ihre Reihenfolge.
+func _slot(u: CombatUnit) -> float:
+	if _enemy_nodes.has(u.id):
+		return (_enemy_nodes[u.id]["root"] as CombatEnemy).head().x
+	return float(engine.party.find(u))
 
 
 func _current_target() -> CombatUnit:
@@ -818,8 +808,7 @@ func _spawn_number(unit_id: String, hit: Dictionary) -> void:
 ## Bildschirmposition über einer Einheit (Gegner-Sprite bzw. Party-Feld).
 func _anchor_for(unit_id: String) -> Vector2:
 	if _enemy_nodes.has(unit_id):
-		var root: Control = _enemy_nodes[unit_id]["root"]
-		return view_rect.position + root.position + Vector2(root.size.x / 2, root.size.y / 3)
+		return view_rect.position + (_enemy_nodes[unit_id]["root"] as CombatEnemy).chest()
 	if _party_nodes.has(unit_id):
 		var p: Panel = _party_nodes[unit_id]["panel"]
 		return p.position + Vector2(p.size.x - 30, 10)
@@ -885,8 +874,8 @@ func _update_marker() -> void:
 	if t == null or not _enemy_nodes.has(t.id):
 		_marker.visible = false
 		return
-	var root: Control = _enemy_nodes[t.id]["root"]
-	_marker.position = (view_rect.position + root.position + Vector2(root.size.x / 2, 0)).floor()
+	var root: CombatEnemy = _enemy_nodes[t.id]["root"]
+	_marker.position = (view_rect.position + root.head()).floor()
 	_marker.visible = _blink < 26
 
 

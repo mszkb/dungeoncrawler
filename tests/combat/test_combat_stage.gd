@@ -3,53 +3,137 @@ extends GutTest
 ## alles bleibt in der Ansicht; Monstergröße in der Dungeon-Ansicht.
 
 const VIEW := Vector2(400, 218)
-const BOTTOM := 212
+const BOTTOM := 212.0
 
 
 func _sizes(px: Array) -> Array:
 	return px.map(func(v: int) -> Vector2: return Vector2(v, v))
 
 
-func test_front_row_unscaled_with_feet_on_line() -> void:
-	var rects := CombatStage.row(_sizes([48, 160, 80]), VIEW.x, BOTTOM)
-	assert_eq(rects[0].size, Vector2(48, 48))
-	assert_eq(rects[1].size, Vector2(160, 160))
-	for r in rects:
-		assert_eq(r.end.y, float(BOTTOM))
-	assert_gt(rects[1].position.x, rects[0].position.x)
+func _bodies(px: Array) -> Array:
+	return px.map(func(v: int) -> Rect2: return Rect2(0, 0, v, v))
 
 
-func test_crowded_row_shrinks_together() -> void:
-	var rects := CombatStage.row(_sizes([160, 160, 160, 80]), VIEW.x, BOTTOM)
-	assert_lt(rects[0].size.x, 160.0)
-	assert_almost_eq(rects[0].size.x / rects[3].size.x, 2.0, 0.05, "Verhältnis bleibt")
-	assert_gte(rects[0].position.x, 0.0)
-	assert_lte(rects[3].end.x, VIEW.x)
+func _layout(front: Array, back: Array) -> Array:
+	var sizes := [_sizes(front), _sizes(back)]
+	return CombatStage.layout(sizes, [_bodies(front), _bodies(back)], VIEW, BOTTOM)
 
 
-func test_rows_stay_in_view_and_back_row_is_offset() -> void:
-	for f in range(0, 6):
-		for b in range(0, 6):
-			var front := _sizes(range(f).map(func(_i: int) -> int: return 96))
-			var back := _sizes(range(b).map(func(_i: int) -> int: return 104))
-			var rows := CombatStage.layout(front, back, VIEW.x, BOTTOM)
-			for r: Rect2 in rows[0] + rows[1]:
-				assert_true(Rect2(Vector2.ZERO, VIEW).encloses(r), "%d/%d: %s" % [f, b, r])
-	var one := CombatStage.layout(_sizes([96]), _sizes([96]), VIEW.x, BOTTOM)
-	assert_ne(one[0][0].get_center().x, one[1][0].get_center().x, "nicht verdeckt")
+func _repeat(px: int, n: int) -> Array:
+	var out := []
+	out.resize(n)
+	out.fill(px)
+	return out
 
 
-func test_all_monster_groups_fit() -> void:
-	for file in DirAccess.get_files_at("res://data/monsters"):
-		if file.get_extension() != "json":
-			continue
-		var data: Dictionary = JSON.parse_string(
-			FileAccess.get_file_as_string("res://data/monsters/" + file)
-		)
-		var tex := load(str(data["sprite"])) as Texture2D
-		var rects := CombatStage.row([tex.get_size()], VIEW.x, BOTTOM)
-		assert_eq(rects[0].size, tex.get_size(), file)
-		assert_false(data.has("tint"), "%s hat ein eigenes Sprite" % file)
+## Alle Begegnungen mit der größten Anzahl: [Name, Plätze von hinten nach vorn].
+func _all_groups() -> Array:
+	var out: Array = []
+	var rng := RandomNumberGenerator.new()
+	for id: String in CombatData.group_ids():
+		var monsters: Array = []
+		for m: Dictionary in CombatData.group(id).get("monsters", []):
+			var n: Variant = m.get("count", 1)
+			monsters.append({"id": m["id"], "count": int(n[1]) if n is Array else int(n)})
+		var units := CombatData.build_enemies({"group": id, "monsters": monsters}, rng)
+		out.append([id, CombatEnemy.line_up(units, VIEW, BOTTOM)])
+	return out
+
+
+func test_group_stands_close_and_keeps_body_size() -> void:
+	var row: Array = _layout([96, 96, 96], [])[0]
+	for i in 3:
+		assert_eq(row[i].rect.size, Vector2(96, 96), "Maßstab 1:1")
+	assert_lt(row[1].body.position.x, row[0].body.end.x, "überlappt links")
+	assert_gt(row[1].body.end.x, row[2].body.position.x, "überlappt rechts")
+	assert_eq(row[1].body.end.y, BOTTOM, "Mitte steht vorn")
+	assert_eq(row[0].body.end.y, BOTTOM - CombatStage.STEP_RAISE)
+	assert_gt(row[1].depth, row[0].depth)
+	assert_lt(row[0].shade, row[1].shade)
+	assert_almost_eq((row[0].body.position.x + row[2].body.end.x) / 2.0, VIEW.x / 2.0, 1.0)
+
+
+func test_biggest_stands_in_the_middle() -> void:
+	assert_eq(CombatStage.order(_bodies([96, 96, 96])), [0, 1, 2] as Array[int])
+	var row: Array = _layout([128, 64, 64, 48, 48], [])[0]
+	var king: float = row[0].body.get_center().x
+	assert_eq(row.filter(func(s: Object) -> bool: return s.body.get_center().x < king).size(), 2)
+
+
+func test_back_row_looks_through_the_gaps() -> void:
+	for n in range(1, 4):
+		var rows := _layout(_repeat(96, n), _repeat(96, n))
+		for b: CombatStage.Spot in rows[1]:
+			assert_lt(b.body.position.y, rows[0][0].body.position.y + 8.0, "Kopf schaut darüber")
+			for f: CombatStage.Spot in rows[0]:
+				assert_gt(absf(b.body.get_center().x - f.body.get_center().x), 12.0, str(n))
+	var alone := _layout([], [96, 96])
+	assert_eq(alone[1][1].rect.size, Vector2(96, 96), "ohne vordere Reihe aufgerückt")
+	assert_false(alone[1][0].back)
+
+
+func test_every_count_stays_in_view_with_separate_bars() -> void:
+	for f in range(0, 10):
+		for b in range(0, CombatData.MAX_ENEMIES - f + 1):
+			var rows := _layout(_repeat(96, f), _repeat(104, b))
+			for row: Array in rows:
+				var bars := row.map(func(s: Object) -> Rect2: return s.bar)
+				for i in row.size():
+					assert_true(Rect2(Vector2.ZERO, VIEW).encloses(row[i].body), "%d/%d" % [f, b])
+					for k in i:
+						assert_false(bars[i].intersects(bars[k]), "Balken %d/%d" % [f, b])
+
+
+## Jeder Gegner bleibt gut zu sehen, auch wenn sich alle drängen.
+func test_nobody_is_hidden_in_any_group() -> void:
+	for g: Array in _all_groups():
+		var nodes: Array = []
+		var layer := Control.new()
+		add_child_autofree(layer)
+		for p: Array in g[1]:
+			var tex := CombatEnemy.texture_of(p[0])
+			var n := CombatEnemy.new(tex, p[1], ColorRect.new(), ColorRect.new())
+			layer.add_child(n)
+			nodes.append(n)
+		for i in nodes.size():
+			var me: CombatEnemy = nodes[i]
+			var own := 0
+			var seen := 0
+			for y in range(0, int(me.size.y), 3):
+				for x in range(0, int(me.size.x), 3):
+					if not me.hits_body(Vector2(x, y)):
+						continue
+					own += 1
+					var at := Vector2(x, y) + me.position
+					var above := nodes.slice(i + 1).any(
+						func(o: CombatEnemy) -> bool: return o.hits_body(at - o.position)
+					)
+					seen += 0 if above else 1
+			assert_gt(float(seen) / maxi(1, own), 0.45, "%s, Gegner %d" % [g[0], i])
+
+
+## Klick auf einen sichtbaren Pixel trifft genau diesen Gegner.
+func test_click_hits_the_visible_body() -> void:
+	var units := CombatData.build_enemies(
+		{"monsters": [{"id": "wolf", "count": 2}]}, RandomNumberGenerator.new()
+	)
+	var layer := Control.new()
+	add_child_autofree(layer)
+	var nodes: Array[CombatEnemy] = []
+	for p: Array in CombatEnemy.line_up(units, VIEW, BOTTOM):
+		var tex := CombatEnemy.texture_of(p[0])
+		nodes.append(CombatEnemy.new(tex, p[1], ColorRect.new(), ColorRect.new()))
+		layer.add_child(nodes[-1])
+	var both := 0
+	for y in range(0, int(VIEW.y), 2):
+		for x in range(0, int(VIEW.x), 2):
+			var at := Vector2(x, y)
+			var hits := nodes.map(func(n: CombatEnemy) -> bool: return n.hits_body(at - n.position))
+			if hits[0] and not hits[1]:
+				assert_true(nodes[0]._has_point(at - nodes[0].position))
+				if nodes[1]._has_point(at - nodes[1].position):
+					both += 1
+	assert_eq(both, 0, "der vordere stiehlt keinen Klick")
 
 
 func test_dungeon_view_uses_body_size() -> void:

@@ -76,7 +76,7 @@ Beispiel: `res://assets/gfx/monsters/cellar/skeleton.png`.
 (Wunsch des Projektinhabers). Ratte 48, Fledermaus und Riesenratte 64, Schleim 72, Wolf 80,
 Spinne, Keiler und Ghul 88, Menschengröße 96 bis 104, Rattenkönig und Velmor 128, Golem 144,
 Baumwächter 152, Oger 160 (`MONSTER_SIZE` in `tools/assets/manifest.py`). Der Kampf zeichnet die
-Sprites deshalb 1:1, Füße auf einer Linie (`CombatStage`). Test: `tests/graphics/test_monsters.gd`.
+Sprites deshalb 1:1 (`CombatStage`, hintere Reihe 85 %). Test: `tests/graphics/test_monsters.gd`.
 
 **Animation im Kampf** (`CombatAnim`): läuft per Code für alle Gegner, harte Posen ohne Tween
 (Zucken etwa jede Sekunde, starrer Sprung mit Aufblitzen beim Angriff). Zusatzbilder sind
