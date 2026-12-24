@@ -81,6 +81,21 @@
       "text": "„Der Krug am dritten Haken. Den spült man nicht, hat mein Meister gesagt, den stellt man voll hin. Morgens war er immer noch voll. Aber warm.“"
     },
     {
+      "id": "password",
+      "title": "Ulf: Losungswort",
+      "place": "Bierkeller",
+      "image": "res://assets/gfx/portraits/npc_ghost.png",
+      "note": "Aussage. Ein Wort, in einem Atemzug gesprochen.",
+      "tags": [
+        "person:ulf",
+        "place:abbey"
+      ],
+      "nodes": [
+        "cellar_ghost:password"
+      ],
+      "text": "„Danke! Ich fühle mich schon … durchsichtiger. Hört gut zu: Das Losungswort für das Siegel lautet ‚Hopfenseele‘. Die Mönche haben es mir verraten, und ich habe ihnen dafür das Bier gebraut. Guter Tausch.“"
+    },
+    {
       "id": "st_berta",
       "title": "Bertas Hund",
       "place": "Schankraum",

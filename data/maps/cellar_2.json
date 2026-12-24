@@ -230,6 +230,9 @@
         "locked": true,
         "key": "vault_key",
         "consume_key": false,
+        "password_dialog": "vault_gate",
+        "password_flag": "vault_gate_open",
+        "look": "vault",
         "locked_text": "Verschlossen. Ins Eisen gestanzt: „Schlüssel beim Hauptmann der Wache.“"
       }
     },
@@ -394,7 +397,7 @@
       "light_curve": 2.2,
       "fog_color": "#05070a"
     },
-    "notes": "Level 2b (#52): dunkle Ebene (Licht nützlich), Weinkeller mit Kultisten, Druckplatte öffnet Geheimtür, Giftgasfalle, Tor zum Gewölbe braucht vault_key (Dialog Hauptmann Rigo, cellar_1). Ziel der Fallgrube aus cellar_1.",
+    "notes": "Level 2b (#52): dunkle Ebene (Licht nützlich), Weinkeller mit Kultisten, Druckplatte öffnet Geheimtür, Giftgasfalle, Tor zum Gewölbe braucht vault_key und das Losungswort (Dialog vault_gate; Schlüssel: Dialog Hauptmann Rigo, cellar_1). Ziel der Fallgrube aus cellar_1.",
     "assume_items": [
       "vault_key"
     ]

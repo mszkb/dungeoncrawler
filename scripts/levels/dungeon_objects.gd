@@ -180,11 +180,49 @@ func _try_open_door(here: Vector2i, dir: int) -> void:
 		_sfx("door_locked")
 		return
 	if p.get("locked", false):
-		if not _unlock(door, "Tür"):
+		if _asks_password(p) or not _unlock(door, "Tür"):
 			return
 	Game.set_edge(here, dir, DungeonMap.Edge.DOOR_OPEN)
 	_sfx("door_open")
 	_say("Die Tür öffnet sich.", "info", false)
+
+
+## Tür mit Losungswort (`password_dialog`, `password_flag`): Mit dem Schlüssel im Gepäck fragt
+## sie im Dialog danach. Das richtige Wort setzt das Flag, das schließt auf (_open_gates).
+func _asks_password(p: Dictionary) -> bool:
+	var flag := str(p.get("password_flag", ""))
+	if flag.is_empty() or Game.get_flag(flag):
+		return false
+	for k in LevelRules.required_keys(p):
+		if not party.has_item(k):
+			return false
+	_sfx("door_locked")
+	return Dialog.start(str(p.get("password_dialog", "")))
+
+
+## Öffnet auf dieser Karte die Türen, deren Losungswort gerade gesagt wurde.
+func _open_gates(flag: String) -> void:
+	if _map() == null:
+		return
+	for e in _map().get_entities_of_type("door"):
+		var p: Dictionary = e.get("props", {})
+		if str(p.get("password_flag", "")) != flag or not p.get("locked", false):
+			continue
+		p["locked"] = false
+		var edge := LevelRules.entity_edge(e)
+		Game.set_edge(edge[0], edge[1], DungeonMap.Edge.DOOR_OPEN)
+		_sfx("door_open")
+		_changed(e)
+
+
+## Stände, in denen eine Tür schon offen war, bevor sie ein Losungswort verlangte.
+func _remember_open_gates() -> void:
+	for m: DungeonMap in Game.map_states.values():
+		for e in m.get_entities_of_type("door"):
+			var p: Dictionary = e.get("props", {})
+			var flag := str(p.get("password_flag", ""))
+			if not flag.is_empty() and not p.get("locked", false) and not Game.get_flag(flag):
+				Game.set_flag(flag)
 
 
 ## Versucht eine verschlossene Tür/Truhe aufzuschließen (Schlüssel, Flags).
@@ -674,6 +712,7 @@ func _on_player_moved(_pos: Vector2i, _facing: int) -> void:
 
 func _on_map_loaded(m: DungeonMap) -> void:
 	_give_missing_ruler()
+	_remember_open_gates()
 	_last_cell = Game.mover.pos
 	_last_map_id = m.id
 	# Auch nach dem Laden oder einer Treppe sagen, dass man hier sicher ist (Paket D)
@@ -805,6 +844,7 @@ func clear_area(map_id: String) -> void:
 func _on_flag_changed(flag: String, value: Variant) -> void:
 	if not value or flag.begins_with("area_cleared_"):
 		return
+	_open_gates(flag)
 	var maps: Array = Game.map_states.values()
 	if Game.map != null and not Game.map in maps:
 		maps.append(Game.map)

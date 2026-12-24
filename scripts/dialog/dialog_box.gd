@@ -17,6 +17,7 @@ signal choice_made(index: int)
 const PORTRAIT_SIZE := 64
 ## Höhe der Fläche für Text und Antworten; Antworten behalten mindestens MIN_CHOICES.
 const MIN_CHOICES := 26
+const ASK_HINT := "Stichwort fragen …"
 const DEMO_DIALOG := "demo"
 const COLOR_CHOICE := Color("e8d5b0")
 const COLOR_SELECTED := Color("f9e27d")
@@ -246,6 +247,11 @@ func _finish_typing() -> void:
 	_build_choices()
 	_fit_text()
 	_ask_edit.visible = bool(_node.get("can_ask", false))
+	# `ask_prompt`: Der Knoten wartet auf ein Wort (Losungswort), sofort tippen
+	var prompt := str(_node.get("ask_prompt", ""))
+	_ask_edit.placeholder_text = ASK_HINT if prompt.is_empty() else prompt
+	if _ask_edit.visible and not prompt.is_empty():
+		_ask_edit.grab_focus()
 
 
 func _clear_choices() -> void:

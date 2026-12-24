@@ -1,0 +1,49 @@
+{
+  "id": "vault_gate",
+  "start": "gate",
+  "speaker": "gate",
+  "speakers": {
+    "gate": {
+      "name": "Das Gewölbetor",
+      "portrait": "res://assets/gfx/portraits/gate_vault.png"
+    }
+  },
+  "keyword_unknown": "wrong",
+  "nodes": {
+    "gate": {
+      "text": "Der Schlüssel dreht sich, das Siegel leuchtet weiter. In den Bogen gehauen: „Schlüssel und Losungswort.“",
+      "ask_prompt": "Losungswort …",
+      "keywords": {
+        "hopfenseele|hopfen seele|hopfen-seele": "open"
+      },
+      "choices": [
+        {
+          "text": "(Zurücktreten)",
+          "next": "end"
+        }
+      ]
+    },
+    "wrong": {
+      "text": "Nichts rührt sich.",
+      "ask_prompt": "Losungswort …",
+      "keywords": {
+        "hopfenseele|hopfen seele|hopfen-seele": "open"
+      },
+      "choices": [
+        {
+          "text": "(Zurücktreten)",
+          "next": "end"
+        }
+      ]
+    },
+    "open": {
+      "text": "Das Leuchten erlischt. Der Riegel fährt zurück.",
+      "effects": [
+        {
+          "set_flag": "vault_gate_open"
+        }
+      ],
+      "next": "end"
+    }
+  }
+}

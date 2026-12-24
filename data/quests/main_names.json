@@ -17,13 +17,20 @@
     },
     {
       "text": "Unter dem Keller liegt die Abtei Sankt Ambrosius. Das Siegel braucht Schlüssel und Losungswort.",
-      "todo": "Im Keller den Schlüssel zum Siegel der Abtei suchen."
+      "todo": [
+        {"if": [{"item": "vault_key"}, {"quest": "cellar_ghost", "state": "done"}], "text": "Das Siegel der Abtei mit Schlüssel und Losungswort öffnen."},
+        {"if": {"item": "vault_key"}, "text": "Das Losungswort zum Siegel der Abtei herausfinden."},
+        {"if": {"quest": "cellar_ghost", "state": "done"}, "text": "Den Schlüssel zum Siegel der Abtei suchen."},
+        {"text": "Im Keller Schlüssel und Losungswort zum Siegel der Abtei suchen."}
+      ]
     },
     {
       "text": "Rigo: erst mit der Chronistin sprechen, dann mit dem Magister.",
       "todo": [
         {"if": {"seen": "vault_chronicler:hello"}, "text": "Die Chronistin fragen, wie Velmor zu besiegen ist."},
-        {"text": "Das Siegel der Abtei aufschließen und im Gewölbe die Chronistin suchen."}
+        {"if": {"flag": "vault_gate_open"}, "text": "Im Gewölbe die Chronistin suchen."},
+        {"if": {"quest": "cellar_ghost", "state": "done"}, "text": "Das Siegel der Abtei mit Schlüssel und Losungswort öffnen."},
+        {"text": "Das Losungswort zum Siegel herausfinden. Nur der Braumeister kannte es."}
       ]
     },
     {
