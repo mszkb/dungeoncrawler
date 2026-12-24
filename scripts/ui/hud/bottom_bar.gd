@@ -20,6 +20,7 @@ const DIALOG_OWNER := &"dialog"
 var mode: int = Mode.CONTROLS
 var _owners: Array[StringName] = []
 var _combat := false
+var _covered := false
 
 @onready var controls: Control = $Controls
 @onready var text_host: Control = $TextHost
@@ -57,6 +58,13 @@ func set_combat(on: bool) -> void:
 	_apply()
 
 
+## Ein Fenster liegt über der Mitte: Der Text macht so lange Platz (er ist höher als der
+## untere Rand und würde das Fenster anschneiden) und kommt danach zurück.
+func set_covered(on: bool) -> void:
+	_covered = on
+	_apply()
+
+
 func is_text_mode() -> bool:
 	return mode == Mode.TEXT
 
@@ -77,7 +85,7 @@ func show_flavor(text: String, speaker: String = "") -> bool:
 
 
 func _apply() -> void:
-	var new_mode: int = Mode.TEXT if not _owners.is_empty() else Mode.CONTROLS
+	var new_mode: int = Mode.CONTROLS if _owners.is_empty() or _covered else Mode.TEXT
 	if _combat:
 		new_mode = Mode.COMBAT
 	if controls:

@@ -59,6 +59,7 @@ func _run() -> void:
 	await _settle()
 	layout = main.get_node("GameLayout")
 	_flavor().set_process(false)  # Beobachtungen nur in _record_scene
+	Dialog.end()
 	if hour >= 0.0:
 		World.set_time_of_day(hour)
 	if not weather.is_empty():
@@ -112,6 +113,9 @@ func _run() -> void:
 		Dialog.start("demo", "")
 		layout.dialog_box.call("_finish_typing")
 		await _shot("dialog")
+		layout.open_pause()
+		await _shot("dialog_pause")
+		layout.screens.close_all()
 		Dialog.end()
 	# Längster Text plus viele Antworten: Text wächst, Antworten scrollen (#84)
 	if _wanted("dialog_long") and layout.dialog_box:

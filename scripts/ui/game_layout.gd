@@ -76,6 +76,8 @@ func _ready() -> void:
 	screens.content_rect = Rect2(overlay_host.position, overlay_host.size)
 	bottom.mode_changed.connect(func(m: int) -> void: game_frame.mode = m)
 	game_frame.mode = bottom.mode
+	screens.screen_opened.connect(func(_n: String) -> void: _update_covered())
+	screens.screen_closed.connect(func(_n: String) -> void: _update_covered())
 	_build_buttons()
 	party_bar.member_selected.connect(func(i: int) -> void: open_character(i))
 	mini_map.cell_clicked.connect(func(_c: Vector2i, _b: int) -> void: toggle_automap())
@@ -411,6 +413,11 @@ func _mount_overlays() -> void:
 		journal.name = "Journal"
 		# Das aufgeschlagene Buch (400×250) füllt genau die Mitte
 		overlay_host.add_child(journal)
+		(journal as Control).visibility_changed.connect(_update_covered)
+
+
+func _update_covered() -> void:
+	bottom.set_covered(screens.any_open() or (journal != null and journal.visible))
 
 
 ## Kampf-Feld einer Einheit im Party-Slot (für die Kampf-UI), sonst leer.

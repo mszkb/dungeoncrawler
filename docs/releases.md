@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.19.1 | 2026-12-24 | Fehler im Gespräch behoben: Antworten sind nicht mehr angeschnitten, ein Pfeil zeigt weitere an. Esc öffnet das Pausemenü in voller Größe, danach geht das Gespräch weiter |
 | v0.19.0 | 2026-12-24 | Beim ersten Betreten jeder Karte eine längere Szene in drei Absätzen. Alle anderen Szenentexte stehen ganz auf einer Seite. Lange Dialogtexte sind auch während des Tippens vollständig zu sehen |
 | v0.18.0 | 2026-12-24 | Szenentexte auch in Keller, Kanälen, Gruft, Gewölbe, im Zimmer am Spielstart und im Kölner Dom: eigene Texte für Orte, Gegner und unterwegs |
 | v0.17.0 | 2026-12-23 | Szenentexte im Wald neu geschrieben: kurze Zeilen zum Weiterklicken, die Gruppe wird angesprochen, eigene Texte für Lagerfeuer, Lichtung, Ruine und Gräber |

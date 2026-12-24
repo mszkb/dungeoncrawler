@@ -34,6 +34,8 @@ var _typing := false
 var _visible_chars := 0.0
 var _text_height := 0.0
 var _portrait_cache: Dictionary = {}
+## Pfeile am Rand, wenn oberhalb/unterhalb weitere Antworten stehen
+var _more: Control
 
 @onready var _box: Panel = %Box
 @onready var _portrait: TextureRect = %Portrait
@@ -49,6 +51,14 @@ func _ready() -> void:
 	_text_height = _text_label.size.y
 	# Umbruch und Zeilenzahl gelten für den ganzen Text, nicht nur für den getippten Teil
 	_text_label.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
+	_more = Control.new()
+	_more.name = "More"
+	_more.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_more.draw.connect(_draw_more)
+	_box.add_child(_more)
+	_choices_scroll.get_v_scroll_bar().value_changed.connect(
+		func(_v: float) -> void: _more.queue_redraw()
+	)
 	_ask_edit.text_submitted.connect(_on_ask_submitted)
 	_box.gui_input.connect(_on_box_gui_input)
 	if auto_bind:
@@ -91,15 +101,44 @@ func show_node(node: Dictionary) -> void:
 		_text_label.visible_characters = 0
 
 
-## Lange Texte bekommen mehr Höhe, die Antworten darunter entsprechend weniger (scrollen).
+## Teilt die Höhe zwischen Text und Antworten auf: Lange Texte bekommen mehr, viele Antworten
+## rücken unter kurzen Texten nach oben. Was nicht passt, scrollt in ganzen Zeilen.
 func _fit_text() -> void:
-	var bottom := _choices_scroll.position.y + _choices_scroll.size.y
+	var can_ask := bool(_node.get("can_ask", false))
+	var bottom := _ask_edit.position.y - 2 if can_ask else _ask_edit.get_rect().end.y
 	var top := _text_label.position.y
+	var space := bottom - top - 2
+	var rows := choices_height()
 	var needed := _text_label.get_line_count() * (_text_label.get_line_height() + _line_gap())
-	var h := clampf(needed, _text_height, bottom - top - 2 - MIN_CHOICES)
+	var h := maxf(needed, minf(_text_height, space - rows))
+	h = minf(h, space - MIN_CHOICES)
 	_text_label.size.y = h
+	var room := space - h
+	if rows > room:
+		var row := (_choices.get_child(0) as Control).get_combined_minimum_size().y
+		room = floorf(room / row) * row
 	_choices_scroll.position.y = top + h + 2
-	_choices_scroll.size.y = bottom - _choices_scroll.position.y
+	_choices_scroll.size.y = room
+	_more.position = _choices_scroll.position + Vector2(_choices_scroll.size.x - 7, 0)
+	_more.size = Vector2(7, room)
+	_more.queue_redraw()
+
+
+## Höhe aller Antworten zusammen.
+func choices_height() -> float:
+	return _choices.get_combined_minimum_size().y
+
+
+func _draw_more() -> void:
+	var hidden := choices_height() - _choices_scroll.size.y
+	if hidden <= 0.0:
+		return
+	var h := _more.size.y
+	if _choices_scroll.scroll_vertical > 0:
+		_more.draw_colored_polygon([Vector2(0, 7), Vector2(7, 7), Vector2(3.5, 3)], COLOR_SELECTED)
+	if _choices_scroll.scroll_vertical < hidden:
+		var down: PackedVector2Array = [Vector2(0, h - 7), Vector2(7, h - 7), Vector2(3.5, h - 3)]
+		_more.draw_colored_polygon(down, COLOR_SELECTED)
 
 
 func _line_gap() -> int:
@@ -166,7 +205,8 @@ func move_selection(step: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not visible or _node.is_empty() or not event.is_pressed() or event.is_echo():
+	# Verdeckt (Pausemenü, Buch): Eingaben gehören dem Fenster davor
+	if not is_visible_in_tree() or _node.is_empty() or not event.is_pressed() or event.is_echo():
 		return
 	if _ask_edit.has_focus():
 		if event.is_action_pressed(&"ui_cancel"):
@@ -203,8 +243,8 @@ static func _digit(key: InputEventKey) -> int:
 func _finish_typing() -> void:
 	_typing = false
 	_text_label.visible_characters = -1
-	_fit_text()
 	_build_choices()
+	_fit_text()
 	_ask_edit.visible = bool(_node.get("can_ask", false))
 
 

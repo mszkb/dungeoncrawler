@@ -131,6 +131,54 @@ func test_first_long_text_is_not_cut() -> void:
 	assert_eq(label.get_visible_line_count(), label.get_line_count())
 
 
+func _ask_node(text: String, count: int) -> Dictionary:
+	var choices: Array = []
+	for i in count:
+		choices.append({"text": "Antwort"})
+	return {"speaker": "A", "text": text, "choices": choices, "can_ask": true}
+
+
+## Kurzer Text, viele Antworten: Sie rücken nach oben und sind alle ganz zu sehen.
+func test_answers_use_free_text_space() -> void:
+	bar.push_text(&"t")
+	var box: Control = layout.dialog_box
+	var scroll: Control = box.get_node("%Choices").get_parent()
+	box.call("show_node", _ask_node("Was darf es sein?", 6))
+	box.call("_finish_typing")
+	await wait_process_frames(2)
+	assert_gte(scroll.size.y, float(box.call("choices_height")))
+	assert_lte(scroll.get_rect().end.y, (box.get_node("%AskEdit") as Control).position.y)
+
+
+## Passt nicht alles, stehen nur ganze Zeilen da, und die Auswahl scrollt mit.
+func test_answers_scroll_in_whole_rows() -> void:
+	bar.push_text(&"t")
+	var box: Control = layout.dialog_box
+	var choices: Control = box.get_node("%Choices")
+	var scroll: ScrollContainer = choices.get_parent()
+	box.call("show_node", _ask_node("Der Weg ist lang und dunkel. ".repeat(9), 9))
+	box.call("_finish_typing")
+	await wait_process_frames(2)
+	var row := (choices.get_child(0) as Control).size.y
+	assert_eq(fmod(scroll.size.y, row), 0.0)
+	box.call("move_selection", -1)
+	await wait_process_frames(2)
+	var last := choices.get_child(8) as Control
+	assert_true(scroll.get_global_rect().encloses(last.get_global_rect()))
+
+
+## Esc im Gespräch: Das Pausemenü hat die ganze Mitte, danach geht das Gespräch weiter.
+func test_pause_covers_dialog() -> void:
+	Dialog.show_text("Test")
+	layout.open_pause()
+	assert_false(bar.text_host.visible)
+	assert_eq(layout.game_frame.mode, UiBottomBar.Mode.CONTROLS)
+	assert_true(Dialog.is_active())
+	layout.screens.close_all()
+	assert_true(bar.is_text_mode())
+	assert_true(layout.dialog_box.is_visible_in_tree())
+
+
 ## Szenentexte passen ganz auf eine Seite, „Weiter“ bleibt sichtbar.
 func test_all_scene_texts_fit() -> void:
 	var box: Control = layout.dialog_box
