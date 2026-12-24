@@ -1,6 +1,6 @@
 # Übergabe: Integrations-Session (Engine/Renderer/UI/Welt)
 
-Stand: 2026-12-23. Veröffentlicht ist **v0.16.0**. Ab v0.3.0 kommen
+Stand: 2026-12-24. Veröffentlicht ist **v0.18.0**. Ab v0.3.0 kommen
 die Releases aus dieser Session.
 
 ## Releases (alle auf `main`, Tag automatisch per `release-tag.yml`)
@@ -37,8 +37,9 @@ die Releases aus dieser Session.
 | 0.14.3 | Erster Turm ist der Kölner Dom: Name und Texte (`claude/story-koelner-dom`), Bilder (`claude/turm-dom`) |
 | 0.15.0 | Neuer Spielstart: Gästebuch, Zimmer `inn_1`, Türschwelle im Wald (`claude/story-spielstart`, `claude/spielstart-bilder`) |
 | 0.16.0 | Beobachtungen im Text-Modus des unteren Rands (`claude/story-wald-flavor`) |
-| 0.17.0 | Szenentexte im Wald neu, mehrere Zeilen zum Weiterklicken (`claude/story-flavor-stil`); wartet auf Freigabe |
-| 0.18.0 | Szenentexte für Keller, Kanäle, Gruft, Gewölbe, Zimmer und Kölner Dom (`claude/story-flavor-karten`), enthält 0.17.0; wartet auf Freigabe |
+| 0.17.0 | Szenentexte im Wald neu, mehrere Zeilen zum Weiterklicken (`claude/story-flavor-stil`); mit 0.18.0 veröffentlicht |
+| 0.18.0 | Szenentexte für Keller, Kanäle, Gruft, Gewölbe, Zimmer und Kölner Dom (`claude/story-flavor-karten`), enthält 0.17.0 |
+| 0.19.0 | Ankunftsszenen je Karte, Szenentexte auf einer Seite (`claude/story-flavor-szenen`); wartet auf Freigabe |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 
