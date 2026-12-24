@@ -1,8 +1,8 @@
 class_name UiNewsMark
 extends Control
-## Siegel am Buch-Knopf: Zahl der Einträge, die ins Forscherbuch kamen, seit es zuletzt
-## offen war (Research.news_count). Ein neuer Eintrag lässt den Knopf kurz glimmen, sobald
-## er zu sehen ist, dazu ein leiser Ton. Verschwindet beim Aufschlagen des Buchs.
+## Siegel am Buch (UiShortcutButton): Zahl der Einträge, die ins Forscherbuch kamen, seit
+## es zuletzt offen war (Research.news_count). Ein neuer Eintrag lässt das Buch kurz glimmen, sobald
+## es zu sehen ist, dazu ein leiser Ton. Verschwindet beim Aufschlagen des Buchs.
 
 const SOUND := "quest_update"
 const GLOW_SECONDS := 4.0
@@ -31,14 +31,23 @@ func _on_news_changed(added: bool) -> void:
 	if added:
 		_glow = GLOW_SECONDS
 		Audio.ui(SOUND, -8.0)
+	elif count == 0:
+		_glow = 0.0
+		_set_book_glow(0.0)
 	queue_redraw()
 
 
-## Läuft nur, solange der Knopf zu sehen ist: Nach einem Gespräch glimmt er also noch.
+## Läuft nur, solange das Buch zu sehen ist.
 func _process(delta: float) -> void:
 	if _glow > 0.0 and is_visible_in_tree():
 		_glow = maxf(0.0, _glow - delta)
-		queue_redraw()
+		_set_book_glow(minf(1.0, _glow) * (0.55 + 0.45 * cos((GLOW_SECONDS - _glow) * 5.0)))
+
+
+func _set_book_glow(strength: float) -> void:
+	var book := get_parent() as UiShortcutButton
+	if book:
+		book.glow = strength
 
 
 func label() -> String:
@@ -46,13 +55,7 @@ func label() -> String:
 
 
 func _draw() -> void:
-	if _glow > 0.0:
-		var a := minf(1.0, _glow) * (0.55 + 0.45 * sin(_glow * 5.0))
-		draw_rect(
-			Rect2(Vector2(1, 1), size - Vector2(2, 2)), Color(UiPalette.accent(), a), false, 1.0
-		)
-		draw_rect(Rect2(Vector2.ZERO, size), Color(UiPalette.accent(), a * 0.15))
-	var c := Vector2(size.x - RADIUS - 3, size.y / 2.0)
+	var c := Vector2(size.x - RADIUS - 2, RADIUS + 2)
 	draw_circle(c, RADIUS, UiPalette.INK)
 	draw_circle(c, RADIUS - 1, UiPalette.DARK_RED)
 	var font := get_theme_font("font", "Label")

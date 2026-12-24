@@ -133,6 +133,8 @@ WATER_GFX.update({f"biomes/tower/{n}": [48 if n == "pillar" else 128, 128] for n
     "wall", "wall_2", "floor", "ceiling", "stairs_up", "arch", "pillar")})
 WATER_SFX = ["ambient/water_lake", "splash_1", "splash_2"]
 # v1.8 (additiv): UI-Skin (#80), 9-Slice-Texturen für data/ui/skin.tres und Titelbild
+# Gegenstände zum Anklicken im Feld unten rechts
+UI_SHORTCUTS = ["map", "camp", "book", "home"]
 UI_SKIN = {"panel": [32, 32], "window": [32, 32], "dialog_box": [32, 32],
            "slot_frame": [32, 32], "portrait_frame": [32, 32], "combat_panel": [32, 32],
            "combat_panel_active": [32, 32],
@@ -192,6 +194,8 @@ def entries():
     gfx.update(SKY)
     for name, sz in UI_SKIN.items():
         gfx[f"res://assets/gfx/ui/{name}.png"] = sz
+    for name in UI_SHORTCUTS:
+        gfx[f"res://assets/gfx/ui/shortcuts/{name}.png"] = [48, 48]
     for name, sz in WATER_GFX.items():
         gfx[f"res://assets/gfx/{name}.png"] = sz
     for name, sz in WEATHER_GFX:

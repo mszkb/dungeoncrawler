@@ -180,6 +180,16 @@ Fläche auf den Median gesetzt, Resurrect 64 ohne Rot-, Orange- und Olivtöne (B
 | `frame_pillar.png`, `frame_ground.png` | ein 1:1-Bild, links Säule, rechts Steinfläche (*„… one single weathered stone column … a flat dark stone slab surface … gloomy cold dark purple-grey stone, very dark and low contrast …“*); auf drei bzw. zwei Palettentöne reduziert (`stone_ramp`) |
 | `title_bg.png` | 16:9, Waldpfad mit Kerkertor in der Dämmerung, 640×360, aufgehellt |
 
+### KI-generierte Grafik: Gegenstände im Spielrahmen (ElevenLabs)
+
+Gleiche Ausnahme und Lizenz wie oben, vom Projektinhaber beauftragt. Modell **GPT Image 2.5
+Sunburst**, 1:1, transparent, **2026-12-24**, ein 2×2-Bogen. `pipeline.py` `painted_cell`,
+48×48, Palette `ui-dark`.
+
+| Datei (`assets/gfx/ui/shortcuts/`) | Prompt (Kern) |
+|---|---|
+| `map.png`, `camp.png`, `book.png`, `home.png` | *„Genuine low-resolution pixel art interface objects for a mid 1990s first-person party fantasy RPG … painted physical objects … Exactly 4 separate objects in a strict 2 by 2 grid …“*: Pergamentkarte mit rotem Kreuz, geflicktes Zelt mit Feuer, dickes Lederbuch mit Bronzebeschlägen, Haus aus Stein und Fachwerk; *„… muted gritty grim dark-fantasy colors … No frames, no buttons, no text … original designs.“* |
+
 ### KI-generierte Grafik: Monster (ElevenLabs, #80)
 
 Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, 1:1, transparent,

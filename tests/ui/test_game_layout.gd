@@ -34,6 +34,7 @@ func test_layout_structure() -> void:
 	assert_eq(layout.move_pad.get_child_count(), 6)
 	var buttons := layout.action_bar.get_child_count() + layout.action_bar_right.get_child_count()
 	assert_eq(buttons, GameLayout.ACTION_BUTTONS.size())
+	assert_eq(layout.shortcuts.get_child_count(), GameLayout.SHORTCUTS.size())
 	assert_true(layout.dungeon_view.get_rect().end.x <= 640)
 	assert_eq(layout.bottom.get_rect(), Rect2(4, 258, 632, 98), "unterer Rand")
 
@@ -107,6 +108,41 @@ func test_compass_follows_facing() -> void:
 	var compass: UiCompass = layout.get_node("%Compass")
 	Game.mover.turn(Dir.W)
 	assert_eq(compass.facing, Dir.W)
+
+
+## Karte, Lager, Buch und Haus: Bild statt Text, Klick öffnet das Fenster.
+func test_shortcuts_open_their_screens() -> void:
+	for b: UiShortcutButton in layout.shortcuts.get_children():
+		assert_eq(b.text, "", "%s: Bild vorhanden" % b.name)
+		assert_false(b.tooltip_text.is_empty(), b.name)
+	(layout.shortcuts.get_node("OpenJournal") as Button).pressed.emit()
+	assert_true(layout.journal.visible)
+	layout.journal.call("close")
+	(layout.shortcuts.get_node("ToggleAutomap") as Button).pressed.emit()
+	assert_true(layout.screens.any_open())
+	layout.screens.close_all()
+	Game.mode = Game.Mode.COMBAT
+	for b: UiShortcutButton in layout.shortcuts.get_children():
+		assert_true(b.disabled, "im Kampf gesperrt")
+	Game.mode = Game.Mode.EXPLORE
+	Dialog.show_text("Test")
+	for b: UiShortcutButton in layout.shortcuts.get_children():
+		assert_true(b.disabled, "im Gespräch gesperrt")
+	Dialog.end()
+	assert_false((layout.shortcuts.get_child(0) as Button).disabled)
+
+
+func test_new_entry_lets_the_book_glow() -> void:
+	var book: UiShortcutButton = layout.shortcuts.get_node("OpenJournal")
+	Research.reset()
+	Research.add_find(Research.finds.keys()[0])
+	await wait_process_frames(2)
+	assert_gt(book.glow, 0.0)
+	assert_true((book.get_node("NewsMark") as Control).visible)
+	layout.open_journal()
+	assert_eq(book.glow, 0.0, "aufgeschlagen: Glimmen weg")
+	layout.journal.call("close")
+	Research.reset()
 
 
 func test_combat_mode_swaps_bars() -> void:

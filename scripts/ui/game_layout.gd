@@ -30,11 +30,15 @@ const ACTION_BUTTONS := [
 	["Inventar", "open_inventory", &"open_inventory", "Inventar & Ausrüstung"],
 	["Charakter", "open_character", &"open_character", "Charakterbogen"],
 	["Zauber", "open_spellbook", &"open_spellbook", "Zauberbuch"],
-	["Karte", "toggle_automap", &"toggle_automap", "Automap"],
-	["Rasten", "rest", &"rest", "Rasten"],
-	["Buch", "open_journal", &"open_journal", "Forscherbuch"],
-	["Basis", "open_idle", &"", "Basis & Idle-Fortschritt"],
 ]
+## Gegenstände im Feld unten rechts (2×2): Bild in SHORTCUT_DIR statt Textknopf
+const SHORTCUTS := [
+	["Karte", "toggle_automap", &"toggle_automap", "Karte", "map"],
+	["Rasten", "rest", &"rest", "Rasten", "camp"],
+	["Buch", "open_journal", &"open_journal", "Forscherbuch", "book"],
+	["Basis", "open_idle", &"", "Basis", "home"],
+]
+const SHORTCUT_DIR := "res://assets/gfx/ui/shortcuts/"
 ## Rückfall-Kampfleiste (nur ohne Kampf-UI): Befehle für alle wartenden Charaktere
 ## über Combat.submit_command, Rest per Auto-Regeln, dann resolve_round().
 const COMBAT_BUTTONS := [
@@ -61,6 +65,7 @@ var pending_level_ups: Array = []
 @onready var combat_bar: GridContainer = %CombatBar
 @onready var action_bar: GridContainer = %ActionBar
 @onready var action_bar_right: GridContainer = %ActionBarRight
+@onready var shortcuts: GridContainer = %Shortcuts
 @onready var overlay_host: Control = %OverlayHost
 @onready var full_overlay: Control = %FullOverlay
 @onready var screens: UiScreenHost = %Screens
@@ -118,10 +123,18 @@ func _build_buttons() -> void:
 		var spec: Array = ACTION_BUTTONS[i]
 		var b := UiWidgets.button(spec[0], Callable(self, spec[1]))
 		b.tooltip_text = UiInputHints.tip(spec[2], spec[3])
-		b.custom_minimum_size = Vector2(70, 22)
+		b.custom_minimum_size = Vector2(100, 22)
 		b.focus_mode = Control.FOCUS_NONE
 		b.name = str(spec[1]).to_pascal_case()
-		(action_bar if i < 4 else action_bar_right).add_child(b)
+		(action_bar if i < 2 else action_bar_right).add_child(b)
+	for spec: Array in SHORTCUTS:
+		var b := UiShortcutButton.new(SHORTCUT_DIR + str(spec[4]) + ".png", spec[0])
+		b.pressed.connect(UiWidgets.sound.bind("ui_click"))
+		b.pressed.connect(Callable(self, spec[1]))
+		b.tooltip_text = UiInputHints.tip(spec[2], spec[3])
+		b.custom_minimum_size = Vector2(54, 47)
+		b.name = str(spec[1]).to_pascal_case()
+		shortcuts.add_child(b)
 		if spec[1] == "open_journal":
 			b.add_child(UiNewsMark.new())
 	for spec: Array in COMBAT_BUTTONS:
@@ -368,7 +381,7 @@ func _on_mode_changed(_old: int, new_mode: int) -> void:
 	var combat_overlay := in_combat and combat_ui != null
 	bottom.set_combat(combat_overlay)
 	party_bar.set_bars_visible(not combat_overlay)
-	for b in action_bar.get_children() + action_bar_right.get_children():
+	for b in action_bar.get_children() + action_bar_right.get_children() + shortcuts.get_children():
 		(b as BaseButton).disabled = not (
 			new_mode == Game.Mode.EXPLORE or new_mode == Game.Mode.IDLE
 		)

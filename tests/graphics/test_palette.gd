@@ -28,6 +28,7 @@ const DARK := {
 	"res://assets/gfx/monsters/": MONSTER_PALETTE,
 	"res://assets/gfx/portraits/": UI_PALETTE,
 	"res://assets/gfx/icons/": UI_PALETTE,
+	"res://assets/gfx/ui/shortcuts/": UI_PALETTE,
 	"res://assets/gfx/vfx/": VFX_PALETTE,
 	"res://assets/gfx/npc/": DECO_PALETTE,
 	"res://assets/gfx/deco/": DECO_PALETTE,

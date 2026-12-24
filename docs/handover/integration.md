@@ -1,6 +1,6 @@
 # Übergabe: Integrations-Session (Engine/Renderer/UI/Welt)
 
-Stand: 2026-12-24. Veröffentlicht ist **v0.19.0**. Ab v0.3.0 kommen
+Stand: 2026-12-24. Veröffentlicht ist **v0.20.0**. Ab v0.3.0 kommen
 die Releases aus dieser Session.
 
 ## Releases (alle auf `main`, Tag automatisch per `release-tag.yml`)
@@ -40,8 +40,9 @@ die Releases aus dieser Session.
 | 0.17.0 | Szenentexte im Wald neu, mehrere Zeilen zum Weiterklicken (`claude/story-flavor-stil`); mit 0.18.0 veröffentlicht |
 | 0.18.0 | Szenentexte für Keller, Kanäle, Gruft, Gewölbe, Zimmer und Kölner Dom (`claude/story-flavor-karten`), enthält 0.17.0 |
 | 0.19.0 | Ankunftsszenen je Karte, Szenentexte auf einer Seite (`claude/story-flavor-szenen`) |
-| 0.19.1 | Gespräch: Antworten nicht mehr angeschnitten, Pausemenü ganz zu sehen; wartet auf Freigabe |
-| 0.20.0 | Siegel am Buch-Knopf und Markierungen für neue Einträge (enthält 0.19.1); wartet auf Freigabe |
+| 0.19.1 | Gespräch: Antworten nicht mehr angeschnitten, Pausemenü ganz zu sehen (mit 0.20.0 veröffentlicht) |
+| 0.20.0 | Siegel am Buch-Knopf und Markierungen für neue Einträge (enthält 0.19.1) |
+| 0.21.0 | Karte, Rasten, Buch, Basis als gemalte Gegenstände unten rechts; wartet auf Freigabe |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 

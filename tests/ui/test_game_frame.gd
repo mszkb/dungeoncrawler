@@ -45,7 +45,7 @@ func test_bottom_columns_align_with_top() -> void:
 	assert_eq([map.position.x, map.end.x], [left.position.x, left.end.x], "Karte = Spalte links")
 	var log_r := layout.message_log.get_global_rect()
 	assert_true(log_r.position.x >= view.position.x and log_r.end.x <= view.end.x, "Log")
-	# Kompass im Balken über der Ansicht, das Feld unten rechts bleibt frei (#84)
+	# Kompass im Balken über der Ansicht (#84)
 	var comp := layout.compass.get_global_rect()
 	var top: Control = layout.get_node("%TopBar")
 	assert_true(top.get_global_rect().encloses(comp), "Kompass im Balken")
@@ -53,8 +53,9 @@ func test_bottom_columns_align_with_top() -> void:
 	assert_eq(top.get_global_rect().end.y, view.position.y, "Balken schließt an die Ansicht an")
 	assert_eq(comp.get_center().x, view.get_center().x, "Kompass mittig")
 	var free := Rect2(right.position.x, layout.bottom.global_position.y, right.size.x, 98)
+	assert_true(free.encloses(layout.shortcuts.get_global_rect()), "Gegenstände unten rechts")
 	for c: Node in layout.bottom.find_children("*", "Control", true, false):
-		if (c as Control).get_child_count() == 0:
+		if (c as Control).get_child_count() == 0 and not layout.shortcuts.is_ancestor_of(c):
 			assert_false((c as Control).get_global_rect().intersects(free), "frei: %s" % c.name)
 	# Bedienung in der Mitte (#84): Aktionen links und rechts vom Pfeilkreuz, symmetrisch
 	var act := layout.action_bar.get_global_rect()

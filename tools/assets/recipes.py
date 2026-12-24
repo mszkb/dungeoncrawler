@@ -114,6 +114,9 @@ r("res://assets/gfx/icons/items/boat.png", dark_icon=WA + "boat.png", cell=0, lo
 # Ränder = <feld>_margin in data/ui/skin.tres (UiSkin); Ecken müssen in den Rand passen.
 UI = "elevenlabs:ui/"
 UG = "res://assets/gfx/ui/"
+for _i, _n in enumerate(["map", "camp", "book", "home"]):  # 2×2-Bogen
+    r(UG + f"shortcuts/{_n}.png", painted="elevenlabs:ui/shortcuts.png", cell=_i, grid=2,
+      pal="ui-dark", gain=0.85, place={"fill": 47})
 # Palettentöne, in die Bronze sonst kippt: Rot/Orange bzw. zusätzlich Gelb und Oliv
 NO_RED = [*range(10, 17), *range(19, 23), *range(54, 64)]
 NO_TINT = NO_RED + [17, 18, 23, *range(25, 34), *range(35, 44)]

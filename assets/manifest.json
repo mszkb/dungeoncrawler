@@ -1634,6 +1634,22 @@
    400,
    250
   ],
+  "res://assets/gfx/ui/shortcuts/map.png": [
+   48,
+   48
+  ],
+  "res://assets/gfx/ui/shortcuts/camp.png": [
+   48,
+   48
+  ],
+  "res://assets/gfx/ui/shortcuts/book.png": [
+   48,
+   48
+  ],
+  "res://assets/gfx/ui/shortcuts/home.png": [
+   48,
+   48
+  ],
   "res://assets/gfx/water/water_1.png": [
    128,
    128
