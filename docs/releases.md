@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.18.0 | 2026-12-24 | Szenentexte auch in Keller, Kanälen, Gruft, Gewölbe, im Zimmer am Spielstart und im Kölner Dom: eigene Texte für Orte, Gegner und unterwegs |
 | v0.17.0 | 2026-12-23 | Szenentexte im Wald neu geschrieben: kurze Zeilen zum Weiterklicken, die Gruppe wird angesprochen, eigene Texte für Lagerfeuer, Lichtung, Ruine und Gräber |
 | v0.16.0 | 2026-12-23 | Beobachtungen im Textbereich unten, wie bei einem Schild: beim Erblicken von Gegnern im Wald, beim ersten Besuch von Rastplätzen und besonderen Orten und selten unterwegs |
 | v0.15.0 | 2026-12-23 | Neuer Spielstart: Die Gruppe trägt sich in ein Gästebuch ein und wacht in einem fremden Zimmer auf. Die Tür führt in den Wald, dort liegt nur noch eine Türschwelle. Neue Funde im Zimmer |
