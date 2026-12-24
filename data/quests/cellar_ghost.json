@@ -3,8 +3,19 @@
   "title": "Ulfs Siegelring",
   "description": "Gold, Hopfenblatt, riecht nach Malz. Verloren im Keller.",
   "stages": [
-    "Zugesagt: Ulf den Ring bringen. Er nennt dafür das Losungswort des Siegels."
+    {
+      "text": "Zugesagt: Ulf den Ring bringen. Er nennt dafür das Losungswort des Siegels.",
+      "todo": [
+        {"if": {"item": "ulf_ring"}, "text": "Ulf den Ring bringen."},
+        {"text": "Den Ring im Keller suchen."}
+      ]
+    }
   ],
   "done_text": "Ulf hat den Ring. Losungswort: „Hopfenseele“.",
-  "rewards": {"xp": 75, "flags": {"vault_seal_password": true}}
+  "rewards": {
+    "xp": 75,
+    "flags": {
+      "vault_seal_password": true
+    }
+  }
 }

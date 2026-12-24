@@ -2,9 +2,10 @@ extends Control
 ## Forscherbuch (früher Journal, #47). Szene: scenes/dialog/journal.tscn (Overlay; im Spiel
 ## in der Mitte des Rahmens, 400×250, siehe docs/ui-layout.md).
 ## Links die Liste, rechts die aufgeschlagene Seite. Drei Register:
+## - Aufgaben: was gerade offen ist, Erledigtes durchgestrichen (Quests.journal_entries)
 ## - Funde: Abbildung, Notiz, wörtlicher Text (Research.found_ids)
 ## - Fragen: 2–3 Funde auflegen, Deutung wählen (Research.question_ids)
-## - Zusagen: angenommene Aufgaben (Quests.journal_entries)
+## Unterstrichen sind Wörter, nach denen man Figuren fragen kann (DialogKeywords).
 ##
 ## Einbinden (Bereich UI): instanziieren; `open()`/`close()`/`toggle()` aufrufen oder
 ## `handle_toggle_input = true` lassen (Taste "open_journal" = J, Escape schließt).
@@ -13,16 +14,19 @@ extends Control
 signal opened
 signal closed
 
-enum Tab { FINDS, QUESTIONS, PROMISES }
+enum Tab { TASKS, FINDS, QUESTIONS }
 
 const INPUT_BLOCK := "journal"
 const PAGE_TEXTURE := "res://assets/gfx/ui/book_page.png"
-const TAB_NAMES := ["Funde", "Fragen", "Zusagen"]
+## Breite der Register, auch mit rotem Punkt lesbar
+const TAB_WIDTHS := [70, 52, 52]
+const TAB_NAMES := ["Aufgaben", "Funde", "Fragen"]
 const HINTS := [
 	"Links/Rechts: Register",
-	"Enter auflegen, 1–4",
 	"Links/Rechts: Register",
+	"Enter auflegen, 1–4",
 ]
+const HINT_KEYWORDS := "Unterstrichen: fragen"
 const INK := Color("2a1a12")
 const INK_SOFT := Color("6b4a33")
 const INK_RED := Color("8c2318")
@@ -35,13 +39,14 @@ const PREVIEW := 50
 ## Reagiert selbst auf die Taste "open_journal" / "ui_cancel".
 @export var handle_toggle_input := true
 
-var _tab := Tab.FINDS
+var _tab := Tab.TASKS
 var _question := ""
 var _rows: Array[Dictionary] = []  # {"kind": "find"|"question"|"quest", "id"/"entry", "button"}
 var _sel: Array[int] = [0, 0, 0]
 var _tabs: Array[Button] = []
 ## Gerade aufgeschlagener neuer Eintrag: bleibt markiert, bis man weitergeht
 var _just_read := ""
+var _searching := false
 var _list_scroll: ScrollContainer
 var _list: VBoxContainer
 var _preview: Label
@@ -72,7 +77,6 @@ func open() -> void:
 	visible = true
 	Game.push_input_block(INPUT_BLOCK)
 	_just_read = ""
-	refresh()
 	_open_latest(Research.latest_news())
 	Research.see_news()
 	opened.emit()
@@ -87,20 +91,24 @@ func close() -> void:
 	closed.emit()
 
 
-## Schlägt den neuesten Eintrag auf.
+## Schlägt den neuesten Eintrag auf. Was beim Suchen kurz gewählt ist, gilt nicht als gelesen.
 func _open_latest(key: String) -> void:
 	if key.is_empty():
+		refresh()
 		return
 	if key.begins_with("question:"):
 		_tab = Tab.QUESTIONS
 		_question = key.trim_prefix("question:")
 	else:
-		_tab = Tab.PROMISES if key.begins_with("quest:") else Tab.FINDS
+		_tab = Tab.TASKS if key.begins_with("quest:") else Tab.FINDS
+	_searching = true
 	refresh()
+	_searching = false
 	for i in _rows.size():
 		if _key(_rows[i]) == key:
 			select(i)
 			return
+	_update()
 
 
 ## Schlüssel einer Zeile für Research.is_unread().
@@ -164,11 +172,13 @@ func _red() -> Color:
 
 
 func _build() -> void:
+	var x := LEFT.position.x
 	for i in TAB_NAMES.size():
 		var b := _flat_button(TAB_NAMES[i])
 		b.pressed.connect(show_tab.bind(i))
-		b.position = Vector2(LEFT.position.x + i * 60, 8)
-		b.size = Vector2(57, 16)
+		b.position = Vector2(x, 8)
+		b.size = Vector2(TAB_WIDTHS[i], 16)
+		x += TAB_WIDTHS[i] + 1
 		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_panel.add_child(b)
 		_tabs.append(b)
@@ -267,7 +277,6 @@ func refresh() -> void:
 		return
 	_apply_page_style()
 	_style(_close, _soft(), false)
-	_hint.text = HINTS[_tab]
 	_hint.add_theme_color_override("font_color", _soft())
 	_preview.visible = _tab == Tab.QUESTIONS
 	_preview.add_theme_color_override("font_color", _soft())
@@ -279,7 +288,7 @@ func refresh() -> void:
 			_list_finds()
 		Tab.QUESTIONS:
 			_list_questions()
-		Tab.PROMISES:
+		Tab.TASKS:
 			_list_quests()
 	_sel[_tab] = clampi(_sel[_tab], 0, maxi(0, _rows.size() - 1))
 	_update()
@@ -335,9 +344,11 @@ func _list_questions() -> void:
 
 func _list_quests() -> void:
 	for e in Quests.journal_entries():
-		_add_row({"kind": "quest", "entry": e}, str(e.title))
+		_add_row({"kind": "quest", "entry": e}, "")
+		var row := _rows[-1]
+		row["rich"] = _rich_in(row["button"], LEFT.size.x - 8)
 	if _rows.is_empty():
-		_list_note("Nichts zugesagt.")
+		_list_note("Noch keine Aufgabe. Umsehen und mit Leuten reden.")
 
 
 static func _map_name(map_id: String) -> String:
@@ -350,10 +361,15 @@ func select(index: int) -> void:
 		return
 	_sel[_tab] = index
 	_update()
-	_list_scroll.ensure_control_visible.call_deferred(_rows[index]["button"])
+	_scroll_to.call_deferred(index)
 
 
-## Aufgabe der gewählten Zeile (Register „Zusagen“), sonst leer.
+func _scroll_to(index: int) -> void:
+	if index < _rows.size():  # die Liste kann inzwischen neu aufgebaut sein
+		_list_scroll.ensure_control_visible(_rows[index]["button"])
+
+
+## Aufgabe der gewählten Zeile (Register „Aufgaben“), sonst leer.
 func selected_entry() -> Dictionary:
 	return _selected_row().get("entry", {})
 
@@ -407,8 +423,10 @@ func _update() -> void:
 				if row["id"] == _question:
 					text = "» " + text
 			"quest":
-				if str(row["entry"].state) != Quests.ACTIVE:
-					color = Color(_soft(), 0.8)
+				_write_task(row)
+		if row["kind"] == "quest":
+			_style(b, color, i == _sel[_tab])
+			continue
 		if (_tab != Tab.QUESTIONS or row["kind"] == "question") and _is_new(_key(row)):
 			text = "• " + text
 			color = _red()
@@ -416,6 +434,7 @@ func _update() -> void:
 		b.tooltip_text = text
 		_style(b, color, i == _sel[_tab])
 	_clear(_page)
+	_hint.text = HINTS[_tab]
 	_page_scroll.scroll_vertical = 0
 	match _tab:
 		Tab.FINDS:
@@ -425,8 +444,25 @@ func _update() -> void:
 			_preview.text = _preview_text()
 			if not _question.is_empty() and not _rows.is_empty():
 				_page_question()
-		Tab.PROMISES:
+		Tab.TASKS:
 			_page_quest(selected_entry())
+
+
+## Zeile im Register „Aufgaben“: Titel, darunter was offen ist; Erledigtes durchgestrichen.
+func _write_task(row: Dictionary) -> void:
+	var e: Dictionary = row["entry"]
+	var rich: RichTextLabel = row["rich"]
+	var title := DialogKeywords.escape(str(e.title))
+	if str(e.state) != Quests.ACTIVE:
+		title = "[color=#%s][s]%s[/s][/color]" % [_soft().to_html(false), title]
+	if _is_new(_key(row)):
+		title = "[color=#%s]• %s[/color]" % [_red().to_html(false), title]
+	rich.text = title
+	if not str(e.todo).is_empty():
+		var todo := DialogKeywords.escape(str(e.todo))
+		rich.text += "\n[color=#%s]%s[/color]" % [_soft().to_html(false), todo]
+	rich.add_theme_color_override("default_color", _ink())
+	(row["button"] as Button).custom_minimum_size.y = rich.get_content_height() + 4
 
 
 func _is_new(key: String) -> bool:
@@ -438,9 +474,10 @@ func _read_selected() -> void:
 	var key := _key(_selected_row())
 	if _tab == Tab.QUESTIONS:
 		key = "" if _question.is_empty() else "question:" + _question
-	if key != _just_read:
-		_just_read = key if Research.is_unread(key) else ""
-	Research.mark_read(key)
+	if not _searching:
+		if key != _just_read:
+			_just_read = key if Research.is_unread(key) else ""
+		Research.mark_read(key)
 	for i in _tabs.size():
 		var fresh := _tab_has_new(i)
 		_tabs[i].text = ("• " if fresh else "") + str(TAB_NAMES[i])
@@ -462,6 +499,37 @@ func _text(text: String, color: Color, node_name := "") -> Label:
 		l.name = node_name
 	_page.add_child(l)
 	return l
+
+
+## Absatz mit fertigem BBCode.
+func _rich(bbcode: String, color: Color, node_name := "") -> RichTextLabel:
+	var l := RichTextLabel.new()
+	l.bbcode_enabled = true
+	l.fit_content = true
+	l.scroll_active = false
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.custom_minimum_size.x = RIGHT.size.x - 10
+	l.add_theme_color_override("default_color", color)
+	l.text = bbcode
+	if not node_name.is_empty():
+		l.name = node_name
+	if "[u]" in bbcode:
+		_hint.text = HINT_KEYWORDS
+	_page.add_child(l)
+	return l
+
+
+## Mehrzeiliger Text in einem Knopf.
+static func _rich_in(b: Button, width: float) -> RichTextLabel:
+	var rich := RichTextLabel.new()
+	rich.bbcode_enabled = true
+	rich.fit_content = true
+	rich.scroll_active = false
+	rich.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rich.position = Vector2(2, 1)
+	rich.size = Vector2(width, 12)
+	b.add_child(rich)
+	return rich
 
 
 func _title(text: String, width := RIGHT.size.x - 10) -> Label:
@@ -487,8 +555,11 @@ func _page_find(f: Dictionary) -> void:
 	side.add_child(place)
 	top.add_child(side)
 	_page.add_child(top)
-	_text(Party.fill_names(DialogData.localize(f["text"])), _ink(), "Quote")
-	_text(DialogData.localize(f["note"]), _soft(), "Note")
+	var id := str(f["id"])
+	var used := {}
+	var quote := Party.fill_names(DialogData.localize(f["text"]))
+	_rich(DialogKeywords.mark(quote, id, used), _ink(), "Quote")
+	_rich(DialogKeywords.mark(DialogData.localize(f["note"]), id, used), _soft(), "Note")
 
 
 func _page_question() -> void:
@@ -519,13 +590,7 @@ func _reading_row(n: int, r: Dictionary, against: String, chosen: bool, ready: b
 	b.disabled = not against.is_empty() or not ready
 	b.pressed.connect(choose.bind(n - 1))
 	_style(b, _ink(), chosen)
-	var rich := RichTextLabel.new()
-	rich.bbcode_enabled = true
-	rich.fit_content = true
-	rich.scroll_active = false
-	rich.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rich.position = Vector2(2, 1)
-	rich.size = Vector2(RIGHT.size.x - 14, 12)
+	var rich := _rich_in(b, RIGHT.size.x - 14)
 	var color := _ink() if chosen or (ready and against.is_empty()) else _soft()
 	rich.add_theme_color_override("default_color", color)
 	if against.is_empty():
@@ -533,7 +598,6 @@ func _reading_row(n: int, r: Dictionary, against: String, chosen: bool, ready: b
 	else:
 		var title := DialogData.localize(Research.get_find(against)["title"])
 		rich.text = "[s]%s[/s]\n[color=#%s]→ %s[/color]" % [text, _red().to_html(false), title]
-	b.add_child(rich)
 	_page.add_child(b)
 	b.custom_minimum_size = Vector2(RIGHT.size.x - 10, rich.get_content_height() + 2)
 
@@ -544,17 +608,25 @@ func _page_quest(e: Dictionary) -> void:
 	var state := ""
 	match str(e.state):
 		Quests.DONE:
-			state = " (eingelöst)"
+			state = " (erledigt)"
 		Quests.FAILED:
-			state = " (nicht eingelöst)"
+			state = " (gescheitert)"
 	_page.add_child(_title(str(e.title) + state))
+	var key := "quest:" + str(e.id)
+	var used := {}
+	if not str(e.todo).is_empty():
+		var todo := DialogKeywords.mark(str(e.todo), key, used)
+		_rich("[color=#%s]Offen:[/color] %s" % [_red().to_html(false), todo], _ink(), "Todo")
 	if not str(e.description).is_empty():
-		_text(str(e.description), _soft())
+		_rich(DialogKeywords.mark(str(e.description), key, used), _soft())
 	var lines := PackedStringArray()
 	var history: Array = e.history
-	for k in range(history.size() - 1, -1, -1):  # neueste zuerst
-		lines.append("– " + str(history[k]))
-	_text("\n".join(lines), _ink(), "Detail")
+	for k in range(history.size() - 1, -1, -1):  # neueste zuerst, Überholtes durchgestrichen
+		if k == history.size() - 1:
+			lines.append("– " + DialogKeywords.mark(str(history[k]), key, used))
+		else:
+			lines.append("– [s]%s[/s]" % DialogKeywords.escape(str(history[k])))
+	_rich("\n".join(lines), _ink(), "Detail")
 
 
 # --- Eingabe ----------------------------------------------------------------------

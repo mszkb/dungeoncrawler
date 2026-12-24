@@ -3,8 +3,25 @@
   "title": "Nebelkraut",
   "description": "Für Bruder Moos. Graugrün, büschelig, riecht nach nassem Hund.",
   "stages": [
-    "Zugesagt: drei Büschel Nebelkraut. Es wächst an feuchten Stellen im Wald."
+    {
+      "text": "Zugesagt: drei Büschel Nebelkraut. Es wächst an feuchten Stellen im Wald.",
+      "todo": [
+        {"if": {"item": "fog_herb", "count": 3}, "text": "Bruder Moos die drei Büschel bringen."},
+        {"text": "Drei Büschel Nebelkraut im Wald sammeln."}
+      ]
+    }
   ],
   "done_text": "Drei Büschel übergeben.",
-  "rewards": {"xp": 50, "items": [{"id": "healing_potion", "count": 2}], "flags": {"hermit_trusts": true}}
+  "rewards": {
+    "xp": 50,
+    "items": [
+      {
+        "id": "healing_potion",
+        "count": 2
+      }
+    ],
+    "flags": {
+      "hermit_trusts": true
+    }
+  }
 }

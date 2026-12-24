@@ -69,6 +69,24 @@ func stage_text(quest_id: String, stage: int) -> String:
 	return DialogData.localize(s)
 
 
+## Was gerade offen ist: ein Satz aus `todo` der aktuellen Stufe, sonst die Notiz der Stufe.
+## `todo` darf eine Liste {"if": Bedingung, "text"} sein; der erste passende Satz gilt.
+func todo(quest_id: String) -> String:
+	if not is_active(quest_id):
+		return ""
+	var stages: Array = get_quest(quest_id).get("stages", [])
+	var n := get_stage(quest_id)
+	var t: Variant = null
+	if n >= 0 and n < stages.size() and stages[n] is Dictionary:
+		t = stages[n].get("todo")
+	if t is Array:
+		for option: Dictionary in t:
+			if Dialog.evaluate(option.get("if")):
+				return DialogData.localize(option["text"])
+		t = null
+	return stage_text(quest_id, n) if t == null else DialogData.localize(t)
+
+
 # --- Zustand ----------------------------------------------------------------------
 
 
@@ -139,7 +157,7 @@ func complete(quest_id: String) -> bool:
 	_states[quest_id]["state"] = DONE
 	var q := get_quest(quest_id)
 	_add_log(quest_id, DialogData.localize(q.get("done_text", "Erledigt.")))
-	Events.log_message("Eingelöst: %s" % get_title(quest_id), "dialog")
+	Events.log_message("Erledigt: %s" % get_title(quest_id), "dialog")
 	_grant_rewards(q.get("rewards", {}))
 	_changed(quest_id)
 	return true
@@ -151,7 +169,7 @@ func fail(quest_id: String) -> bool:
 	_states[quest_id]["state"] = FAILED
 	var q := get_quest(quest_id)
 	_add_log(quest_id, DialogData.localize(q.get("fail_text", "Gescheitert.")))
-	Events.log_message("Nicht eingelöst: %s" % get_title(quest_id), "dialog")
+	Events.log_message("Gescheitert: %s" % get_title(quest_id), "dialog")
 	_changed(quest_id)
 	return true
 
@@ -208,7 +226,7 @@ func done_quests() -> Array[String]:
 
 
 ## Journal-Daten für die UI: aktive zuerst (Hauptquest oben), dann erledigte/gescheiterte.
-## Eintrag: {"id", "title", "description", "state", "main", "current", "history": [String]}
+## Eintrag: {"id", "title", "description", "state", "main", "todo", "current", "history": [String]}
 func journal_entries() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var ids := quest_ids()
@@ -238,6 +256,7 @@ func journal_entries() -> Array[Dictionary]:
 					"description": DialogData.localize(q.get("description", "")),
 					"state": get_state(id),
 					"main": bool(q.get("main", false)),
+					"todo": todo(id),
 					"current": history[-1] if not history.is_empty() else "",
 					"history": history,
 				}

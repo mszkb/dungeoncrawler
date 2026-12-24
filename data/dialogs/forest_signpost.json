@@ -9,7 +9,7 @@
     "name|wer|pfahl": "who",
     "weg|krug|wirtshaus|keller": "way_rude",
     "fährmann|fluss|kahn|wasser": "ferryman",
-    "graues jahr|das graue jahr": "grey",
+    "graues jahr|das graue jahr|graue jahr|grauen jahr": "grey",
     "schemen|gestalten": "shades",
     "velmor|magister": "velmor",
     "bitte|danke": "way_polite"

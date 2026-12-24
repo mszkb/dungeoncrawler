@@ -157,13 +157,18 @@ Lichtung sieht man beide Turmspitzen, davor ragt er aus dem Bild. Kein Auge, kei
 
 Autoload `Research`, Ansicht `scenes/dialog/journal.tscn` (Taste J). Drei Register:
 
+- **Aufgaben** (`Quests`) stehen vorn: je Aufgabe ein Satz, was gerade offen ist (`todo` in
+  `data/quests`, folgt Gepäck und Flags). Erledigtes ist durchgestrichen.
 - **Funde** entstehen von selbst: Schild gelesen, Ort betreten, Aussage gehört.
 - **Fragen** erscheinen, sobald zwei passende Funde da sind. Man legt zwei oder drei Funde
   auf. Haben sie etwas gemeinsam, verbindet sie eine Linie (Zeit, Person, Ort, Zahl,
   Zeichen); sind alle verbunden, kann man eine Deutung wählen. Ob sie stimmt, sagt das
   Buch nicht. Die Welt antwortet: Selene, der Fährmann und Velmor reagieren darauf, und ein
   widersprechender Fund streicht eine falsche Deutung durch.
-- **Zusagen** sind die Aufgaben aus `Quests`, als kurze Notizen.
+
+**Stichwörter:** In Funden und Aufgaben ist unterstrichen, wonach man Figuren fragen kann. Das
+Buch nennt keine Liste und sagt nicht, wer es versteht. Quelle sind die `keywords` der Dialoge,
+Ausnahmen stehen in `data/keywords.json`.
 
 | Frage | Richtig | Belohnung in der Welt |
 |---|---|---|
@@ -279,7 +284,7 @@ der Befreiung). Format: `data/dialogs/README.md`. `tests/dialog/test_story_flow.
 spielt die Story vom Aushang bis zum Outro durch.
 
 ![Dialogfenster](images/dialog_box.png) ![Händler](images/dialog_shop.png)
-![Einsiedler](images/dialog_hermit.png) ![Zusagen](images/ui_journal_promises.png)
+![Einsiedler](images/dialog_hermit.png) ![Aufgaben](images/ui_journal_tasks.png)
 
 ### Ablauf der Hauptquest `main_names`
 

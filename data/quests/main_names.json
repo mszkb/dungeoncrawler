@@ -4,13 +4,41 @@
   "description": "Anselm, Dorfvorsteher, zahlt 300 Gold. Wofür genau, steht nicht da.",
   "main": true,
   "stages": [
-    "Aushang am Wegrand: 300 Gold. „Und ein Name, falls noch übrig.“",
-    "Zwei Zeugen, ein Mann: dürr, ohne Kerze, mit großem Buch. Ziel: Keller des Krummen Krugs.",
-    "Unter dem Keller liegt die Abtei Sankt Ambrosius. Das Siegel braucht Schlüssel und Losungswort.",
-    "Rigo: erst mit der Chronistin sprechen, dann mit dem Magister.",
-    "Selene: Der Magister hieß Wendelin Krötenfuß.",
-    "Velmors Lineal: Eisen, eine Elle lang, am Ende ein Zapfen. Unser Stab ist am Ende hohl.",
-    "Das Tor am Dom ist offen. Zurück zu Berta."
+    {
+      "text": "Aushang am Wegrand: 300 Gold. „Und ein Name, falls noch übrig.“",
+      "todo": "Im Wald herumfragen, was hier geschieht."
+    },
+    {
+      "text": "Zwei Zeugen, ein Mann: dürr, ohne Kerze, mit großem Buch. Ziel: Keller des Krummen Krugs.",
+      "todo": "In den Keller des Krummen Krugs hinab und dort herumfragen."
+    },
+    {
+      "text": "Unter dem Keller liegt die Abtei Sankt Ambrosius. Das Siegel braucht Schlüssel und Losungswort.",
+      "todo": "Im Keller den Schlüssel zum Siegel der Abtei suchen."
+    },
+    {
+      "text": "Rigo: erst mit der Chronistin sprechen, dann mit dem Magister.",
+      "todo": [
+        {"if": {"seen": "vault_chronicler:hello"}, "text": "Die Chronistin fragen, wie Velmor zu besiegen ist."},
+        {"text": "Das Siegel der Abtei aufschließen und im Gewölbe die Chronistin suchen."}
+      ]
+    },
+    {
+      "text": "Selene: Der Magister hieß Wendelin Krötenfuß.",
+      "todo": "Velmor im Gewölbe stellen und ihn bei seinem Namen nennen."
+    },
+    {
+      "text": "Velmors Lineal: Eisen, eine Elle lang, am Ende ein Zapfen. Unser Stab ist am Ende hohl.",
+      "todo": [
+        {"if": {"find": "tower_gate"}, "text": "Stab und Lineal am Tor im Wald versuchen."},
+        {"if": {"find": "inn_note"}, "text": "Das Tor im Wald suchen, zu dem der Stab gehört."},
+        {"text": "Herausfinden, was Stab und Lineal zusammen öffnen."}
+      ]
+    },
+    {
+      "text": "Das Tor am Dom ist offen. Zurück zu Berta.",
+      "todo": "Zu Berta in den Krummen Krug zurückkehren."
+    }
   ],
   "done_text": "Anselm hat 300 Gold gezahlt.",
   "rewards": {

@@ -14,7 +14,7 @@
     "bett|kind|tochter|kammer": "bed_kw",
     "line": "line_kw",
     "vermummte|kultisten": "hooded",
-    "graues jahr|das graue jahr": "grey"
+    "graues jahr|das graue jahr|graue jahr|grauen jahr": "grey"
   },
   "nodes": {
     "back": {"text": "Da seid ihr ja! Kommt rauf, schnell. Anselm ist auch da.", "effects": [{"start_dialog": "outro"}]},

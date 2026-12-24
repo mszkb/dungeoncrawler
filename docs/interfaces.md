@@ -254,6 +254,9 @@ beide in `data/classes/<id>.json` und stimmen überein.
   `can_interpret(frage)`, `choose_reading(frage, deutung)`, `reading(frage)`,
   `struck(frage)`, `open_traces(map)`, Signal `changed`. Speicherabschnitt `research`;
   fehlt er (Stände vor dem Buch), entstehen die Funde aus den geführten Gesprächen.
+- `Quests.todo(id)` (additiv): ein Satz, was gerade offen ist, "" wenn nichts; auch als `todo` in
+  `journal_entries()`. `DialogKeywords.mark(text, eintrag, benutzt)` liefert BBCode mit
+  unterstrichenen Stichwörtern, `words(text, eintrag)` nur die Wörter.
 - **Neuigkeiten** (`Research`, additiv): `news_count()`, `latest_news()`, `see_news()`, Signal
   `news_changed(added)`; `is_unread(key)`/`mark_read(key)` mit Fund-ID, `question:<id>` oder
   `quest:<id>`. Speicherfeld `news`; fehlt es, gibt es kein Siegel.

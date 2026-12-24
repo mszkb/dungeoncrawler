@@ -60,6 +60,7 @@ geprüft und uns für ein **eigenes, schlankes JSON-Format** entschieden:
 | `speaker` | nein | Standard-Sprecher (Schlüssel in `speakers`) |
 | `speakers` | nein | Schlüssel → `{"name", "portrait"}` (Portrait 48×48 oder 32×32) |
 | `keywords` | nein | Stichwort-Fragen für den ganzen Dialog: `"stichwort|alternative": "<knoten>"` |
+| | | Dieselben Wörter sind im Forscherbuch unterstrichen; gebeugte Formen, die dort vorkommen, als Alternative ergänzen. Ausnahmen: `data/keywords.json` |
 | `keyword_unknown` | nein | Knoten für unbekannte Stichworte (sonst ein Standardtext) |
 | `nodes` | ja | Knoten-ID → Knoten |
 

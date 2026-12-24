@@ -44,6 +44,7 @@ die Releases aus dieser Session.
 | 0.20.0 | Siegel am Buch-Knopf und Markierungen für neue Einträge (enthält 0.19.1) |
 | 0.21.0 | Karte, Rasten, Buch als gemalte Gegenstände unten rechts, Basis ausgeblendet (`Idle.enabled`) |
 | 0.22.0 | Bücherregal unten rechts statt einzelner Gegenstände; wartet auf Freigabe |
+| 0.23.0 | Forscherbuch: Aufgabenliste und unterstrichene Stichwörter; enthält 0.22.0, wartet auf Freigabe |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 

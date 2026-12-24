@@ -3,9 +3,26 @@
   "title": "Das kleine Bett",
   "description": "Berta bezieht jeden Sonntag ein Kinderbett. Für wen, weiß sie nicht.",
   "stages": [
-    "Zugesagt: herausfinden, wem das Bett gehört. Vor Wochen zogen Vermummte durch den Keller in die Kanäle.",
-    "Das Bett gehört Line, Bertas Tochter. Berta weiß es noch nicht."
+    {
+      "text": "Zugesagt: herausfinden, wem das Bett gehört. Vor Wochen zogen Vermummte durch den Keller in die Kanäle.",
+      "todo": [
+        {"if": {"item": "note_line"}, "text": "Berta das Holzschild zeigen."},
+        {"text": "In den Kanälen unter dem Keller nach den Vermummten suchen."}
+      ]
+    },
+    {
+      "text": "Das Bett gehört Line, Bertas Tochter. Berta weiß es noch nicht.",
+      "todo": "Berta sagen, dass Line ihre Tochter ist."
+    }
   ],
   "done_text": "Berta weiß wieder, wem das Bett gehört.",
-  "rewards": {"xp": 100, "items": [{"id": "ring_vigor", "count": 1}]}
+  "rewards": {
+    "xp": 100,
+    "items": [
+      {
+        "id": "ring_vigor",
+        "count": 1
+      }
+    ]
+  }
 }

@@ -10,7 +10,7 @@
     "ring|siegelring": "ring_kw",
     "losungswort|wort|siegel": "abbey",
     "bier|hopfen": "beer",
-    "mönche|graues jahr|das graue jahr": "monks",
+    "mönche|graues jahr|das graue jahr|graue jahr|grauen jahr": "monks",
     "hemmo|hemmo traut": "hemmo",
     "hopfenseele": "after"
   },

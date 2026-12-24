@@ -3,10 +3,39 @@
   "title": "Drei am Ufer",
   "description": "Der Fährmann setzt nur über, wen er beim Namen ruft.",
   "stages": [
-    "Drei Namen fehlen. Der Fährmann nennt: das Lager der Räuber, das Braugewölbe unter dem Krummen Krug, die Kanäle darunter.",
-    "Ein Name gerufen, zwei fehlen: Räuberlager, Braugewölbe oder Kanäle.",
-    "Zwei Namen gerufen, einer fehlt: Räuberlager, Braugewölbe oder Kanäle."
+    {
+      "text": "Drei Namen fehlen. Der Fährmann nennt: das Lager der Räuber, das Braugewölbe unter dem Krummen Krug, die Kanäle darunter.",
+      "todo": [
+        {"if": {"any": [[{"item": "note_jorun"}, {"not": {"flag": "ferry_jorun"}}], [{"item": "note_hemmo"}, {"not": {"flag": "ferry_hemmo"}}], [{"item": "note_oda"}, {"not": {"flag": "ferry_oda"}}]]}, "text": "Dem Fährmann einen gefundenen Namen nennen."},
+        {"text": "Die fehlenden Namen suchen: Räuberlager, Braugewölbe, Kanäle."}
+      ]
+    },
+    {
+      "text": "Ein Name gerufen, zwei fehlen: Räuberlager, Braugewölbe oder Kanäle.",
+      "todo": [
+        {"if": {"any": [[{"item": "note_jorun"}, {"not": {"flag": "ferry_jorun"}}], [{"item": "note_hemmo"}, {"not": {"flag": "ferry_hemmo"}}], [{"item": "note_oda"}, {"not": {"flag": "ferry_oda"}}]]}, "text": "Dem Fährmann einen gefundenen Namen nennen."},
+        {"text": "Die fehlenden Namen suchen: Räuberlager, Braugewölbe, Kanäle."}
+      ]
+    },
+    {
+      "text": "Zwei Namen gerufen, einer fehlt: Räuberlager, Braugewölbe oder Kanäle.",
+      "todo": [
+        {"if": {"any": [[{"item": "note_jorun"}, {"not": {"flag": "ferry_jorun"}}], [{"item": "note_hemmo"}, {"not": {"flag": "ferry_hemmo"}}], [{"item": "note_oda"}, {"not": {"flag": "ferry_oda"}}]]}, "text": "Dem Fährmann einen gefundenen Namen nennen."},
+        {"text": "Die fehlenden Namen suchen: Räuberlager, Braugewölbe, Kanäle."}
+      ]
+    }
   ],
   "done_text": "Gerufen: Jorun Aschenbrandt, Hemmo Traut, Oda Sommerlicht. Das Wasser trägt.",
-  "rewards": {"xp": 150, "items": [{"id": "scroll_revive", "count": 1}], "flags": {"traverse_water": true}}
+  "rewards": {
+    "xp": 150,
+    "items": [
+      {
+        "id": "scroll_revive",
+        "count": 1
+      }
+    ],
+    "flags": {
+      "traverse_water": true
+    }
+  }
 }

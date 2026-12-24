@@ -333,10 +333,14 @@ func _record_book() -> void:
 	for id: String in Research.finds:
 		if id != "st_grey":
 			Research.add_find(id, true)
-	for q in ["main_names", "forest_ferryman"]:
+	for q in ["main_names", "forest_prisoner", "forest_ferryman", "cellar_ghost"]:
 		Quests.start(q)
+	Quests.set_stage("main_names", 1)
+	Quests.set_stage("main_names", 2)
+	Quests.complete("forest_prisoner")
 	layout.open_journal()
 	var book := layout.journal
+	book.call("show_tab", 1)
 	book.call("select", 11)
 	await _shot("journal")
 	Research.toggle_laid("grey_year", "well_slab")
@@ -345,13 +349,14 @@ func _record_book() -> void:
 	Research.choose_reading("grey_year", "fever")
 	Research._strike("grey_year", "fever", "brew_page")
 	Research.choose_reading("grey_year", "struck")
-	book.call("show_tab", 1)
+	book.call("show_tab", 2)
 	book.call("select", 14)
 	await _shot("journal_question")
-	book.call("show_tab", 2)
-	await _shot("journal_promises")
+	book.call("show_tab", 0)
+	book.call("select", 0)
+	await _shot("journal_tasks")
 	UiSettings.set_value("high_contrast", true, true)
-	book.call("show_tab", 1)
+	book.call("show_tab", 2)
 	await _shot("journal_contrast")
 	UiSettings.set_value("high_contrast", false, true)
 	book.call("close")

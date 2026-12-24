@@ -3,8 +3,26 @@
   "title": "Unter dem Balken",
   "description": "Rigo, Wache der Abtei, liegt unter einem Balken.",
   "stages": [
-    "Zugesagt: den Balken heben. Mit Brecheisen oder durch einen Krieger."
+    {
+      "text": "Zugesagt: den Balken heben. Mit Brecheisen oder durch einen Krieger.",
+      "todo": [
+        {"if": {"any": [{"item": "crowbar"}, {"class": "warrior"}]}, "text": "Zu Rigo gehen und den Balken heben."},
+        {"text": "Ein Brecheisen für den Balken finden."}
+      ]
+    }
   ],
   "done_text": "Rigo ist frei. Der Gewölbeschlüssel ist übergeben.",
-  "rewards": {"xp": 75, "items": [{"id": "vault_key", "count": 1}], "flags": {"guard_freed": true, "vault_key_obtained": true}}
+  "rewards": {
+    "xp": 75,
+    "items": [
+      {
+        "id": "vault_key",
+        "count": 1
+      }
+    ],
+    "flags": {
+      "guard_freed": true,
+      "vault_key_obtained": true
+    }
+  }
 }
