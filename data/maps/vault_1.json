@@ -703,6 +703,78 @@
     ],
     "music_boss": "res://assets/music/boss.ogg",
     "notes": "Level 3 (#53): Rastplatz am Eingang, Archivarin Selene in der Halle vor dem Siegeltor, drei Flügel mit je einem Siegel (Runen-Reihenfolge, Teleporter-Rätsel, Illusionswand+Fallen), Siegeltor, Endboss Magister Velmor (NPC, Dialog vault_boss startet Begegnung vault_boss), Altar.",
-    "clear_on_flag": "velmor_defeated"
+    "clear_on_flag": "velmor_defeated",
+    "ground": [
+      [
+        1,
+        3,
+        6,
+        3,
+        4
+      ],
+      [
+        3,
+        8,
+        6,
+        1,
+        8
+      ],
+      [
+        2,
+        15,
+        1,
+        3,
+        7
+      ],
+      [
+        1,
+        24,
+        1,
+        7,
+        8
+      ],
+      [
+        3,
+        1,
+        16,
+        6,
+        6
+      ],
+      [
+        2,
+        8,
+        12,
+        13,
+        8
+      ],
+      [
+        1,
+        1,
+        23,
+        5,
+        4
+      ],
+      [
+        3,
+        14,
+        22,
+        7,
+        5
+      ],
+      [
+        2,
+        24,
+        22,
+        7,
+        5
+      ],
+      [
+        1,
+        12,
+        28,
+        7,
+        3
+      ]
+    ]
   }
 }

@@ -487,6 +487,43 @@
       "tint": "#c4d6cc",
       "fog_color": "#080c0c"
     },
-    "notes": "Paket A (docs/gruft-entwurf.md): optional, Hebel wechseln drei Gitter (Lösung 1+3) -> crypt_key -> Grabkammer mit Gruftwächter; Beinhaus mit sieben Knochennischen, die siebte öffnet die Geheimkammer."
+    "notes": "Paket A (docs/gruft-entwurf.md): optional, Hebel wechseln drei Gitter (Lösung 1+3) -> crypt_key -> Grabkammer mit Gruftwächter; Beinhaus mit sieben Knochennischen, die siebte öffnet die Geheimkammer.",
+    "ground": [
+      [
+        1,
+        1,
+        3,
+        3,
+        3
+      ],
+      [
+        3,
+        1,
+        7,
+        5,
+        5
+      ],
+      [
+        2,
+        6,
+        3,
+        5,
+        4
+      ],
+      [
+        3,
+        11,
+        2,
+        4,
+        10
+      ],
+      [
+        1,
+        6,
+        12,
+        3,
+        4
+      ]
+    ]
   }
 }

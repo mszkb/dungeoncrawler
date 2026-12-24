@@ -9,6 +9,14 @@ uniform sampler2D base_tex : source_color, filter_nearest, repeat_enable;
 uniform sampler2D var1_tex : source_color, filter_nearest, repeat_enable;
 uniform sampler2D var2_tex : source_color, filter_nearest, repeat_enable;
 uniform sampler2D var3_tex : source_color, filter_nearest, repeat_enable;
+uniform sampler2D var4_tex : source_color, filter_nearest, repeat_enable;
+// Untergrund je Feld (Karten-Meta `ground`): 0 = Basis mit Flecken, 1..4 = diese Variante
+uniform sampler2D zones : filter_nearest, repeat_disable;
+uniform vec2 zones_size = vec2(0.0);
+// Große dunkle Flecken gegen das Kachelraster (0 = aus)
+uniform float stain = 0.0;
+// Zwei gegeneinander versetzte Lagen je Textur, nur für Böden ohne Fugen
+uniform bool shuffle = false;
 // Anteil der Fläche je Variante (0 = aus); var1..var3
 uniform vec3 coverage = vec3(0.0);
 // Fleckgröße: Rausch-Perioden pro Zelle (klein = große Flecken)
@@ -63,9 +71,23 @@ void vertex() {
 	world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 }
 
+// Untergrund am Punkt: Grenzen zwischen Zonen verlaufen unregelmäßig statt am Feldrand
+int zone_at(vec2 q) {
+	if (zones_size.x < 1.0) {
+		return 0;
+	}
+	vec2 off = vec2(vnoise(q * 2.3 + vec2(1.7, 9.2)), vnoise(q * 2.3 + vec2(8.3, 2.8))) - 0.5;
+	vec2 fine = vec2(hash(q + 0.5), hash(q + 7.5)) - 0.5;
+	vec2 at = clamp(q + off * 0.9 + fine * 0.12, vec2(0.0), zones_size - 0.01);
+	return int(texelFetch(zones, ivec2(at), 0).r * 255.0 + 0.5);
+}
+
 void fragment() {
 	vec2 uv = world_xz;
 	vec2 q = floor(world_xz * pixel_steps) / pixel_steps;
+	if (shuffle && vnoise(q * 0.8 + vec2(31.0, 17.0)) > 0.5) {
+		uv = vec2(1.0 - uv.y, uv.x) + vec2(0.37, 0.61);
+	}
 	vec4 c = texture(base_tex, uv);
 	// Je Variante eigenes Rauschfeld (versetzt); spätere Varianten liegen oben
 	if (coverage.x > 0.0 && vnoise(q * blend_scale + vec2(3.1, 7.7)) > 1.0 - coverage.x) {
@@ -76,6 +98,23 @@ void fragment() {
 	}
 	if (coverage.z > 0.0 && vnoise(q * blend_scale * 1.7 + vec2(5.5, 13.1)) > 1.0 - coverage.z) {
 		c = texture(var3_tex, uv);
+	}
+	int zone = zone_at(q);
+	// In Zonen scheint die Basis nur noch in kleinen Flecken durch
+	if (zone > 0 && vnoise(q * 1.3 + vec2(4.4, 27.1)) < 0.88) {
+		if (zone == 1) {
+			c = texture(var1_tex, uv);
+		} else if (zone == 2) {
+			c = texture(var2_tex, uv);
+		} else if (zone == 3) {
+			c = texture(var3_tex, uv);
+		} else {
+			c = texture(var4_tex, uv);
+		}
+	}
+	if (stain > 0.0) {
+		float s = vnoise(q * 0.7 + vec2(13.0, 3.0)) * 0.65 + vnoise(q * 1.9 + vec2(2.0, 19.0)) * 0.35;
+		c.rgb *= 1.0 - stain * floor(s * 5.0 + 0.5) / 5.0;
 	}
 	c.rgb *= 1.0 - wet * 0.45;
 	if (puddle_amount > 0.0 && vnoise(q * 0.6 + vec2(21.7, 4.3)) > 1.0 - puddle_amount) {

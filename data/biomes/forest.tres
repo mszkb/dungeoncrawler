@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BiomeTheme" load_steps=63 format=3]
+[gd_resource type="Resource" script_class="BiomeTheme" load_steps=62 format=3]
 
 [ext_resource type="Script" path="res://scripts/render/biome_theme.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/wall.png" id="2_wall"]
@@ -60,6 +60,7 @@
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/water_stones_1.png" id="wc_water_stones_1"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/water_stones_2.png" id="wc_water_stones_2"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/water_stones_3.png" id="wc_water_stones_3"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/ground/earth.png" id="g_earth"]
 
 [resource]
 script = ExtResource("1_script")
@@ -88,7 +89,8 @@ step_sfx = "res://assets/sfx/step_forest.ogg"
 wall_sprites = Array[Texture2D]([ExtResource("w7_tree_1"), ExtResource("w7_tree_2"), ExtResource("w7_tree_3"), ExtResource("w7_tree_4"), ExtResource("w7_tree_5"), ExtResource("w7_tree_6"), ExtResource("w7_tree_7"), ExtResource("w7_tree_8")])
 thicket_base_sprites = Array[Texture2D]([ExtResource("w7_deco_bush"), ExtResource("w7_deco_fern"), ExtResource("w7_deco_bush")])
 thicket_sprites = Array[Texture2D]([ExtResource("w7_tree_7"), ExtResource("w7_tree_2"), ExtResource("w7_tree_7")])
-floor_variants = Array[Texture2D]([ExtResource("w7_ground_1"), ExtResource("w7_ground_3"), ExtResource("w7_ground_4"), ExtResource("w7_ground_2")])
+floor_variants = Array[Texture2D]([ExtResource("w7_ground_1"), ExtResource("w7_ground_3"), ExtResource("w7_ground_4"), ExtResource("w7_ground_2"), ExtResource("g_earth")])
+floor_stain = 0.35
 floor_coverage = Vector3(0.35, 0.3, 0.08)
 backdrop = ExtResource("w7_treeline")
 backdrop_offset = 20

@@ -1922,6 +1922,26 @@
    128,
    128
   ],
+  "res://assets/gfx/biomes/ground/earth.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/ground/mud.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/ground/grass.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/ground/rock.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/ground/rubble.png": [
+   128,
+   128
+  ],
   "res://assets/gfx/biomes/moor/tree_1.png": [
    160,
    160

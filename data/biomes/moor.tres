@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BiomeTheme" load_steps=21 format=3]
+[gd_resource type="Resource" script_class="BiomeTheme" load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://scripts/render/biome_theme.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/door.png" id="door"]
@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/gfx/sky/clouds.png" id="clouds"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/stone.png" id="old_wall"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/moor/floor.png" id="peat"]
-[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/w7/far_silhouette.png" id="far"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/moor/skyline.png" id="far"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/moor/tree_1.png" id="tree_1"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/moor/tree_2.png" id="tree_2"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/moor/tree_3.png" id="tree_3"]
@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/reeds_1.png" id="re1"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/reeds_2.png" id="re2"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/clutter/reeds_3.png" id="re3"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/ground/mud.png" id="g_mud"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/ground/grass.png" id="g_grass"]
 
 [resource]
 script = ExtResource("1_script")
@@ -46,8 +48,6 @@ clouds_scale = 1
 wall = ExtResource("old_wall")
 wall_variants = Array[Texture2D]([ExtResource("old_wall")])
 floor_tex = ExtResource("peat")
-floor_variants = Array[Texture2D]([ExtResource("peat")])
-floor_blend = false
 backdrop = ExtResource("far")
 light_full = 1.4
 music = "res://assets/music/forest.ogg"
@@ -65,3 +65,8 @@ shore_wobble = 0.35
 water_clutter_per_cell = 2
 water_clutter = Array[Texture2D]([ExtResource("re1"), ExtResource("re2"), ExtResource("re3")])
 water_reflect = 0.1
+floor_variants = Array[Texture2D]([ExtResource("peat"), ExtResource("g_mud"), ExtResource("g_grass")])
+floor_blend = true
+floor_coverage = Vector3(0.3, 0.3, 0)
+floor_stain = 0.4
+floor_shuffle = true

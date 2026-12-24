@@ -952,7 +952,12 @@ def run_recipe(path, r, size):
         return img
     if "wilds" in r:  # Moorwasser und Bohlensteg (wilds.py)
         import wilds  # noqa: PLC0415
-        make = wilds.planks(size[0]) if r["wilds"] == "planks" else wilds.bog_water(r["wilds"], size[0])
+        if r["wilds"] in wilds.GROUNDS:
+            make = wilds.ground(r["wilds"], size[0])
+        elif r["wilds"] == "planks":
+            make = wilds.planks(size[0])
+        else:
+            make = wilds.bog_water(r["wilds"], size[0])
         img = quantize(make, dark_palette("wilds-dark"))
         img.save(_mk(path))
         return img

@@ -62,6 +62,7 @@ def main(name):
         imgs = [pipeline.painted_cell(sheet, c, n, 2) for c, n in set(recipes.WILD_PARTS.values())]
         imgs += [pipeline.interior(spec, 128) for spec in recipes.WILD_SURFACES.values()]
         imgs += [wilds.bog_water("water_1", 128), wilds.planks(128)]
+        imgs += [wilds.ground(g, 128) for g in wilds.GROUNDS]
         for a in map(np.array, imgs):
             seen.append(np.unique(a[a[..., 3] > 0][:, :3] // 6 * 6, axis=0))
     if name == "ui-dark":

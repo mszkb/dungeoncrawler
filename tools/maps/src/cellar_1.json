@@ -520,6 +520,16 @@
       3,
       5
     ],
-    "notes": "Level 2 (#52): Wirtin Berta nahe der Ankunft, Händler Gerold (erst nach prisoner_freed), Geist Ulf in der Zisterne (Ring liegt beim Rattenkönig), Hauptmann Rigo vor der Treppe nach unten (gibt vault_key), Druckplatte+Gitter (Nische mit Brecheisen für Rigo), versteckte Fallen, Fallgrube nach cellar_2, Wandknopf, Waffenkammer (Dietrich), Hebelrätsel, Mini-Boss Rattenkönig."
+    "notes": "Level 2 (#52): Wirtin Berta nahe der Ankunft, Händler Gerold (erst nach prisoner_freed), Geist Ulf in der Zisterne (Ring liegt beim Rattenkönig), Hauptmann Rigo vor der Treppe nach unten (gibt vault_key), Druckplatte+Gitter (Nische mit Brecheisen für Rigo), versteckte Fallen, Fallgrube nach cellar_2, Wandknopf, Waffenkammer (Dietrich), Hebelrätsel, Mini-Boss Rattenkönig.",
+    "ground": [
+      [1, 1, 1, 5, 5],
+      [3, 3, 6, 2, 2],
+      [2, 10, 5, 5, 9],
+      [3, 1, 8, 5, 5],
+      [1, 6, 15, 12, 1],
+      [2, 1, 15, 5, 5],
+      [3, 18, 13, 5, 5],
+      [2, 15, 18, 8, 5]
+    ]
   }
 }

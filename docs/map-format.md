@@ -39,7 +39,7 @@ Prüfen: `MapLoader.last_errors` bzw. Test `test_all_shipped_maps_valid`.
 | `layout` | ja | Zeichenraster, s. u. |
 | `legend` | nein | Zellzeichen → Entity-Vorlage (Zelle wird Boden, bzw. `"cell": "<"` etc.) |
 | `entities` | nein | Objekte mit `id`, `type`, `x`, `y`, optional `facing`, `props` |
-| `meta` | nein | frei (Autor, Musik-Override, Notizen …) |
+| `meta` | nein | frei (Autor, Musik-Override, Notizen …); `ground` siehe unten |
 
 ## Layout-Raster
 
@@ -139,3 +139,10 @@ bleibt (besiegte Gegner, leere Truhen, offene Türen). Dafür gilt:
 - **Kartengröße nicht ändern.** Sonst beginnt die Karte im alten Stand von vorn.
 - Spielstände bis v0.9.5 kennen ihre Fassung nicht; dafür liegen die alten Karten in
   `data/saves/legacy_maps.json`. Ab v0.10.0 steht sie im Spielstand (`base`).
+
+## Untergrund (`meta.ground`)
+
+`"ground": [[Variante, x, y, Breite, Höhe], …]` legt je Rechteck einen anderen Boden, rein optisch.
+Variante 1 bis 4 ist der Eintrag in `floor_variants` des Bioms, 0 die Basis mit ihren Flecken; spätere
+Rechtecke liegen oben. Das Biom braucht `floor_blend = true`. Die Übergänge laufen unregelmäßig aus
+(`open_floor.gdshader`), Spielstände sind nicht betroffen.
