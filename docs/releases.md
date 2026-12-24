@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.25.0 | 2026-12-24 | Hagenbrück: Die Tür des Zimmers führt in eine Stadt mit Markt und Toren. Vorsteher Anselm gibt den Auftrag, danach öffnet das Waldtor; am Ende zahlt er dort. Der Wald hat einen Weg zurück in die Stadt (Weltplan, Etappe 1) |
 | v0.24.0 | 2026-12-24 | Das Gewölbetor in den Kanälen verlangt Rigos Schlüssel und Ulfs Losungswort, das man am Tor eintippt; es sieht jetzt aus wie die Türen der Abtei. Das Wort steht als Fund im Forscherbuch, die Aufgabe nennt, was noch fehlt |
 | v0.23.0 | 2026-12-24 | Forscherbuch: Register „Aufgaben“ (früher „Zusagen“) steht vorn und sagt je Aufgabe, was gerade offen ist, Erledigtes durchgestrichen; Stichwörter, die Figuren verstehen, sind in Funden und Aufgaben unterstrichen |
 | v0.22.0 | 2026-12-24 | Bücherregal im Feld unten rechts: Forscherbuch, Karte und Zauberbuch sind große gemalte Bände zum Anklicken, darunter Steinknöpfe für Rasten und Menü |

@@ -1,6 +1,6 @@
 # Übergabe: Integrations-Session (Engine/Renderer/UI/Welt)
 
-Stand: 2026-12-24. Veröffentlicht ist **v0.21.0**. Ab v0.3.0 kommen
+Stand: 2026-12-24. Veröffentlicht ist **v0.24.0**. Ab v0.3.0 kommen
 die Releases aus dieser Session.
 
 ## Releases (alle auf `main`, Tag automatisch per `release-tag.yml`)
@@ -43,9 +43,10 @@ die Releases aus dieser Session.
 | 0.19.1 | Gespräch: Antworten nicht mehr angeschnitten, Pausemenü ganz zu sehen (mit 0.20.0 veröffentlicht) |
 | 0.20.0 | Siegel am Buch-Knopf und Markierungen für neue Einträge (enthält 0.19.1) |
 | 0.21.0 | Karte, Rasten, Buch als gemalte Gegenstände unten rechts, Basis ausgeblendet (`Idle.enabled`) |
-| 0.22.0 | Bücherregal unten rechts statt einzelner Gegenstände; wartet auf Freigabe |
-| 0.23.0 | Forscherbuch: Aufgabenliste und unterstrichene Stichwörter; enthält 0.22.0, wartet auf Freigabe |
+| 0.22.0 | Bücherregal unten rechts statt einzelner Gegenstände |
+| 0.23.0 | Forscherbuch: Aufgabenliste und unterstrichene Stichwörter |
 | 0.24.0 | Gewölbetor in `cellar_2` verlangt Schlüssel und Losungswort (Tür-Props `password_dialog`, `password_flag`, `look`; Dialogfeld `ask_prompt`); Bild: `docs/images/ui_password_gate.png` |
+| 0.25.0 | Stadt Hagenbrück aus `claude/groessere-welt` (Weltplan Etappe 1, `docs/weltplan.md`, Prüfen: `docs/testliste-stadt.md`) |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 
