@@ -1,7 +1,6 @@
 # Weltplan: Stadt, Wege, Sperren
 
-Status: **Etappe 1 live** (v0.25.0), **Etappe 2 freigegeben und gebaut** (Branch `claude/groessere-welt`, noch
-nicht live). Etappe 3 wartet auf ein eigenes Ja. Prüfen: [`testliste-stadt.md`](testliste-stadt.md),
+Status: **Etappe 1** (v0.25.0) und **Etappe 2** (v0.26.0) gebaut. Etappe 3 wartet auf ein eigenes Ja. Prüfen: [`testliste-stadt.md`](testliste-stadt.md),
 [`testliste-pass-moor.md`](testliste-pass-moor.md).
 Namen von Stadt und neuen Figuren sind Arbeitstitel.
 

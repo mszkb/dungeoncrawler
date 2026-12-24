@@ -1,6 +1,6 @@
 # Übergabe: Integrations-Session (Engine/Renderer/UI/Welt)
 
-Stand: 2026-12-24. Veröffentlicht ist **v0.24.0**. Ab v0.3.0 kommen
+Stand: 2026-12-24. Veröffentlicht ist **v0.25.0**. Ab v0.3.0 kommen
 die Releases aus dieser Session.
 
 ## Releases (alle auf `main`, Tag automatisch per `release-tag.yml`)
@@ -47,6 +47,7 @@ die Releases aus dieser Session.
 | 0.23.0 | Forscherbuch: Aufgabenliste und unterstrichene Stichwörter |
 | 0.24.0 | Gewölbetor in `cellar_2` verlangt Schlüssel und Losungswort (Tür-Props `password_dialog`, `password_flag`, `look`; Dialogfeld `ask_prompt`); Bild: `docs/images/ui_password_gate.png` |
 | 0.25.0 | Stadt Hagenbrück aus `claude/groessere-welt` (Weltplan Etappe 1, `docs/weltplan.md`, Prüfen: `docs/testliste-stadt.md`) |
+| 0.26.0 | Nordpass und Moor aus `claude/groessere-welt` (Weltplan Etappe 2, Prüfen: `docs/testliste-pass-moor.md`) |
 
 ## Offene Branches (nicht gemergt; Merge auf `main` nur nach Freigabe des Users)
 
