@@ -2,10 +2,17 @@ class_name CombatStage
 extends RefCounted
 ## Aufstellung der Gegner im Kampf (#80): eine geschlossene Gruppe mitten vor der Party.
 ## Gerechnet wird mit dem sichtbaren Körper (ohne leeren Bildrand). Die Körper überlappen
-## leicht, jeder zweite steht einen halben Schritt zurück, der größte in der Mitte. Alle
-## bleiben im Maßstab 1:1 (Bildgröße = Körpergröße), nur die hintere Reihe ist kleiner.
+## leicht, jeder zweite steht einen halben Schritt zurück, der größte in der Mitte.
+## Bildgröße = Körpergröße; Große wirken zusätzlich größer (`GIANTS`) und dürfen unten und
+## seitlich aus dem Bild ragen, ihr Kopf bleibt sichtbar. Die hintere Reihe ist kleiner.
 ## Reicht die Breite nicht, rücken sie enger, erst danach schrumpft die ganze Gruppe.
 
+## Ab dieser Bildhöhe größer gezeichnet: [Höhe, Faktor], größte zuerst.
+const GIANTS := [[160.0, 1.5], [128.0, 1.25]]
+## So nah kommt ein Kopf dem oberen Rand; was zu hoch ist, ragt unten hinaus.
+const HEAD_ROOM := 14.0
+## So weit dürfen Riesen seitlich aus dem Bild ragen.
+const BLEED := 34.0
 ## Maßstab der hinteren Reihe (steht weiter weg).
 const BACK_SCALE := 0.85
 ## So weit steht die hintere Reihe höher im Bild; die Füße bleiben klar auf dem Boden.
@@ -47,6 +54,13 @@ static func backdrop(rect: Rect2) -> ColorRect:
 	c.size = rect.size
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return c
+
+
+static func giant_zoom(height: float) -> float:
+	for g: Array in GIANTS:
+		if height >= g[0]:
+			return g[1]
+	return 1.0
 
 
 ## Plätze von links nach rechts als Indizes: der größte Körper in die Mitte, die übrigen
@@ -91,6 +105,8 @@ static func layout(sizes: Array, bodies: Array, view: Vector2, bottom: float) ->
 		_offset_back(rows[0], rows[1])
 		var span := _span(rows[0] + rows[1])
 		var avail := view.x - 2.0 * MARGIN
+		if sizes[0].any(func(v: Vector2) -> bool: return giant_zoom(v.y) >= GIANTS[0][1]):
+			avail = view.x + 2.0 * BLEED
 		if span.y - span.x <= avail:
 			break
 		if tight < MAX_OVERLAP:
@@ -99,8 +115,8 @@ static func layout(sizes: Array, bodies: Array, view: Vector2, bottom: float) ->
 		else:
 			zoom *= minf(0.98, avail / (span.y - span.x))
 	_center(rows[0] + rows[1], view.x)
-	_place_bars(rows[0], bottom)
-	_place_bars(rows[1], bottom)
+	_place_bars(rows[0], view.x, bottom)
+	_place_bars(rows[1], view.x, bottom)
 	return rows
 
 
@@ -117,19 +133,21 @@ static func _row(
 	for k in line.size():
 		var i := line[k]
 		var body: Rect2 = bodies[i]
-		var w := body.size.x * zoom
+		var scale := zoom * giant_zoom(sizes[i].y)
+		var w := body.size.x * scale
 		if k > 0:
 			x += (last + w) / 2.0 * (1.0 - overlap)
 		last = w
 		var s := Spot.new()
 		var behind := absi(k - middle) % 2 == 1
 		var foot := feet - (STEP_RAISE if behind else 0.0)
-		s.rect.size = (sizes[i] * zoom).floor()
-		s.body.size = (body.size * zoom).floor()
+		foot = maxf(foot, HEAD_ROOM - (STEP_RAISE if behind else 0.0) + body.size.y * scale)
+		s.rect.size = (sizes[i] * scale).floor()
+		s.body.size = (body.size * scale).floor()
 		s.rect.position = Vector2(
-			floorf(x - w / 2.0 - body.position.x * zoom), floorf(foot - body.end.y * zoom)
+			floorf(x - w / 2.0 - body.position.x * scale), floorf(foot - body.end.y * scale)
 		)
-		s.body.position = s.rect.position + (body.position * zoom).floor()
+		s.body.position = s.rect.position + (body.position * scale).floor()
 		s.shade = (SHADE_BACK if back else 1.0) * (SHADE_STEP if behind else 1.0)
 		s.back = back
 		s.depth = (0 if back else 100) + (0 if behind else 50) + k
@@ -174,7 +192,7 @@ static func _span(spots: Array) -> Vector2:
 
 ## Balken vorn auf einer Linie unter den Füßen, hinten über dem Kopf. Nachbarn teilen sich
 ## den Platz, die Balken berühren sich nie.
-static func _place_bars(spots: Array, bottom: float) -> void:
+static func _place_bars(spots: Array, view_w: float, bottom: float) -> void:
 	for s: Spot in spots:
 		var mid := s.body.get_center().x
 		var half := s.body.size.x / 2.0
@@ -186,4 +204,5 @@ static func _place_bars(spots: Array, bottom: float) -> void:
 		var y := bottom + BAR_GAP
 		if s.back:
 			y = maxf(2.0, s.body.position.y - 5.0)
-		s.bar = Rect2(floorf(mid) - half, y, half * 2.0, 2.0)
+		var left := maxf(MARGIN, floorf(mid) - half)
+		s.bar = Rect2(left, y, minf(view_w - MARGIN, floorf(mid) + half) - left, 2.0)

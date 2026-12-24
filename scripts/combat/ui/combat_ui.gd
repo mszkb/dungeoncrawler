@@ -145,6 +145,7 @@ func _build() -> void:
 	_enemy_layer.position = view_rect.position
 	_enemy_layer.size = view_rect.size
 	add_child(_enemy_layer)
+	_enemy_layer.clip_contents = true  # Riesen ragen aus dem Bild
 	_bar_layer = _enemy_layer.duplicate()
 	_bar_layer.name = "EnemyBars"
 	add_child(_bar_layer)

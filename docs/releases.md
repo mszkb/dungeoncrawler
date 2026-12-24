@@ -60,7 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
-| v0.27.1 | 2026-12-24 | Gegner stehen im Kampf als geschlossene Gruppe: enger, gestaffelt, der größte in der Mitte, mit Schatten; Klicks treffen den sichtbaren Körper |
+| v0.27.1 | 2026-12-24 | Gegner stehen im Kampf als geschlossene Gruppe: enger, gestaffelt, der größte in der Mitte, mit Schatten; große Gegner deutlich größer, Trolle und Oger ragen aus dem Bild; Klicks treffen den sichtbaren Körper |
 | v0.27.0 | 2026-12-24 | Südbrücke hinter dem Südtor und vier neue Leute in Hagenbrück: Brückenmeister Falk, Händler Lambert, Witwe Agathe und nach dem Turm Nele (Weltplan, Etappe 3); Ergebnis nach dem Kampf gut lesbar |
 | v0.26.1 | 2026-12-24 | Boden je Gegend verschieden (Gras, Erde, Morast, Fels, Schutt) ohne sichtbares Raster; Fernsicht je Himmelsrichtung, der Dom steht nur im Osten der Stadt |
 | v0.26.0 | 2026-12-24 | Nordpass und Moor hinter dem Nord- und dem Moortor von Hagenbrück, mit Bergtrollen und Moorwürger; die Tore öffnen, wenn Hanne oder Matthes gewarnt hat (Weltplan, Etappe 2) |

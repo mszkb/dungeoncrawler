@@ -372,9 +372,11 @@ Signale (lokal am Autoload): `round_ready(round)` (Befehlseingabe erwartet),
 Aufstellung (`CombatStage`, #80): Die Gegner stehen als geschlossene Gruppe mitten vor der Party.
 Gerechnet wird mit dem sichtbaren Körper im Bild, nicht mit dem leeren Rand. Nachbarn überlappen
 sich um gut ein Fünftel, jeder zweite steht einen halben Schritt zurück und ist etwas dunkler, der
-größte steht in der Mitte. Vorn bleibt der Maßstab 1:1 (Bildgröße = Körpergröße). Die hintere Reihe
-ist auf 85 % verkleinert und schaut durch die Lücken, ihr HP-Balken liegt über dem Kopf. Bei
-Platzmangel rücken alle enger, erst dann schrumpft die ganze Gruppe.
+größte steht in der Mitte. Bis Menschengröße gilt der Maßstab 1:1 (Bildgröße = Körpergröße). Große
+wirken zusätzlich größer (`GIANTS`: ab 128 px 1,25-fach, ab 160 px 1,5-fach) und dürfen unten und
+seitlich aus dem Bild ragen; Kopf und HP-Balken bleiben sichtbar. Die hintere Reihe ist auf 85 %
+verkleinert und schaut durch die Lücken, ihr HP-Balken liegt über dem Kopf. Bei Platzmangel rücken
+alle enger, erst dann schrumpft die ganze Gruppe.
 
 `CombatEnemy` zeichnet Schatten und Sprite. Ein Klick trifft den Gegner, dessen Körper an der Stelle
 zu sehen ist. Die HP-Balken liegen in einer eigenen Ebene über allen Gegnern. Bilder aller Gruppen:

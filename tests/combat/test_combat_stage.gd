@@ -84,6 +84,23 @@ func test_every_count_stays_in_view_with_separate_bars() -> void:
 						assert_false(bars[i].intersects(bars[k]), "Balken %d/%d" % [f, b])
 
 
+## Riesen dürfen unten und seitlich hinausragen, Kopf und Lebensbalken bleiben im Bild.
+func test_giants_are_bigger_and_keep_head_and_bar_visible() -> void:
+	assert_eq(CombatStage.giant_zoom(104.0), 1.0)
+	var king: CombatStage.Spot = _layout([128, 48], [])[0][0]
+	assert_eq(king.rect.size, Vector2(160, 160))
+	for g: Array in _all_groups():
+		for p: Array in g[1]:
+			var s: CombatStage.Spot = p[1]
+			assert_gte(s.body.position.y, 2.0, "%s: Kopf im Bild" % g[0])
+			var mid := s.body.get_center().x
+			assert_between(mid, 60.0, VIEW.x - 60.0, "%s: Gesicht im Bild" % g[0])
+			assert_true(Rect2(Vector2.ZERO, VIEW).encloses(s.bar), "%s: Balken" % g[0])
+	var trolls: Array = _layout([184, 184], [])[0]
+	assert_gt(trolls[0].body.end.y, VIEW.y, "ragt unten hinaus")
+	assert_eq(trolls[0].rect.size, Vector2(276, 276))
+
+
 ## Jeder Gegner bleibt gut zu sehen, auch wenn sich alle drängen.
 func test_nobody_is_hidden_in_any_group() -> void:
 	for g: Array in _all_groups():
