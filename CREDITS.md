@@ -336,6 +336,20 @@ zusammengesetzt) und die Fernsichten `biomes/town/skyline.png`, `biomes/pass/sky
 Umriss von `deco/forest/tower.png`, der Waldrand die Kronenlinie von `biomes/forest/w7/far_silhouette.png`,
 Lizenz jeweils wie dort).
 
+### KI-generierte Grafik: Südbrücke und Stadtleute (ElevenLabs)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst** (1:1, 1K, Qualität „medium“),
+**2026-12-24**, zwei Bilder. Paletten `deco-dark` (Figuren), `ui-dark` (Porträts), `town-dark` (Bauteile).
+
+| Bild | Prompt (Kern) | Dateien |
+|---|---|---|
+| Figuren und Teile, 3×3, transparent | figure and object sheet for a very dark early 1990s first-person dungeon crawler, hand-painted VGA fantasy art: bridge master, turnip merchant, widow, child, ruined bridge pier, hoist, boots, stones, parapet | `npc/`: `bridge_master`, `turnip_merchant`, `widow`, `child`; `deco/bridge/`: `pier`, `hoist`, `boots`, `stones`; `biomes/bridge/parapet` |
+| Porträts, 2×2 | genuine low-resolution pixel art portraits of the same four people | `portraits/`: `npc_bridge_master`, `npc_turnip_merchant`, `npc_widow`, `npc_child` |
+
+Ohne neue Generierung: `biomes/bridge/water_1`, `water_2` (`tools/assets/wilds.py`, aus dem Seewasser wie beim
+Moor), `biomes/bridge/foam` (selbst gezeichnet, CC0) und `biomes/bridge/skyline.png` (`tools/assets/horizon.py`,
+selbst gezeichnet, CC0).
+
 ### KI-generierte Grafik: Nordpass und Moor (ElevenLabs)
 
 Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst** (1:1, 1K, Qualität „medium“),

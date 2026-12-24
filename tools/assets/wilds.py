@@ -13,14 +13,33 @@ GFX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../assets/gfx
 GATE = os.path.join(pipeline.SRC, "elevenlabs", "files", "town", "parts.png")
 
 
-def bog_water(name, n):
-    """Seewasser fast schwarz, die hellen Kämme nur noch als fahler Schimmer."""
+def bog_water(name, n, base=(11, 13, 12), crest=(44, 50, 40)):
+    """Seewasser fast schwarz, die hellen Kämme nur noch als fahler Schimmer (`crest`)."""
     a = np.array(Image.open(os.path.join(GFX, "water", name + ".png")).convert("RGB"))
     lum = a.astype(np.float32) @ pipeline.LUM / 255
     lum = np.clip((lum - 0.3) / 0.6, 0, 1) ** 1.6
-    out = np.array([11, 13, 12]) + lum[..., None] * np.array([44, 50, 40])
+    out = np.array(base) + lum[..., None] * np.array(crest)
     img = Image.fromarray(out.astype(np.uint8), "RGB").convert("RGBA")
     return img.resize((n, n), Image.NEAREST)
+
+
+def river_water(name, n):
+    """Fluss unter der Südbrücke: braun, mit hellen Kämmen."""
+    return bog_water(name, n, (26, 25, 20), (104, 100, 84))
+
+
+def foam(n):
+    """Schaumstreifen auf schnellem Wasser, längs der Strömung (Ost-West), sonst durchsichtig."""
+    rnd = np.random.default_rng(8)
+    out = np.zeros((n, n, 4), np.uint8)
+    for _ in range(26):
+        y, x, long = rnd.uniform(4, n - 4), int(rnd.integers(0, n)), int(rnd.integers(14, 60))
+        tone = rnd.choice([(150, 152, 140), (104, 106, 98), (72, 72, 64)])
+        for i in range(long):
+            if rnd.random() < 0.85 and 0 <= x + i < n:
+                yy = int(np.clip(y + 2.5 * np.sin((x + i) * 0.09), 0, n - 1))
+                out[yy:yy + (2 if 6 < i < long - 6 else 1), x + i] = (*tone, 255)
+    return Image.fromarray(out, "RGBA")
 
 
 # Untergründe aus den gemalten Flächen: Bogen, Feld, Raster, Helligkeit, Farbe (R, G, B), Kontrast

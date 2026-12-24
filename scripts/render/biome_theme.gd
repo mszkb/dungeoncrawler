@@ -17,6 +17,8 @@ extends Resource
 ## Türrahmen mit transparenter Mitte (offene Tür).
 @export var door_open: Texture2D
 @export var grate: Texture2D
+## Meldung vor einer Gitter-Kante, wenn sie hier etwas anderes ist (Brüstung); leer = Gitter.
+@export var grate_text: String = ""
 @export var stairs_down: Texture2D
 ## Deckenloch über einer Treppe nach oben.
 @export var stairs_up: Texture2D

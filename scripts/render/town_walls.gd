@@ -33,7 +33,10 @@ static func build_upper(view: DungeonView, tools: Dictionary, p: Vector2i) -> vo
 	if t.upper_walls.is_empty():
 		return
 	for d in 4:
-		if view.map.get_face(p, d) == DungeonMap.Edge.OPEN or is_open_end(view.map, t, p, d):
+		var face := view.map.get_face(p, d)
+		if face in [DungeonMap.Edge.OPEN, DungeonMap.Edge.GRATE]:
+			continue
+		if is_open_end(view.map, t, p, d):
 			continue
 		if is_border(view.map, t, p, d):
 			_quad(view._tool(tools, t.border_wall), p, d, 1.0, 1.0, 0.0)

@@ -1,0 +1,102 @@
+{
+  "id": "town_merchant",
+  "start": "root",
+  "speaker": "lambert",
+  "speakers": {
+    "lambert": {
+      "name": "Händler Lambert",
+      "portrait": "res://assets/gfx/portraits/npc_turnip_merchant.png"
+    }
+  },
+  "keywords": {
+    "name|wer|lambert|händler": "who",
+    "rübe|rüben": "turnips",
+    "ware|waren|kaufen": "shop",
+    "laterne|laternen": "lanterns",
+    "gerold|krämer": "rival"
+  },
+  "nodes": {
+    "root": {
+      "branch": [
+        {
+          "if": [
+            {
+              "flag": "tower_open"
+            },
+            {
+              "not": {
+                "seen": "night"
+              }
+            }
+          ],
+          "node": "night"
+        },
+        {
+          "if": {
+            "seen": "hello"
+          },
+          "node": "menu"
+        },
+        {
+          "node": "hello"
+        }
+      ]
+    },
+    "night": {
+      "text": "Anselm will Laternen. Ich wusste nicht, was das ist. Jetzt höhle ich Rüben aus und stelle Fackelstummel hinein. Er ist begeistert.",
+      "next": "menu"
+    },
+    "hello": {
+      "text": "Ihr sucht den Händler? Ich auch. Ich stehe hier, bis er kommt. In meinen Taschen ist lauter Ware, das ist mir selbst nicht recht.",
+      "next": "menu"
+    },
+    "menu": {
+      "text": "Rüben gibt es immer. Das andere war in den Taschen.",
+      "choices": [
+        {
+          "text": "Zeig uns deine Taschen.",
+          "next": "shop"
+        },
+        {
+          "text": "Bist nicht du der Händler?",
+          "next": "who"
+        },
+        {
+          "text": "Wie sind die Rüben?",
+          "next": "turnips"
+        },
+        {
+          "text": "Laternen?",
+          "next": "lanterns",
+          "if": {
+            "flag": "tower_open"
+          }
+        },
+        {
+          "text": "Bis später.",
+          "next": "end"
+        }
+      ]
+    },
+    "shop": {
+      "shop": "turnips",
+      "next": "menu"
+    },
+    "who": {
+      "text": "Lambert. Steht innen im Mantel. Unter „Händler“. … Das ist mir noch gar nicht aufgefallen.",
+      "next": "menu"
+    },
+    "turnips": {
+      "text": "Rund. Mehr will ich über sie nicht sagen, sonst kauft sie keiner.",
+      "next": "menu"
+    },
+    "lanterns": {
+      "text": "Die Rübe hält das Licht, und das Licht hält die Rübe warm. Abends isst man sie. Abends! Das Wort habe ich auch neu.",
+      "next": "menu"
+    },
+    "rival": {
+      "text": "Krämer? Der ist in den Wald gefahren, weil dort weniger Konkurrenz ist. Er kam nicht wieder. Hier ist jetzt auch weniger Konkurrenz.",
+      "next": "menu"
+    }
+  }
+}

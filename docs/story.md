@@ -41,7 +41,7 @@ zurück. Entwurf und Entscheidungen: [`story-paket-b.md`](story-paket-b.md).
 
 | Biom | Karte | Ziel | Wendepunkt |
 |---|---|---|---|
-| **Stadt** (Hagenbrück) | `town_1` | Den Auftrag annehmen, durch das Waldtor hinaus | Anselm schickt die Gruppe zum Turm im Wald. Zum Pass und ins Moor geht es erst nach einer Warnung, und dort steht etwas viel zu Starkes. West- und Südtor bleiben zu. |
+| **Stadt** (Hagenbrück) | `town_1` | Den Auftrag annehmen, durch das Waldtor hinaus | Anselm schickt die Gruppe zum Turm im Wald. Zum Pass, ins Moor und zur Südbrücke geht es erst nach einer Warnung; am Pass und im Moor steht etwas viel zu Starkes. Der Südbrücke fehlt die Mitte. Das Westtor bleibt zu. |
 | **Wald** (Düsterforst) | `forest_1` | Den Weg zum Krummen Krug finden, erste Schemen, Hinweise sammeln | Der Einsiedler erkennt, dass die Schemen Menschen ohne Namen sind. Der befreite Händler hat gesehen, wie ein „Mann ohne Kerze“ in den Keller des Wirtshauses stieg. |
 | **Keller** (Krummer Krug) | `cellar_1` | Durch den verfallenen Keller zur Abtei-Treppe | Der Geist des Braumeisters und die verschüttete Wache verraten, wie man das Siegel des Gewölbes öffnet: mit dem **Gewölbeschlüssel** der Wache und dem **Losungswort**, das der Geist kennt. |
 | **Gewölbe** (Abtei) | `vault_1` | Velmor stellen, das Namensbuch zurückgewinnen | Die Chronistin verrät Velmors Schwäche: Er kann nicht ertragen, wenn man ihn bei seinem eigenen, längst vergessenen Namen nennt (**„Wendelin“**). Mit ihm geschwächt, kommt es zum Endkampf. |

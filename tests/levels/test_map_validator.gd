@@ -11,7 +11,8 @@ const LEVEL_MAPS := [
 	"inn_1",
 	"town_1",
 	"pass_1",
-	"moor_1"
+	"moor_1",
+	"bridge_1"
 ]
 const BIOMES := {
 	"forest_1": "forest",
@@ -24,6 +25,7 @@ const BIOMES := {
 	"town_1": "town",
 	"pass_1": "pass",
 	"moor_1": "moor",
+	"bridge_1": "bridge",
 }
 
 ## Kleine Karte: Start links, Ausgang rechts hinter verschlossener Tür.

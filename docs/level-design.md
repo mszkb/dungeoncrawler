@@ -146,7 +146,9 @@ Optional, Entwurf und Annahmen: [`docs/gruft-entwurf.md`](gruft-entwurf.md).
   `forest_1` (2, 20). Zurück führt dort `exit_town` (1, 20).
 - **Nord- und Moortor:** `requires` = Warnung von Hanne (`town_carter:trolls`) bzw. Matthes
   (`town_peat:choker`) gehört. Dahinter `pass_1` und `moor_1`.
-- **West- und Südtor:** `mechanism` ohne Schalter, also zu ([`weltplan.md`](weltplan.md)).
+- **Südtor:** `requires` = Falk nach seinen Arbeitern gefragt (`town_bridge:workers`). Dahinter `bridge_1`.
+- **Westtor:** `mechanism` ohne Schalter, also zu ([`weltplan.md`](weltplan.md)).
+- **Leute:** Falk (12, 17), Lambert mit Laden (11, 12), Agathe (11, 8); Nele (8, 8) erst ab `tower_open`.
 - Zauber „nach Hause“: Projekteinstellung `game/home_map` (`town_1`).
 
 ### Nordpass (`pass_1`) und Moor (`moor_1`)
@@ -161,6 +163,14 @@ Optional, Entwurf und Annahmen: [`docs/gruft-entwurf.md`](gruft-entwurf.md).
   (`tests/levels/test_wilds.gd`).
 - Dahinter je eine Truhe und das Wegende: Bergrutsch bzw. abgebrochener Steg im offenen Moor.
 - Der Steg besteht aus `deco` mit `floor_sprite` und `floor_size: 1.0`.
+
+### Südbrücke (`bridge_1`)
+
+![Lücke](images/bridge_gap.png) ![Bauplatz](images/bridge_deck.png)
+
+- Drei Felder breite Brücke, Brüstung aus Gitter-Kanten (`G`), keine Kämpfe, eine Truhe.
+- Die Felder der Lücke, die an die Brücke grenzen, sind durch Entities mit `blocks` gesperrt. Darum hilft auch
+  das Faltboot nicht (`tests/levels/test_bridge.gd`). Das andere Ufer liegt in Sichtweite.
 
 ### Kölner Dom, der erste Turm (`tower_1`)
 

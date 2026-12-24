@@ -950,15 +950,29 @@ def run_recipe(path, r, size):
         img = quantize(town.gate_view(size[0]), dark_palette("town-dark"))
         img.save(_mk(path))
         return img
+    if "parapet" in r:  # Brückenbrüstung: volle Breite, unten im Bild, darüber durchsichtig
+        n = size[0]
+        src = os.path.join(SRC, "elevenlabs", "files", r["parapet"].split(":")[1])
+        wall = painted_cell(src, r["cell"], n + 4, 3, wide=n + 4).crop((2, 4, n + 2, n + 4))
+        a = np.array(wall)
+        a[..., :3] = (a[..., :3] * r["gain"]).astype(np.uint8)
+        a[-1] = 0  # letzte Zeile frei: sonst scheint sie an der Oberkante der Fläche durch
+        img = quantize(Image.fromarray(a, "RGBA"), dark_palette(r["pal"]))
+        img.save(_mk(path))
+        return img
     if "wilds" in r:  # Moorwasser und Bohlensteg (wilds.py)
         import wilds  # noqa: PLC0415
         if r["wilds"] in wilds.GROUNDS:
             make = wilds.ground(r["wilds"], size[0])
         elif r["wilds"] == "planks":
             make = wilds.planks(size[0])
+        elif r["wilds"] == "foam":
+            make = wilds.foam(size[0])
+        elif r["wilds"].startswith("river:"):
+            make = wilds.river_water(r["wilds"][6:], size[0])
         else:
             make = wilds.bog_water(r["wilds"], size[0])
-        img = quantize(make, dark_palette("wilds-dark"))
+        img = quantize(make, dark_palette(r.get("pal", "wilds-dark")))
         img.save(_mk(path))
         return img
     if "interior" in r or "pose" in r:

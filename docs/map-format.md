@@ -33,7 +33,7 @@ Prüfen: `MapLoader.last_errors` bzw. Test `test_all_shipped_maps_valid`.
 |---|---|---|
 | `format` | nein (1) | Formatversion |
 | `id` | ja | eindeutige Karten-ID = Dateiname |
-| `biome` | ja | ID eines `BiomeTheme` in `data/biomes/` (`forest`, `cellar`, `vault`, `tower`, `town`, `pass`, `moor`) |
+| `biome` | ja | ID eines `BiomeTheme` in `data/biomes/` (`forest`, `cellar`, `vault`, `tower`, `town`, `pass`, `moor`, `bridge`) |
 | `width`/`height` | empfohlen | sonst aus `layout` abgeleitet |
 | `start` | ja | Startposition + Blickrichtung |
 | `layout` | ja | Zeichenraster, s. u. |
@@ -64,7 +64,7 @@ lässt sich mischen.
 | Kante | `D` | Tür (geschlossen) |
 | Kante | `O` | Tür (offen) |
 | Kante | `S` | Geheimtür (sieht aus wie Wand, blockiert bis aufgedeckt) |
-| Kante | `G` | Gitter (blockiert Bewegung, nicht Sicht) |
+| Kante | `G` | Gitter (blockiert Bewegung, nicht Sicht); im Biom `bridge` die Brüstung (`grate`, `grate_text`) |
 | Zelle | `.` oder `" "` | Boden |
 | Zelle | `#` | Fels (nicht begehbar, wirkt als Wand) |
 | Zelle | `<` / `>` | Treppe hoch / runter (Ziel über Entity `stairs`) |

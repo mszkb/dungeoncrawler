@@ -146,6 +146,13 @@ for _n in ("gate_guard", "gate_warden", "carter", "peat_cutter"):
 WATER_GFX.update({f"biomes/{n}": [128, 128] for n in (
     "pass/wall", "pass/wall_2", "pass/floor", "moor/floor", "moor/water_1", "moor/water_2",
     "moor/planks")})
+# v1.17 (additiv): Südbrücke
+WATER_GFX.update({"deco/bridge/pier": [160, 160], "deco/bridge/hoist": [128, 128],
+                  "deco/bridge/boots": [96, 96], "deco/bridge/stones": [96, 96],
+                  "biomes/bridge/parapet": [128, 128], "biomes/bridge/foam": [128, 128],
+                  "biomes/bridge/water_1": [128, 128], "biomes/bridge/water_2": [128, 128]})
+for _n in ("bridge_master", "turnip_merchant", "widow", "child"):
+    WATER_GFX.update({f"npc/{_n}": [96, 96], f"portraits/npc_{_n}": [64, 64]})
 # v1.16 (additiv): Untergründe für alle Karten
 WATER_GFX.update({f"biomes/ground/{n}": [128, 128] for n in ("earth", "mud", "grass", "rock", "rubble")})
 WATER_GFX.update({"biomes/moor/tree_1": [160, 160], "biomes/moor/tree_2": [160, 160],

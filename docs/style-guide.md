@@ -57,6 +57,7 @@ Regeln:
 | **Stadt** (`town`) | rußiges Fachwerk, grauer Quader, nasses Pflaster (`town-dark`) | Nebelgrün `#1a2b26`, Himmel | wie Wald, Tag und Nacht |
 | **Nordpass** (`pass`) | grauer Granit, zwei Stockwerke hoch, Schotter (`wilds-dark`) | Nebelgrün `#1a2b26`, schmaler Himmel | wie Stadt |
 | **Moor** (`moor`) | tote Bäume, Torf, schwarzes Wasser (`wilds-dark`) | Nebelgrün `#1a2b26`, Himmel | wie Wald |
+| **Südbrücke** (`bridge`) | Pflaster, Brüstung aus Bruchstein, brauner Fluss mit Schaum (`town-dark`) | Nebelgrün `#1a2b26`, weiter Himmel | wie Stadt |
 
 **Stadt:** `TownWalls` setzt auf jede Hauswand ein Obergeschoss und ein geneigtes Dach, am Kartenrand
 steht die Stadtmauer.

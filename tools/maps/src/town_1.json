@@ -49,8 +49,12 @@
       "id": "gate_south",
       "cell": "D",
       "props": {
-        "mechanism": true,
-        "text": "Verschlossen."
+        "locked": true,
+        "requires": {
+          "seen": "town_bridge:workers"
+        },
+        "locked_text": "Verschlossen. Der Riegel ist mit Tau umwickelt. Auf dem Holz, mit Kreide: „Erst Falk fragen.“",
+        "unlock_text": "Das Tau ist ab. Das Tor geht auf."
       }
     },
     "E": {
@@ -412,6 +416,63 @@
         "sprite": "res://assets/gfx/biomes/moor/tree_1.png",
         "sprite_size": 1.5
       }
+    },
+    {
+      "id": "npc_town_bridge",
+      "type": "npc",
+      "x": 12,
+      "y": 17,
+      "props": {
+        "dialog": "town_bridge",
+        "sprite": "res://assets/gfx/npc/bridge_master.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "npc_town_merchant",
+      "type": "npc",
+      "x": 11,
+      "y": 12,
+      "props": {
+        "dialog": "town_merchant",
+        "sprite": "res://assets/gfx/npc/turnip_merchant.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "npc_town_widow",
+      "type": "npc",
+      "x": 11,
+      "y": 8,
+      "props": {
+        "dialog": "town_widow",
+        "sprite": "res://assets/gfx/npc/widow.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "npc_town_child",
+      "type": "npc",
+      "x": 8,
+      "y": 8,
+      "props": {
+        "dialog": "town_child",
+        "sprite": "res://assets/gfx/npc/child.png",
+        "blocks": true,
+        "requires_flag": "tower_open"
+      }
+    },
+    {
+      "id": "exit_bridge",
+      "type": "stairs",
+      "x": 13,
+      "y": 19,
+      "props": {
+        "target_map": "bridge_1",
+        "target_x": 6,
+        "target_y": 2,
+        "target_facing": "S"
+      }
     }
   ],
   "meta": {
@@ -422,7 +483,7 @@
       1,
       3
     ],
-    "notes": "Stadt und Hub (docs/weltplan.md, Etappe 1). Ankunft aus inn_1 vor der vernagelten Herberge (6,11). Anselm auf dem Markt gibt main_names, erst dann öffnet gate_forest (requires). Nord- und Moortor (Etappe 2) öffnen, sobald Hanne bzw. Matthes gewarnt hat (requires seen). West- und Südtor bleiben zu; dahinter liegen schon die Felder für spätere Karten. Keine Kämpfe.",
+    "notes": "Stadt und Hub (docs/weltplan.md, Etappe 1). Ankunft aus inn_1 vor der vernagelten Herberge (6,11). Anselm auf dem Markt gibt main_names, erst dann öffnet gate_forest (requires). Nord-, Moor- (Etappe 2) und Südtor (Etappe 3) öffnen, sobald Hanne, Matthes bzw. Falk gewarnt hat (requires seen). Das Westtor bleibt zu; dahinter liegen schon die Felder für eine spätere Karte. Nele steht erst nach dem Turm auf dem Markt. Keine Kämpfe.",
     "ground": [
       [2, 4, 1, 4, 8],
       [2, 8, 1, 5, 3],

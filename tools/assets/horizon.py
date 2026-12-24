@@ -1,6 +1,6 @@
-"""Fernsicht je Himmelsrichtung, selbst gezeichnet (CC0): Stadt, Nordpass, Moor.
+"""Fernsicht je Himmelsrichtung, selbst gezeichnet (CC0): Stadt, Nordpass, Moor, Südbrücke.
 
-    python3 tools/assets/horizon.py   -> assets/gfx/biomes/{town,pass,moor}/skyline.png
+    python3 tools/assets/horizon.py   -> assets/gfx/biomes/{town,pass,moor,bridge}/skyline.png
 
 Ein Viertel der Breite je Richtung, von links Nord, Ost, Süd, West, am Rand nahtlos. Rot = Reihe
 (wie far_silhouette.png: klein = nah und dunkel, groß = fern), Farben setzt backdrop_panorama.
@@ -145,6 +145,17 @@ def mountains():
     return a
 
 
+def river():
+    """Von der Südbrücke: Fluss nach Osten und Westen, Hügel am anderen Ufer."""
+    a = np.zeros((H, W, 4), np.uint8)
+    e, s, w = (side(i) for i in (1, 2, 3))
+    fill(a, GROUND + side(0) * peaks(3, 17, 40, 74), 240)
+    fill(a, GROUND + s * (30 + waves(41, [(5, 9), (9, 5)])) + (e + w) * 9, 220)
+    fill(a, GROUND + s * (15 + waves(42, [(7, 6), (13, 3)])) + trees(43, 7) * (e + w).clip(0, 1), 160)
+    fill(a, GROUND + s * (5 + trees(44, 9)), 110)
+    return a
+
+
 def moor():
     a = np.zeros((H, W, 4), np.uint8)
     n = side(0)
@@ -163,5 +174,5 @@ def moor():
 
 
 if __name__ == "__main__":
-    for name, make in {"town": town, "pass": mountains, "moor": moor}.items():
+    for name, make in {"town": town, "pass": mountains, "moor": moor, "bridge": river}.items():
         Image.fromarray(make(), "RGBA").save(os.path.join(GFX, "biomes", name, "skyline.png"))

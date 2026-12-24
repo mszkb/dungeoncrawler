@@ -1,0 +1,33 @@
+{
+  "id": "turnips",
+  "greeting": "Linke Tasche, rechte Tasche. In der dritten war ich noch nicht.",
+  "leave": "Die Taschen bleiben zu.",
+  "items": [
+    {
+      "item": "rations",
+      "price": 4,
+      "count": 3,
+      "name": "Rüben (3 Proviant)"
+    },
+    {
+      "item": "torch",
+      "price": 6,
+      "name": "Fackel"
+    },
+    {
+      "item": "herb",
+      "price": 7,
+      "name": "Heilkraut"
+    },
+    {
+      "item": "potion_minor_heal",
+      "price": 20,
+      "name": "Kleiner Heiltrank"
+    },
+    {
+      "item": "antidote",
+      "price": 15,
+      "name": "Gegengift"
+    }
+  ]
+}

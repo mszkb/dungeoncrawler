@@ -1,0 +1,73 @@
+{
+  "id": "town_child",
+  "start": "root",
+  "speaker": "nele",
+  "speakers": {
+    "nele": {
+      "name": "Nele",
+      "portrait": "res://assets/gfx/portraits/npc_child.png"
+    }
+  },
+  "keywords": {
+    "name|wer|nele": "who",
+    "himmel|löcher|punkte": "holes",
+    "angst|dunkel": "scared",
+    "mutter|bett|schlafen": "bed"
+  },
+  "nodes": {
+    "root": {
+      "branch": [
+        {
+          "if": {
+            "seen": "count"
+          },
+          "node": "menu"
+        },
+        {
+          "node": "count"
+        }
+      ]
+    },
+    "count": {
+      "text": "Pst. Ich zähle. Dreihundertelf. … Jetzt habt ihr geredet. Eins.",
+      "next": "menu"
+    },
+    "menu": {
+      "text": "Da oben sind Löcher drin. Ganz viele. Irgendwer hat da mit einer Nadel hineingestochen.",
+      "choices": [
+        {
+          "text": "Wie viele sind es?",
+          "next": "holes"
+        },
+        {
+          "text": "Hast du keine Angst?",
+          "next": "scared"
+        },
+        {
+          "text": "Musst du nicht ins Bett?",
+          "next": "bed"
+        },
+        {
+          "text": "Zähl weiter.",
+          "next": "end"
+        }
+      ]
+    },
+    "holes": {
+      "text": "Mehr als Leute in der Stadt. Die Leute habe ich zuerst gezählt, das ging schnell.",
+      "next": "menu"
+    },
+    "scared": {
+      "text": "Doch. Aber die Großen haben mehr, also muss einer draußen bleiben und aufpassen.",
+      "next": "menu"
+    },
+    "bed": {
+      "text": "Mama hat gesagt, wenn es hell ist, soll ich schlafen, und wenn es dunkel ist, hat sie nichts gesagt.",
+      "next": "menu"
+    },
+    "who": {
+      "text": "Nele. Ich habe es mir auf den Arm geschrieben. Den anderen Arm brauche ich zum Zeigen.",
+      "next": "menu"
+    }
+  }
+}

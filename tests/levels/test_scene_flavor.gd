@@ -1,7 +1,7 @@
 extends GutTest
 ## Szenentexte: Gegner erblicken, sparsam unterwegs, Tag/Nacht, Textregeln.
 
-const BIOMES := ["forest", "cellar", "vault", "inn", "tower", "town", "pass", "moor"]
+const BIOMES := ["forest", "cellar", "vault", "inn", "tower", "town", "pass", "moor", "bridge"]
 
 var objects: DungeonObjects
 var flavor: SceneFlavor
@@ -212,7 +212,8 @@ func test_place_texts_belong_to_map_entities() -> void:
 		"tower_1",
 		"town_1",
 		"pass_1",
-		"moor_1"
+		"moor_1",
+		"bridge_1"
 	]:
 		for e in MapLoader.load_map(map_id).entities:
 			ids[str(e.get("id", ""))] = true
@@ -259,7 +260,8 @@ func test_every_playable_map_has_an_arrival() -> void:
 		"tower_1",
 		"town_1",
 		"pass_1",
-		"moor_1"
+		"moor_1",
+		"bridge_1"
 	]:
 		var file := SceneFlavor.load_data(MapLoader.load_map(map_id).biome)
 		assert_true(file["arrive"].has(map_id), map_id)

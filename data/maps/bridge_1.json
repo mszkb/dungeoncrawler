@@ -1,0 +1,268 @@
+{
+  "format": 1,
+  "id": "bridge_1",
+  "name": "Südbrücke",
+  "biome": "bridge",
+  "width": 13,
+  "height": 15,
+  "start": {
+    "x": 6,
+    "y": 2,
+    "facing": "S"
+  },
+  "layout": [
+    "+ + + + + + + + + + + + + +",
+    " # # # # # # # # # # # # # ",
+    "+ + + + + + + + + + + + + +",
+    " # # # # # . . . # # # # # ",
+    "+ + + + + + + + + + + + + +",
+    " ~ ~ ~ ~ ~G. . .G~ ~ ~ ~ ~ ",
+    "+ + + + + + + + + + + + + +",
+    " ~ ~ ~ ~ ~G. . .G~ ~ ~ ~ ~ ",
+    "+ + + + + + + + + + + + + +",
+    " ~ ~ ~ ~ ~G. . .G~ ~ ~ ~ ~ ",
+    "+ + + + + + + + + + + + + +",
+    " ~ ~ ~ ~ ~G. . .G~ ~ ~ ~ ~ ",
+    "+ + + + + + + + + + + + + +",
+    " ~ ~ ~ ~ ~G. . .G~ ~ ~ ~ ~ ",
+    "+ + + + + + + + + + + + + +",
+    " ~ ~ ~ ~ ~G. . .G~ ~ ~ ~ ~ ",
+    "+ + + + + + + + + + + + + +",
+    " ~ ~ ~ ~ ~G. ~ .G~ ~ ~ ~ ~ ",
+    "+ + + + + + + + + + + + + +",
+    " ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ",
+    "+ + + + + + + + + + + + + +",
+    " ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ",
+    "+ + + + + + + + + + + + + +",
+    " ~ ~ ~ ~ ~G. . .G~ ~ ~ ~ ~ ",
+    "+ + + + + + + + + + + + + +",
+    " ~ ~ ~ ~ ~G. . .G~ ~ ~ ~ ~ ",
+    "+ + + + + + + + + + + + + +",
+    " ~ ~ ~ ~ ~G. . .G~ ~ ~ ~ ~ ",
+    "+ + + + + + + + + + + + + +",
+    " ~ ~ ~ ~ ~G. . .G~ ~ ~ ~ ~ ",
+    "+ + + + + + + + + + + + + +"
+  ],
+  "entities": [
+    {
+      "id": "exit_town",
+      "type": "stairs",
+      "x": 6,
+      "y": 1,
+      "facing": "N",
+      "props": {
+        "target_map": "town_1",
+        "target_x": 13,
+        "target_y": 17,
+        "target_facing": "N",
+        "wall_sprite": "res://assets/gfx/biomes/town/gate_view.png"
+      }
+    },
+    {
+      "id": "bridge_boots",
+      "type": "sign",
+      "x": 5,
+      "y": 4,
+      "props": {
+        "sprite": "res://assets/gfx/deco/bridge/boots.png",
+        "sprite_size": 0.8,
+        "blocks": true,
+        "text": "Vier Paar Arbeitsstiefel, nebeneinander, die Spitzen zur Lücke. In jedem steckt ein Zettel: „Bitte stehen lassen.“"
+      }
+    },
+    {
+      "id": "bridge_hoist",
+      "type": "sign",
+      "x": 5,
+      "y": 7,
+      "props": {
+        "sprite": "res://assets/gfx/deco/bridge/hoist.png",
+        "sprite_size": 1.3,
+        "blocks": true,
+        "text": "Ein Dreibein mit Flaschenzug. Der Haken ist leer, das Seil ist noch gespannt."
+      }
+    },
+    {
+      "id": "bridge_stones",
+      "type": "deco",
+      "x": 7,
+      "y": 6,
+      "props": {
+        "sprite": "res://assets/gfx/deco/bridge/stones.png",
+        "sprite_size": 0.8,
+        "blocks": true
+      }
+    },
+    {
+      "id": "chest_wages",
+      "type": "chest",
+      "x": 7,
+      "y": 3,
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/chest.png",
+        "sprite_open": "res://assets/gfx/deco/common/chest_open.png",
+        "blocks": true,
+        "loot": [
+          "gold:24",
+          "potion_minor_heal"
+        ]
+      }
+    },
+    {
+      "id": "river_1",
+      "type": "sign",
+      "x": 6,
+      "y": 8,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/bridge/foam.png",
+        "floor_size": 1,
+        "blocks": true,
+        "text": "Der Fluss reißt vorbei, braun und schnell. Ein Balken treibt heran und ist weg."
+      }
+    },
+    {
+      "id": "river_2",
+      "type": "deco",
+      "x": 5,
+      "y": 9,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/bridge/foam.png",
+        "floor_size": 1,
+        "blocks": true
+      }
+    },
+    {
+      "id": "river_3",
+      "type": "sign",
+      "x": 7,
+      "y": 9,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/bridge/foam.png",
+        "floor_size": 1,
+        "blocks": true,
+        "text": "Der Fluss reißt vorbei, braun und schnell. Ein Balken treibt heran und ist weg."
+      }
+    },
+    {
+      "id": "river_pier",
+      "type": "deco",
+      "x": 6,
+      "y": 10,
+      "props": {
+        "sprite": "res://assets/gfx/deco/bridge/pier.png",
+        "sprite_size": 1.5,
+        "blocks": true
+      }
+    },
+    {
+      "id": "place_bridge_deck",
+      "type": "trigger",
+      "x": 6,
+      "y": 4,
+      "props": {
+        "text": "Die Südbrücke. Links und rechts nur Fluss.",
+        "once": true
+      }
+    },
+    {
+      "id": "place_bridge_gap",
+      "type": "trigger",
+      "x": 6,
+      "y": 7,
+      "props": {
+        "text": "Hier hört die Brücke auf. Drüben geht sie weiter.",
+        "once": true
+      }
+    },
+    {
+      "id": "river_4",
+      "type": "deco",
+      "x": 6,
+      "y": 9,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/bridge/foam.png",
+        "floor_size": 1
+      }
+    },
+    {
+      "id": "river_5",
+      "type": "deco",
+      "x": 4,
+      "y": 9,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/bridge/foam.png",
+        "floor_size": 1
+      }
+    },
+    {
+      "id": "river_6",
+      "type": "deco",
+      "x": 8,
+      "y": 9,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/bridge/foam.png",
+        "floor_size": 1
+      }
+    },
+    {
+      "id": "river_7",
+      "type": "deco",
+      "x": 5,
+      "y": 10,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/bridge/foam.png",
+        "floor_size": 1
+      }
+    },
+    {
+      "id": "river_8",
+      "type": "deco",
+      "x": 7,
+      "y": 10,
+      "props": {
+        "floor_sprite": "res://assets/gfx/biomes/bridge/foam.png",
+        "floor_size": 1
+      }
+    }
+  ],
+  "meta": {
+    "author": "levels",
+    "level": 1,
+    "dark": false,
+    "recommended_party_level": [
+      1,
+      10
+    ],
+    "notes": "Südbrücke (docs/weltplan.md, Etappe 3). Die Mitte fehlt. Die Felder in der Lücke, die man von der Brücke aus erreicht, sind mit `blocks` belegt: Auch mit Faltboot oder Schwimmen kommt niemand hinüber. Brüstung = Gitter-Kanten (sperren, verdecken aber nichts). Keine Kämpfe.",
+    "ground": [
+      [
+        2,
+        5,
+        7,
+        3,
+        2
+      ],
+      [
+        2,
+        5,
+        11,
+        3,
+        1
+      ],
+      [
+        3,
+        5,
+        1,
+        3,
+        2
+      ],
+      [
+        1,
+        5,
+        12,
+        3,
+        3
+      ]
+    ]
+  }
+}

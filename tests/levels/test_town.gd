@@ -1,7 +1,17 @@
 extends GutTest
 ## Hagenbrück (docs/weltplan.md, Etappe 1): Auftrag, Tore, Rückweg, Bezahlung, alte Spielstände.
 
-const FOLK := ["town_mayor", "town_guard", "town_warden", "town_carter", "town_peat"]
+const FOLK := [
+	"town_mayor",
+	"town_guard",
+	"town_warden",
+	"town_carter",
+	"town_peat",
+	"town_bridge",
+	"town_merchant",
+	"town_widow",
+	"town_child",
+]
 
 var objects: DungeonObjects
 
@@ -85,15 +95,11 @@ func test_commission_can_be_declined_and_asked_again() -> void:
 	assert_eq(Dialog.current_node()["id"], "task")
 
 
-func test_other_gates_stay_closed() -> void:
+func test_west_gate_stays_closed() -> void:
 	_accept()
-	for spot: Array in [
-		[Vector2i(1, 9), Dir.W],
-		[Vector2i(13, 17), Dir.S],
-	]:
-		_use(spot[0], spot[1])
-		assert_eq(Game.map.get_edge(spot[0], spot[1]), DungeonMap.Edge.DOOR, str(spot))
-		assert_string_contains(objects.last_messages[-1], "Verschlossen")
+	_use(Vector2i(1, 9), Dir.W)
+	assert_eq(Game.map.get_edge(Vector2i(1, 9), Dir.W), DungeonMap.Edge.DOOR)
+	assert_string_contains(objects.last_messages[-1], "Verschlossen")
 
 
 func test_west_gate_is_closed_because_it_is_closed() -> void:

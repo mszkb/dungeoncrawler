@@ -332,6 +332,23 @@ for _n in ("water_1", "water_2", "planks"):
 for _n in ("earth", "mud", "grass", "rock", "rubble"):  # Untergründe für alle Karten
     r(B + f"ground/{_n}.png", wilds=_n)
 
+# ------------------------------------------------------------------ Südbrücke (KI)
+# Ein 3×3-Bogen mit Figuren und Bauteilen, Porträts 2×2. Brüstung = Gitter des Bioms `bridge`.
+BR = "elevenlabs:bridge/"
+BRIDGE_FOLK = ["bridge_master", "turnip_merchant", "widow", "child"]
+for _c, _n in enumerate(BRIDGE_FOLK):
+    r(f"res://assets/gfx/npc/{_n}.png", painted=BR + "figures.png", cell=_c, grid=3, pal="deco-dark",
+      place={"fill": 66} if _n == "child" else {"fill": 88} if _n == "widow" else {})
+    r(f"res://assets/gfx/portraits/npc_{_n}.png", cell=_c, dark_portrait=BR + "portraits.png")
+BRIDGE_PARTS = {"pier": (4, 160, {}), "hoist": (5, 128, {}), "boots": (6, 96, {"fill": 60}),
+                "stones": (7, 96, {"fill": 84})}
+for _n, (_c, _size, _place) in BRIDGE_PARTS.items():
+    r(f"res://assets/gfx/deco/bridge/{_n}.png", painted=BR + "figures.png", cell=_c, grid=3,
+      place=_place, pal="town-dark", gain=0.8)
+r(B + "bridge/parapet.png", parapet=BR + "figures.png", cell=8, pal="town-dark", gain=0.62)
+for _n, _w in (("foam", "foam"), ("water_1", "river:water_1"), ("water_2", "river:water_2")):
+    r(B + f"bridge/{_n}.png", wilds=_w, pal="town-dark")
+
 # ------------------------------------------------------------------ NPCs & Portraits
 # Gemalte NPC-Figuren und Deko (#80, KI) im Stil der Monster: 3×3-Bögen
 # (build/asset_src/elevenlabs/files/npc/<bogen>.png), Reihenfolge zeilenweise, je Motiv die

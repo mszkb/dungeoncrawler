@@ -1,0 +1,116 @@
+{
+  "id": "town_widow",
+  "start": "root",
+  "speaker": "agathe",
+  "speakers": {
+    "agathe": {
+      "name": "Witwe Agathe",
+      "portrait": "res://assets/gfx/portraits/npc_widow.png"
+    }
+  },
+  "keywords": {
+    "name|wer|agathe": "who",
+    "brunnen|kerben": "well",
+    "herberge": "inn",
+    "wald|wegelagerer": "forest",
+    "krug|berta|wirtin": "jug",
+    "anselm|vorsteher": "mayor",
+    "mann": "husband"
+  },
+  "nodes": {
+    "root": {
+      "branch": [
+        {
+          "if": [
+            {
+              "flag": "tower_open"
+            },
+            {
+              "not": {
+                "seen": "night"
+              }
+            }
+          ],
+          "node": "night"
+        },
+        {
+          "if": [
+            {
+              "flag": "game_won"
+            },
+            {
+              "not": {
+                "seen": "back"
+              }
+            }
+          ],
+          "node": "back"
+        },
+        {
+          "node": "menu"
+        }
+      ]
+    },
+    "night": {
+      "text": "Ich habe meine Lampe gesucht, die von meiner Großmutter. Sie hat immer gesagt: Heb sie auf, Kind. Wozu, hat sie nicht gesagt.",
+      "next": "menu"
+    },
+    "back": {
+      "text": "Mein Mann hieß Konrad. Heute früh, beim Wasserholen, war es wieder da. Konrad. Ich sage es seitdem dem Eimer.",
+      "next": "menu"
+    },
+    "menu": {
+      "text": "Ich hole nur Wasser. Aber ich hole es langsam, da hört man mehr.",
+      "choices": [
+        {
+          "text": "Was hört man denn?",
+          "next": "forest"
+        },
+        {
+          "text": "Was weißt du über die Herberge?",
+          "next": "inn"
+        },
+        {
+          "text": "Was wird über Anselm geredet?",
+          "next": "mayor"
+        },
+        {
+          "text": "Und vom Krummen Krug?",
+          "next": "jug"
+        },
+        {
+          "text": "Schönen Tag noch.",
+          "next": "end"
+        }
+      ]
+    },
+    "forest": {
+      "text": "Im Wald sitzt einer im Käfig und preist seine Ware an. Das erzählt der Müller, und der Müller lügt nur beim Mehl.",
+      "next": "menu"
+    },
+    "inn": {
+      "text": "Vernagelt. Trotzdem ist manchmal ein Bett warm, sagt die, die früher dort geputzt hat. Sie putzt jetzt woanders.",
+      "next": "menu"
+    },
+    "mayor": {
+      "text": "Er übt seinen eigenen Namen, vor dem Spiegel. Das ist nicht schlimm. Schlimm ist, dass er dabei nachliest.",
+      "next": "menu"
+    },
+    "jug": {
+      "text": "Berta ruft jeden Tag nach ihrem Hund und sagt nur „Du“. Der Hund kommt trotzdem. So einen Mann hätte ich gebraucht.",
+      "next": "menu"
+    },
+    "well": {
+      "text": "Jeder hat seinen Namen hineingeschnitten, damit er bleibt. Schaut euch an, was geblieben ist.",
+      "next": "menu"
+    },
+    "husband": {
+      "text": "Ich hatte einen. Groß, laut, gute Hände. Der Name liegt mir auf der Zunge. Da liegt er schon länger.",
+      "next": "menu"
+    },
+    "who": {
+      "text": "Agathe. Die Witwe. Das zweite merken sich die Leute besser.",
+      "next": "menu"
+    }
+  }
+}

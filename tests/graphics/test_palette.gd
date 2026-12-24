@@ -25,6 +25,8 @@ const DARK := {
 	"res://assets/gfx/biomes/tower/": TOWER_PALETTE,
 	"res://assets/gfx/biomes/town/": TOWN_PALETTE,
 	"res://assets/gfx/deco/town/": TOWN_PALETTE,
+	"res://assets/gfx/deco/bridge/": TOWN_PALETTE,
+	"res://assets/gfx/biomes/bridge/": TOWN_PALETTE,
 	"res://assets/gfx/biomes/pass/": WILDS_PALETTE,
 	"res://assets/gfx/biomes/moor/": WILDS_PALETTE,
 	"res://assets/gfx/deco/pass/": WILDS_PALETTE,

@@ -166,7 +166,10 @@ func _use_edge(here: Vector2i, dir: int) -> bool:
 			return false
 		DungeonMap.Edge.GRATE:
 			var gate := LevelRules.edge_entity_at(map, here, dir, ["gate"])
-			_say(str(gate.get("props", {}).get("text", "Ein schweres Gitter versperrt den Weg.")))
+			var other := BiomeTheme.load_biome(Game.map.biome).grate_text
+			if other.is_empty():
+				other = "Ein schweres Gitter versperrt den Weg."
+			_say(str(gate.get("props", {}).get("text", other)))
 			return true
 	return false
 

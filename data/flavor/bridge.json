@@ -1,0 +1,43 @@
+{
+  "comment": "Szenentexte (docs/story.md, Abschnitt Szenentexte), Aufbau wie data/flavor/forest.json.",
+  "sight_depth": 5,
+  "sight_again": 40,
+  "arrive": {
+    "bridge_1": [
+      [
+        "Das Tor geht auf, und der Lärm ist da...",
+        "Wasser, links, rechts und unter euch. Es riecht nach Schlamm, nach nassem Tau und nach kaltem Mörtel.",
+        "Die Steine unter euren Stiefeln zittern ein wenig."
+      ],
+      [
+        "Eine Brücke läuft hinaus, breit genug für zwei Wagen, mit einer Mauer an jeder Seite.",
+        "Dahinter zieht der Fluss, braun und schnell, bis an den Himmel.",
+        "Weiter vorn hört die Mauer auf. Drüben fängt sie wieder an."
+      ],
+      [
+        "Ein Stein löst sich an der Kante...",
+        "Er rollt, kippt und ist weg.",
+        "Kein Platschen. Der Fluss ist zu laut."
+      ]
+    ]
+  },
+  "sight": {},
+  "places": {
+    "place_bridge_deck": [
+      "Der Wind drückt euch gegen die Brüstung...",
+      "Etwas Großes treibt unter der Brücke durch. Ein halber Baum, die Wurzeln voran.",
+      "Auf der anderen Seite kommt nur noch der Stamm heraus."
+    ],
+    "bridge_boots": [
+      "Vier Paar Stiefel stehen in einer Reihe...",
+      "Der Regen hat sie nicht umgeworfen. In einem sitzt ein Frosch.",
+      "Er sieht euch an, dann schaut er wieder zur Lücke."
+    ],
+    "place_bridge_gap": [
+      "Vor euren Füßen hören die Steine auf...",
+      "Das Wasser schießt um einen Pfeiler, der nichts mehr trägt.",
+      "Ein Seil hängt über die Kante. Es pendelt."
+    ]
+  },
+  "walk": {}
+}

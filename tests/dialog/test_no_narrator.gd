@@ -12,7 +12,8 @@ const MAPS := [
 	"inn_1",
 	"town_1",
 	"pass_1",
-	"moor_1"
+	"moor_1",
+	"bridge_1"
 ]
 const DATA_DIRS := ["finds", "questions", "quests", "items", "survival", "idle", "spells"]
 ## data/flavor (Szenentexte) darf die Gruppe ansprechen und fehlt deshalb hier.

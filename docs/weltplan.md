@@ -1,7 +1,7 @@
 # Weltplan: Stadt, Wege, Sperren
 
-Status: **Etappe 1** (v0.25.0) und **Etappe 2** (v0.26.0) gebaut. Etappe 3 wartet auf ein eigenes Ja. Prüfen: [`testliste-stadt.md`](testliste-stadt.md),
-[`testliste-pass-moor.md`](testliste-pass-moor.md).
+Status: **Etappe 1** (v0.25.0) und **Etappe 2** (v0.26.0) gebaut. **Etappe 3** ist gebaut, aber noch nicht live. Prüfen: [`testliste-stadt.md`](testliste-stadt.md),
+[`testliste-pass-moor.md`](testliste-pass-moor.md), [`testliste-bruecke.md`](testliste-bruecke.md).
 Namen von Stadt und neuen Figuren sind Arbeitstitel.
 
 ![Weltplan](images/weltplan.png)
@@ -29,7 +29,10 @@ Namen von Stadt und neuen Figuren sind Arbeitstitel.
 
 - **Starke Gegner:** Sie sind langsam, die Flucht gelingt also meistens. Sie stehen fest und verfolgen niemanden.
   Wer sie nach Velmor doch besiegt, findet eine Truhe; danach endet der Weg an einem Bergrutsch oder am offenen Moor.
-- **Die Tore** im Norden und zum Moor öffnen, sobald Hanne bzw. Matthes gewarnt hat.
+- **Die Tore** im Norden, zum Moor und im Süden öffnen, sobald Hanne, Matthes bzw. Falk gewarnt hat.
+- **Südbrücke** (`bridge_1`): Drüben ist zu sehen, aber nicht zu erreichen, auch nicht mit dem Faltboot. Keine Kämpfe.
+- **Leute in der Stadt:** Falk am Südtor, Händler Lambert am Rübenstand, Witwe Agathe am Brunnen mit Gerüchten.
+  Nach dem Turm zählt Nele auf dem Markt die Löcher im Himmel. Alle reagieren auf die erste Nacht.
 - **Vier Wege und der Wald** ergeben fünf, so viele wie die Kreidestriche im Zimmer. Niemand spricht das aus.
   Hier kann die Welt später weiterwachsen.
 - Bestehende Kämpfe ändern sich nicht. Nur Figuren warnen, Szenentexte beschreiben.

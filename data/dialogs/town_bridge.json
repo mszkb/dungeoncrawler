@@ -1,0 +1,116 @@
+{
+  "id": "town_bridge",
+  "start": "root",
+  "speaker": "falk",
+  "speakers": {
+    "falk": {
+      "name": "Brückenmeister Falk",
+      "portrait": "res://assets/gfx/portraits/npc_bridge_master.png"
+    }
+  },
+  "keywords": {
+    "name|wer|falk": "who",
+    "arbeiter|leute": "workers",
+    "brücke|mitte": "gap",
+    "fluss|wasser": "river",
+    "boot|faltboot": "boat",
+    "stiefel": "boots",
+    "süden|südtor": "beyond"
+  },
+  "nodes": {
+    "root": {
+      "branch": [
+        {
+          "if": [
+            {
+              "flag": "tower_open"
+            },
+            {
+              "not": {
+                "seen": "night"
+              }
+            }
+          ],
+          "node": "night"
+        },
+        {
+          "if": [
+            {
+              "flag": "game_won"
+            },
+            {
+              "not": {
+                "seen": "back"
+              }
+            }
+          ],
+          "node": "back"
+        },
+        {
+          "node": "menu"
+        }
+      ]
+    },
+    "night": {
+      "text": "Im Dunkeln baue ich nicht. Im Hellen baue ich auch nicht, aber da sieht man wenigstens, warum.",
+      "next": "menu"
+    },
+    "back": {
+      "text": "Zwei von meinen Leuten sind wieder da. Sie wissen ihre Namen, sie wissen meinen. Nur wie man eine Brücke baut, das ist weg.",
+      "next": "menu"
+    },
+    "menu": {
+      "text": "Brücke gesperrt. Es sei denn, ihr könnt mauern.",
+      "choices": [
+        {
+          "text": "Wo sind deine Arbeiter?",
+          "next": "workers"
+        },
+        {
+          "text": "Was ist mit der Brücke passiert?",
+          "next": "gap"
+        },
+        {
+          "text": "Und mit einem Boot?",
+          "next": "boat"
+        },
+        {
+          "text": "Was liegt drüben?",
+          "next": "beyond"
+        },
+        {
+          "text": "Viel Glück, Falk.",
+          "next": "end"
+        }
+      ]
+    },
+    "workers": {
+      "text": "Acht waren es. Vier sind letzte Woche nicht gekommen, vier diese Woche. Geht raus und schaut, das Tor mache ich euch auf. Aber bleibt von der Kante weg.",
+      "next": "menu"
+    },
+    "gap": {
+      "text": "Erst ein Riss, dann ein Loch, dann war es die Mitte. Der Pfeiler steht noch. Der ist von meinem Vater.",
+      "next": "menu"
+    },
+    "boat": {
+      "text": "Der Fluss ist da so tief wie unser Rathaus hoch, und er hat es eilig. Drei Boote habe ich hineingesetzt. Fragt mich nicht nach den Booten.",
+      "next": "menu"
+    },
+    "river": {
+      "text": "Früher haben wir darin gebadet. Oben, an der flachen Stelle. Die flache Stelle ist auch weg.",
+      "next": "menu"
+    },
+    "boots": {
+      "text": "Die haben sie dagelassen. Ordentlich waren sie immer.",
+      "next": "menu"
+    },
+    "beyond": {
+      "text": "Die Straße nach Süden. Da kam das Salz her. Merkt ihr am Essen.",
+      "next": "menu"
+    },
+    "who": {
+      "text": "Falk. Brückenmeister ohne Brücke. Meister bin ich noch.",
+      "next": "menu"
+    }
+  }
+}

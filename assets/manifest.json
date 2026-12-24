@@ -1922,6 +1922,70 @@
    128,
    128
   ],
+  "res://assets/gfx/deco/bridge/pier.png": [
+   160,
+   160
+  ],
+  "res://assets/gfx/deco/bridge/hoist.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/deco/bridge/boots.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/deco/bridge/stones.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/biomes/bridge/parapet.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/bridge/foam.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/bridge/water_1.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/bridge/water_2.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/npc/bridge_master.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/portraits/npc_bridge_master.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/npc/turnip_merchant.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/portraits/npc_turnip_merchant.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/npc/widow.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/portraits/npc_widow.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/npc/child.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/portraits/npc_child.png": [
+   64,
+   64
+  ],
   "res://assets/gfx/biomes/ground/earth.png": [
    128,
    128

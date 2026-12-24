@@ -34,7 +34,8 @@ const MAPS := [
 	"inn_1",
 	"town_1",
 	"pass_1",
-	"moor_1"
+	"moor_1",
+	"bridge_1"
 ]
 
 var out_dir := "user://screenshots/levels"

@@ -77,7 +77,9 @@ static func bump_text(p: Vector2i, d: int, reason: String) -> String:
 				return "Eine verschlossene Tür.%s Benutzen (Schlüssel/Dietrich)." % key
 			return "Eine geschlossene Tür.%s Öffnen." % key
 		"grate":
-			return "Ein Gitter versperrt den Weg – irgendwo muss ein Mechanismus sein."
+			var other := BiomeTheme.load_biome(map.biome).grate_text if map != null else ""
+			var grate := "Ein Gitter versperrt den Weg – irgendwo muss ein Mechanismus sein."
+			return grate if other.is_empty() else other
 		"water":
 			return "Tiefes Wasser. Nur mit Boot oder Schwimmkunst."
 		"blocker":
