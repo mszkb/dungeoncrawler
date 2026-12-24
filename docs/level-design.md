@@ -17,7 +17,7 @@ forest_1 ──Brunnen──> cellar_1 ──Treppe──> cellar_2 ──Treppe
 | `forest_1` | Der Düsterwald | forest | 24×24 | 1–3 | `forest_wolves`, `forest_bandits`, `forest_boars`, `forest_spiders` | `forest_ogre` (Oger) | Schlüssel/Tür, Hebel→Gatter, Geheimpfade (Suchen) |
 | `crypt_1` | Die Gruft der Totenwache (optional) | vault | 16×17 | 2–4 | `vault_crypt_dead`, `vault_crypt_bones` | `vault_crypt_warden` (Gruftwächter) | Hebel, die mehrere Gitter wechseln; Knochennische als Schalter |
 | `cellar_1` | Der alte Keller | cellar | 24×24 | 3–5 | `cellar_rats`, `cellar_slimes` | `cellar_rat_king` | Druckplatte, versteckte Fallen, Fallgrube, Wandknopf, Dietrich, Hebel-Reihenfolge |
-| `cellar_2` | Die Kanäle | cellar (dunkel) | 20×20 | 4–6 | `cellar_skeletons`, `cellar_bats`, `cellar_cultists` | – | Dunkelheit (Licht nützlich), Platte→Geheimtür, Giftgas, Gewölbetor mit `vault_key` (Dialog) |
+| `cellar_2` | Die Kanäle | cellar (dunkel) | 20×20 | 4–6 | `cellar_skeletons`, `cellar_bats`, `cellar_cultists` | – | Dunkelheit (Licht nützlich), Platte→Geheimtür, Giftgas, Gewölbetor mit `vault_key` und Losungswort (Dialoge) |
 | `vault_1` | Das Gewölbe der Siegel | vault | 32×32 | 6–9 | `vault_zombies`, `vault_ghosts`, `vault_golems` | Magister Velmor (Endboss, Begegnung `vault_boss`) | Runen-Reihenfolge, Teleporter-Rätsel, Illusionswand, Tor mit drei Siegeln |
 | `tower_1` | Kölner Dom (erster Turm) | vault | 9×11 | 6–9 | – | – | Tor mit zwei Teilen, löst die erste Nacht aus |
 

@@ -310,6 +310,7 @@ Stufen gehen nur vorwärts, deshalb dürfen Hinweise in beliebiger Reihenfolge k
   `forest_bandits` (Wegelagerer am Käfig, Loot `cage_key`).
 - **Flags**, die Levels nutzen kann (z. B. für Türen/Siegel):
   `vault_seal_password` (Losungswort bekannt), `vault_key_obtained`,
+  `vault_gate_open` (Losungswort am Tor in `cellar_2` gesagt, Dialog `vault_gate`),
   `velmor_defeated`, `prisoner_freed`, `guard_freed`.
 - **Portraits** (Grafik, 32×32 laut Manifest; die Dialog-UI skaliert ganzzahlig):
   `res://assets/gfx/portraits/npc_<rolle>.png` mit den Rollen `hermit`, `merchant`,

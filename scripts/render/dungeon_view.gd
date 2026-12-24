@@ -380,13 +380,21 @@ func _build_cell(p: Vector2i, tools: Dictionary) -> void:
 						continue
 				tex = t.wall_for(p, d)
 			DungeonMap.Edge.DOOR:
-				tex = t.door
+				tex = _door_theme(p, d).door
 			DungeonMap.Edge.DOOR_OPEN:
-				tex = t.door_open
+				tex = _door_theme(p, d).door_open
 			DungeonMap.Edge.GRATE:
 				tex = t.grate
 		if tex:
 			_add_wall(_tool(tools, tex), p, d, 0.0)
+
+
+## Türen dürfen aussehen wie in einem anderen Biom (Entity `door`, props `look`).
+func _door_theme(p: Vector2i, dir: int) -> BiomeTheme:
+	var look := str(
+		LevelRules.edge_entity_at(map, p, dir, ["door"]).get("props", {}).get("look", "")
+	)
+	return theme_res if look.is_empty() else BiomeTheme.load_biome(look)
 
 
 func _tool(tools: Dictionary, tex: Variant) -> SurfaceTool:

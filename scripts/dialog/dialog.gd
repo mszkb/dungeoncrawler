@@ -141,7 +141,7 @@ func show_text(text: Variant, speaker_name: String = "", portrait: String = "") 
 
 ## Aktueller Knoten für die UI:
 ## {"id", "dialog", "speaker", "speaker_id", "portrait", "text",
-##  "choices": [{"text", "enabled", "auto"}], "can_ask", "shop"}
+##  "choices": [{"text", "enabled", "auto"}], "can_ask", "ask_prompt", "shop"}
 ## Leeres Dictionary, wenn kein Dialog läuft.
 func current_node() -> Dictionary:
 	return _node.duplicate(true) if _active else {}
@@ -173,7 +173,7 @@ func choose(index: int) -> bool:
 func ask(keyword: String) -> bool:
 	if not _active:
 		return false
-	var kw := keyword.strip_edges().to_lower()
+	var kw := keyword.to_lower().lstrip(" „“\"'").rstrip(" “”\"'.!?")
 	if kw.is_empty():
 		return false
 	var table := _keywords()
@@ -284,6 +284,7 @@ func _set_node(text: String, spk_key: String, spk: Dictionary) -> void:
 		"text": _format(text),
 		"choices": pub_choices,
 		"can_ask": not _keywords().is_empty(),
+		"ask_prompt": DialogData.localize(_raw.get("ask_prompt", "")),
 		"shop": _raw.has("shop"),
 	}
 	node_changed.emit(_node.duplicate(true))

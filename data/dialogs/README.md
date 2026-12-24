@@ -78,6 +78,7 @@ Fallback ist Deutsch. Im Text ersetzt `{gold}` den Goldbestand der Party.
 | `choices` | Antworten (s. u.). Ohne sichtbare Antworten erzeugt die Engine **„Weiter“** (→ `next`) bzw. **„Ende“** |
 | `next` | Folgeknoten ohne Antworten bzw. Standardziel der Antworten; `"end"` beendet den Dialog |
 | `keywords` | Stichworte nur in diesem Knoten (ergänzt die Dialog-Stichworte) |
+| `ask_prompt` | Der Knoten wartet auf ein Wort (z. B. „Losungswort …“): Text im leeren Eingabefeld, der Cursor steht sofort darin. Braucht `keywords` |
 | `branch` | **Verzweigungsknoten** ohne Text: `[{"if": <bedingung>, "node": "<id>"}, …]`, der erste zutreffende Eintrag gewinnt (letzter Eintrag ohne `if` = sonst) |
 | `shop` | Händler-Knoten: zeigt das Sortiment `shops/<id>.json` als Antworten (s. u.) |
 

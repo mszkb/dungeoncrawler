@@ -340,6 +340,7 @@ fast schwarzer Grund, Palette `assets/palettes/ui-dark.hex`.
 | NPC 1 | `npc_innkeeper` (auch `cellar_innkeeper`), `npc_merchant`, `npc_guard`, `npc_mayor` |
 | NPC 2 | `npc_velmor`, `npc_ghost`, `npc_chronicler`, `npc_hermit` (auch `forest_hermit`) |
 | NPC 3 | `npc_priest`, `npc_prisoner`, `npc_signpost`, `npc_ferryman` |
+| Gewölbetor | `gate_vault` = Ausschnitt (32,30)–(96,94) aus `assets/gfx/biomes/vault/door.png`, Palette `ui-dark` |
 
 ## Audio
 

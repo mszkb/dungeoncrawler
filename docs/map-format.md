@@ -90,7 +90,7 @@ Reservierte Typen (Semantik liefert der jeweilige Bereich):
 
 | type | Bereich | Bedeutung / props |
 |---|---|---|
-| `door` | Levels | Metadaten zur Tür auf Kante (`x`,`y`,`facing`): `locked`, `key` |
+| `door` | Levels | Metadaten zur Tür auf Kante (`x`,`y`,`facing`): `locked`, `key`; `password_dialog` + `password_flag`: fragt mit Schlüssel im Gepäck zusätzlich nach einem Wort, das Flag öffnet; `look`: Türbild aus einem anderen Biom |
 | `stairs` | Levels | `target_map`, `target_x`, `target_y`, `target_facing` |
 | `sign` | Levels | `text` |
 | `chest` | Levels/Items | `loot`, `locked`, `trap` |
