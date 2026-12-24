@@ -15,16 +15,16 @@ skalieren).
      | Slot 3  |   |   (Inventar, Karte …)     |   | Slot 6  |
      +---------+   +---------------------------+   +---------+    254
      +---------+   +---------------------------+   +---------+    258
-     | Karte   |   | Log, Aktionen + Pfeilkreuz|   | Karte,  |
-     | (immer) |   | ODER Text ODER Kampf      |   | Lager…  |
+     | Karte   |   | Log, Aktionen + Pfeilkreuz|   | Bücher, |
+     | (immer) |   | ODER Text ODER Kampf      |   | Rasten… |
      +---------+   +---------------------------+   +---------+    356
 ```
 
 **Alles, was man liest oder bedient, liegt in der Mitte** unter bzw. in der Ansicht (#84):
 Dialog, Steuerung und Kampfmenü. Außen stehen Anzeigen (Party, Karte); der Kompass
-sitzt im Balken über der Ansicht. Unten rechts liegen Gegenstände zum Anklicken wie in
-Might and Magic 6/7: Karte, Lager (Rasten), Buch. Das Haus (Basis) ist ausgeblendet, solange
-`Idle.enabled` aus ist.
+sitzt im Balken über der Ansicht. Unten rechts steht ein Bücherregal
+wie in Might and Magic 6/7: Forscherbuch (rot), Karte (grün), Zauberbuch (blau); darunter
+Steinknöpfe für Rasten und Menü. Die Basis ist ausgeblendet, solange `Idle.enabled` aus ist.
 
 ## Bereiche (Basis-Pixel)
 
@@ -38,7 +38,7 @@ Might and Magic 6/7: Karte, Lager (Rasten), Buch. Das Haus (Basis) ist ausgeblen
 | Unterer Rand | 4, 258, 632, 98 | drei Spalten wie oben |
 | – links | 4, 258, 112, 98 | Mini-Map, in jedem Modus |
 | – Mitte | 120, 258, 400, 98 | Controls oder Kampf; Text ragt bis y 206 in die Ansicht (400×150) |
-| – rechts | 524, 258, 112, 98 | `%Shortcuts`: Gegenstände, zwei je Reihe (`UiShortcutButton`, Bilder 48×48 in `assets/gfx/ui/shortcuts/`), in jedem Modus zu sehen, nur beim Erkunden anklickbar |
+| – rechts | 524, 258, 112, 98 | `%BookShelf` (`UiBookShelf`): Bild `assets/gfx/ui/book_niche.png` (112×71), Bände als `UiBookButton` mit eigenem Umriss, darunter Steinknöpfe; in jedem Modus zu sehen, Bände und Rasten nur beim Erkunden anklickbar, das Menü immer |
 | Kompass | 216, 4, 208, 28 | Blickrichtung, Ort, Uhrzeit, Icons für Tageszeit und Wetter; in jedem Modus |
 
 Party-Aufteilung: **links = Vorderreihe, rechts = Hinterreihe** (Party max. 6,
@@ -72,7 +72,7 @@ Die Gruppenerstellung nutzt denselben Grund mit reinem Außenrahmen (`UiGameFram
 
 - **Controls** (Standard): oben das Kurz-Log (3 Zeilen), darunter das Pfeilkreuz genau
   in der Mitte, links davon Benutzen und Inventar (`action_bar`), rechts Charakter und
-  Zauber (`action_bar_right`). Am Buch unten rechts sitzt das Siegel
+  Zauber (`action_bar_right`). Am roten Buch unten rechts sitzt das Siegel
   für neue Einträge (`UiNewsMark`), bis das Buch aufgeschlagen wird.
 - **Text**: Portrait links, daneben untereinander Name, Text (Schreibmaschine), Antworten
   und Stichwort-Feld. Lange Texte bekommen mehr Höhe, die Antworten scrollen dann.

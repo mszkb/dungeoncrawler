@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvuuv0xh27y2q"
-path="res://.godot/imported/camp.png-479b70ab4cb166a13a9782ac5d105fa5.ctex"
+uid="uid://6l868gltwsce"
+path="res://.godot/imported/book_niche.png-5e5a40cea7bf256b093571a354ba6129.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/gfx/ui/shortcuts/camp.png"
-dest_files=["res://.godot/imported/camp.png-479b70ab4cb166a13a9782ac5d105fa5.ctex"]
+source_file="res://assets/gfx/ui/book_niche.png"
+dest_files=["res://.godot/imported/book_niche.png-5e5a40cea7bf256b093571a354ba6129.ctex"]
 
 [params]
 

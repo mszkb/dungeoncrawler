@@ -34,7 +34,6 @@ func test_layout_structure() -> void:
 	assert_eq(layout.move_pad.get_child_count(), 6)
 	var buttons := layout.action_bar.get_child_count() + layout.action_bar_right.get_child_count()
 	assert_eq(buttons, GameLayout.ACTION_BUTTONS.size())
-	assert_eq(layout.shortcuts.get_child_count(), 3, "Karte, Lager, Buch; Basis ausgeblendet")
 	assert_true(layout.dungeon_view.get_rect().end.x <= 640)
 	assert_eq(layout.bottom.get_rect(), Rect2(4, 258, 632, 98), "unterer Rand")
 
@@ -110,31 +109,60 @@ func test_compass_follows_facing() -> void:
 	assert_eq(compass.facing, Dir.W)
 
 
-## Karte, Lager, Buch und Haus: Bild statt Text, Klick öffnet das Fenster.
-func test_shortcuts_open_their_screens() -> void:
-	for b: UiShortcutButton in layout.shortcuts.get_children():
-		assert_eq(b.text, "", "%s: Bild vorhanden" % b.name)
+## Bücherregal: Klick auf einen Band öffnet sein Fenster, die Steinknöpfe rasten und öffnen
+## das Menü. Klickfläche ist der Umriss des Buchs.
+func test_book_shelf() -> void:
+	var shelf := layout.book_shelf
+	assert_eq(shelf.get_global_rect(), Rect2(524, 258, 112, 98), "füllt das Feld")
+	var books := shelf.find_children("*", "UiBookButton", true, false)
+	assert_eq(books.size(), 3)
+	for b: UiBookButton in books:
+		assert_true(shelf.get_global_rect().encloses(b.get_global_rect()), b.name)
 		assert_false(b.tooltip_text.is_empty(), b.name)
-	(layout.shortcuts.get_node("OpenJournal") as Button).pressed.emit()
+		assert_true(b._has_point(b.size / 2.0), "%s: Mitte" % b.name)
+		assert_false(b._has_point(Vector2(b.size.x - 0.5, 0.5)), "%s: Ecke" % b.name)
+		for other: UiBookButton in books:
+			var mid := b.get_global_rect().get_center()
+			if other != b:
+				assert_false(other._has_point(mid - other.global_position), "keine Überlappung")
+	(shelf.get_node("OpenJournal") as Button).pressed.emit()
 	assert_true(layout.journal.visible)
 	layout.journal.call("close")
-	(layout.shortcuts.get_node("ToggleAutomap") as Button).pressed.emit()
-	assert_true(layout.screens.any_open())
+	for spec: Array in [["ToggleAutomap", "automap"], ["OpenSpellbook", "spellbook"]]:
+		(shelf.get_node(spec[0]) as Button).pressed.emit()
+		assert_true(layout.screens.is_open(spec[1]), spec[1])
+		layout.screens.close_all()
+	(shelf.get_node("Stones/ToggleMenu") as Button).pressed.emit()
+	assert_true(layout.screens.is_open("pause"))
 	layout.screens.close_all()
+
+
+## Hoher Kontrast gilt auch für die Steinknöpfe (Theme-Variante statt fester Rahmen).
+func test_stone_buttons_follow_contrast() -> void:
+	var rest: Button = layout.book_shelf.get_node("Stones/Rest")
+	var before := UiPalette.high_contrast
+	UiSettings.set_value("high_contrast", true, true)
+	assert_true(rest.get_theme_stylebox("normal") is StyleBoxFlat, "ohne Textur")
+	assert_eq(rest.get_theme_stylebox("normal").content_margin_top, 2.0)
+	UiSettings.set_value("high_contrast", before, true)
+
+
+func test_book_shelf_locked_in_combat_and_dialog() -> void:
+	var map: Button = layout.book_shelf.get_node("ToggleAutomap")
+	var rest: Button = layout.book_shelf.get_node("Stones/Rest")
 	Game.mode = Game.Mode.COMBAT
-	for b: UiShortcutButton in layout.shortcuts.get_children():
-		assert_true(b.disabled, "im Kampf gesperrt")
+	assert_true(map.disabled and rest.disabled, "im Kampf gesperrt")
+	assert_false((layout.book_shelf.get_node("Stones/ToggleMenu") as Button).disabled)
 	Game.mode = Game.Mode.EXPLORE
 	Dialog.show_text("Test")
-	for b: UiShortcutButton in layout.shortcuts.get_children():
-		assert_true(b.disabled, "im Gespräch gesperrt")
+	assert_true(map.disabled and rest.disabled, "im Gespräch gesperrt")
 	Dialog.end()
-	assert_false((layout.shortcuts.get_child(0) as Button).disabled)
+	assert_false(map.disabled or rest.disabled)
 
 
 func test_base_is_hidden() -> void:
 	assert_false(Idle.enabled)
-	assert_null(layout.shortcuts.get_node_or_null("OpenIdle"))
+	assert_null(layout.book_shelf.find_child("OpenIdle", true, false))
 	layout.open_idle()
 	assert_false(layout.screens.any_open())
 	var title := UiTitleMenu.new()
@@ -146,7 +174,7 @@ func test_base_is_hidden() -> void:
 
 
 func test_new_entry_lets_the_book_glow() -> void:
-	var book: UiShortcutButton = layout.shortcuts.get_node("OpenJournal")
+	var book: UiBookButton = layout.book_shelf.get_node("OpenJournal")
 	Research.reset()
 	Research.add_find(Research.finds.keys()[0])
 	await wait_process_frames(2)

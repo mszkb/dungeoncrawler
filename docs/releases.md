@@ -60,6 +60,7 @@ Den Changelog zusätzlich als Kommentar am Meilenstein-/Epic-Issue festhalten
 
 | Version | Datum | Inhalt |
 |---|---|---|
+| v0.22.0 | 2026-12-24 | Bücherregal im Feld unten rechts: Forscherbuch, Karte und Zauberbuch sind große gemalte Bände zum Anklicken, darunter Steinknöpfe für Rasten und Menü |
 | v0.21.0 | 2026-12-24 | Karte, Rasten und Buch sind gemalte Gegenstände zum Anklicken im Feld unten rechts (wie in Might and Magic 6/7); in der Mitte bleiben Benutzen, Inventar, Charakter, Zauber. Die Basis ist ausgeblendet, auch im Hauptmenü und nach der Rückkehr |
 | v0.20.0 | 2026-12-24 | Neue Einträge im Forscherbuch: Siegel mit Zahl am Knopf „Buch“, kurzes Glimmen und leiser Ton. Das Buch geht beim neuesten Eintrag auf, Neues ist rot markiert, bis man es angesehen hat. Pfeiltasten blättern im Buch wieder durch Register und Zeilen |
 | v0.19.1 | 2026-12-24 | Fehler im Gespräch behoben: Antworten sind nicht mehr angeschnitten, ein Pfeil zeigt weitere an. Esc öffnet das Pausemenü in voller Größe, danach geht das Gespräch weiter |
