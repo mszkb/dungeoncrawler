@@ -131,6 +131,14 @@ WATER_GFX.update({"deco/forest/tower": [280, 416], "deco/forest/tower_open": [28
                   "icons/items/iron_rod": [24, 24], "icons/items/iron_ruler": [24, 24]})
 WATER_GFX.update({f"biomes/tower/{n}": [48 if n == "pillar" else 128, 128] for n in (
     "wall", "wall_2", "floor", "ceiling", "stairs_up", "arch", "pillar")})
+# v1.14 (additiv): Stadt Hagenbrück (docs/weltplan.md)
+WATER_GFX.update({f"biomes/town/{n}": [128, 128] for n in (
+    "wall", "wall_2", "wall_3", "upper", "upper_2", "roof", "stone", "floor", "floor_2", "door",
+    "door_open", "gate_view")})
+WATER_GFX.update({f"deco/town/{n}": [96, 96] for n in (
+    "house_door", "well", "cart", "stall", "jug_sign", "peat", "trough")})
+for _n in ("gate_guard", "gate_warden", "carter", "peat_cutter"):
+    WATER_GFX.update({f"npc/{_n}": [96, 96], f"portraits/npc_{_n}": [64, 64]})
 WATER_SFX = ["ambient/water_lake", "splash_1", "splash_2"]
 # v1.8 (additiv): UI-Skin (#80), 9-Slice-Texturen für data/ui/skin.tres und Titelbild
 # Gegenstände zum Anklicken im Feld unten rechts

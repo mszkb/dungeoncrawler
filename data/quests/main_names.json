@@ -1,16 +1,16 @@
 {
   "id": "main_names",
-  "title": "Der Aushang",
-  "description": "Anselm, Dorfvorsteher, zahlt 300 Gold. Wofür genau, steht nicht da.",
+  "title": "Der Turm im Wald",
+  "description": "Anselm, Vorsteher von Hagenbrück, zahlt 300 Gold für eine Auskunft: Was geht im Turm vor sich?",
   "main": true,
   "stages": [
-    "Aushang am Wegrand: 300 Gold. „Und ein Name, falls noch übrig.“",
+    "Anselm: „Geht hinein, seht nach und sagt mir, was los ist.“ Das Waldtor ist im Osten der Stadt.",
     "Zwei Zeugen, ein Mann: dürr, ohne Kerze, mit großem Buch. Ziel: Keller des Krummen Krugs.",
     "Unter dem Keller liegt die Abtei Sankt Ambrosius. Das Siegel braucht Schlüssel und Losungswort.",
     "Rigo: erst mit der Chronistin sprechen, dann mit dem Magister.",
     "Selene: Der Magister hieß Wendelin Krötenfuß.",
     "Velmors Lineal: Eisen, eine Elle lang, am Ende ein Zapfen. Unser Stab ist am Ende hohl.",
-    "Das Tor am Dom ist offen. Zurück zu Berta."
+    "Das Tor am Dom ist offen. Zurück zu Anselm nach Hagenbrück."
   ],
   "done_text": "Anselm hat 300 Gold gezahlt.",
   "rewards": {

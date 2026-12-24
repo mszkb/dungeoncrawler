@@ -318,6 +318,21 @@ Alle Dateien in `assets/gfx/icons/{items,spells,schools,status}/` (außer `items
 Wasser) und `assets/gfx/icons/ui/` (`time_*`, `weather_*`: siehe Effekte). Welches Motiv aus
 welchem Bogen stammt, steht in `tools/assets/recipes.py` (`ICON_SHEETS`, `ICON_SAME`).
 
+### KI-generierte Grafik: Stadt Hagenbrück (ElevenLabs)
+
+Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst** (1:1, 1K, Qualität „medium“),
+**2026-12-24**, vier Bilder. `tools/assets/pipeline.py` schneidet sie zu, Palette `town-dark`.
+
+| Bild | Prompt (Kern) | Dateien |
+|---|---|---|
+| Flächen, 3×3 | surface texture sheet for a very dark early 1990s first-person dungeon crawler, hand-painted VGA fantasy art: half-timbered walls, upper storeys, roof, town wall, cobbles | `biomes/town/`: `wall`, `wall_2`, `wall_3`, `upper`, `upper_2`, `roof`, `stone`, `floor`, `floor_2` |
+| Teile, 3×3, transparent | object sheet, same style: town gate shut and open, house door, well, cart, market stall, jug sign, peat, trough | `biomes/town/`: `door`, `door_open`; `deco/town/`: `house_door`, `well`, `cart`, `stall`, `jug_sign`, `peat`, `trough` |
+| Figuren, 2×2, transparent | character figure sheet, same style: gate guard, gate warden, carter, peat cutter | `npc/`: `gate_guard`, `gate_warden`, `carter`, `peat_cutter` |
+| Porträts, 2×2 | genuine low-resolution pixel art portraits of the same four people | `portraits/`: `npc_gate_guard`, `npc_gate_warden`, `npc_carter`, `npc_peat_cutter` |
+
+Ohne neue Generierung (`tools/assets/town.py`): `biomes/town/skyline.png` (selbst gezeichnete Dächer, CC0)
+und `biomes/town/gate_view.png` (aus den Flächen oben zusammengesetzt).
+
 ### KI-generierte Grafik: Porträts (ElevenLabs, #80)
 
 Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst**, 1:1, **2026-12-21**,

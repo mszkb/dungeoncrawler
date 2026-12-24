@@ -17,9 +17,15 @@
     "graues jahr|das graue jahr": "grey"
   },
   "nodes": {
-    "back": {"text": "Da seid ihr ja! Kommt rauf, schnell. Anselm ist auch da.", "effects": [{"start_dialog": "outro"}]},
+    "back": {"text": "Da seid ihr ja! Draußen ist alles schwarz. Ich war dreimal an der Tür, ob jemand etwas davorgestellt hat.", "next": "back_dog"},
+    "back_dog": {"text": "Knurrhahn liegt quer davor und knurrt hinaus. Der kommt mir heute nicht mehr vom Fleck.", "next": "back_more"},
+    "back_more": {"branch": [
+      {"if": {"quest": "cellar_empty_bed", "state": "inactive"}, "node": "after_win"},
+      {"node": "back_line"}
+    ]},
+    "back_line": {"text": "Und Line sitzt oben am Fenster. Sie hat gar keine Angst. Sie zählt die kleinen Lichter über den Bäumen.", "next": "after_win"},
     "root": {"branch": [
-      {"if": [{"flag": "tower_open"}, {"not": {"flag": "game_won"}}], "node": "back"},
+      {"if": [{"flag": "tower_open"}, {"not": {"seen": "back"}}], "node": "back"},
       {"if": {"flag": "velmor_defeated"}, "node": "after_win"},
       {"if": {"seen": "hello"}, "node": "menu"},
       {"node": "hello"}

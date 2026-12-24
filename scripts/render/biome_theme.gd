@@ -141,6 +141,16 @@ extends Resource
 ## Himmelsspiegelung (0 = keine).
 @export_range(0.0, 1.0, 0.05) var water_reflect: float = 0.2
 
+@export_group("Stadt (TownWalls)")
+## Obergeschoss über jeder Hauswand, je Wandfläche gewählt; leer = einstöckig wie bisher.
+@export var upper_walls: Array[Texture2D] = []
+## Dachfläche über dem Obergeschoss; leer = kein Dach.
+@export var roof: Texture2D
+## Stadtmauer (zwei Reihen hoch) statt Hauswand vor den äußersten Zellen; leer = keine.
+@export var border_wall: Texture2D
+## So viele Zellreihen am Kartenrand gehören zur Mauer.
+@export_range(0, 4) var border_depth: int = 2
+
 
 ## Offene Optik aktiv (Wand-Sprites statt Würfel)?
 func uses_wall_sprites() -> bool:

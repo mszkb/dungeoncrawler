@@ -1,6 +1,7 @@
 # Weltplan: Stadt, Wege, Sperren
 
-Status: **Entwurf, wartet auf das Ja des Projektinhabers.** Noch nichts davon ist im Spiel.
+Status: **Etappe 1 freigegeben und gebaut** (Branch `claude/groessere-welt`, noch nicht live).
+Etappe 2 und 3 warten auf ein eigenes Ja. Prüfen: [`testliste-stadt.md`](testliste-stadt.md).
 Namen von Stadt und neuen Figuren sind Arbeitstitel.
 
 ![Weltplan](images/weltplan.png)
@@ -50,5 +51,5 @@ Anselm, Händler, Himmel, Wasser, Bäume und Deko sind schon da und werden wiede
 - **Alte Spielstände** laden am alten Ort. Der Auftrag `main_names` behält ID und Stufen, nur die Texte
   ändern sich. Wer schon unterwegs ist, wird von Anselm als beauftragt erkannt, und das Waldtor ist offen.
 - Aushang und Türschwelle im Wald bleiben. Wer den Aushang zuerst liest, hat den Auftrag ebenfalls.
-- Der Zauber „nach Hause“ führt weiter in den Wald, bis die Stadt steht; danach in die Stadt.
+- Der Zauber „nach Hause“ führt in die Stadt.
 - Abstimmung mit der Integrationssession: `main_names`-Texte (Aufgabenliste), Stichwörter in neuen Dialogen.

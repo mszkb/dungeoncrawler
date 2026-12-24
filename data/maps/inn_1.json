@@ -36,10 +36,10 @@
       "x": 3,
       "y": 6,
       "props": {
-        "target_map": "forest_1",
-        "target_x": 3,
-        "target_y": 20,
-        "target_facing": "N"
+        "target_map": "town_1",
+        "target_x": 6,
+        "target_y": 11,
+        "target_facing": "E"
       }
     },
     {
@@ -186,6 +186,6 @@
       "tint": "#fff0d8",
       "fog_color": "#1a120c"
     },
-    "notes": "Spielstart (docs/story.md): Zimmer einer Herberge, die es draußen nicht gibt. Einbahnstraße nach forest_1; dort liegt nur die Schwelle (stone_threshold). Keine Gegner."
+    "notes": "Spielstart (docs/story.md): Zimmer einer Herberge, die es draußen nicht gibt. Einbahnstraße nach town_1; dort ist die Tür von außen vernagelt (town_inn_door). In forest_1 liegt eine gleiche Schwelle (stone_threshold). Keine Gegner."
   }
 }

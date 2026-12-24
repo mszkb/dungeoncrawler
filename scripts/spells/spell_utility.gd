@@ -100,7 +100,7 @@ static func _reveal_trap(ent: Dictionary) -> bool:
 
 ## Teleport. `mode`:
 ##   "entrance" – Startpunkt der aktuellen Karte (Rückkehr zum Eingang)
-##   "home"     – Startpunkt der Startkarte (ProjectSettings game/start_map)
+##   "home"     – Startpunkt der Heimatkarte (ProjectSettings game/home_map, sonst start_map)
 ##   "mark"     – aktuelle Position als Anker merken
 ##   "recall"   – zum gemerkten Anker springen
 ## Kartenwechsel über Events.map_change_requested (Game lädt verzögert).
@@ -124,7 +124,8 @@ static func teleport(e: Dictionary, state: Dictionary) -> Dictionary:
 				return {"ok": false, "text": "Es wurde noch kein Ort markiert."}
 			return _jump(str(mk["map"]), Vector2i(int(mk["x"]), int(mk["y"])), int(mk["facing"]))
 		"home":
-			var home := str(ProjectSettings.get_setting("game/start_map", ""))
+			var start: Variant = ProjectSettings.get_setting("game/start_map", "")
+			var home := str(ProjectSettings.get_setting("game/home_map", start))
 			if home.is_empty():
 				return {"ok": false, "text": "Kein Heimatort bekannt."}
 			return _jump(home, Vector2i(-1, -1), -1)

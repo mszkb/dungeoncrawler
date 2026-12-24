@@ -1,0 +1,393 @@
+{
+  "format": 1,
+  "id": "town_1",
+  "name": "Hagenbrück",
+  "biome": "town",
+  "start": {
+    "x": 6,
+    "y": 11,
+    "facing": "E"
+  },
+  "legend": {
+    "N": {
+      "type": "door",
+      "id": "gate_north",
+      "cell": "D",
+      "props": {
+        "mechanism": true,
+        "text": "Verschlossen. Drei Balken davor, der mittlere ist frisch gesplittert."
+      }
+    },
+    "W": {
+      "type": "door",
+      "id": "gate_west",
+      "cell": "D",
+      "props": {
+        "mechanism": true,
+        "text": "Verschlossen."
+      }
+    },
+    "M": {
+      "type": "door",
+      "id": "gate_moor",
+      "cell": "D",
+      "props": {
+        "mechanism": true,
+        "text": "Verschlossen. Unter dem Tor steht schwarzes Wasser."
+      }
+    },
+    "B": {
+      "type": "door",
+      "id": "gate_south",
+      "cell": "D",
+      "props": {
+        "mechanism": true,
+        "text": "Verschlossen."
+      }
+    },
+    "E": {
+      "type": "door",
+      "id": "gate_forest",
+      "cell": "D",
+      "props": {
+        "locked": true,
+        "requires": {
+          "not": {
+            "quest": "main_names",
+            "state": "inactive"
+          }
+        },
+        "locked_text": "Verschlossen. Der Balken liegt vor, auf dieser Seite.",
+        "unlock_text": "Der Balken ist weg. Das Tor geht auf."
+      }
+    }
+  },
+  "blocks": [
+    "#########.##########",
+    "#########N##########",
+    "####.........#######",
+    "####.##......#######",
+    "####.####..#########",
+    "####.####..##...####",
+    "####.####..##.#.####",
+    "####.#........#.####",
+    "##...#........#..###",
+    ".W................E.",
+    "##.###............##",
+    "##.###........######",
+    "##.###........######",
+    "##...##.#####.######",
+    "##......#####..#####",
+    "####....####...#####",
+    "####...#####...#####",
+    "####....####...#####",
+    "#####M#######B######",
+    "#####.#######.######"
+  ],
+  "entities": [
+    {
+      "id": "npc_town_mayor",
+      "type": "npc",
+      "x": 9,
+      "y": 11,
+      "props": {
+        "dialog": "town_mayor",
+        "sprite": "res://assets/gfx/npc/mayor.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "npc_town_guard",
+      "type": "npc",
+      "x": 17,
+      "y": 10,
+      "props": {
+        "dialog": "town_guard",
+        "sprite": "res://assets/gfx/npc/gate_guard.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "npc_town_warden",
+      "type": "npc",
+      "x": 2,
+      "y": 8,
+      "props": {
+        "dialog": "town_warden",
+        "sprite": "res://assets/gfx/npc/gate_warden.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "npc_town_carter",
+      "type": "npc",
+      "x": 10,
+      "y": 2,
+      "props": {
+        "dialog": "town_carter",
+        "sprite": "res://assets/gfx/npc/carter.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "npc_town_peat",
+      "type": "npc",
+      "x": 6,
+      "y": 17,
+      "props": {
+        "dialog": "town_peat",
+        "sprite": "res://assets/gfx/npc/peat_cutter.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "town_well",
+      "type": "sign",
+      "x": 10,
+      "y": 9,
+      "props": {
+        "sprite": "res://assets/gfx/deco/town/well.png",
+        "sprite_size": 0.95,
+        "blocks": true,
+        "text": "Ein Brunnen mit Dach. In den Balken sind Namen geschnitzt, die meisten bis zur Hälfte."
+      }
+    },
+    {
+      "id": "town_cart",
+      "type": "sign",
+      "x": 11,
+      "y": 2,
+      "props": {
+        "sprite": "res://assets/gfx/deco/town/cart.png",
+        "sprite_size": 0.95,
+        "blocks": true,
+        "text": "Ein Fuhrwagen. In der Rückwand fehlen vier Bretter nebeneinander, so breit wie eine Hand."
+      }
+    },
+    {
+      "id": "town_stall",
+      "type": "sign",
+      "x": 12,
+      "y": 12,
+      "props": {
+        "sprite": "res://assets/gfx/deco/town/stall.png",
+        "sprite_size": 0.95,
+        "blocks": true,
+        "text": "„Rüben. Preis bitte beim Händler erfragen.“ Daneben, andere Schrift: „Wer ist der Händler?“"
+      }
+    },
+    {
+      "id": "town_inn_door",
+      "type": "sign",
+      "x": 6,
+      "y": 11,
+      "facing": "W",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/town/house_door.png",
+        "text": "Verschlossen. Bretter quer über dem Rahmen, die Nägel sind rostig."
+      }
+    },
+    {
+      "id": "town_inn_sign",
+      "type": "deco",
+      "x": 6,
+      "y": 10,
+      "facing": "W",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/town/jug_sign.png"
+      }
+    },
+    {
+      "id": "town_hall_door",
+      "type": "sign",
+      "x": 12,
+      "y": 7,
+      "facing": "N",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/town/house_door.png",
+        "text": "„Rathaus. Der Vorsteher ist auf dem Markt. Er weiß, warum.“"
+      }
+    },
+    {
+      "id": "town_door_1",
+      "type": "sign",
+      "x": 10,
+      "y": 5,
+      "facing": "E",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/town/house_door.png",
+        "text": "Verriegelt. Dahinter hustet jemand und hört dann auf."
+      }
+    },
+    {
+      "id": "town_door_2",
+      "type": "sign",
+      "x": 4,
+      "y": 6,
+      "facing": "W",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/town/house_door.png",
+        "text": "Verriegelt. „Hier wohnt“ steht auf dem Schild, danach nichts."
+      }
+    },
+    {
+      "id": "town_door_3",
+      "type": "sign",
+      "x": 7,
+      "y": 13,
+      "facing": "W",
+      "props": {
+        "wall_sprite": "res://assets/gfx/deco/town/house_door.png",
+        "text": "Verriegelt. Auf der Schwelle steht ein Teller, noch warm."
+      }
+    },
+    {
+      "id": "town_bridge_sign",
+      "type": "sign",
+      "x": 14,
+      "y": 17,
+      "props": {
+        "sprite": "res://assets/gfx/deco/common/sign.png",
+        "blocks": true,
+        "text": "„Brücke gesperrt. Es fehlt die Mitte. Arbeiter gesucht. Die Arbeiter von letzter Woche auch.“"
+      }
+    },
+    {
+      "id": "town_stone",
+      "type": "sign",
+      "x": 2,
+      "y": 14,
+      "props": {
+        "sprite": "res://assets/gfx/deco/forest/border_stone.png",
+        "blocks": true,
+        "text": "„Hagenbrück. Fünf Tore hat die Stadt, erbaut von“. Der Rest ist abgeschlagen."
+      }
+    },
+    {
+      "id": "town_peat_stack",
+      "type": "deco",
+      "x": 7,
+      "y": 17,
+      "props": {
+        "sprite": "res://assets/gfx/deco/town/peat.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "town_trough",
+      "type": "deco",
+      "x": 12,
+      "y": 3,
+      "props": {
+        "sprite": "res://assets/gfx/deco/town/trough.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "town_crate_1",
+      "type": "deco",
+      "x": 4,
+      "y": 17,
+      "props": {
+        "sprite": "res://assets/gfx/deco/cellar/crate.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "town_barrel_1",
+      "type": "deco",
+      "x": 14,
+      "y": 16,
+      "props": {
+        "sprite": "res://assets/gfx/deco/cellar/barrel.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "town_barrel_2",
+      "type": "deco",
+      "x": 12,
+      "y": 16,
+      "props": {
+        "sprite": "res://assets/gfx/deco/cellar/barrel.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "town_crate_2",
+      "type": "deco",
+      "x": 12,
+      "y": 15,
+      "props": {
+        "sprite": "res://assets/gfx/deco/cellar/crate.png",
+        "blocks": true
+      }
+    },
+    {
+      "id": "place_north_gate",
+      "type": "trigger",
+      "x": 9,
+      "y": 2,
+      "props": {
+        "text": "Nordtor. Ein Balken ist frisch gesplittert.",
+        "once": true
+      }
+    },
+    {
+      "id": "place_moor_gate",
+      "type": "trigger",
+      "x": 5,
+      "y": 17,
+      "props": {
+        "text": "Moortor. Der Boden davor ist schwarz und nass.",
+        "once": true
+      }
+    },
+    {
+      "id": "place_south_gate",
+      "type": "trigger",
+      "x": 13,
+      "y": 17,
+      "props": {
+        "text": "Südtor. Dahinter ein Fluss, laut.",
+        "once": true
+      }
+    },
+    {
+      "id": "exit_forest",
+      "type": "stairs",
+      "x": 19,
+      "y": 9,
+      "props": {
+        "target_map": "forest_1",
+        "target_x": 2,
+        "target_y": 20,
+        "target_facing": "E",
+        "sprite": "res://assets/gfx/biomes/forest/w7/tree_7.png",
+        "sprite_size": 1.6
+      }
+    },
+    {
+      "id": "town_rest",
+      "type": "safe_zone",
+      "x": 2,
+      "y": 2,
+      "props": {
+        "w": 16,
+        "h": 16,
+        "kind": "inn",
+        "text": "Stadtmauer ringsum, alle Tore bewacht. Sicherer Rastplatz."
+      }
+    }
+  ],
+  "meta": {
+    "author": "levels",
+    "level": 1,
+    "dark": false,
+    "recommended_party_level": [
+      1,
+      3
+    ],
+    "notes": "Stadt und Hub (docs/weltplan.md, Etappe 1). Ankunft aus inn_1 vor der vernagelten Herberge (6,11). Anselm auf dem Markt gibt main_names, erst dann öffnet gate_forest (requires). Nord-, West-, Moor- und Südtor bleiben zu; dahinter liegen schon die Felder für spätere Karten. Keine Kämpfe."
+  }
+}

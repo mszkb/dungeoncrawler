@@ -1,12 +1,8 @@
 {
   "id": "outro",
   "start": "p1",
-  "speaker": "berta",
+  "speaker": "anselm",
   "speakers": {
-    "berta": {
-      "name": "Berta Krummkrug",
-      "portrait": "res://assets/gfx/portraits/npc_innkeeper.png"
-    },
     "anselm": {
       "name": "Dorfvorsteher Anselm",
       "portrait": "res://assets/gfx/portraits/npc_mayor.png"
@@ -14,33 +10,30 @@
   },
   "nodes": {
     "p1": {
-      "text": "Draußen ist alles schwarz. Ich war dreimal an der Tür, ob jemand etwas davorgestellt hat.",
+      "text": "Seht ihr das auch? Oben! Alles schwarz, und lauter kleine Löcher drin. Die halbe Stadt steht am Fenster.",
       "next": "p2"
     },
     "p2": {
-      "text": "Knurrhahn liegt quer davor und knurrt hinaus. Der kommt mir heute nicht mehr vom Fleck.",
-      "next": "p2b"
-    },
-    "p2b": {
-      "branch": [
+      "text": "Ihr wart im Turm. Und? Was geht da vor sich?",
+      "choices": [
         {
-          "if": {
-            "quest": "cellar_empty_bed",
-            "state": "inactive"
-          },
-          "node": "p3"
+          "text": "Das Tor ist offen. Dann wurde es dunkel.",
+          "next": "p3"
         },
         {
-          "node": "p_line"
+          "text": "Ein Steintisch mit fünf Stiften. Einer steckt drin.",
+          "if": {
+            "find": "pin_table"
+          },
+          "next": "p_table"
         }
       ]
     },
-    "p_line": {
-      "text": "Und Line sitzt oben am Fenster. Sie hat gar keine Angst. Sie zählt die kleinen Lichter über den Bäumen.",
+    "p_table": {
+      "text": "Fünf Stifte. Einer steckt drin. … Das hilft mir überhaupt nicht.",
       "next": "p3"
     },
     "p3": {
-      "speaker": "anselm",
       "text": "Das wart ihr? Das war nicht vereinbart! … Nun gut. 300 Gold, wie versprochen. Habt Dank, Gunther, Hilde, und … ihr anderen beiden. Und wann geht es wieder an?",
       "effects": [
         {

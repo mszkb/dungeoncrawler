@@ -1,0 +1,46 @@
+{
+  "comment": "Szenentexte (docs/story.md, Abschnitt Szenentexte), Aufbau wie data/flavor/forest.json.",
+  "arrive": {
+    "town_1": [
+      [
+        "Hinter euch klemmt eine Tür, ächzt und ist zu...",
+        "Es riecht nach Rauch, nach nassem Stein und nach Rüben, die schon länger auf jemanden warten.",
+        "Irgendwo klappert ein Eimer in einem Brunnen."
+      ],
+      [
+        "Häuser beugen sich über den Platz, schwarzes Holz und Putz, der in Placken abfällt.",
+        "Darüber stehen die Dächer so dicht, dass der Himmel nur noch ein Streifen ist.",
+        "Zwischen den Giebeln steht eine Mauer, höher als alles andere."
+      ],
+      [
+        "Ein Fensterladen geht zu. Dann der nächste.",
+        "Es wandert einmal um den ganzen Platz, Haus für Haus.",
+        "Mitten auf dem Pflaster steht ein Mann in einer roten Jacke und winkt. Vielleicht euch."
+      ]
+    ]
+  },
+  "sight": {},
+  "places": {
+    "town_rest": [
+      "Schritte hallen über das Pflaster...",
+      "Es sind eure.",
+      "Sonst geht hier gerade niemand."
+    ],
+    "place_north_gate": [
+      "Etwas kratzt an Holz, weit oben...",
+      "Ein Splitter fällt herunter und rollt euch vor die Stiefel.",
+      "Er ist so lang wie ein Unterarm."
+    ],
+    "place_moor_gate": [
+      "Es gluckst...",
+      "Unter dem Tor drückt sich eine schwarze Pfütze herein und hält an.",
+      "Dann zieht sie sich wieder zurück."
+    ],
+    "place_south_gate": [
+      "Wasser rauscht, tief und schnell...",
+      "Zwischen den Bohlen zieht kalte Luft herein.",
+      "Sie riecht nach Fluss und nach nassem Tau."
+    ]
+  },
+  "walk": {}
+}

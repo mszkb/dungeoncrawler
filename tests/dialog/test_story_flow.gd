@@ -145,10 +145,15 @@ func test_full_story() -> void:
 	assert_eq(party.inventory.count("iron_ruler"), 1)
 	assert_eq(Quests.get_stage("main_names"), 5)
 	assert_false(bool(Game.get_flag("game_won")))
-	# Turm offen, erste Nacht, zurück zu Berta
+	# Turm offen, erste Nacht: Berta freiwillig, Anselm zahlt in der Stadt
 	Game.set_flag("tower_open")
-	_talk("cellar_innkeeper")
-	assert_eq(Dialog.current_dialog_id(), "outro")
+	Dialog.end()
+	Dialog.start("cellar_innkeeper", "")
+	assert_string_contains(Dialog.current_node().text, "schwarz")
+	Dialog.end()
+	assert_false(Quests.is_done("main_names"))
+	_talk("town_mayor")
+	_pick("dunkel")
 	assert_string_contains(Dialog.current_node().text, "wieder an", "die Nacht ist neu")
 	_pick("Ende")
 	assert_true(Quests.is_done("main_names"))

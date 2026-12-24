@@ -41,6 +41,7 @@ zurück. Entwurf und Entscheidungen: [`story-paket-b.md`](story-paket-b.md).
 
 | Biom | Karte | Ziel | Wendepunkt |
 |---|---|---|---|
+| **Stadt** (Hagenbrück) | `town_1` | Den Auftrag annehmen, durch das Waldtor hinaus | Anselm schickt die Gruppe zum Turm im Wald. Die vier anderen Tore bleiben zu. |
 | **Wald** (Düsterforst) | `forest_1` | Den Weg zum Krummen Krug finden, erste Schemen, Hinweise sammeln | Der Einsiedler erkennt, dass die Schemen Menschen ohne Namen sind. Der befreite Händler hat gesehen, wie ein „Mann ohne Kerze“ in den Keller des Wirtshauses stieg. |
 | **Keller** (Krummer Krug) | `cellar_1` | Durch den verfallenen Keller zur Abtei-Treppe | Der Geist des Braumeisters und die verschüttete Wache verraten, wie man das Siegel des Gewölbes öffnet: mit dem **Gewölbeschlüssel** der Wache und dem **Losungswort**, das der Geist kennt. |
 | **Gewölbe** (Abtei) | `vault_1` | Velmor stellen, das Namensbuch zurückgewinnen | Die Chronistin verrät Velmors Schwäche: Er kann nicht ertragen, wenn man ihn bei seinem eigenen, längst vergessenen Namen nennt (**„Wendelin“**). Mit ihm geschwächt, kommt es zum Endkampf. |
@@ -49,7 +50,7 @@ zurück. Entwurf und Entscheidungen: [`story-paket-b.md`](story-paket-b.md).
 niemand. Das ändert sich, sobald die Gruppe den ersten Turm öffnet.
 
 **Finale/Outro.** Velmor zerfällt zu Staub und Tintenflecken. Sein eisernes Lineal ist die zweite
-Hälfte dessen, was den Turm im Wald öffnet. Es wird Nacht, und die Gruppe geht zurück zu Berta. Die Namen
+Hälfte dessen, was den Turm im Wald öffnet. Es wird Nacht, und die Gruppe geht zurück nach Hagenbrück. Die Namen
 fließen ins Namensbuch zurück, und oben im Wirtshaus erinnert sich die Wirtin an
 den Namen ihres Hundes (Knurrhahn). Der Dorfvorsteher zahlt, verwechselt aber die
 Namen der Party. Ende mit Augenzwinkern.
@@ -99,13 +100,13 @@ Log steht der Text am Stück, bei Orten der nüchterne Text der Karte, bei Zufal
 ## Anfang und Ende
 
 - **Anfang:** kein Intro. Die Gruppe trägt sich in ein Gästebuch ein (Gruppenerstellung) und
-  steht danach in einem Zimmer (`inn_1`, nächster Abschnitt). Draußen im Wald hängt neben dem
-  Weg ein Aushang (`sign_notice`). Er ist der erste Fund und startet `main_names`. Wer ihn übersieht,
-  bekommt die Zusage später über Moos, Gerold oder Berta.
+  steht danach in einem Zimmer (`inn_1`, nächster Abschnitt). Die Tür führt auf den Markt von
+  Hagenbrück (`town_1`). Dort gibt Anselm den Auftrag `main_names`; erst danach öffnet das
+  Waldtor. Der Aushang im Wald (`sign_notice`) bleibt und startet die Quest in alten Spielständen ebenso.
 - **Ende:** Nach dem Sieg über Velmor spricht niemand; die Gruppe hat sein Lineal. Damit geht
-  der Turm auf, die erste Nacht beginnt, und der Rückweg zu Berta ist dunkel. Dort sprechen nur
-  Figuren (`outro`): Berta, die keine Nacht kennt, und Anselm, der zahlt und die Namen
-  verwechselt. Line kommt vor, wenn `cellar_empty_bed` begonnen ist.
+  der Turm auf, die erste Nacht beginnt, und der Rückweg in die Stadt ist dunkel. Auf dem Markt
+  zahlt Anselm (`outro`) und verwechselt die Namen. Berta hat im Krug eine eigene, freiwillige
+  Szene; Line kommt darin vor, wenn `cellar_empty_bed` begonnen ist.
 
 ![Spielanfang](images/ui_start.png) ![Aushang](images/ui_start_notice.png)
 
@@ -189,7 +190,11 @@ Der Hauptweg hängt an keiner Frage. Formate: `data/finds/README.md`,
 | **Magister Velmor, der Kerzenlose** | Endboss im Gewölbe | eitel, pedantisch, korrigiert Grammatik; hält sich für den Helden |
 | **Der Fährmann** | setzt am Fluss im Wald die Toten über, wenn er ihren Namen kennt | müde, höflich, trocken; weder böse noch der Tod |
 | **Line** | Bertas vergessene Tochter (nur Texte) | hat Angst im Dunkeln |
-| **Dorfvorsteher Anselm** | Auftraggeber (Aushang und Outro) | wohlmeinend, vergesslich |
+| **Dorfvorsteher Anselm** | Auftraggeber auf dem Markt, zahlt am Ende | wohlmeinend, vergesslich |
+| **Torwache Ott** | steht am Waldtor | wortkarg, schläft im Stehen |
+| **Wenzel** | steht am Westtor. Warum es zu ist? „Weil es zu ist.“ | zufrieden mit dieser Antwort |
+| **Fuhrfrau Hanne** | am Nordtor, ihr Wagen ist zerbeult; warnt vor den Trollen, verkauft Fackeln und Proviant | trocken, handfest |
+| **Torfstecher Matthes** | am Moortor; warnt vor dem Moor | leise, noch nicht ganz zurück |
 
 ## NPC-Liste (stabile IDs, für den Levels-Bereich)
 
@@ -206,6 +211,11 @@ Entity über diese ID ansprechen.
 
 | NPC-ID (= Entity-ID) | Karte | Figur | Dialog-ID (`props.dialog`) | Sprite (`props.sprite`) | Platzierung / Hinweis |
 |---|---|---|---|---|---|
+| `npc_town_mayor` | `town_1` | Anselm | `town_mayor` | `npc/mayor.png` | Markt, Mitte |
+| `npc_town_guard` | `town_1` | Ott | `town_guard` | `npc/gate_guard.png` | Waldtor (Osten) |
+| `npc_town_warden` | `town_1` | Wenzel | `town_warden` | `npc/gate_warden.png` | Westtor |
+| `npc_town_carter` | `town_1` | Hanne | `town_carter` | `npc/carter.png` | Nordtor; Laden `carter` |
+| `npc_town_peat` | `town_1` | Matthes | `town_peat` | `npc/peat_cutter.png` | Moortor |
 | `npc_forest_signpost` | `forest_1` | Wegweiser „Pfahl“ | `forest_signpost` | `npc/signpost.png` | nahe Start, an einer Weggabelung |
 | `npc_forest_hermit` | `forest_1` | Bruder Moos | `forest_hermit` | `npc/hermit.png` | Lichtung/Hütte, abseits des Hauptwegs |
 | `npc_forest_prisoner` | `forest_1` | Gerold Krämer (im Käfig) | `forest_prisoner` | `npc/merchant.png` | Lager der Wegelagerer; in der Nähe eine Begegnung (`forest_bandits`), deren Anführer den `cage_key` fallen lässt |
@@ -237,7 +247,7 @@ ignoriert solche NPCs selbst; Levels muss nur die Props setzen:
 
 | Dialog-ID | Auslöser |
 |---|---|
-| `outro` | startet bei Berta, sobald der Turm offen ist |
+| `outro` | startet bei Anselm (`town_mayor`), sobald der Turm offen ist |
 | `note_*` | Notiz am Boden: `trigger` mit `dialog` und `sprite`. Der Dialog gibt das gleichnamige Item und entfernt die Entity (Notiz-ID = Dialog-ID = Item-ID) |
 | `demo` | Testdialog für `scenes/dialog/dialog_box.tscn` (eigenständig lauffähig) |
 
@@ -245,7 +255,7 @@ ignoriert solche NPCs selbst; Levels muss nur die Props setzen:
 
 | Quest-ID | Typ | Gegeben von | Ziel | Belohnung |
 |---|---|---|---|---|
-| `main_names` | Hauptquest | Aushang `sign_notice` (`forest_1`) | Die gestohlenen Namen: Velmor finden und besiegen | 300 Gold (Outro) |
+| `main_names` | Hauptquest | Anselm (`town_mayor`) oder Aushang `sign_notice` (`forest_1`) | „Der Turm im Wald“: hineingehen und Anselm sagen, was dort vor sich geht | 300 Gold (Outro) |
 | `forest_herbs` | Nebenquest | Bruder Moos | 3× Nebelkraut (`fog_herb`) sammeln | Heiltränke, Hinweis zur Abtei |
 | `forest_prisoner` | Nebenquest | Gerold Krämer | Käfigschlüssel (`cage_key`) besorgen und ihn befreien | Händler im Keller, Rabatt |
 | `cellar_ghost` | Nebenquest | Der alte Ulf | Ulfs Siegelring (`ulf_ring`) im Keller finden | Losungswort „Hopfenseele“ |
@@ -285,14 +295,14 @@ spielt die Story vom Aushang bis zum Outro durch.
 
 | Stufe | Gesetzt durch |
 |---|---|
-| 0 | Aushang gelesen |
+| 0 | Anselms Auftrag angenommen oder Aushang gelesen |
 | 1 | Bruder Moos (nach dem Nebelkraut) oder Gerold („etwas Seltsames gesehen?“) |
 | 2 | Berta („Wohin führt der Keller?“) oder Ulf (Ring zurück) |
 | 3 | Hauptmann Rigo nach der Befreiung |
 | 4 | Selene verrät Velmors wahren Namen |
 | 5 | Sieg über Velmor, Lineal erhalten |
 | 6 | Turm geöffnet |
-| erledigt | Outro bei Berta (300 Gold, 500 XP) |
+| erledigt | Outro bei Anselm in der Stadt (300 Gold, 500 XP) |
 
 Stufen gehen nur vorwärts, deshalb dürfen Hinweise in beliebiger Reihenfolge kommen.
 

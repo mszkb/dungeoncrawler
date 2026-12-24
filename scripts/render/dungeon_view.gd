@@ -371,6 +371,8 @@ func _build_cell(p: Vector2i, tools: Dictionary) -> void:
 	for d in 4:
 		var face := map.get_face(p, d)
 		var tex: Texture2D = null
+		if TownWalls.is_open_end(map, t, p, d):
+			continue
 		match face:
 			DungeonMap.Edge.WALL:
 				# Offene Optik: zur massiven Zelle hin keine Wand, dort stehen Bäume
@@ -378,7 +380,7 @@ func _build_cell(p: Vector2i, tools: Dictionary) -> void:
 				if t.uses_wall_sprites():
 					if map.is_solid(p + Dir.vec(d)) or not t.thicket_sprites.is_empty():
 						continue
-				tex = t.wall_for(p, d)
+				tex = TownWalls.ground(map, t, p, d)
 			DungeonMap.Edge.DOOR:
 				tex = t.door
 			DungeonMap.Edge.DOOR_OPEN:
@@ -387,6 +389,7 @@ func _build_cell(p: Vector2i, tools: Dictionary) -> void:
 				tex = t.grate
 		if tex:
 			_add_wall(_tool(tools, tex), p, d, 0.0)
+	TownWalls.build_upper(self, tools, p)
 
 
 func _tool(tools: Dictionary, tex: Variant) -> SurfaceTool:

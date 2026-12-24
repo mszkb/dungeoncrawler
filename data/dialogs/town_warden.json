@@ -1,0 +1,92 @@
+{
+  "id": "town_warden",
+  "start": "root",
+  "speaker": "wenzel",
+  "speakers": {
+    "wenzel": {
+      "name": "Torwart Wenzel",
+      "portrait": "res://assets/gfx/portraits/npc_gate_warden.png"
+    }
+  },
+  "keywords": {
+    "name|wer|wenzel": "who",
+    "schlüssel": "key",
+    "anselm|vorsteher": "mayor",
+    "tor|westtor": "why"
+  },
+  "nodes": {
+    "root": {
+      "branch": [
+        {
+          "if": [
+            {
+              "flag": "tower_open"
+            },
+            {
+              "not": {
+                "seen": "night"
+              }
+            }
+          ],
+          "node": "night"
+        },
+        {
+          "node": "shut"
+        }
+      ]
+    },
+    "night": {
+      "text": "Jetzt ist es zu und dunkel. Mehr kann man von einem Tor nicht verlangen.",
+      "next": "shut"
+    },
+    "shut": {
+      "text": "Das Tor ist zu.",
+      "choices": [
+        {
+          "text": "Warum?",
+          "next": "why"
+        },
+        {
+          "text": "Wann geht es auf?",
+          "next": "when"
+        },
+        {
+          "text": "Was ist dahinter?",
+          "next": "behind"
+        },
+        {
+          "text": "Du hast doch Schlüssel am Gürtel.",
+          "next": "key"
+        },
+        {
+          "text": "Na dann.",
+          "next": "end"
+        }
+      ]
+    },
+    "why": {
+      "text": "Weil es zu ist.",
+      "next": "shut"
+    },
+    "when": {
+      "text": "Wenn es nicht mehr zu ist.",
+      "next": "shut"
+    },
+    "behind": {
+      "text": "Die andere Seite vom Tor.",
+      "next": "shut"
+    },
+    "key": {
+      "text": "Die sind für andere Tore. Keins davon steht hier.",
+      "next": "shut"
+    },
+    "mayor": {
+      "text": "Der hat auch gefragt. Dem habe ich dasselbe gesagt. Er hat genickt.",
+      "next": "shut"
+    },
+    "who": {
+      "text": "Wenzel. Torwart in dritter Reihe. Mein Großvater hat es zugemacht.",
+      "next": "shut"
+    }
+  }
+}

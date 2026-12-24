@@ -285,7 +285,7 @@ func _record_scene() -> void:
 	Game.load_map("vault_1", Vector2i(15, 19), Dir.S)
 	flavor._look()
 	await _shot_scene("scene_vault")
-	for id: String in ["inn_1", "crypt_1", "tower_1"]:
+	for id: String in ["inn_1", "town_1", "crypt_1", "tower_1"]:
 		Game.load_map(id)
 		await _shot_scene("scene_" + id)
 

@@ -14,6 +14,19 @@ const SEAMLESS := [
 	"res://assets/gfx/biomes/tower/wall.png",
 	"res://assets/gfx/biomes/tower/wall_2.png",
 	"res://assets/gfx/biomes/tower/floor.png",
+	"res://assets/gfx/biomes/town/wall.png",
+	"res://assets/gfx/biomes/town/wall_2.png",
+	"res://assets/gfx/biomes/town/wall_3.png",
+	"res://assets/gfx/biomes/town/roof.png",
+	"res://assets/gfx/biomes/town/stone.png",
+	"res://assets/gfx/biomes/town/floor.png",
+	"res://assets/gfx/biomes/town/floor_2.png",
+]
+
+## Obergeschoss: liegt nur einmal übereinander, muss also nur seitlich passen.
+const SIDEWAYS := [
+	"res://assets/gfx/biomes/town/upper.png",
+	"res://assets/gfx/biomes/town/upper_2.png",
 ]
 
 
@@ -36,11 +49,13 @@ func _check(img: Image) -> Array[float]:
 
 
 func test_ai_textures_tile_seamlessly() -> void:
-	for path: String in SEAMLESS:
+	for path: String in SEAMLESS + SIDEWAYS:
 		var img := (load(path) as Texture2D).get_image()
 		img.decompress()
 		var h := _check(img)
 		assert_lte(h[0], h[1] * 1.5 + 0.02, "%s Naht links/rechts" % path)
+		if path in SIDEWAYS:
+			continue
 		var rot := img.duplicate() as Image
 		rot.rotate_90(CLOCKWISE)
 		var v := _check(rot)

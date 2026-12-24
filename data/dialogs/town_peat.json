@@ -1,0 +1,84 @@
+{
+  "id": "town_peat",
+  "start": "root",
+  "speaker": "matthes",
+  "speakers": {
+    "matthes": {
+      "name": "Torfstecher Matthes",
+      "portrait": "res://assets/gfx/portraits/npc_peat_cutter.png"
+    }
+  },
+  "keywords": {
+    "name|wer|matthes": "who",
+    "moor|steg": "path",
+    "würger|moorwürger": "choker",
+    "torf": "peat"
+  },
+  "nodes": {
+    "root": {
+      "branch": [
+        {
+          "if": [
+            {
+              "flag": "tower_open"
+            },
+            {
+              "not": {
+                "seen": "night"
+              }
+            }
+          ],
+          "node": "night"
+        },
+        {
+          "node": "menu"
+        }
+      ]
+    },
+    "night": {
+      "text": "Das Moor leuchtet, jetzt, wo es dunkel ist. Ich wollte das nicht wissen.",
+      "next": "menu"
+    },
+    "menu": {
+      "text": "Nicht ins Moor. Mehr sage ich nicht.",
+      "choices": [
+        {
+          "text": "Warum nicht?",
+          "next": "choker"
+        },
+        {
+          "text": "Gibt es einen festen Weg?",
+          "next": "path"
+        },
+        {
+          "text": "Und du bist zurückgekommen?",
+          "next": "alone"
+        },
+        {
+          "text": "Danke für die Warnung.",
+          "next": "end"
+        }
+      ]
+    },
+    "choker": {
+      "text": "Moorwürger. Sieht aus wie eine Wurzel, bis man drauftritt. Dann sieht man nicht mehr viel.",
+      "next": "menu"
+    },
+    "path": {
+      "text": "Einen Steg. Einen einzigen. Das wissen wir, und das weiß er auch.",
+      "next": "menu"
+    },
+    "alone": {
+      "text": "Ich war der Langsamste. Die anderen sind vorgelaufen.",
+      "next": "menu"
+    },
+    "peat": {
+      "text": "Der Haufen ist alles, was wir haben. Reicht bis zum nächsten Winter, falls einer kommt.",
+      "next": "menu"
+    },
+    "who": {
+      "text": "Matthes. Wir hießen alle Matthes. War praktisch beim Rufen.",
+      "next": "menu"
+    }
+  }
+}

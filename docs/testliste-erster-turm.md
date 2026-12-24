@@ -17,7 +17,7 @@ Neues Spiel und ein alter Spielstand. Zahlen in Klammern sind Kartenfelder.
 - [ ] Tor mit Stab und Lineal öffnen: eine Glocke, sofort Nacht (22:00). Wirkt der Moment?
 - [ ] Turm innen: Tisch, Scharte und Ritzlinien untersuchen. Im Buch erscheint eine offene Frage.
 - [ ] Rückweg: Wegweiser, Moos, Fährmann, Ulf und Griselda sprechen über die Dunkelheit.
-- [ ] Berta im Keller ansprechen: Sie und Anselm schließen die Geschichte ab, 300 Gold.
+- [ ] Anselm auf dem Markt in Hagenbrück ansprechen: Er schließt die Geschichte ab, 300 Gold. Berta hat eine eigene Szene.
 - [ ] Danach wechseln Tag und Nacht normal.
 
 ## Alter Spielstand

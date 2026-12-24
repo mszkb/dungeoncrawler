@@ -56,7 +56,7 @@ func get_start_map() -> String:
 	return ProjectSettings.get_setting("game/start_map", start_map)
 
 
-## Karte nach der Gruppenerstellung (docs/story.md). `game/start_map` bleibt der Heimatort.
+## Karte nach der Gruppenerstellung (docs/story.md). Heimatort für Zauber: `game/home_map`.
 func get_opening_map() -> String:
 	return ProjectSettings.get_setting("game/opening_map", get_start_map())
 

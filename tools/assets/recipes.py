@@ -268,6 +268,38 @@ for _n, (_c, _place) in TOWER_PARTS.items():
 r("res://assets/gfx/deco/forest/tower.png", tower="closed")
 r("res://assets/gfx/deco/forest/tower_open.png", tower="open")
 
+# ------------------------------------------------------------------ Stadt Hagenbrück (KI)
+# Flächen als 3×3-Bogen ohne Lücken, Einzelteile als 3×3-Bogen, Figuren und Porträts je 2×2.
+# Eigene Palette town-dark.hex (Figuren deco-dark, Porträts ui-dark).
+TN = "elevenlabs:town/"
+_face = dict(interior=TN + "surfaces.png", pal="town-dark")
+_stone = {**_face, "cell": 6, "bright": 0.2}
+TOWN_SURFACES = {
+    "wall": {**_face, "cell": 0, "bright": 0.24}, "wall_2": {**_face, "cell": 1, "bright": 0.23},
+    "wall_3": {**_face, "cell": 2, "bright": 0.24}, "upper": {**_face, "cell": 4, "bright": 0.22},
+    "upper_2": {**_face, "cell": 3, "bright": 0.2}, "roof": {**_face, "cell": 5, "bright": 0.16},
+    "stone": _stone, "floor": {**_face, "cell": 7, "bright": 0.19},
+    "floor_2": {**_face, "cell": 8, "bright": 0.19},
+    "door": {**_stone, "part": TN + "parts.png", "part_cell": 0, "grid": 3, "size": 126,
+             "stands": True},
+    "door_open": {**_stone, "part": TN + "parts.png", "part_cell": 1, "grid": 3, "size": 126,
+                  "stands": True, "opening": True},
+}
+for _n, _spec in TOWN_SURFACES.items():
+    r(B + f"town/{_n}.png", **_spec)
+r(B + "town/gate_view.png", town_gate=True)  # town.py, nach den Flächen bauen
+TOWN_PARTS = {"house_door": (2, {"fill": 84}), "well": (3, {"fill": 94}), "cart": (4, {"fill": 96}),
+              "stall": (5, {"fill": 94}), "jug_sign": (6, {"fill": 50, "top": 4}),
+              "peat": (7, {"fill": 72}), "trough": (8, {"fill": 74})}
+for _n, (_c, _place) in TOWN_PARTS.items():
+    r(f"res://assets/gfx/deco/town/{_n}.png", painted=TN + "parts.png", cell=_c, grid=3,
+      place=_place, pal="town-dark", gain=0.85)
+TOWN_FOLK = ["gate_guard", "gate_warden", "carter", "peat_cutter"]
+for _c, _n in enumerate(TOWN_FOLK):
+    r(f"res://assets/gfx/npc/{_n}.png", painted=TN + "figures.png", cell=_c, grid=2,
+      pal="deco-dark")
+    r(f"res://assets/gfx/portraits/npc_{_n}.png", cell=_c, dark_portrait=TN + "portraits.png")
+
 # ------------------------------------------------------------------ NPCs & Portraits
 # Gemalte NPC-Figuren und Deko (#80, KI) im Stil der Monster: 3×3-Bögen
 # (build/asset_src/elevenlabs/files/npc/<bogen>.png), Reihenfolge zeilenweise, je Motiv die

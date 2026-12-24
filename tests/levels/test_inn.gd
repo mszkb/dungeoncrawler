@@ -54,14 +54,14 @@ func test_any_bed_is_the_same_find() -> void:
 	assert_true(Research.has_find("inn_beds"))
 
 
-func test_door_leads_into_the_forest() -> void:
+func test_door_leads_into_the_town() -> void:
 	Game.mover.place(Vector2i(3, 4), Dir.S)
 	Events.interact_requested.emit(Vector2i(3, 5), Dir.S)
 	assert_true(Game.mover.step(Dir.S), "Tür ist nicht verschlossen")
 	watch_signals(Events)
 	Game.mover.step(Dir.S)
 	assert_signal_emitted_with_parameters(
-		Events, "map_change_requested", ["forest_1", Vector2i(3, 20), Dir.N]
+		Events, "map_change_requested", ["town_1", Vector2i(6, 11), Dir.E]
 	)
 
 
@@ -69,9 +69,16 @@ func test_only_a_threshold_is_left_outside() -> void:
 	Game.load_map("forest_1", Vector2i(3, 20), Dir.S)
 	Events.interact_requested.emit(Vector2i(3, 21), Dir.S)
 	assert_true(Research.has_find("threshold"))
-	for e: Dictionary in Game.map.entities:
-		assert_ne(str(e.get("props", {}).get("target_map", "")), "inn_1", "kein Weg zurück")
+	for map_id: String in ["forest_1", "town_1"]:
+		Game.load_map(map_id)
+		for e: Dictionary in Game.map.entities:
+			assert_ne(str(e.get("props", {}).get("target_map", "")), "inn_1", "kein Weg zurück")
 
 
-func test_home_stays_in_the_forest() -> void:
+func test_home_is_the_town() -> void:
 	assert_eq(str(ProjectSettings.get_setting("game/start_map")), "forest_1")
+	watch_signals(Events)
+	SpellUtility.teleport({"mode": "home"}, {})
+	assert_signal_emitted_with_parameters(
+		Events, "map_change_requested", ["town_1", Vector2i(-1, -1), -1]
+	)

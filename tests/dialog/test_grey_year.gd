@@ -185,12 +185,23 @@ func test_empty_bed_resolved_after_victory() -> void:
 
 
 func test_outro_variants_reach_the_end() -> void:
-	Quests.start("cellar_empty_bed")
-	assert_eq(_play_outro(), ["p1", "p2", "p_line", "p3"])
-	Game.reset()
-	Quests.reset()
 	assert_eq(_play_outro(), ["p1", "p2", "p3"])
 	assert_true(Game.get_flag("game_won"))
+
+
+func test_berta_tells_of_line_in_the_first_night_once() -> void:
+	Quests.start("cellar_empty_bed")
+	Game.set_flag("velmor_defeated")
+	Game.set_flag("tower_open")
+	Dialog.start("cellar_innkeeper", "")
+	var seen := []
+	for _i in 4:
+		seen.append(_node_id())
+		Dialog.choose(0)
+	assert_eq(seen, ["back", "back_dog", "back_line", "after_win"])
+	Dialog.end()
+	_talk("cellar_innkeeper")
+	assert_eq(_node_id(), "after_win")
 
 
 func _play_outro() -> Array:

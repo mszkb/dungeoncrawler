@@ -109,14 +109,15 @@ func test_name_comes_from_selene_and_the_place() -> void:
 	assert_eq(Game.map.display_name, "Kölner Dom")
 
 
-func test_berta_ends_the_story_only_after_the_tower() -> void:
+func test_anselm_ends_the_story_only_after_the_tower() -> void:
 	Quests.start("main_names")
 	Game.set_flag("velmor_defeated")
-	assert_true(Dialog.start("cellar_innkeeper", ""))
-	assert_eq(Dialog.current_dialog_id(), "cellar_innkeeper")
+	assert_true(Dialog.start("town_mayor", ""))
+	assert_eq(Dialog.current_dialog_id(), "town_mayor")
+	assert_false(bool(Game.get_flag("game_won")))
 	Dialog.end()
 	Game.set_flag("tower_open")
-	Dialog.start("cellar_innkeeper", "")
+	Dialog.start("town_mayor", "")
 	for _i in 12:
 		if not Dialog.is_active():
 			break

@@ -1,0 +1,103 @@
+{
+  "id": "town_carter",
+  "start": "root",
+  "speaker": "hanne",
+  "speakers": {
+    "hanne": {
+      "name": "Fuhrfrau Hanne",
+      "portrait": "res://assets/gfx/portraits/npc_carter.png"
+    }
+  },
+  "keywords": {
+    "name|wer|hanne": "who",
+    "troll|trolle": "trolls",
+    "pass|norden|nordtor": "pass",
+    "wagen|pferd|arm": "cart",
+    "ware|waren|kaufen": "shop"
+  },
+  "nodes": {
+    "root": {
+      "branch": [
+        {
+          "if": [
+            {
+              "flag": "tower_open"
+            },
+            {
+              "not": {
+                "seen": "night"
+              }
+            }
+          ],
+          "node": "night"
+        },
+        {
+          "if": {
+            "seen": "hello"
+          },
+          "node": "menu"
+        },
+        {
+          "node": "hello"
+        }
+      ]
+    },
+    "night": {
+      "text": "Fackeln? Auf einmal will jeder Fackeln. Ich hatte die nur dabei, weil sie so gut brennen.",
+      "next": "menu"
+    },
+    "hello": {
+      "text": "Wenn ihr nach Norden wollt: nein. Schaut euch den Wagen an. Und das war nur im Vorbeigehen.",
+      "next": "menu"
+    },
+    "menu": {
+      "text": "Ich verkaufe, was noch heil ist. Viel ist es nicht.",
+      "choices": [
+        {
+          "text": "Zeig uns, was heil ist.",
+          "next": "shop"
+        },
+        {
+          "text": "Was ist am Pass?",
+          "next": "trolls"
+        },
+        {
+          "text": "Was ist mit deinem Wagen?",
+          "next": "cart"
+        },
+        {
+          "text": "Wir kämen schon durch.",
+          "next": "brave"
+        },
+        {
+          "text": "Alles Gute, Hanne.",
+          "next": "end"
+        }
+      ]
+    },
+    "shop": {
+      "shop": "carter",
+      "next": "menu"
+    },
+    "trolls": {
+      "text": "Bergtrolle. An der engen Stelle, wo man nicht herumkommt. Garstige Viecher. Der eine hat mein Pferd gefressen, der andere war beleidigt, weil es nur eins war.",
+      "next": "menu"
+    },
+    "cart": {
+      "text": "Vier Bretter, ein Griff. Ich saß noch drauf. Den Arm hat er gar nicht gemeint.",
+      "next": "menu"
+    },
+    "brave": {
+      "text": "Sagte der Söldner auch, mit Rüstung. Die Rüstung liegt noch da. Aber eins stimmt: Schnell sind sie nicht. Wer gleich rennt, erzählt es weiter.",
+      "next": "menu"
+    },
+    "pass": {
+      "text": "Drüben liegt eine richtige Stadt, mit Pflaster ohne Löcher. Zwei Tage. Früher.",
+      "next": "menu"
+    },
+    "who": {
+      "text": "Hanne. Fuhrfrau. Zurzeit ohne Fuhre.",
+      "next": "menu"
+    }
+  }
+}

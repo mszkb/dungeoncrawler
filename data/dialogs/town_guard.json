@@ -1,0 +1,93 @@
+{
+  "id": "town_guard",
+  "start": "root",
+  "speaker": "ott",
+  "speakers": {
+    "ott": {
+      "name": "Torwache Ott",
+      "portrait": "res://assets/gfx/portraits/npc_gate_guard.png"
+    }
+  },
+  "keywords": {
+    "name|wer|ott": "who",
+    "wald|wölfe|wegelagerer": "forest",
+    "turm|dom": "tower",
+    "anselm|vorsteher|auftrag": "mayor"
+  },
+  "nodes": {
+    "root": {
+      "branch": [
+        {
+          "if": {
+            "flag": "tower_open"
+          },
+          "node": "night"
+        },
+        {
+          "if": {
+            "quest": "main_names",
+            "state": "inactive"
+          },
+          "node": "closed"
+        },
+        {
+          "node": "open"
+        }
+      ]
+    },
+    "closed": {
+      "text": "Der Balken bleibt vor. Da draußen sind Wölfe, Wegelagerer und ein Turm. Ohne Auftrag vom Vorsteher geht hier keiner raus. Er steht auf dem Markt.",
+      "choices": [
+        {
+          "text": "Was ist im Wald?",
+          "next": "forest"
+        },
+        {
+          "text": "Was ist mit dem Turm?",
+          "next": "tower"
+        },
+        {
+          "text": "Dann fragen wir ihn.",
+          "next": "end"
+        }
+      ]
+    },
+    "open": {
+      "text": "Anselm hat gewinkt. Entweder euch oder einer Fliege. Das Tor ist frei. Wenn ihr klopft, klopft laut, ich schlafe im Stehen.",
+      "choices": [
+        {
+          "text": "Was ist im Wald?",
+          "next": "forest"
+        },
+        {
+          "text": "Was ist mit dem Turm?",
+          "next": "tower"
+        },
+        {
+          "text": "Bis später.",
+          "next": "end"
+        }
+      ]
+    },
+    "forest": {
+      "text": "Wölfe hört man vorher. Die Wegelagerer auch, die streiten immer, wer der Hauptmann ist. Am Weg brennt ein Feuer, da lassen sie einen in Ruhe.",
+      "next": "root"
+    },
+    "tower": {
+      "text": "Ich gucke in die andere Richtung. Das ist hier Dienstvorschrift. Ich habe sie selbst geschrieben.",
+      "next": "root"
+    },
+    "mayor": {
+      "text": "Rote Jacke, Kette, steht auf dem Markt und überlegt, warum.",
+      "next": "root"
+    },
+    "who": {
+      "text": "Ott. Kurz genug, das vergisst man nicht so schnell.",
+      "next": "root"
+    },
+    "night": {
+      "text": "Ich sehe das Tor nicht mehr. Ich bewache es jetzt nach Gehör.",
+      "next": "end"
+    }
+  }
+}

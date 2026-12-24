@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="BiomeTheme" load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/render/biome_theme.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/wall.png" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/wall_2.png" id="wall_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/wall_3.png" id="wall_3"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/upper.png" id="upper"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/upper_2.png" id="upper_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/roof.png" id="roof"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/stone.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/floor.png" id="floor"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/floor_2.png" id="floor_2"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/door.png" id="door"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/door_open.png" id="door_open"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/grate.png" id="grate"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/pit.png" id="pit"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/skyline.png" id="treeline"]
+[ext_resource type="Texture2D" path="res://assets/gfx/sky/clouds.png" id="clouds"]
+
+[resource]
+script = ExtResource("1_script")
+id = "town"
+display_name = "Stadt"
+wall = ExtResource("wall")
+wall_variants = Array[Texture2D]([ExtResource("wall_2"), ExtResource("wall_3")])
+floor_tex = ExtResource("floor")
+door = ExtResource("door")
+door_open = ExtResource("door_open")
+grate = ExtResource("grate")
+pit = ExtResource("pit")
+has_ceiling = false
+sky_color = Color(0.1020, 0.1686, 0.1490, 1)
+fog_color = Color(0.1020, 0.1686, 0.1490, 1)
+light_radius = 5.0
+light_full = 1.6
+ambient = 0.3
+light_steps = 5
+light_curve = 1.2
+flicker = 0.0
+music = "res://assets/music/town.ogg"
+ambient_sound = "res://assets/sfx/ambient/forest.ogg"
+step_sfx = "res://assets/sfx/step_cellar.ogg"
+floor_variants = Array[Texture2D]([ExtResource("floor"), ExtResource("floor_2")])
+floor_blend = true
+floor_coverage = Vector3(0.3, 0, 0)
+day_night = true
+backdrop = ExtResource("treeline")
+backdrop_offset = 20
+backdrop_scale = 1
+far_silhouette = true
+clouds = ExtResource("clouds")
+clouds_scale = 1
+upper_walls = Array[Texture2D]([ExtResource("upper"), ExtResource("upper"), ExtResource("upper_2")])
+roof = ExtResource("roof")
+border_wall = ExtResource("stone")
+border_depth = 2

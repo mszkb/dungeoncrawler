@@ -1766,6 +1766,114 @@
    48,
    128
   ],
+  "res://assets/gfx/biomes/town/wall.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/town/wall_2.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/town/wall_3.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/town/upper.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/town/upper_2.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/town/roof.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/town/stone.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/town/floor.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/town/floor_2.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/town/door.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/town/door_open.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/biomes/town/gate_view.png": [
+   128,
+   128
+  ],
+  "res://assets/gfx/deco/town/house_door.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/deco/town/well.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/deco/town/cart.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/deco/town/stall.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/deco/town/jug_sign.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/deco/town/peat.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/deco/town/trough.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/npc/gate_guard.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/portraits/npc_gate_guard.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/npc/gate_warden.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/portraits/npc_gate_warden.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/npc/carter.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/portraits/npc_carter.png": [
+   64,
+   64
+  ],
+  "res://assets/gfx/npc/peat_cutter.png": [
+   96,
+   96
+  ],
+  "res://assets/gfx/portraits/npc_peat_cutter.png": [
+   64,
+   64
+  ],
   "res://assets/gfx/weather/rain_1.png": [
    2,
    8

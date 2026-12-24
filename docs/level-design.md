@@ -134,7 +134,19 @@ Optional, Entwurf und Annahmen: [`docs/gruft-entwurf.md`](gruft-entwurf.md).
   Dialog `vault_boss` startet die Begegnung `vault_boss`, verschwindet bei
   `velmor_defeated`) den Gang. `velmor_defeated` setzt `area_cleared_vault_1`
   (`meta.clear_on_flag`). Dahinter der Altar (Text, Flag). Velmors Lineal öffnet
-  danach den Turm im Wald, das Outro folgt bei Berta.
+  danach den Turm im Wald, das Outro folgt bei Anselm in der Stadt.
+
+### Hagenbrück, die Stadt (`town_1`)
+
+![Markt](images/town_market.png) ![Waldtor](images/town_gate.png)
+
+- 20×20, keine Kämpfe, überall sicher rasten. Das Zimmer (`inn_1`) führt auf den Markt; zurück
+  geht es nicht, die Herbergstür ist von außen vernagelt.
+- **Waldtor** (Osten): `requires` = Quest `main_names` begonnen. Dahinter `exit_forest` nach
+  `forest_1` (2, 20). Zurück führt dort `exit_town` (1, 20).
+- **Nord-, West-, Moor- und Südtor:** `mechanism` ohne Schalter, also zu
+  ([`weltplan.md`](weltplan.md)). Vor jedem warnt oder brummt jemand, nur das Südtor hat ein Schild.
+- Zauber „nach Hause“: Projekteinstellung `game/home_map` (`town_1`).
 
 ### Kölner Dom, der erste Turm (`tower_1`)
 
@@ -208,7 +220,7 @@ Betreten eines Feldes: Treppe/Teleporter, Falle, Druckplatte, Gegenstand
 
 | type | Lage | props |
 |---|---|---|
-| `door` | Kante (`x`,`y`,`facing`) | `locked`, `key` (ID oder Liste), `consume_key`, `requires_flag`, `mechanism` (nur per Schalter), `difficulty` (Dietrich), `locked_text`, `unlock_text`, `text` |
+| `door` | Kante (`x`,`y`,`facing`) | `locked`, `key` (ID oder Liste), `consume_key`, `requires_flag`, `requires` (Dialog-Bedingung, z. B. Quest begonnen; einmal erfüllt, bleibt die Tür offen), `mechanism` (nur per Schalter), `difficulty` (Dietrich), `locked_text`, `unlock_text`, `text` |
 | `gate` | Kante (Gitter `G`) | `text` (Hinweis beim Interagieren); öffnen nur über Schalter-Ziele |
 | `secret` | Kante (`S`) oder Wandknopf mit `props.edge: [x,y,"E"]` | `reveal`: `"search"` (Interagieren an der Wand, Standard), `"button"` (Knopf an `x`,`y`,`facing`), `"switch"` (nur als Ziel); `text` |
 | `illusion` | Kante (`S`) | `text`; man läuft beim Dagegenlaufen hindurch |

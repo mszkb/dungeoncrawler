@@ -1,0 +1,49 @@
+{
+  "comment": "Funde des Forscherbuchs auf dieser Karte. Format: README.md",
+  "order": 1,
+  "finds": [
+    {
+      "id": "town_inn_door",
+      "title": "Vernagelte Herberge",
+      "place": "Hagenbrück, Markt",
+      "image": "res://assets/gfx/deco/town/house_door.png",
+      "note": "Rost bis tief ins Holz. Kein Brett ist locker, keins ist neu.",
+      "tags": [
+        "place:inn"
+      ],
+      "entities": [
+        "town_inn_door"
+      ],
+      "text": "Verschlossen. Bretter quer über dem Rahmen, die Nägel sind rostig."
+    },
+    {
+      "id": "town_well",
+      "title": "Brunnen auf dem Markt",
+      "place": "Hagenbrück, Markt",
+      "image": "res://assets/gfx/deco/town/well.png",
+      "note": "Die Kerben sind alt und glatt. Jede hört mitten im Strich auf.",
+      "tags": [
+        "sign:struck"
+      ],
+      "entities": [
+        "town_well"
+      ],
+      "text": "Ein Brunnen mit Dach. In den Balken sind Namen geschnitzt, die meisten bis zur Hälfte."
+    },
+    {
+      "id": "town_stone",
+      "title": "Stadtstein",
+      "place": "Hagenbrück, Moortor",
+      "image": "res://assets/gfx/deco/forest/border_stone.png",
+      "note": "Grauer Sandstein. Die Bruchfläche ist mit einem Meißel gemacht.",
+      "tags": [
+        "number:five",
+        "sign:struck"
+      ],
+      "entities": [
+        "town_stone"
+      ],
+      "text": "„Hagenbrück. Fünf Tore hat die Stadt, erbaut von“. Der Rest ist abgeschlagen."
+    }
+  ]
+}

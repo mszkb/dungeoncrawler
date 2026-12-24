@@ -101,7 +101,7 @@ Screenshots mit `scenes/ui/dev/ui_screenshots.tscn` unter `xvfb-run`.
 Verbraucht für dieses Projekt: Phase 1 + 4 zusammen 1 165, Porträts 784 (8 Bilder, davon eins
 verworfen), Spielrahmen 98, Icons 588, Monster 588 (ersetzt) und 490, NPC und Deko 392,
 Innenräume 294 (3 Bilder), Kampfposen 2 387 (7 Bearbeitungen),
-Story-Grafiken 98, Effekte und Symbole 392, erster Turm 277 (3 Bilder, das Turmbild ersetzt), Kölner Dom 81, Spielstart 81; dazu die
+Story-Grafiken 98, Effekte und Symbole 392, erster Turm 277 (3 Bilder, das Turmbild ersetzt), Kölner Dom 81, Spielstart 81, Stadt 392 (4 Bilder); dazu die
 Serien vor #80. Verbrauch aus den
 Einzelpreisen zählen, nicht aus dem Kontostand.
 

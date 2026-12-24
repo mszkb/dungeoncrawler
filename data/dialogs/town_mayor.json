@@ -1,0 +1,234 @@
+{
+  "id": "town_mayor",
+  "start": "root",
+  "speaker": "anselm",
+  "speakers": {
+    "anselm": {
+      "name": "Dorfvorsteher Anselm",
+      "portrait": "res://assets/gfx/portraits/npc_mayor.png"
+    }
+  },
+  "keywords": {
+    "name|wer|anselm": "who",
+    "turm|dom": "tower",
+    "wald|waldtor": "way",
+    "norden|nordtor|pass|trolle": "north",
+    "westen|westtor": "west",
+    "moor|moortor": "moor",
+    "süden|südtor|brücke": "south",
+    "tore|wege": "gates",
+    "gold|geld|300|belohnung": "money",
+    "herberge|zimmer": "inn",
+    "stadt|hagenbrück": "town"
+  },
+  "nodes": {
+    "root": {
+      "branch": [
+        {
+          "if": [
+            {
+              "flag": "tower_open"
+            },
+            {
+              "not": {
+                "flag": "game_won"
+              }
+            }
+          ],
+          "node": "night"
+        },
+        {
+          "if": {
+            "flag": "game_won"
+          },
+          "node": "after"
+        },
+        {
+          "if": {
+            "quest": "main_names",
+            "state": "inactive"
+          },
+          "node": "first"
+        },
+        {
+          "if": {
+            "seen": "task"
+          },
+          "node": "menu"
+        },
+        {
+          "node": "known"
+        }
+      ]
+    },
+    "first": {
+      "branch": [
+        {
+          "if": {
+            "seen": "hello"
+          },
+          "node": "task"
+        },
+        {
+          "node": "hello"
+        }
+      ]
+    },
+    "night": {
+      "text": "Da! Leute mit Licht!",
+      "effects": [
+        {
+          "start_dialog": "outro"
+        }
+      ]
+    },
+    "hello": {
+      "text": "Fremde! Sehr gut. Fremde sind genau, was wir brauchen. Anselm, Vorsteher von Hagenbrück. Und ihr seid … nein, nicht sagen. Ich komme gleich drauf.",
+      "next": "task"
+    },
+    "task": {
+      "text": "Im Wald steht ein Turm. Da geht etwas vor sich. Wer von uns hingeht, kommt zurück und weiß nicht mehr, was er dort wollte. Geht hinein, seht nach und sagt mir, was los ist. 300 Gold.",
+      "choices": [
+        {
+          "text": "Einverstanden.",
+          "effects": [
+            {
+              "quest_start": "main_names"
+            }
+          ],
+          "next": "deal"
+        },
+        {
+          "text": "Warum gerade wir?",
+          "next": "why"
+        },
+        {
+          "text": "Und die anderen Tore?",
+          "next": "gates"
+        },
+        {
+          "text": "Wir überlegen es uns.",
+          "next": "think"
+        }
+      ]
+    },
+    "why": {
+      "text": "Weil ihr von hier nichts wisst. Dann könnt ihr auch nichts vergessen. Das ist kein Kompliment, das ist eine Rechnung.",
+      "next": "task"
+    },
+    "think": {
+      "text": "Tut das. Ich stehe hier. Ich glaube, ich stehe hier schon länger.",
+      "next": "end"
+    },
+    "deal": {
+      "text": "Wunderbar! Das Waldtor ist im Osten. Ott nimmt den Balken weg, ich winke ihm. Und lasst bitte die anderen Tore in Ruhe. Mit denen haben wir genug zu tun.",
+      "next": "end"
+    },
+    "known": {
+      "text": "Ihr habt meinen Aushang gelesen? Im Wald? Der hängt noch? Schön! Dann wisst ihr ja Bescheid: der Turm. Hineingehen, nachsehen, mir sagen, was da vor sich geht. 300 Gold.",
+      "next": "menu"
+    },
+    "menu": {
+      "text": "Wart ihr schon im Turm? Nein? Man sieht es euch an.",
+      "choices": [
+        {
+          "text": "Erzähl uns vom Turm.",
+          "next": "tower"
+        },
+        {
+          "text": "Wie kommen wir hin?",
+          "next": "way"
+        },
+        {
+          "text": "Was ist mit den anderen Toren?",
+          "next": "gates"
+        },
+        {
+          "text": "Wir haben oben in der Herberge geschlafen.",
+          "next": "inn"
+        },
+        {
+          "text": "Bis später.",
+          "next": "end"
+        }
+      ]
+    },
+    "tower": {
+      "text": "Schwarz, zwei Spitzen, höher als alles, was hier je gebaut wurde. Ein Tor ohne Griff. Mein Großvater sagte immer: Den hat keiner gebaut, den hat nur keiner abgerissen.",
+      "next": "menu"
+    },
+    "way": {
+      "text": "Durchs Waldtor, im Osten. Dahinter fragt ihr den Wegweiser. Seid höflich zu ihm. Das ist mein Ernst.",
+      "next": "menu"
+    },
+    "gates": {
+      "text": "Im Norden sitzen Trolle, im Moor sitzt etwas Schlimmeres, der Südbrücke fehlt die Mitte. Und das Westtor ist zu.",
+      "next": "back_from_gates"
+    },
+    "back_from_gates": {
+      "branch": [
+        {
+          "if": {
+            "quest": "main_names",
+            "state": "inactive"
+          },
+          "node": "task"
+        },
+        {
+          "if": {
+            "flag": "game_won"
+          },
+          "node": "after"
+        },
+        {
+          "node": "menu"
+        }
+      ]
+    },
+    "north": {
+      "text": "Hanne steht am Nordtor. Fragt sie, wie die Trolle sind. Oder schaut euch einfach ihren Wagen an.",
+      "next": "back_from_gates"
+    },
+    "west": {
+      "text": "Zu. Fragt Wenzel. Nein, fragt ihn lieber nicht, er freut sich dann so.",
+      "next": "back_from_gates"
+    },
+    "moor": {
+      "text": "Matthes war der letzte, der dort Torf gestochen hat. Er ist wieder da. Er sagt, das war Glück, und er sieht nicht aus wie Glück.",
+      "next": "back_from_gates"
+    },
+    "south": {
+      "text": "Der Fluss hat sich die Mitte geholt. Der Brückenmeister sucht Arbeiter. Er sucht auch die, die er schon hatte.",
+      "next": "back_from_gates"
+    },
+    "money": {
+      "text": "300 Gold, wenn ihr wiederkommt. Vorher nicht. Ich habe schon zweimal vorher bezahlt.",
+      "next": "back_from_gates"
+    },
+    "inn": {
+      "text": "In der Herberge? Die ist vernagelt, seit ich Vorsteher bin. Ihr meint bestimmt eine andere.",
+      "next": "back_from_gates"
+    },
+    "town": {
+      "text": "Hagenbrück! Fünf Tore, ein Markt, ein Brunnen. Früher sind die Leute hergekommen, um weiterzureisen.",
+      "next": "back_from_gates"
+    },
+    "who": {
+      "text": "Anselm. Steht auf der Kette. Ich sehe manchmal nach.",
+      "next": "back_from_gates"
+    },
+    "after": {
+      "text": "Gunther! Hilde! Und die anderen beiden! Ich habe Laternen bestellt. Der Händler wusste nicht, was das ist.",
+      "choices": [
+        {
+          "text": "Was ist mit den anderen Toren?",
+          "next": "gates"
+        },
+        {
+          "text": "Bis später, Anselm.",
+          "next": "end"
+        }
+      ]
+    }
+  }
+}

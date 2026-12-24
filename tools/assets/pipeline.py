@@ -945,6 +945,11 @@ def run_recipe(path, r, size):
         img = quantize(tower.tower(r["tower"] == "open"), dark_palette("tower-dark"))
         img.save(_mk(path))
         return img
+    if "town_gate" in r:  # Waldtor von außen
+        import town  # noqa: PLC0415
+        img = quantize(town.gate_view(size[0]), dark_palette("town-dark"))
+        img.save(_mk(path))
+        return img
     if "interior" in r or "pose" in r:
         if "interior" in r:  # Keller und Gewölbe
             img = quantize(interior(r, size[1]), dark_palette(r.get("pal", "interior-dark")))

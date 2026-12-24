@@ -196,6 +196,12 @@ func _unlock(e: Dictionary, what: String) -> bool:
 		_say(str(p.get("locked_text", "Die %s ist verschlossen." % what)))
 		_sfx("door_locked")
 		return false
+	if p.has("requires"):  # Dialog-Bedingung, z. B. ein begonnener Auftrag
+		if not Dialog.evaluate(p["requires"]):
+			_say(str(p.get("locked_text", "Die %s ist verschlossen." % what)))
+			_sfx("door_locked")
+			return false
+		flag = "requires"
 	var keys := LevelRules.required_keys(p)
 	var missing: Array[String] = []
 	for k in keys:
