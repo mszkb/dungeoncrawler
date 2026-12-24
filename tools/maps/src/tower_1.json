@@ -94,6 +94,11 @@
       "tint": "#c8ccd8",
       "fog_color": "#06080c"
     },
-    "notes": "Innenraum des ersten Turms, des Kölner Doms (docs/story.md): keine Gegner, keine Musik. Drei Funde, offene Frage nach den übrigen Türmen."
+    "notes": "Innenraum des ersten Turms, des Kölner Doms (docs/story.md): keine Gegner, keine Musik. Drei Funde, offene Frage nach den übrigen Türmen.",
+    "ground": [
+      [1, 4, 6, 1, 4],
+      [2, 1, 2, 2, 3],
+      [1, 5, 1, 3, 2]
+    ]
   }
 }

@@ -28,6 +28,7 @@ const DARK := {
 	"res://assets/gfx/biomes/pass/": WILDS_PALETTE,
 	"res://assets/gfx/biomes/moor/": WILDS_PALETTE,
 	"res://assets/gfx/deco/pass/": WILDS_PALETTE,
+	"res://assets/gfx/biomes/ground/": WILDS_PALETTE,
 	"res://assets/gfx/deco/vault/niche.png": INTERIOR_PALETTE,
 	"res://assets/gfx/deco/forest/tower": TOWER_PALETTE,
 	"res://assets/gfx/deco/vault/pin_table.png": TOWER_PALETTE,

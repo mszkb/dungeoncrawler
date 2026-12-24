@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BiomeTheme" load_steps=11 format=3]
+[gd_resource type="Resource" script_class="BiomeTheme" load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/render/biome_theme.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/door.png" id="door"]
@@ -9,7 +9,9 @@
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/pass/wall.png" id="cliff"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/pass/wall_2.png" id="cliff_2"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/pass/floor.png" id="gravel"]
-[ext_resource type="Texture2D" path="res://assets/gfx/biomes/forest/w7/far_silhouette.png" id="far"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/pass/skyline.png" id="far"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/ground/rock.png" id="g_rock"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/ground/earth.png" id="g_earth"]
 
 [resource]
 script = ExtResource("1_script")
@@ -42,3 +44,9 @@ music = "res://assets/music/forest.ogg"
 ambient_sound = "res://assets/sfx/ambient/weather/wind.ogg"
 step_sfx = "res://assets/sfx/step_cellar.ogg"
 upper_walls = Array[Texture2D]([ExtResource("cliff")])
+floor_variants = Array[Texture2D]([ExtResource("gravel"), ExtResource("g_rock"), ExtResource("g_earth")])
+floor_blend = true
+floor_coverage = Vector3(0.3, 0.2, 0)
+floor_stain = 0.35
+floor_shuffle = true
+floor_blend_scale = 0.6

@@ -686,8 +686,8 @@ func _open_floor_material() -> ShaderMaterial:
 	var t := theme_res
 	var mat := ShaderMaterial.new()
 	mat.shader = _open_floor_shader
-	var names := ["base_tex", "var1_tex", "var2_tex", "var3_tex"]
-	for i in mini(4, t.floor_variants.size()):
+	var names := ["base_tex", "var1_tex", "var2_tex", "var3_tex", "var4_tex"]
+	for i in mini(5, t.floor_variants.size()):
 		mat.set_shader_parameter(names[i], t.floor_variants[i])
 	var cov := t.floor_coverage
 	for i in 3:
@@ -695,6 +695,12 @@ func _open_floor_material() -> ShaderMaterial:
 			cov[i] = 0.0
 	mat.set_shader_parameter("coverage", cov)
 	mat.set_shader_parameter("blend_scale", t.floor_blend_scale)
+	mat.set_shader_parameter("stain", t.floor_stain)
+	mat.set_shader_parameter("shuffle", t.floor_shuffle)
+	var zones := FloorZones.image(map, t.floor_variants.size() - 1)
+	if zones:
+		mat.set_shader_parameter("zones", ImageTexture.create_from_image(zones))
+		mat.set_shader_parameter("zones_size", Vector2(map.width, map.height))
 	mat.set_shader_parameter("tint", _tint())
 	mat.set_shader_parameter("fog_color", _fog())
 	mat.set_shader_parameter("light_radius", t.light_radius)

@@ -226,6 +226,10 @@
       10,
       12
     ],
-    "notes": "Moor (docs/weltplan.md, Etappe 2). Ein Steg, darauf der Moorwürger (moor_choker) bei (5,9) zwischen toten Bäumen; auch mit dem Boot führt kein Weg vorbei. Viel zu stark vor Velmor, aber langsam. Dahinter Truhe und offenes Moor."
+    "notes": "Moor (docs/weltplan.md, Etappe 2). Ein Steg, darauf der Moorwürger (moor_choker) bei (5,9) zwischen toten Bäumen; auch mit dem Boot führt kein Weg vorbei. Viel zu stark vor Velmor, aber langsam. Dahinter Truhe und offenes Moor.",
+    "ground": [
+      [1, 4, 2, 3, 1],
+      [2, 4, 11, 3, 3]
+    ]
   }
 }

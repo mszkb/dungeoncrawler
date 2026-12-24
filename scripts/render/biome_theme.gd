@@ -85,6 +85,10 @@ extends Resource
 @export var floor_coverage: Vector3 = Vector3(0.35, 0.3, 0.1)
 ## Fleckgröße: Rausch-Perioden pro Zelle (klein = große Flecken).
 @export_range(0.05, 2.0, 0.05) var floor_blend_scale: float = 0.35
+## Große dunkle Flecken über dem Boden gegen das Kachelraster (0 = aus).
+@export_range(0.0, 0.8, 0.05) var floor_stain: float = 0.0
+## Bodentexturen gedreht mischen; nur für Böden ohne Fugen (Kies, Torf, Gras).
+@export var floor_shuffle: bool = false
 ## Tageszeit wirkt auf Himmel, Licht und Nebel (World.atmosphere(), #76). Nur sinnvoll
 ## für Biome mit Himmel (Wald); Keller/Gewölbe bleiben ohne.
 @export var day_night: bool = false

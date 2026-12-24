@@ -330,8 +330,11 @@ Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst** (1:1, 1K
 | Figuren, 2×2, transparent | character figure sheet, same style: gate guard, gate warden, carter, peat cutter | `npc/`: `gate_guard`, `gate_warden`, `carter`, `peat_cutter` |
 | Porträts, 2×2 | genuine low-resolution pixel art portraits of the same four people | `portraits/`: `npc_gate_guard`, `npc_gate_warden`, `npc_carter`, `npc_peat_cutter` |
 
-Ohne neue Generierung (`tools/assets/town.py`): `biomes/town/skyline.png` (selbst gezeichnete Dächer, CC0)
-und `biomes/town/gate_view.png` (aus den Flächen oben zusammengesetzt).
+Ohne neue Generierung: `biomes/town/gate_view.png` (`tools/assets/town.py`, aus den Flächen oben
+zusammengesetzt) und die Fernsichten `biomes/town/skyline.png`, `biomes/pass/skyline.png`,
+`biomes/moor/skyline.png` (`tools/assets/horizon.py`, selbst gezeichnet; der Dom in der Stadt ist der
+Umriss von `deco/forest/tower.png`, der Waldrand die Kronenlinie von `biomes/forest/w7/far_silhouette.png`,
+Lizenz jeweils wie dort).
 
 ### KI-generierte Grafik: Nordpass und Moor (ElevenLabs)
 
@@ -344,7 +347,8 @@ Gleiche Ausnahme und Lizenz wie oben. Modell **GPT Image 2.5 Sunburst** (1:1, 1K
 | Flächen, 2×2 | surface texture sheet, same style: cliff face, cliff with trickle of water, pass gravel, moor ground | `biomes/pass/`: `wall`, `wall_2`, `floor`; `biomes/moor/floor` |
 | Kampfposen, 2×2, Bearbeitung des ersten Bilds | animation frames for the two creatures, only the pose changes | `mountain_troll_idle`, `_attack`, `bog_choker_idle`, `_attack` |
 
-Ohne neue Generierung (`tools/assets/wilds.py`): `biomes/moor/water_1`, `water_2` (aus dem Seewasser
+Ohne neue Generierung (`tools/assets/wilds.py`): die Untergründe `biomes/ground/`: `earth`, `mud`,
+`grass`, `rock`, `rubble` (aus den Flächen oben umgefärbt); `biomes/moor/water_1`, `water_2` (aus dem Seewasser
 `assets/gfx/water/`) und `biomes/moor/planks` (aus dem Holz des Stadttors).
 
 ### KI-generierte Grafik: Porträts (ElevenLabs, #80)

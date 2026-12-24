@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BiomeTheme" load_steps=14 format=3]
+[gd_resource type="Resource" script_class="BiomeTheme" load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/render/biome_theme.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/wall.png" id="2_wall"]
@@ -13,6 +13,9 @@
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/wall_2.png" id="11_wall_2"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/arch.png" id="12_arch"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/pillar.png" id="13_pillar"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/ground/earth.png" id="g_earth"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/ground/mud.png" id="g_mud"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/ground/rubble.png" id="g_rubble"]
 
 [resource]
 script = ExtResource("1_script")
@@ -43,3 +46,8 @@ tint = Color(1, 0.92, 0.82, 1)
 music = "res://assets/music/cellar.ogg"
 ambient_sound = "res://assets/sfx/ambient/cellar.ogg"
 step_sfx = "res://assets/sfx/step_cellar.ogg"
+floor_variants = Array[Texture2D]([ExtResource("3_floor"), ExtResource("g_earth"), ExtResource("g_mud"), ExtResource("g_rubble")])
+floor_blend = true
+floor_coverage = Vector3(0.22, 0.15, 0.1)
+floor_stain = 0.2
+floor_blend_scale = 0.6

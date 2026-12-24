@@ -59,7 +59,14 @@ Regeln:
 | **Moor** (`moor`) | tote Bäume, Torf, schwarzes Wasser (`wilds-dark`) | Nebelgrün `#1a2b26`, Himmel | wie Wald |
 
 **Stadt:** `TownWalls` setzt auf jede Hauswand ein Obergeschoss und ein geneigtes Dach, am Kartenrand
-steht die Stadtmauer. In der Ferne nur einfarbige Dächer (`skyline.png`).
+steht die Stadtmauer.
+
+**Fernsicht:** `skyline.png` (`tools/assets/horizon.py`) zeigt je Himmelsrichtung, was dort laut
+`docs/weltplan.md` liegt. Stadt: Berge im Norden, Wald mit dem Dom im Osten, Fluss und Brücke im
+Süden, Hügel im Westen. Der Dom steht nur in dieser einen Richtung.
+
+**Boden:** Jede Karte mischt mehrere Untergründe (`biomes/ground/` und eigene) in Zonen
+(`meta.ground`, `docs/map-format.md`), dazu Flecken und `floor_stain` gegen das Kachelraster.
 
 Neue Biome: `BiomeTheme`-Resource in `data/biomes/<id>.tres` anlegen.
 

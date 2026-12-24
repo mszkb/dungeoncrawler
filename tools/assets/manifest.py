@@ -146,6 +146,8 @@ for _n in ("gate_guard", "gate_warden", "carter", "peat_cutter"):
 WATER_GFX.update({f"biomes/{n}": [128, 128] for n in (
     "pass/wall", "pass/wall_2", "pass/floor", "moor/floor", "moor/water_1", "moor/water_2",
     "moor/planks")})
+# v1.16 (additiv): Untergründe für alle Karten
+WATER_GFX.update({f"biomes/ground/{n}": [128, 128] for n in ("earth", "mud", "grass", "rock", "rubble")})
 WATER_GFX.update({"biomes/moor/tree_1": [160, 160], "biomes/moor/tree_2": [160, 160],
                   "biomes/moor/tree_3": [160, 160],
                   "deco/pass/rockslide": [128, 128]})

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BiomeTheme" load_steps=17 format=3]
+[gd_resource type="Resource" script_class="BiomeTheme" load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/render/biome_theme.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/wall.png" id="wall"]
@@ -16,6 +16,9 @@
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/cellar/pit.png" id="pit"]
 [ext_resource type="Texture2D" path="res://assets/gfx/biomes/town/skyline.png" id="treeline"]
 [ext_resource type="Texture2D" path="res://assets/gfx/sky/clouds.png" id="clouds"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/ground/earth.png" id="g_earth"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/ground/grass.png" id="g_grass"]
+[ext_resource type="Texture2D" path="res://assets/gfx/biomes/ground/mud.png" id="g_mud"]
 
 [resource]
 script = ExtResource("1_script")
@@ -40,9 +43,6 @@ flicker = 0.0
 music = "res://assets/music/town.ogg"
 ambient_sound = "res://assets/sfx/ambient/forest.ogg"
 step_sfx = "res://assets/sfx/step_cellar.ogg"
-floor_variants = Array[Texture2D]([ExtResource("floor"), ExtResource("floor_2")])
-floor_blend = true
-floor_coverage = Vector3(0.3, 0, 0)
 day_night = true
 backdrop = ExtResource("treeline")
 backdrop_offset = 20
@@ -54,3 +54,7 @@ upper_walls = Array[Texture2D]([ExtResource("upper"), ExtResource("upper"), ExtR
 roof = ExtResource("roof")
 border_wall = ExtResource("stone")
 border_depth = 2
+floor_variants = Array[Texture2D]([ExtResource("floor"), ExtResource("floor_2"), ExtResource("g_earth"), ExtResource("g_grass"), ExtResource("g_mud")])
+floor_blend = true
+floor_coverage = Vector3(0.3, 0.12, 0.08)
+floor_stain = 0.3

@@ -24,3 +24,10 @@ Neues Spiel und ein alter Spielstand. Zahlen in Klammern sind Kartenfelder.
 - [ ] Er lädt am alten Ort, und das Tor in die Stadt ist im Wald vorhanden.
 - [ ] Mit begonnener Hauptaufgabe erkennt Anselm die Gruppe, das Waldtor lässt sich öffnen.
 - [ ] Der Heimweg-Zauber führt in die Stadt.
+
+## Boden und Fernsicht
+
+- Auf dem Markt in alle vier Richtungen schauen: Der Dom steht nur im Osten, sonst Berge (Norden),
+  Fluss mit kaputter Brücke (Süden), Hügel (Westen).
+- Der Boden wechselt: Pflaster am Markt, Gras am Rand, Erde und Morast in den Gassen.
+- Keller, Gewölbe, Gruft, Dom, Wald: ebenfalls verschiedene Böden, kein sichtbares Raster.

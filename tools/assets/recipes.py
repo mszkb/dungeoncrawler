@@ -329,6 +329,8 @@ for _n, (_c, _size) in WILD_PARTS.items():
       pal="wilds-dark", gain=0.8, mirror=_n.endswith("_2"), slim=0.6 if _n.endswith("_3") else 1.0)
 for _n in ("water_1", "water_2", "planks"):
     r(B + f"moor/{_n}.png", wilds=_n)
+for _n in ("earth", "mud", "grass", "rock", "rubble"):  # Untergründe für alle Karten
+    r(B + f"ground/{_n}.png", wilds=_n)
 
 # ------------------------------------------------------------------ NPCs & Portraits
 # Gemalte NPC-Figuren und Deko (#80, KI) im Stil der Monster: 3×3-Bögen

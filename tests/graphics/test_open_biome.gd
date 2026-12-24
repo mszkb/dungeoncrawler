@@ -44,7 +44,7 @@ func test_forest_uses_open_look_cellar_not() -> void:
 		var t := BiomeTheme.load_biome(b)
 		assert_false(t.uses_wall_sprites(), b)
 		assert_null(t.backdrop, b)
-		assert_true(t.floor_variants.is_empty(), b)
+		assert_eq(t.floor_for(Vector2i(1, 1)), t.floor_tex, "%s: eigener Boden als Basis" % b)
 
 
 func test_cellar_has_no_open_sprites_or_backdrop() -> void:
