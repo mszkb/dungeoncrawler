@@ -47,3 +47,36 @@ func test_locked_door() -> void:
 func test_blockers_named() -> void:
 	assert_string_contains(UiMessageLog.bump_text(Vector2i(0, 0), Dir.S, "blocker"), "Truhe")
 	assert_string_contains(UiMessageLog.bump_text(Vector2i(2, 0), Dir.S, "blocker"), "Ansprechen")
+
+
+func test_locked_door_names_only_what_opens_it() -> void:
+	var cases := {
+		"(Dietrich)": {"locked": true},
+		"(Schlüssel)": {"locked": true, "key": "cellar_key"},
+		"": {"locked": true, "requires": {"seen": "town_carter:trolls"}},
+		" ": {"locked": true, "key": ["seal_sun", "seal_moon"]},
+	}
+	for hint: String in cases:
+		var door := {"id": "d", "type": "door", "x": 1, "y": 0, "facing": Dir.W}
+		door["props"] = cases[hint]
+		Game.map = MapLoader.from_dict(MAP)
+		Game.map.add_entity(door)
+		var t := UiMessageLog.bump_text(Vector2i(0, 0), Dir.E, "door")
+		assert_string_contains(t, "verschlossen")
+		if hint.strip_edges().is_empty():
+			assert_false(t.contains("("), t)
+		else:
+			assert_string_contains(t, hint)
+
+
+func test_town_gates_do_not_suggest_a_key() -> void:
+	Game.map = MapLoader.load_map("town_1")
+	var gates := 0
+	for e in Game.map.get_entities_of_type("door"):
+		if e.get("props", {}).get("locked", false):
+			gates += 1
+			var cell := Vector2i(int(e["x"]), int(e["y"]))
+			var t := UiMessageLog.bump_text(cell, int(e["facing"]), "door")
+			assert_string_contains(t, "verschlossen")
+			assert_false(t.contains("Schlüssel") or t.contains("Dietrich"), t)
+	assert_eq(gates, 4)

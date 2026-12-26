@@ -73,8 +73,9 @@ static func bump_text(p: Vector2i, d: int, reason: String) -> String:
 	var map: DungeonMap = Game.map
 	match reason:
 		"door":
-			if map != null and _door_locked(map, p, d):
-				return "Eine verschlossene Tür.%s Benutzen (Schlüssel/Dietrich)." % key
+			var door := _locked_door(map, p, d) if map != null else {}
+			if not door.is_empty():
+				return "Eine verschlossene Tür.%s Benutzen%s." % [key, _lock_hint(door)]
 			return "Eine geschlossene Tür.%s Öffnen." % key
 		"grate":
 			var other := BiomeTheme.load_biome(map.biome).grate_text if map != null else ""
@@ -97,16 +98,31 @@ static func bump_text(p: Vector2i, d: int, reason: String) -> String:
 	return ""
 
 
-static func _door_locked(map: DungeonMap, p: Vector2i, d: int) -> bool:
+## Props der verschlossenen Tür auf dieser Kante, sonst leer.
+static func _locked_door(map: DungeonMap, p: Vector2i, d: int) -> Dictionary:
 	var other := p + Dir.vec(d)
 	for e in map.get_entities_of_type("door"):
 		var c := Vector2i(int(e.get("x", -1)), int(e.get("y", -1)))
 		var f := int(e.get("facing", -1))
 		var here := c == p and f == d
 		var there := c == other and f == Dir.opposite(d)
-		if (here or there) and e.get("props", {}).get("locked", false):
-			return true
-	return false
+		var props: Dictionary = e.get("props", {})
+		if (here or there) and props.get("locked", false):
+			return props
+	return {}
+
+
+## Nennt nur, was dieses Schloss wirklich öffnet (Regeln: `DungeonObjects._unlock`). Tore, die
+## auf ein Gespräch oder einen Auftrag warten, und Tore mit mehreren Siegeln bleiben ohne Hinweis.
+static func _lock_hint(props: Dictionary) -> String:
+	if props.has("requires") or not str(props.get("requires_flag", "")).is_empty():
+		return ""
+	match LevelRules.required_keys(props).size():
+		0:
+			return " (Dietrich)"
+		1:
+			return " (Schlüssel)"
+	return ""
 
 
 static func _escape(s: String) -> String:

@@ -10,6 +10,15 @@ extends RefCounted
 const DATA_DIR := "res://data/spells"
 
 const SCHOOLS := ["fire", "ice", "lightning", "arcane", "holy", "nature"]
+## Anzeigenamen der Schulen (Zauberbuch, Charakterblatt).
+const SCHOOL_NAMES := {
+	"fire": "Feuer",
+	"ice": "Eis",
+	"lightning": "Blitz",
+	"arcane": "Arkan",
+	"holy": "Heilig",
+	"nature": "Natur",
+}
 const TARGETS := [
 	"enemy", "enemy_group", "enemy_row", "all_enemies", "ally", "party", "self", "none"
 ]

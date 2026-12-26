@@ -6,14 +6,7 @@ extends UiScreen
 
 signal level_up_requested(member_index: int)
 
-const SCHOOLS := {
-	"fire": "Feuer",
-	"ice": "Eis",
-	"lightning": "Blitz",
-	"arcane": "Arkan",
-	"holy": "Heilig",
-	"nature": "Natur",
-}
+const SCHOOLS := SpellData.SCHOOL_NAMES
 
 ## Gewähltes Auto-Kampf-Preset je Charakter-ID (Combat speichert nur die Regeln)
 static var auto_choice: Dictionary = {}

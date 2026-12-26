@@ -213,3 +213,23 @@ func test_target_list_can_be_clicked() -> void:
 			assert_eq(str(Combat.engine.get_command(actor.id).get("target", "")), id)
 			return
 	fail_test("kein zweites Ziel in der Liste")
+
+
+func test_auto_label_reacts_to_real_click() -> void:
+	# eigener Viewport: Im Testfenster liegt die GUT-Oberfläche über der Kampf-UI
+	var vp := SubViewport.new()
+	vp.size = Vector2i(640, 360)
+	add_child_autofree(vp)
+	ui.reparent(vp)
+	Combat.start_encounter({"group": "cellar_rats"})
+	await wait_process_frames(2)
+	assert_false(Combat.auto_mode)
+	var ev := InputEventMouseButton.new()
+	ev.button_index = MOUSE_BUTTON_LEFT
+	ev.pressed = true
+	ev.position = ui._auto_label.get_global_rect().end - Vector2(20, 6)
+	ev.global_position = ev.position
+	vp.push_input(ev, true)
+	assert_true(Combat.auto_mode)
+	assert_string_contains(ui._auto_label.text, "AN")
+	assert_eq(ui.phase, CombatUI.Phase.PLAYBACK)

@@ -154,6 +154,8 @@ func _build() -> void:
 	_auto_label.size = Vector2(120, _lh)
 	_auto_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_auto_label.mouse_filter = Control.MOUSE_FILTER_STOP
+	_auto_label.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_auto_label.gui_input.connect(_on_auto_label_input)
 	CombatWinCheat.attach(_auto_label, _win_now)
 	CombatUiWidgets.outline([_round_label, _auto_label], C_DARK)
 

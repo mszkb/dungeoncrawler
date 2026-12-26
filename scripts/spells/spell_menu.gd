@@ -153,7 +153,8 @@ func _refresh_details() -> void:
 		_info.text = ""
 		return
 	var s := Spells.get_spell(id)
-	_info.text = "Stufe %d · %s · %s" % [s["level"], s["school"], s["description"]]
+	var school: String = SpellData.SCHOOL_NAMES.get(s["school"], s["school"])
+	_info.text = "Stufe %d · %s · %s" % [s["level"], school, s["description"]]
 	var reason := Spells.cast_check(c, id, context)
 	_status.text = "" if reason.is_empty() else Spells.reason_text(reason)
 	if s["target"] == "ally":

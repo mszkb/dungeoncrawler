@@ -51,3 +51,10 @@ func test_contract_fields_present() -> void:
 	]:
 		assert_true(s.has(key), "Feld %s fehlt" % key)
 	assert_eq(Spells.get_spell("nope"), {})
+
+
+func test_every_school_has_a_german_name() -> void:
+	for school: String in SpellData.SCHOOLS:
+		var label := str(SpellData.SCHOOL_NAMES.get(school, ""))
+		assert_false(label.is_empty(), school)
+		assert_ne(label, school)
